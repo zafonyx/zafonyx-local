@@ -130,4 +130,4 @@ implementation, including its negative cases.
 left implicit. [Threat model §5](threat-model.md#5-residual-risk)
 
 **Disclosure model** — The rule set for what these documents publish and what they withhold, and
-why. [docs/README.md](README.md#disclosure-model)
+why. [documentation-set.md](documentation-set.md#disclosure-model)

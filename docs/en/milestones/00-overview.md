@@ -190,7 +190,7 @@ The protection column describes the current release. Where a threat was only par
 8. **Risks** — residual exposure and open items.
 9. **Provenance** — one line saying the summary derives from shipped behaviour, without citing internal artefacts.
 
-Before adding detail, apply the [disclosure model](../README.md). The test for any sentence:
+Before adding detail, apply the [disclosure model](../documentation-set.md). The test for any sentence:
 
 - Does it describe *what is guaranteed*, or *how it is built*? Only the first belongs here.
 - Would it let a reader target a specific platform build? If so, generalize to the capability tier.

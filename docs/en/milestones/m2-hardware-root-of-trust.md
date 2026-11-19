@@ -184,4 +184,4 @@ These are the guarantees M2 is expected to provide, stated so they can be checke
 
 ## 8. Provenance
 
-Derived from the shipped behaviour of the 2.2.7 release and the public release history. Per-platform API choices, internal module structure, key-store item names, and native call sequences are withheld under the disclosure model in the [index](../README.md).
+Derived from the shipped behaviour of the 2.2.7 release and the public release history. Per-platform API choices, internal module structure, key-store item names, and native call sequences are withheld under the disclosure model in the [index](../documentation-set.md).

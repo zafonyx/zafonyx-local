@@ -153,4 +153,4 @@ M0 properties are historical: they describe what shipped, not a new test plan.
 
 ## 9. Provenance
 
-Derived from the shipped behaviour of the 2.0–2.1 releases and the public release history. Implementation identifiers are withheld under the disclosure model in the [index](../README.md).
+Derived from the shipped behaviour of the 2.0–2.1 releases and the public release history. Implementation identifiers are withheld under the disclosure model in the [index](../documentation-set.md).

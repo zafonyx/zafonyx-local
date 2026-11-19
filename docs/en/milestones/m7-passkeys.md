@@ -168,4 +168,4 @@ Rejected: an extension-only product, a plaintext private key, signing without us
 
 ## 8. Provenance
 
-Summarizes the 2.6.0 scope as planned; no part of it is implemented. Platform API surfaces, bundle identifiers, and source locations are withheld under the disclosure model in the [index](../README.md).
+Summarizes the 2.6.0 scope as planned; no part of it is implemented. Platform API surfaces, bundle identifiers, and source locations are withheld under the disclosure model in the [index](../documentation-set.md).

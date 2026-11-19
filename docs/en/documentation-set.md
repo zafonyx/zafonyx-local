@@ -11,7 +11,7 @@ provide, and the milestones that remain.
 | **Audience** | Users, security reviewers, integrators, prospective customers |
 | **Not** | An implementation guide, an audit report, or a substitute for your own threat assessment |
 
-New to the set? Start at the [repository front page](../README.md) for the 30-minute evaluation
+New to the set? Start at the [locale front page](README.md) for the 30-minute evaluation
 path, or with [00-overview](milestones/00-overview.md) for the whole architecture in one page.
 
 ---
@@ -86,7 +86,7 @@ shared only under a written agreement, and never in a public repository — see
 **Security reports**
 
 If you believe you have found a vulnerability, report it privately through the channel in
-[SECURITY.md](../SECURITY.md). Do not open a public issue. Include the affected platform and
+[SECURITY.md](SECURITY.md). Do not open a public issue. Include the affected platform and
 version, and never include real vault contents.
 
 ---

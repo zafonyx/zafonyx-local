@@ -104,7 +104,7 @@ system CSPRNG. No application-level PRNG is used for anything security-relevant.
 Parameters that are fixed by a published standard are quoted exactly above, because withholding
 them would only obscure a standard already in the public domain. Product tuning values — retry
 counts, cooldowns, KDF cost, timeouts — are published as ranges or qualitative statements; the
-policy and its rationale are in [docs/README.md](README.md#disclosure-model).
+policy and its rationale are in [documentation-set.md](documentation-set.md#disclosure-model).
 
 ---
 
@@ -195,7 +195,7 @@ Provided so a reviewer can check our vocabulary against recognised sources.
 | One-time passwords | RFC 6238 (TOTP) | Per-record parameters preserved on import |
 | Transport authentication | RFC 8446 vocabulary | Not TLS; the sealing pattern follows the same authenticated-record model |
 | WebAuthn credentials | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
-| Vulnerability handling | ISO/IEC 29147, ISO/IEC 30111 | Referenced in [SECURITY.md](../SECURITY.md) |
+| Vulnerability handling | ISO/IEC 29147, ISO/IEC 30111 | Referenced in [SECURITY.md](SECURITY.md) |
 
 Naming a standard describes the construction we implement. It does **not** mean the product is
 validated, certified, or approved under that standard. See [assurance](assurance.md).
@@ -226,4 +226,4 @@ Derived from the shipped cryptographic behaviour of 2.0 through 2.3.0 as describ
 [M3](milestones/m3-encrypted-data-store.md), and
 [M4](milestones/m4-zero-trust-transfer.md), with M7 for the planned signature suites. Per-platform
 API choices, key-store item names, wire layouts, and exact cost parameters are withheld under the
-[disclosure model](README.md#disclosure-model).
+[disclosure model](documentation-set.md#disclosure-model).

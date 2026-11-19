@@ -70,7 +70,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 | Is SSO or SAML available? | No. There is no server to federate with, and no central identity to assert |
 | Is MFA available? | The vault has no password-based remote login to protect. The presence gate is the control; time-based codes exist for the user's own accounts, not for our product |
 | How is privilege separation handled? | The app runs as the user; separation is between the user and the security chip boundary, not between app roles — [threat model §2](threat-model.md#2-trust-boundaries) |
-| What happens after repeated failed PIN attempts? | A bounded number of failures triggers a cooldown, and a chip-backed tier also hits the hardware retry limit. Exact thresholds are withheld — see the [disclosure model](README.md#disclosure-model) |
+| What happens after repeated failed PIN attempts? | A bounded number of failures triggers a cooldown, and a chip-backed tier also hits the hardware retry limit. Exact thresholds are withheld — see the [disclosure model](documentation-set.md#disclosure-model) |
 
 ---
 
@@ -92,7 +92,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 
 | Question | Answer |
 |----------|--------|
-| Do you have a disclosure policy? | Yes — [SECURITY.md](../SECURITY.md), aligned with ISO/IEC 29147 and ISO/IEC 30111 |
+| Do you have a disclosure policy? | Yes — [SECURITY.md](SECURITY.md), aligned with ISO/IEC 29147 and ISO/IEC 30111 |
 | How fast do you acknowledge a report? | Target 5 business days; assessment 10; high-severity fix 30. Targets, not commitments — [assurance §5](assurance.md#5-vulnerability-handling) |
 | Are you audited? | Not yet. No SOC 2, no ISO/IEC 27001, no penetration-test report — `ASR-04` |
 | Do you have a bug bounty? | No, and none is implied |
@@ -122,7 +122,7 @@ statement of compliance we have not been assessed against.
 |----------|--------|
 | Licensing model | One-time purchase per platform store, restored across reinstalls. No subscription, no licence server |
 | Is the licence enforced server-side? | No server exists. Entitlement is verified with the platform store |
-| What is the support channel? | The public issue tracker of this repository for documentation questions; the private channel in [SECURITY.md](../SECURITY.md) for vulnerabilities |
+| What is the support channel? | The public issue tracker of this repository for documentation questions; the private channel in [SECURITY.md](SECURITY.md) for vulnerabilities |
 | What is the roadmap? | 2.4.0 wallet bank cards, 2.5.0 cryptocurrency backup records, 2.6.0 passkeys. All are design, not shipped — see [milestones](milestones/00-overview.md) |
 | What happens if the vendor disappears? | The vault is local and the format is documented at design level; backup containers are self-contained. Long-term readability depends on platform store availability and on the ciphertext format remaining stable — `CRY-02` |
 

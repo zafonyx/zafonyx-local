@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Disclosure and consistency gate for the Zafonyx Local public documentation.
 
-Checks that every Markdown document stays inside the disclosure model in docs/README.md
-and that cross-references, claim identifiers, links, and status labels agree.
+Checks that every Markdown document stays inside the disclosure model in
+docs/en/documentation-set.md and that cross-references, claim identifiers, links,
+locale file-set parity, and status labels agree.
 
 Usage:
     python3 tools/docs_check.py            # check the repository
@@ -19,7 +20,8 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "node_modules", ".cache", "tmp"}
+SKIP_DIRS = {".git", "node_modules", ".cache", "tmp", "pro-product"}
+CANONICAL_LOCALE = "en"
 
 # Documents that must declare their audience and status.
 STATUS_REQUIRED = {"README.md", "SECURITY.md"}
@@ -98,7 +100,9 @@ STATUS_WORDS = ("Shipped", "In progress", "Planned")
 
 def documents(root: Path = REPO) -> list[Path]:
     paths = [root / "README.md", root / "SECURITY.md", root / "LICENSE"]
-    paths += sorted((root / "docs").rglob("*.md"))
+    docs_root = root / "docs"
+    if docs_root.is_dir():
+        paths += sorted(docs_root.rglob("*.md"))
     found = []
     for path in paths:
         if not path.is_file():
@@ -112,8 +116,46 @@ def documents(root: Path = REPO) -> list[Path]:
     return found
 
 
+def locale_dirs(root: Path = REPO) -> list[Path]:
+    """Return docs/{locale}/ directories that look like documentation trees."""
+    docs_root = root / "docs"
+    if not docs_root.is_dir():
+        return []
+    found = []
+    for child in sorted(docs_root.iterdir()):
+        if not child.is_dir() or child.name in SKIP_DIRS:
+            continue
+        if (child / "README.md").is_file() and (child / "cryptography.md").is_file():
+            found.append(child)
+    return found
+
+
+def locale_of(path: Path, root: Path = REPO) -> str | None:
+    try:
+        rel = path.relative_to(root / "docs")
+    except ValueError:
+        return None
+    if not rel.parts or rel.parts[0] in SKIP_DIRS:
+        return None
+    return rel.parts[0]
+
+
+def relative_md_set(locale_dir: Path) -> set[str]:
+    return {
+        str(path.relative_to(locale_dir)).replace("\\", "/")
+        for path in locale_dir.rglob("*.md")
+        if path.is_file()
+    }
+
+
 # Documents whose absence means the gate is misconfigured rather than satisfied.
-REQUIRED = ("README.md", "SECURITY.md", "docs/README.md", "docs/cryptography.md")
+REQUIRED = (
+    "README.md",
+    "SECURITY.md",
+    "docs/en/README.md",
+    "docs/en/cryptography.md",
+    "docs/en/documentation-set.md",
+)
 MIN_DOCUMENTS = 15
 
 # Tooling that injects a co-author credit into commit messages. It makes an agent
@@ -188,7 +230,7 @@ def check_links(path: Path, text: str) -> list[str]:
     return problems
 
 
-def check_claims(texts: dict[Path, str]) -> list[str]:
+def check_claims_bucket(texts: dict[Path, str], bucket: str) -> list[str]:
     problems: list[str] = []
     defined: dict[str, Path] = {}
     referenced: set[str] = set()
@@ -198,14 +240,54 @@ def check_claims(texts: dict[Path, str]) -> list[str]:
             if claim in defined:
                 problems.append(
                     f"{show(path)}: claim {claim} already defined in "
-                    f"{show(defined[claim])}"
+                    f"{show(defined[claim])} (locale {bucket})"
                 )
             else:
                 defined[claim] = path
         referenced.update(CLAIM_REF_RE.findall(text))
 
     for claim in sorted(referenced - defined.keys()):
-        problems.append(f"claim {claim} is referenced but never defined")
+        problems.append(
+            f"locale {bucket}: claim {claim} is referenced but never defined"
+        )
+    return problems
+
+
+def check_claims(texts: dict[Path, str], root: Path = REPO) -> list[str]:
+    buckets: dict[str, dict[Path, str]] = {}
+    for path, text in texts.items():
+        loc = locale_of(path, root)
+        if loc is None:
+            continue  # root switchboards are not claim homes
+        buckets.setdefault(loc, {})[path] = text
+
+    problems: list[str] = []
+    for loc in sorted(buckets):
+        problems += check_claims_bucket(buckets[loc], loc)
+    return problems
+
+
+def check_locale_parity(root: Path = REPO) -> list[str]:
+    problems: list[str] = []
+    locales = locale_dirs(root)
+    canonical = root / "docs" / CANONICAL_LOCALE
+    if not canonical.is_dir():
+        return [f"canonical locale missing: docs/{CANONICAL_LOCALE}/"]
+    expected = relative_md_set(canonical)
+    for locale_dir in locales:
+        if locale_dir == canonical:
+            continue
+        actual = relative_md_set(locale_dir)
+        missing = sorted(expected - actual)
+        extra = sorted(actual - expected)
+        if missing:
+            problems.append(
+                f"docs/{locale_dir.name}/: missing relative to en: {', '.join(missing)}"
+            )
+        if extra:
+            problems.append(
+                f"docs/{locale_dir.name}/: extra relative to en: {', '.join(extra)}"
+            )
     return problems
 
 
@@ -223,37 +305,48 @@ def check_status(path: Path, text: str) -> list[str]:
     return problems
 
 
-def check_milestones(texts: dict[Path, str]) -> list[str]:
-    problems: list[str] = []
-    index = texts.get(REPO / "docs" / "README.md", "")
-    index_status = {}
-    for line in index.splitlines():
-        if line.startswith("| M") and "Shipped" in line or line.startswith("| M") and "Planned" in line:
-            cells = [c.strip() for c in line.strip("|").split("|")]
-            if len(cells) >= 4:
-                index_status[cells[0]] = cells[3].split()[0]
+def _index_status_from(text: str) -> dict[str, str]:
+    index_status: dict[str, str] = {}
+    for line in text.splitlines():
+        if not line.startswith("| M"):
+            continue
+        if "Shipped" not in line and "Planned" not in line and "In progress" not in line:
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) >= 4:
+            index_status[cells[0]] = cells[3].split()[0]
+    return index_status
 
-    for path, text in texts.items():
-        if path.parent.name != "milestones" or path.name.startswith("00-"):
-            continue
-        relative = show(path)
-        if "Provenance" not in text:
-            problems.append(f"{relative}: missing a Provenance section")
-        if "Security properties" not in text:
-            problems.append(f"{relative}: missing a Security properties section")
-        status = re.search(r"\|\s*\*\*Status\*\*\s*\|\s*([^|]+)\|", text)
-        if not status:
-            problems.append(f"{relative}: missing a Status row")
-            continue
-        word = status.group(1).strip().split()[0]
-        if word not in STATUS_WORDS:
-            problems.append(f"{relative}: status {word!r} is not in the legend")
-        milestone = path.name.split("-")[0].upper()
-        if milestone in index_status and index_status[milestone] != word:
-            problems.append(
-                f"{relative}: status {word!r} disagrees with the index "
-                f"{index_status[milestone]!r}"
-            )
+
+def check_milestones(texts: dict[Path, str], root: Path = REPO) -> list[str]:
+    problems: list[str] = []
+
+    for locale_dir in locale_dirs(root):
+        index_path = locale_dir / "documentation-set.md"
+        index = texts.get(index_path, "")
+        index_status = _index_status_from(index)
+
+        for path, text in texts.items():
+            if path.parent != locale_dir / "milestones" or path.name.startswith("00-"):
+                continue
+            relative = show(path)
+            if "Provenance" not in text:
+                problems.append(f"{relative}: missing a Provenance section")
+            if "Security properties" not in text:
+                problems.append(f"{relative}: missing a Security properties section")
+            status = re.search(r"\|\s*\*\*Status\*\*\s*\|\s*([^|]+)\|", text)
+            if not status:
+                problems.append(f"{relative}: missing a Status row")
+                continue
+            word = status.group(1).strip().split()[0]
+            if word not in STATUS_WORDS:
+                problems.append(f"{relative}: status {word!r} is not in the legend")
+            milestone = path.name.split("-")[0].upper()
+            if milestone in index_status and index_status[milestone] != word:
+                problems.append(
+                    f"{relative}: status {word!r} disagrees with the index "
+                    f"{index_status[milestone]!r}"
+                )
     return problems
 
 
@@ -312,8 +405,9 @@ def run(root: Path = REPO) -> list[str]:
         problems += scan_disclosure(path, text)
         problems += check_links(path, text)
         problems += check_status(path, text)
-    problems += check_claims(texts)
-    problems += check_milestones(texts)
+    problems += check_claims(texts, root)
+    problems += check_milestones(texts, root)
+    problems += check_locale_parity(root)
     problems += check_history(root)
     return problems
 

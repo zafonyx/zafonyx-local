@@ -93,14 +93,14 @@ There is no side-loaded update channel and no auto-updater fetching from a vendo
 custody change rewrites the wrap record rather than vault contents, so upgrading neither
 re-encrypts entries nor invalidates a purchase.
 
-**`ASR-07`** Supported versions and their fix policy are listed in [SECURITY.md](../SECURITY.md).
+**`ASR-07`** Supported versions and their fix policy are listed in [SECURITY.md](SECURITY.md).
 A superseded line receives critical fixes only, at our discretion; end-of-life lines receive none.
 
 ---
 
 ## 5. Vulnerability handling
 
-Summarised from [SECURITY.md](../SECURITY.md), which is authoritative:
+Summarised from [SECURITY.md](SECURITY.md), which is authoritative:
 
 - Private reporting through GitHub Private Vulnerability Reporting on this repository.
 - Targets: acknowledge within 5 business days, assess within 10, high-severity fix within 30,
@@ -164,5 +164,5 @@ Built from the property lists and risk sections of
 [M0](milestones/m0-foundation.md#7-security-properties) through
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), the compatibility rules in
 [open questions §3](open-questions.md#3-compatibility-and-upgrade-rules), and
-[SECURITY.md](../SECURITY.md). No internal test plan, defect tracker, or engagement record is
+[SECURITY.md](SECURITY.md). No internal test plan, defect tracker, or engagement record is
 reproduced.

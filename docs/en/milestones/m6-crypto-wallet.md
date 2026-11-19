@@ -170,4 +170,4 @@ Rejected: account kinds, a shared wallet list, seed generation, balance display,
 
 ## 8. Provenance
 
-Summarizes the 2.5.0 scope as planned. Storage keys and source locations are withheld under the disclosure model in the [index](../README.md).
+Summarizes the 2.5.0 scope as planned. Storage keys and source locations are withheld under the disclosure model in the [index](../documentation-set.md).

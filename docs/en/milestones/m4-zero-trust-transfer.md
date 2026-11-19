@@ -199,4 +199,4 @@ Rejected: deriving the container key from the transfer session keys. It would re
 
 ## 8. Provenance
 
-Derived from the shipped behaviour of the 2.3.0 release and the public release history. Wire layouts, field names, endpoint paths, associated-data strings, status codes, and source locations are withheld under the disclosure model in the [index](../README.md).
+Derived from the shipped behaviour of the 2.3.0 release and the public release history. Wire layouts, field names, endpoint paths, associated-data strings, status codes, and source locations are withheld under the disclosure model in the [index](../documentation-set.md).

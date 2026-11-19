@@ -144,4 +144,4 @@ Rejected: keeping the old documents as a read fallback after migration (two sour
 
 ## 8. Provenance
 
-Derived from the shipped behaviour of the 2.2.8 release and the public release history. Schema definitions, storage keys, and migration code are withheld under the disclosure model in the [index](../README.md).
+Derived from the shipped behaviour of the 2.2.8 release and the public release history. Schema definitions, storage keys, and migration code are withheld under the disclosure model in the [index](../documentation-set.md).

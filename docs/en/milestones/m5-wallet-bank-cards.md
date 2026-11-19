@@ -190,4 +190,4 @@ Rejected: a kind field on accounts, a shared wallet list, storing a card number 
 
 ## 8. Provenance
 
-Summarizes the 2.4.0 scope as planned. Storage keys, source locations, and internal identifiers are withheld under the disclosure model in the [index](../README.md).
+Summarizes the 2.4.0 scope as planned. Storage keys, source locations, and internal identifiers are withheld under the disclosure model in the [index](../documentation-set.md).

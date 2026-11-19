@@ -177,4 +177,4 @@ and generator pages rather than taking a bottom-bar slot of its own.
 
 ## 8. Provenance
 
-Derived from the shipped behaviour of the 2.2.0–2.2.7 releases and the public release history, including the security work on secret input and clipboard handling. Implementation identifiers are withheld under the disclosure model in the [index](../README.md).
+Derived from the shipped behaviour of the 2.2.0–2.2.7 releases and the public release history, including the security work on secret input and clipboard handling. Implementation identifiers are withheld under the disclosure model in the [index](../documentation-set.md).
