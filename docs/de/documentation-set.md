@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Umfasst** | Versionen 2.0 bis 2.3.0 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
+| **Umfasst** | Versionen 2.0 bis 2.3.5 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
 | **Zielgruppe** | Nutzer, Security-Reviewer, Integratoren, Interessenten |
 | **Nicht** | Implementierungsleitfaden, Audit-Bericht oder Ersatz für Ihre eigene Bedrohungsbewertung |
 
@@ -79,7 +79,7 @@ Wenn Sie eine Schwachstelle vermuten, melden Sie sie vertraulich über den Kanal
 |---|-----------|---------|--------|-------|
 | M0 | [Grundlage und Produkt-Shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Plattformübergreifende App, lokaler Tresor, einmalige Store-Entsperrung |
 | M1 | [Geheimnissicherer Tresor](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Authenticator-Codes, löschbare Geheimnisse, Clipboard-Hygiene |
-| M2 | [Hardware-Vertrauenswurzel](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped auf vier Plattformen | Hardware-gewrappter Tresorschlüssel, präsenzgesteuert |
+| M2 | [Hardware-Vertrauenswurzel](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped auf fünf Plattformen | Hardware-gewrappter Tresorschlüssel, präsenzgesteuert |
 | M3 | [Verschlüsselter Datenspeicher](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Verschlüsselter relationaler Store mit verifizierter Migration |
 | M4 | [Zero-Trust-Transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Versiegelter Backup-Container, Einweg-Freigabe, post-quanten Pairing |
 | M5 | [Wallet: Bankkarten](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Account / Wallet / Securities-Split, Kartendatensätze |

@@ -5,7 +5,7 @@ Wat er geverifieerd is over Zafonyx Local, hoe het geverifieerd wordt, en wat he
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.0 (uitgebracht); geplande items gemarkeerd |
+| **Van toepassing op** | 2.0 tot en met 2.3.5 (uitgebracht); geplande items gemarkeerd |
 | **Claim-identificatoren** | `ASR-nn` |
 | **Lees dit samen met** | [openstaande vragen](open-questions.md) voor de grenzen van elke claim |
 

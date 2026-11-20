@@ -5,7 +5,7 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **적용 대상** | 2.0 ~ 2.3.0 (Shipped), 패스키 원시 요소는 2.6.0에 Planned |
+| **적용 대상** | 2.0 ~ 2.3.5 (Shipped), 패스키 원시 요소는 2.6.0에 Planned |
 | **클레임 식별자** | `CRY-nn`, [엔터프라이즈 FAQ](enterprise-faq.md) 및 [보증](assurance.md)에서 참조됨 |
 | **검토 기준** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -103,13 +103,13 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 | 플랫폼 | 사용 가능한 최고 등급 |
 |----------|---------------------|
 | Windows | 존재하는 경우 칩 기반 (A/B/C), 그렇지 않으면 OS 키스토어 (D), 최저선으로 PIN 래핑 (E) |
-| macOS, iOS | 칩 기반, 기기 자격 증명 프롬프트 후 해제 (A/B) |
+| macOS, iOS, visionOS | 칩 기반, 기기 자격 증명 프롬프트 후 해제 (A/B) |
 | Android | 존재하는 경우 하드웨어 기반 저장소 (A/B/C), 에뮬레이터 및 없는 기기에서는 PIN 래핑 (E) |
 | Linux (Planned) | OS 키스토어 (D), 최저선으로 PIN 래핑 (E); 칩 기반 등급은 Planned |
 
 **`CRY-13`** 등급 A, B, C가 사용되는 모든 플랫폼에서, 로그인한 사용자로 실행되는 프로세스는 사용자가 해제를 승인하지 않고는 디스크에서 볼트 키를 얻을 수 없습니다.
 
-**`CRY-14`** "하드웨어 봉인" 클레임은 Windows, macOS, iOS, Android에만 적용됩니다. Linux에서는 출시되면 볼트 키가 OS 보안 저장소로 보호되며, 복사된 앱 데이터 폴더는 같은 사용자에게 무용지물이 아닙니다. 이 한계는 클레임이 나타나는 모든 곳에서 반복됩니다.
+**`CRY-14`** "하드웨어 봉인" 클레임은 Windows, macOS, iOS, visionOS, Android에만 적용됩니다. Linux에서는 출시되면 볼트 키가 OS 보안 저장소로 보호되며, 복사된 앱 데이터 폴더는 같은 사용자에게 무용지물이 아닙니다. 이 한계는 클레임이 나타나는 모든 곳에서 반복됩니다.
 
 전체 등급 동작, 세션 수명, PIN 처리: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -180,4 +180,4 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 [M1](milestones/m1-secret-safe-vault.md#35-릴리스-품질-작업),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), 및
-[M4](milestones/m4-zero-trust-transfer.md)에 설명된 2.0 ~ 2.3.0의 출시된 암호학적 동작에서 파생되었으며, Planned 서명 제품군은 M7을 따릅니다. 플랫폼별 API 선택, 키스토어 항목 이름, 와이어 레이아웃, 정확한 비용 매개변수는 [공개 모델](documentation-set.md#공개-모델)에 따라 공개되지 않습니다.
+[M4](milestones/m4-zero-trust-transfer.md)에 설명된 2.0 ~ 2.3.5의 출시된 암호학적 동작에서 파생되었으며, Planned 서명 제품군은 M7을 따릅니다. 플랫폼별 API 선택, 키스토어 항목 이름, 와이어 레이아웃, 정확한 비용 매개변수는 [공개 모델](documentation-set.md#공개-모델)에 따라 공개되지 않습니다.

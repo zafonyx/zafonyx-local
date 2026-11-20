@@ -1,8 +1,8 @@
 # 00 — Visão geral dos marcos
 
 **Produto:** Zafonyx Local
-**Linha de versão atual:** 2.3.0
-**Plataformas:** Windows, macOS, iOS, Android (Linux planejado; web não suportado)
+**Linha de versão atual:** 2.3.5
+**Plataformas:** Windows, macOS, iOS, visionOS, Android (Linux planejado; web não suportado)
 **Modelo:** Local-first. O cofre e sua chave permanecem no dispositivo; nenhum servidor detém qualquer um dos dois.
 
 Relacionado: [criptografia](../cryptography.md) para a hierarquia de chaves completa,
@@ -159,7 +159,7 @@ A coluna de proteção descreve a versão atual. Onde uma ameaça foi apenas par
 
 | Marco | Resultado visível ao usuário | Resultado arquitetural |
 |-----------|----------------------|-----------------------|
-| M0 | Um gerenciador de senhas local em quatro plataformas | Modelo de categoria/entrada, criptografia por segredo, tela de bloqueio |
+| M0 | Um gerenciador de senhas local em cinco plataformas | Modelo de categoria/entrada, criptografia por segredo, tela de bloqueio |
 | M1 | Códigos do autenticador dentro do app; cópia e entrada mais seguras | Armazenamento separado do autenticador; tratamento de segredos em nível de bytes |
 | M2 | Desbloqueio com um gesto do dispositivo; chave selada em um chip de segurança | Camada de custódia de chaves; registro de encapsulamento; sessão protegida |
 | M3 | Cofre transacional mais rápido; redefinição explícita em vez de corrupção | Armazenamento relacional; migração verificada do formato antigo |

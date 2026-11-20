@@ -7,7 +7,7 @@ the gaps are on the record rather than discovered in a questionnaire.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); planned items marked |
+| **Applies to** | 2.0 through 2.3.5 (shipped); planned items marked |
 | **Claim identifiers** | `ASR-nn` |
 | **Read this with** | [open questions](open-questions.md) for the limits of each claim |
 

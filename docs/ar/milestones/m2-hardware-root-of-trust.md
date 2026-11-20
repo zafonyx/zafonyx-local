@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.2.7 |
-| **Status** | Shipped على Windows وmacOS وiOS وAndroid؛ Linux planned؛ الويب غير مدعوم |
+| **Status** | Shipped على Windows وmacOS وiOS وvisionOS وAndroid؛ Linux planned؛ الويب غير مدعوم |
 | **Depends on** | M0, M1 |
 | **Unlocks** | M4 (اشتقاق مفتاح قاعدة البيانات)، M7 (حضور المنصة) |
 | **Theme** | مفتاح الخزنة عديم الفائدة لعملية بنفس المستخدم بلا حضور |

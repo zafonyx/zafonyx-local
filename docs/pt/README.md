@@ -1,13 +1,13 @@
 # Zafonyx Local — Documentação Pública de Segurança
 
 [Zafonyx Local](https://www.zafonyx.com) é um gerenciador de senhas e cofre de segredos local-first para
-Windows, macOS, iOS e Android. Este repositório é a sua documentação pública de segurança: o que o produto protege, como ele
+Windows, macOS, iOS, visionOS e Android. Este repositório é a sua documentação pública de segurança: o que o produto protege, como ele
 foi projetado para protegê-lo e o que ele não afirma.
 
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | Versões 2.0 até 2.3.0 (Shipped) e 2.4.0 até 2.6.0 (Planned) |
+| **Aplica-se a** | Versões 2.0 até 2.3.5 (Shipped) e 2.4.0 até 2.6.0 (Planned) |
 | **Público-alvo** | Revisores de segurança, equipes de compras, integradores, usuários |
 | **Licença** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -35,11 +35,11 @@ de compras, e o [SECURITY.md](SECURITY.md) se estiver relatando uma vulnerabilid
 
 - **Local-first.** O cofre e sua chave permanecem no dispositivo. Não há servidor que guarde
   qualquer um dos dois, não há sincronização em nuvem e não é necessária conta para usar o cofre.
-- **Quatro plataformas** a partir de uma interface de usuário compartilhada: Windows, macOS, iOS e Android. Linux está
+- **Cinco plataformas** a partir de uma interface de usuário compartilhada: Windows, macOS, iOS, visionOS e Android. Linux está
   planejado; web não é suportado e não está planejado para o curto prazo.
 - **Compra única** pelas lojas das plataformas. Não há assinatura nem servidor
   de licenças.
-- **Shipped** até a 2.3.0: chave do cofre encapsulada por hardware liberada somente após presença do usuário,
+- **Shipped** até a 2.3.5: chave do cofre encapsulada por hardware liberada somente após presença do usuário,
   armazenamento relacional criptografado com migração verificada, contêiner de backup selado, transferência
   pós-quântica autenticada, autenticador integrado.
 - **Planned**: cartões bancários em uma seção Carteira (2.4.0), registros de backup de criptomoedas (2.5.0),

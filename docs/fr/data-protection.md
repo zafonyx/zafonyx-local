@@ -6,7 +6,7 @@ sont impliqués. Pour un DPO ou un juriste évaluant un produit local-first, pas
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
 | **Identifiants de revendication** | `DAT-nn` |
 | **Point clé** | Aucun service ne stocke les données client : la plupart des questions fournisseur = « non applicable » |
 

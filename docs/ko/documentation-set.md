@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **대상 범위** | 릴리스 2.0 ~ 2.3.0(Shipped) 및 2.4.0 ~ 2.6.0(Planned) |
+| **대상 범위** | 릴리스 2.0 ~ 2.3.5(Shipped) 및 2.4.0 ~ 2.6.0(Planned) |
 | **대상 독자** | 사용자, 보안 검토자, 통합 개발자, 잠재 고객 |
 | **아님** | 구현 가이드, 감사 보고서, 또는 자체 위협 평가를 대체하는 자료 |
 
@@ -92,7 +92,7 @@
 |---|-----------|---------|--------|-------|
 | M0 | [기반 및 제품 셸](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | 크로스 플랫폼 앱, 로컬 보관소, 일회용 저장소 잠금 해제 |
 | M1 | [비밀 안전 보관소](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | 인증 코드, 삭제 가능한 비밀, 클립보드 위생 |
-| M2 | [하드웨어 신뢰 루트](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | 존재 게이트, 하드웨어 래핑된 보관소 키 |
+| M2 | [하드웨어 신뢰 루트](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 존재 게이트, 하드웨어 래핑된 보관소 키 |
 | M3 | [암호화된 데이터 저장소](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 검증된 마이그레이션이 있는 암호화된 관계형 저장소 |
 | M4 | [제로 트러스트 전송](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 봉인된 백업 컨테이너, 단방향 공유, 포스트 양자 페어링 |
 | M5 | [지갑: 은행 카드](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | 계좌 / 지갑 / 증권 분리, 카드 기록 |

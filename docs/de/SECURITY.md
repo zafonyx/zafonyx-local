@@ -5,7 +5,7 @@ Wie Sie eine Schwachstelle in Zafonyx Local melden, was im Umfang liegt und was 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | Versionen 2.0 bis 2.3.0 |
+| **Gilt für** | Versionen 2.0 bis 2.3.5 |
 | **Alternative** | Wenn der private Kanal nicht verfügbar ist, öffnen Sie ein minimales Issue mit der Bitte um einen privaten Kontakt — ohne technische Details |
 
 ---

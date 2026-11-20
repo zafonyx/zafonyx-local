@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **釋出** | 2.2.7 |
-| **Status** | Shipped on Windows, macOS, iOS, and Android; Linux is planned, and web is not supported |
+| **Status** | Shipped on Windows, macOS, iOS, visionOS, and Android; Linux is planned, and web is not supported |
 | **依賴** | M0、M1 |
 | **解鎖** | M4（資料庫金鑰派生）、M7（平台在場） |
 | **主題** | 無使用者在場則同使用者程序無法使用密保庫金鑰 |
@@ -68,7 +68,7 @@ M2 之前密保庫金鑰存於平台安全儲存。可防其他使用者或其�
 | 平台 | 可用託管 |
 |----------|-------------------|
 | Windows | 有則裝置安全晶片，有或無可選手勢；否則作業系統金鑰庫；應用程式 PIN 包裹為底 |
-| macOS、iOS | 裝置安全晶片，裝置憑據提示後釋放 |
+| macOS、iOS、visionOS | 裝置安全晶片，裝置憑據提示後釋放 |
 | Android | 有則硬體支撐金鑰儲存；模擬器與無硬體裝置為應用程式 PIN 包裹 |
 | Linux（Planned） | 作業系統金鑰庫，應用程式 PIN 包裹為底。晶片層級 Planned |
 
@@ -91,7 +91,7 @@ M2 之前密保庫金鑰存於平台安全儲存。可防其他使用者或其�
 - **新程序，新提示。** 新程序始終需在場。
 - **禁止靜默降級。** 取消提示密保庫保持鎖定。同次嘗試不回退更弱層級。
 
-釋放後金鑰不以長期明文緩衝區存於應用程式執行時。Windows、macOS、iOS、Android 上在受保護原生會話內按操作使用；崩潰轉儲不含可讀密保庫金鑰。Linux 一旦 Shipped，在原生後端存在前存於程序記憶體。
+釋放後金鑰不以長期明文緩衝區存於應用程式執行時。Windows、macOS、iOS、visionOS、Android 上在受保護原生會話內按操作使用；崩潰轉儲不含可讀密保庫金鑰。Linux 一旦 Shipped，在原生後端存在前存於程序記憶體。
 
 ### 3.5 PIN 規則
 
@@ -174,7 +174,7 @@ M2 預期提供的保證，表述為可從實現外部檢查：
 |------------|--------|
 | 已洩露程序可在操作期間干擾 | **已接受且超出範圍。** 硬體包裹加固離線副本與靜態記憶體；不能擊敗程式碼注入 |
 | 僅 PIN 層級可離線攻擊 | 無安全硬體處已接受；設定屏說明並建議作業系統手勢 |
-| Linux（Planned）無晶片層級 | 計劃平台已知缺口；「hardware-sealed」記錄為僅 Windows、macOS、iOS、Android |
+| Linux（Planned）無晶片層級 | 計劃平台已知缺口；「hardware-sealed」記錄為僅 Windows、macOS、iOS、visionOS、Android |
 | 註冊後移除在場（手勢或晶片不可用） | 應用程式回退裝置現支援內容並說明 |
 | 無作業系統手勢且無密封副本時忘記 PIN | 不可恢復；應用程式說明而非提供不可達恢復路徑 |
 | 已洩露作業系統 | 超出範圍；無應用程式級控制可倖存 |

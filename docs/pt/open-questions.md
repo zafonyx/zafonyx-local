@@ -5,7 +5,7 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.0 (entregue); decisões em aberto dizem respeito a 2.4.0 até 2.6.0 |
+| **Aplica-se a** | 2.0 até 2.3.5 (entregue); decisões em aberto dizem respeito a 2.4.0 até 2.6.0 |
 | **Usar com** | [garantia](assurance.md) e o [modelo de ameaças](threat-model.md) |
 
 ---
@@ -16,7 +16,7 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 |---|----------|----------------|-----------------|
 | Q1 | Uma passkey fica em seu próprio armazenamento ou vinculada a uma entrada de conta? | Uma decisão de esquema é cara de reverter e afeta backup e mesclagem. | Um armazenamento separado de passkeys, uma lista de passkeys no payload de backup e um vínculo opcional não secreto a uma entrada de conta. Vincular passkeys a entradas de conta conflita com a invariante de um tipo de registro por armazenamento. |
 | Q2 | Quais plataformas estão no escopo da primeira versão com passkeys? | O trabalho de integração com o sistema operacional difere muito por plataforma. | Windows e macOS primeiro; mobile em seguida; Linux apenas por meio de uma ponte local opcional, e somente quando a plataforma a fornecer. |
-| Q3 | Um backend de chaves com respaldo de hardware está no escopo para Linux? | Sem ele, a alegação de "chave selada por hardware" cobre apenas Windows, macOS, iOS e Android. | Indefinido. Até então, uma build para Linux dependeria do armazenamento seguro do SO e diria isso. |
+| Q3 | Um backend de chaves com respaldo de hardware está no escopo para Linux? | Sem ele, a alegação de "chave selada por hardware" cobre apenas Windows, macOS, iOS, visionOS e Android. | Indefinido. Até então, uma build para Linux dependeria do armazenamento seguro do SO e diria isso. |
 | Q4 | Como um usuário recupera um PIN esquecido em uma máquina sem gesto do SO e sem cópia do PIN selada por hardware? | Esses usuários atualmente não têm caminho de redefinição. | Um caminho de recuperação assistida por par é uma opção; a alternativa é declarar claramente que a recuperação não está disponível. |
 | Q5 | Registros de conta precisam de um identificador estável? | Cartões, itens de autenticador, registros de cripto e passkeys já têm seus próprios identificadores. Contas ainda são endereçadas por categoria e título. | Adiado até que um recurso precise de vínculos entre registros ou de tratamento de conflitos mais refinado. |
 | Q6 | A ponte local e a extensão de navegador algum dia serão construídas para passkeys? | Isso adiciona um serviço de loopback e manutenção por navegador. | Apenas como alternativa caso o autenticador da plataforma não consiga cobrir um navegador ou SO suportado. |

@@ -5,7 +5,7 @@ Decisioni ancora aperte nel design pubblicato e limiti del prodotto già rilasci
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Dalla 2.0 alla 2.3.0 (Shipped); le decisioni aperte riguardano dalla 2.4.0 alla 2.6.0 |
+| **Si applica a** | Dalla 2.0 alla 2.3.5 (Shipped); le decisioni aperte riguardano dalla 2.4.0 alla 2.6.0 |
 | **Da usare con** | [assurance](assurance.md) e il [threat model](threat-model.md) |
 
 ---
@@ -16,7 +16,7 @@ Decisioni ancora aperte nel design pubblicato e limiti del prodotto già rilasci
 |---|---------|--------------|----------------------|
 | Q1 | Una passkey vive in un proprio store o è collegata a una voce account? | Una decisione di schema è costosa da invertire e influisce su backup e merge. | Store passkey separato, elenco passkey nel payload di backup e collegamento opzionale non segreto a una voce account. Collegare le passkey alle voci account è in conflitto con l’invariante un tipo di record per store. |
 | Q2 | Quali piattaforme sono nell’ambito del primo rilascio passkey? | Il lavoro di integrazione con il sistema operativo differisce molto per piattaforma. | Windows e macOS per primi; mobile dopo; Linux solo tramite un bridge locale opzionale e solo quando la piattaforma sarà rilasciata. |
-| Q3 | Un backend chiave hardware è nell’ambito per Linux? | Senza di esso, l’affermazione «hardware-sealed key» copre solo Windows, macOS, iOS e Android. | Non deciso. Fino ad allora una build Linux si appoggierebbe all’archiviazione sicura del sistema operativo e lo dichiarerebbe. |
+| Q3 | Un backend chiave hardware è nell’ambito per Linux? | Senza di esso, l’affermazione «hardware-sealed key» copre solo Windows, macOS, iOS, visionOS e Android. | Non deciso. Fino ad allora una build Linux si appoggierebbe all’archiviazione sicura del sistema operativo e lo dichiarerebbe. |
 | Q4 | Come recupera un utente un PIN dimenticato su una macchina senza gesto del sistema operativo e senza copia PIN sigillata in hardware? | Oggi questi utenti non hanno un percorso di reset. | Un recupero assistito da un peer è un’opzione; l’alternativa è dichiarare chiaramente che il recupero non è disponibile. |
 | Q5 | I record account necessitano di un identificatore stabile? | Carte, voci authenticator, record crypto e passkey hanno già i propri identificatori. Gli account sono ancora indirizzati per categoria e titolo. | Rinviato finché una funzionalità non richiede collegamenti tra record o gestione dei conflitti più fine. |
 | Q6 | Il bridge locale e l’estensione browser per le passkey saranno mai realizzati? | Aggiunge un servizio in loopback e manutenzione per browser. | Solo come ripiego se l’authenticator di piattaforma non può coprire un browser o un sistema operativo supportato. |

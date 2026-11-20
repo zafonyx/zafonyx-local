@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 から 2.3.0（Shipped）；Planned は明記 |
+| **Applies to** | 2.0 から 2.3.5（Shipped）；Planned は明記 |
 | **Use with** | [cryptography](cryptography.md)、[脅威モデル](threat-model.md)、[データ保護](data-protection.md)、[assurance](assurance.md) |
 
 ---
@@ -32,7 +32,7 @@
 
 | 質問 | 回答 |
 |----------|--------|
-| 対応プラットフォームは | Windows、macOS、iOS、Android（共有 UI）。Linux は Planned。Web は未対応 |
+| 対応プラットフォームは | Windows、macOS、iOS、visionOS、Android（共有 UI）。Linux は Planned。Web は未対応 |
 | エージェント、ブラウザ拡張、バックグラウンドサービスは | なし。アプリがクライアント。サーバーコンポーネントも必須拡張もなし |
 | エンタープライズでの展開は | プラットフォームの通常アプリ配布でデバイスごとにインストール。MDM 専用ビルドなし。標準のプラットフォーム管理が適用 |
 | アカウントは必要か | いいえ。ゲスト利用は第一級の経路 — `DAT-07` |

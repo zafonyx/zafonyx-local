@@ -1,13 +1,13 @@
 # Zafonyx Local — Openbare beveiligingsdocumentatie
 
 [Zafonyx Local](https://www.zafonyx.com) is een local-first wachtwoordmanager en geheimenkluis voor
-Windows, macOS, iOS en Android. Deze repository bevat de openbare beveiligingsdocumentatie: wat het product beschermt, hoe het
+Windows, macOS, iOS, visionOS en Android. Deze repository bevat de openbare beveiligingsdocumentatie: wat het product beschermt, hoe het
 is ontworpen om dat te beschermen, en wat het niet claimt.
 
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | Releases 2.0 tot en met 2.3.0 (uitgebracht) en 2.4.0 tot en met 2.6.0 (gepland) |
+| **Van toepassing op** | Releases 2.0 tot en met 2.3.5 (uitgebracht) en 2.4.0 tot en met 2.6.0 (gepland) |
 | **Doelgroep** | Beveiligingsreviewers, inkoopteams, integrators, gebruikers |
 | **Licentie** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -35,10 +35,10 @@ en [SECURITY.md](SECURITY.md) als je een kwetsbaarheid meldt.
 
 - **Local-first.** De kluis en de bijbehorende sleutel blijven op het apparaat. Er is geen server die
   een van beide bevat, geen cloudsynchronisatie en geen account nodig om de kluis te gebruiken.
-- **Vier platforms** vanuit één gedeelde gebruikersinterface: Windows, macOS, iOS en Android. Linux is
+- **Vijf platforms** vanuit één gedeelde gebruikersinterface: Windows, macOS, iOS, visionOS en Android. Linux is
   gepland; web wordt niet ondersteund en is op de korte termijn niet gepland.
 - **Eenmalige aankoop** via de platformstores. Er is geen abonnement en geen licentieserver.
-- **Uitgebracht** tot en met 2.3.0: door hardware omhulde kluissleutel die alleen vrijkomt na aanwezigheid van de gebruiker,
+- **Uitgebracht** tot en met 2.3.5: door hardware omhulde kluissleutel die alleen vrijkomt na aanwezigheid van de gebruiker,
   versleutelde relationele opslag met geverifieerde migratie, verzegelde back-upcontainer, geauthenticeerde
   post-kwantumoverdracht, ingebouwde authenticator.
 - **Gepland**: bankkaarten in een Wallet-sectie (2.4.0), back-uprecords voor cryptovaluta (2.5.0),

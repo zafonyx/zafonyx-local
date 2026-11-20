@@ -6,7 +6,7 @@ permite a un revisor separar una garantía probada de una intención de diseño 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.0 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
 | **Identificadores de afirmación** | `ASR-nn` |
 | **Léase con** | [preguntas abiertas](open-questions.md) para los límites de cada afirmación |
 

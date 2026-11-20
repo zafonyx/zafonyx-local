@@ -7,7 +7,7 @@ sem um NDA.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.0 (Shipped); itens planejados marcados |
+| **Aplica-se a** | 2.0 até 2.3.5 (Shipped); itens planejados marcados |
 | **Usar com** | [criptografia](cryptography.md), [modelo de ameaças](threat-model.md), [proteção de dados](data-protection.md), [garantia](assurance.md) |
 
 ---
@@ -36,7 +36,7 @@ adivinhar.** Uma resposta errada em um formulário de fornecedor é pior do que 
 
 | Pergunta | Resposta |
 |----------|--------|
-| Quais plataformas? | Windows, macOS, iOS e Android, a partir de uma interface compartilhada. Linux está planejado; web não é suportado |
+| Quais plataformas? | Windows, macOS, iOS, visionOS e Android, a partir de uma interface compartilhada. Linux está planejado; web não é suportado |
 | Existe um agente, uma extensão de navegador ou um serviço em segundo plano? | Não. O aplicativo é o cliente; não há componente de servidor e nenhuma extensão obrigatória |
 | Como é implantado em uma empresa? | Instalação por dispositivo através da distribuição normal de aplicativos da plataforma. Não há build específico para MDM; aplica-se o gerenciamento padrão da plataforma |
 | Exige uma conta? | Não. O uso como convidado é um caminho de primeira classe — `DAT-07` |

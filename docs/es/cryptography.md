@@ -6,7 +6,7 @@ se necesita para publicarlas y qué partes del diseño no están probadas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.0 (shipped); las primitivas de claves de acceso están planned para 2.6.0 |
+| **Se aplica a** | 2.0 a 2.3.5 (shipped); las primitivas de claves de acceso están planned para 2.6.0 |
 | **Identificadores de afirmación** | `CRY-nn`, referenciados en la [FAQ empresarial](enterprise-faq.md) y [assurance](assurance.md) |
 | **Revisado contra** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Nivel 2 |
 
@@ -126,14 +126,14 @@ un chip de seguridad pero no puede completar la operación se considera como si 
 | Plataforma | Mejor nivel disponible |
 |----------|---------------------|
 | Windows | Respaldado por chip cuando está presente (A/B/C), llavero del SO en caso contrario (D), ajuste de PIN como base (E) |
-| macOS, iOS | Respaldado por chip, liberado tras una solicitud de credencial del dispositivo (A/B) |
+| macOS, iOS, visionOS | Respaldado por chip, liberado tras una solicitud de credencial del dispositivo (A/B) |
 | Android | Almacenamiento respaldado por hardware cuando está presente (A/B/C), ajuste de PIN en emuladores y dispositivos sin él (E) |
 | Linux (planned) | Llavero del SO (D) con ajuste de PIN como base (E); está planned un nivel respaldado por chip |
 
 **`CRY-13`** En cada plataforma donde se usan los niveles A, B o C, un proceso que se ejecuta como el usuario que inició
 sesión no puede obtener la clave de bóveda del disco sin que apruebe una liberación.
 
-**`CRY-14`** La afirmación «sellado por hardware» se aplica únicamente a Windows, macOS, iOS y Android. En
+**`CRY-14`** La afirmación «sellado por hardware» se aplica únicamente a Windows, macOS, iOS, visionOS y Android. En
 Linux, una vez que se envíe, la clave de bóveda está protegida por el almacenamiento seguro del SO y la carpeta de datos
 de la app copiada no es inútil para el mismo usuario allí. Este límite se repite allí donde aparece la afirmación.
 
@@ -218,7 +218,7 @@ validado, certificado ni aprobado bajo esa norma. Consulte [assurance](assurance
 
 ## 8. Provenance
 
-Derivado del comportamiento criptográfico shipped de 2.0 a 2.3.0 tal como se describe en
+Derivado del comportamiento criptográfico shipped de 2.0 a 2.3.5 tal como se describe en
 [M0](milestones/m0-foundation.md#33-criptografía-y-almacenamiento-de-claves),
 [M1](milestones/m1-secret-safe-vault.md#32-manejo-de-secretos-de-solo-bytes),
 [M2](milestones/m2-hardware-root-of-trust.md),

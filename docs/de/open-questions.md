@@ -5,7 +5,7 @@ Entscheidungen, die im veröffentlichten Design noch offen sind, sowie Grenzen d
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); offene Entscheidungen betreffen 2.4.0 bis 2.6.0 |
+| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); offene Entscheidungen betreffen 2.4.0 bis 2.6.0 |
 | **Verwenden mit** | [Zusicherung](assurance.md) und dem [Bedrohungsmodell](threat-model.md) |
 
 ---
@@ -16,7 +16,7 @@ Entscheidungen, die im veröffentlichten Design noch offen sind, sowie Grenzen d
 |---|-------|----------------------|------------------|
 | Q1 | Liegt ein Passkey in einem eigenen Store oder an einem Kontoeintrag? | Eine Schema-Entscheidung ist teuer rückgängig zu machen und beeinflusst Backup und Merge. | Separater Passkey-Store, Passkey-Liste in der Backup-Nutzlast, optionaler nicht-geheimer Link zu einem Kontoeintrag. Passkeys an Kontoeinträge hängen widerspricht der Invariante ein Datensatztyp pro Store. |
 | Q2 | Welche Plattformen sind für die erste Passkey-Veröffentlichung im Umfang? | Die OS-Integrationsarbeit unterscheidet sich stark pro Plattform. | Windows und macOS zuerst; Mobilgeräte danach; Linux nur über eine optionale lokale Brücke und erst wenn die Plattform ausgeliefert ist. |
-| Q3 | Ist ein hardware-gestütztes Schlüssel-Backend für Linux im Umfang? | Ohne eins gilt die Behauptung „Hardware-versiegelter Schlüssel“ nur für Windows, macOS, iOS und Android. | Unentschieden. Bis dahin würde ein Linux-Build auf OS Secure Storage setzen und das angeben. |
+| Q3 | Ist ein hardware-gestütztes Schlüssel-Backend für Linux im Umfang? | Ohne eins gilt die Behauptung „Hardware-versiegelter Schlüssel“ nur für Windows, macOS, iOS, visionOS und Android. | Unentschieden. Bis dahin würde ein Linux-Build auf OS Secure Storage setzen und das angeben. |
 | Q4 | Wie erholt sich ein Nutzer eine vergessene PIN auf einem Gerät ohne OS-Geste und ohne Hardware-versiegelte PIN-Kopie? | Diese Nutzer haben derzeit keinen Reset-Pfad. | Peer-unterstützte Wiederherstellung ist eine Option; die Alternative ist klar zu sagen, dass Wiederherstellung nicht verfügbar ist. |
 | Q5 | Brauchen Kontodatensätze eine stabile Kennung? | Karten, Authenticator-Einträge, Krypto-Datensätze und Passkeys haben bereits eigene Kennungen. Konten werden noch über Kategorie und Titel adressiert. | Zurückgestellt, bis ein Feature Querverknüpfungen oder feinere Konfliktbehandlung braucht. |
 | Q6 | Wird die lokale Brücke und Browser-Erweiterung für Passkeys jemals gebaut? | Ergänzt einen Loopback-Dienst und Wartung pro Browser. | Nur als Fallback, wenn der Plattform-Authenticator einen unterstützten Browser oder ein OS nicht abdeckt. |

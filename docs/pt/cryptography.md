@@ -6,7 +6,7 @@ O design criptográfico do Zafonyx Local: quais primitivas protegem o quê, onde
 | | |
 |---|---|
 | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.0 (Shipped); primitivas de passkey estão Planned para 2.6.0 |
+| **Aplica-se a** | 2.0 até 2.3.5 (Shipped); primitivas de passkey estão Planned para 2.6.0 |
 | **Identificadores de afirmação** | `CRY-nn`, referenciados no [FAQ empresarial](enterprise-faq.md) e na [garantia](assurance.md) |
 | **Revisado conforme** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -128,14 +128,14 @@ um chip de segurança mas não consegue completar a operação é tratado como n
 | Plataforma | Melhor nível disponível |
 |------------|--------------------------|
 | Windows | Com suporte de chip onde presente (A/B/C), keystore do SO caso contrário (D), wrap por PIN como piso (E) |
-| macOS, iOS | Com suporte de chip, liberado após um prompt de credencial do dispositivo (A/B) |
+| macOS, iOS, visionOS | Com suporte de chip, liberado após um prompt de credencial do dispositivo (A/B) |
 | Android | Armazenamento com suporte de hardware onde presente (A/B/C), wrap por PIN em emuladores e dispositivos sem ele (E) |
 | Linux (Planned) | Keystore do SO (D) com wrap por PIN como piso (E); um nível com suporte de chip está Planned |
 
 **`CRY-13`** Em toda plataforma onde o nível A, B ou C está em uso, um processo executando como o usuário
 logado não consegue obter a chave de cofre do disco sem que o usuário aprove uma liberação.
 
-**`CRY-14`** A afirmação "hardware-sealed" aplica-se apenas a Windows, macOS, iOS e Android. No
+**`CRY-14`** A afirmação "hardware-sealed" aplica-se apenas a Windows, macOS, iOS, visionOS e Android. No
 Linux, quando for Shipped, a chave de cofre é protegida pelo armazenamento seguro do SO, e uma pasta de dados do aplicativo
 copiada não é inútil para o mesmo usuário ali. Este limite é repetido onde quer que a afirmação apareça.
 
@@ -220,7 +220,7 @@ validado, certificado ou aprovado sob esse padrão. Veja [garantia](assurance.md
 
 ## 8. Proveniência
 
-Derivado do comportamento criptográfico Shipped de 2.0 até 2.3.0 conforme descrito em
+Derivado do comportamento criptográfico Shipped de 2.0 até 2.3.5 conforme descrito em
 [M0](milestones/m0-foundation.md#36-empacotamento),
 [M1](milestones/m1-secret-safe-vault.md#35-trabalho-de-qualidade-de-release),
 [M2](milestones/m2-hardware-root-of-trust.md),

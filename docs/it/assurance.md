@@ -7,7 +7,7 @@ di tenere le lacune in evidenza anziché scoprirle in un questionario.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.3.5 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `ASR-nn` |
 | **Da leggere con** | [open questions](open-questions.md) per i limiti di ogni affermazione |
 

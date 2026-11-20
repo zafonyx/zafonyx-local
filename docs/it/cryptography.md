@@ -6,7 +6,7 @@ cosa serve per rilasciarle e quali parti del design non sono dimostrate.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.0 (Shipped); primitive passkey Planned per 2.6.0 |
+| **Si applica a** | 2.0–2.3.5 (Shipped); primitive passkey Planned per 2.6.0 |
 | **Claim identifiers** | `CRY-nn`, citati da [enterprise FAQ](enterprise-faq.md) e [assurance](assurance.md) |
 | **Verificato contro** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -126,14 +126,14 @@ completa l’operazione è trattato come senza chip.
 | Piattaforma | Miglior tier disponibile |
 |----------|---------------------|
 | Windows | Chip-backed dove presente (A/B/C), altrimenti keystore SO (D), wrap PIN applicazione come livello minimo (E) |
-| macOS, iOS | Chip-backed, rilasciato dopo prompt credenziale dispositivo (A/B) |
+| macOS, iOS, visionOS | Chip-backed, rilasciato dopo prompt credenziale dispositivo (A/B) |
 | Android | Key storage hardware-backed dove presente (A/B/C), wrap PIN applicazione su emulatori e dispositivi senza (E) |
 | Linux (planned) | Keystore SO (D) con wrap PIN applicazione come livello minimo (E); un tier con chip è Planned |
 
 **`CRY-13`** Su ogni piattaforma dove è in uso il tier A, B o C, un processo che gira come utente loggato
 non può ottenere la vault key da disco senza che l’utente approvi un rilascio.
 
-**`CRY-14`** L’affermazione «hardware-sealed» vale solo per Windows, macOS, iOS e Android. Su Linux, una
+**`CRY-14`** L’affermazione «hardware-sealed» vale solo per Windows, macOS, iOS, visionOS e Android. Su Linux, una
 volta rilasciato, la vault key è protetta da secure storage OS, e una cartella app-data copiata non è
 inutile allo stesso utente. Questo limite è ripetuto ovunque compaia l’affermazione.
 
@@ -215,7 +215,7 @@ validato, certificato o approvato sotto quello standard. Vedere [assurance](assu
 
 ## 8. Provenance
 
-Derivato dal comportamento crittografico Shipped da 2.0 a 2.3.0 come descritto in
+Derivato dal comportamento crittografico Shipped da 2.0 a 2.3.5 come descritto in
 [M0](milestones/m0-foundation.md#33-crittografia-e-custodia-delle-chiavi),
 [M1](milestones/m1-secret-safe-vault.md#32-gestione-dei-segreti-solo-a-byte),
 [M2](milestones/m2-hardware-root-of-trust.md),

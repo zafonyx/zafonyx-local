@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Hängt ab von** | — |
 | **Schaltet frei** | M1, M2, M3 |
-| **Thema** | Local-first Passwortmanager auf vier Plattformen mit einmaliger Store-Entsperrung |
+| **Thema** | Local-first Passwortmanager auf fünf Plattformen mit einmaliger Store-Entsperrung |
 
 ---
 
 ## 1. Ziel
 
-Nutzbaren Manager auf Windows, macOS, iOS und Android liefern: lokaler Tresor, ruhend verschlüsselte Geheimnisse, kostenpflichtige Entsperrung per Einmalkauf im Store, kein Abo, kein Konto.
+Nutzbaren Manager auf Windows, macOS, iOS, visionOS und Android liefern: lokaler Tresor, ruhend verschlüsselte Geheimnisse, kostenpflichtige Entsperrung per Einmalkauf im Store, kein Abo, kein Konto.
 
 M0 ist die Basis, die folgende Meilensteine härten. Mehrere M0-Shortcuts motivieren M1–M4.
 
@@ -22,7 +22,7 @@ M0 ist die Basis, die folgende Meilensteine härten. Mehrere M0-Shortcuts motivi
 
 Funktionierende Shell vor Rechtfertigung der Sicherheitsarchitektur:
 
-- Vier Plattformen, Fenster, Systemtray, Packaging, unterschiedliche Store-Regeln.
+- Fünf Plattformen mit unterschiedlichen Eingabe-, Paket- und Store-Regeln.
 - Tresor ohne Konto; Social Login optional.
 - Kostenpflichtige Offline-Entsperrung, überlebt Reinstall ohne Lizenzserver.
 - Einfaches Datenmodell: Kategorien von Login-Einträgen.

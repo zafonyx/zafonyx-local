@@ -6,7 +6,7 @@ ausführliche Dokument — Fragebogen ohne Sales-Call und ohne NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Verwenden mit** | [Kryptographie](cryptography.md), [Bedrohungsmodell](threat-model.md), [Datenschutz](data-protection.md), [Zusicherung](assurance.md) |
 
 ---
@@ -33,7 +33,7 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 
 | Frage | Antwort |
 |----------|--------|
-| Welche Plattformen? | Windows, macOS, iOS, Android, gemeinsame UI. Linux Planned; Web nicht unterstützt |
+| Welche Plattformen? | Windows, macOS, iOS, visionOS, Android, gemeinsame UI. Linux Planned; Web nicht unterstützt |
 | Agent, Erweiterung, Hintergrunddienst? | Nein. Die App ist der Client; keine Server-Komponente, keine Pflicht-Erweiterung |
 | Enterprise-Rollout? | Pro Gerät über Plattform-App-Distribution. Kein dedizierter MDM-Build |
 | Konto erforderlich? | Nein. Gastnutzung vollwertig — `DAT-07` |

@@ -6,7 +6,7 @@ y aquello contra lo que deliberadamente no se defiende.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.0 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
 | **Identificadores de afirmación** | `THR-nn` |
 | **Método** | Modelo basado en activos con categorías STRIDE por límite de confianza |
 
@@ -102,7 +102,7 @@ asumiría lo contrario.
 
 | Riesgo | Alcance | Por qué se acepta |
 |------|-------|--------------|
-| Un proceso activo comprometido puede interferir durante una operación criptográfica | Cada plataforma | El envoltorio por hardware refuerza las copias sin conexión y la memoria en reposo, no se observa el tiempo de ejecución desde dentro |
+| Un proceso activo comprometido puede interferir durante una operación criptográfica | Cada plataforma | El envoltorio por hardware refuerza las copias sin conexión y la memoria en reposo, no se observa el tiempo de ejecución desde dentro; las versiones de lanzamiento se niegan a iniciar bajo un depurador adjunto, lo que reduce pero no cierra esta vía |
 | El nivel E (solo PIN) resiste ataques sin conexión solo por el coste del KDF | Dispositivos sin hardware de seguridad | La pantalla de configuración lo dice y recomienda un gesto del SO |
 | Sin nivel respaldado por chip en Linux (planned) | Linux | Brecha conocida para la plataforma planned; la afirmación de sellado por hardware tiene el alcance correspondiente |
 | La entropía de la frase de contraseña de respaldo es responsabilidad del usuario | Copias de seguridad de archivos | Solo se aplica una longitud mínima; no hay medidor de fuerza |
@@ -134,7 +134,7 @@ aquí sobrevive a un sistema operativo comprometido ni a un proceso inyectado en
 - Una afirmación nombra la propiedad, no el mecanismo. Si necesita el mecanismo para llegar a una decisión,
   esa es una pregunta para un acuerdo escrito; consulte [assurance](assurance.md#6-evidencia-bajo-nda).
 - Si una plataforma no se menciona en una afirmación, la afirmación no la cubre.
-- «Sellado por hardware» siempre significa el alcance de cuatro plataformas en
+- «Sellado por hardware» siempre significa el alcance de cinco plataformas en
   [criptografía §3](cryptography.md#3-niveles-de-custodia-de-clave).
 - La documentación que parezca afirmar más de lo que permite esta sección debe reportarse, no
   asumirse como la lectura más fuerte.

@@ -12,7 +12,7 @@
 
 ## 1. Objetivo
 
-Incluye un gestor de contraseñas utilizable en Windows, macOS, iOS y Android donde la bóveda es local, los secretos están cifrados en reposo y el desbloqueo de pago es una compra única en la tienda en lugar de una suscripción o una cuenta.
+Incluye un gestor de contraseñas utilizable en Windows, macOS, iOS, visionOS y Android donde la bóveda es local, los secretos están cifrados en reposo y el desbloqueo de pago es una compra única en la tienda en lugar de una suscripción o una cuenta.
 
 M0 es la línea base que endurecen los hitos de seguridad posteriores. Varios de sus atajos son la razón por la que existen M1–M4.
 
@@ -22,7 +22,7 @@ M0 es la línea base que endurecen los hitos de seguridad posteriores. Varios de
 
 El producto necesitaba un shell funcional antes de poder justificar una arquitectura de seguridad:
 
-- Cuatro plataformas con diferentes reglas de ventana, bandeja, empaquetado y tienda.
+- Cinco plataformas con diferentes reglas de entrada, empaquetado y tienda.
 - Una bóveda utilizable sin una cuenta, con inicio de sesión social opcional.
 - Un desbloqueo de pago que funciona sin conexión y sobrevive a la reinstalación sin un servidor de licencias.
 - Un modelo de datos lo bastante sencillo de enviar: categorías de entradas de inicio de sesión.
@@ -131,7 +131,7 @@ Cada hito posterior elimina una debilidad concreta de M0 en lugar de añadir una
 - [x] Un usuario puede crear categorías y entradas, editarlas y moverlas entre categorías.
 - [x] Las contraseñas son texto cifrado en reposo y se descifran solo al revelarse.
 - [x] La app se bloquea bajo demanda y tras el periodo de inactividad configurado.
-- [x] La bóveda se comporta de manera idéntica en las cuatro plataformas shipped con el mismo modelo de datos.
+- [x] La bóveda se comporta de manera idéntica en las cinco plataformas shipped con el mismo modelo de datos.
 - [x] Una compra en la tienda desbloquea las superficies de pago y se puede restaurar.
 - [x] No se requiere cuenta para el uso como invitado.
 - [x] Todas las cadenas visibles para el usuario existen en los idiomas admitidos.

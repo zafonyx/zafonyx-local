@@ -7,7 +7,7 @@ zonder NDA.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.0 (uitgebracht); geplande items gemarkeerd |
+| **Van toepassing op** | 2.0 tot en met 2.3.5 (uitgebracht); geplande items gemarkeerd |
 | **Gebruik samen met** | [cryptografie](cryptography.md), [dreigingsmodel](threat-model.md), [gegevensbescherming](data-protection.md), [borging](assurance.md) |
 
 ---
@@ -38,7 +38,7 @@ een leemte.
 
 | Vraag | Antwoord |
 |----------|--------|
-| Welke platforms? | Windows, macOS, iOS en Android, vanuit één gedeelde interface. Linux is gepland; web wordt niet ondersteund |
+| Welke platforms? | Windows, macOS, iOS, visionOS en Android, vanuit één gedeelde interface. Linux is gepland; web wordt niet ondersteund |
 | Is er een agent, een browserextensie of een achtergronddienst? | Nee. De app is de client; er is geen servercomponent en geen vereiste extensie |
 | Hoe wordt het in een onderneming geïmplementeerd? | Installatie per apparaat via de normale app-distributie van het platform. Er is geen MDM-specifieke build; standaard platformbeheer is van toepassing |
 | Is er een account nodig? | Nee. Gastgebruik is een volwaardig pad — `DAT-07` |

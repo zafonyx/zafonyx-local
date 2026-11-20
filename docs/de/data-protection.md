@@ -5,7 +5,7 @@ Was Zafonyx Local speichert, wo, was das Gerät verlassen kann und welche Dritte
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Claim-Kennungen** | `DAT-nn` |
 | **Kernpunkt** | Kein Service speichert Kundendaten: die meisten Anbieterfragen → „nicht anwendbar“ |
 

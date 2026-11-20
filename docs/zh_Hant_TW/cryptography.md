@@ -5,7 +5,7 @@ Zafonyx Local 的密碼設計：哪些原語保護什麼、金鑰存放何處、
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）；通行金鑰原語 Planned 於 2.6.0 |
+| **Applies to** | 2.0 至 2.3.5（Shipped）；通行金鑰原語 Planned 於 2.6.0 |
 | **Claim identifiers** | `CRY-nn`，見 [企業常見問題](enterprise-faq.md) 與 [保障](assurance.md) |
 | **對照標準** | FIPS 197、FIPS 203、FIPS 180-4、RFC 9106、RFC 6238、RFC 8446、WebAuthn Level 2 |
 
@@ -103,13 +103,13 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 平台 | 最佳可用層級 |
 |----------|---------------------|
 | Windows | 有則晶片支撐（A/B/C），否則作業系統金鑰庫（D），PIN 包裹為底（E） |
-| macOS、iOS | 晶片支撐，裝置憑據提示後釋放（A/B） |
+| macOS、iOS、visionOS | 晶片支撐，裝置憑據提示後釋放（A/B） |
 | Android | 有則硬體支撐儲存（A/B/C），模擬器與無硬體裝置為 PIN 包裹（E） |
 | Linux（Planned） | 作業系統金鑰庫（D），PIN 包裹為底（E）；晶片層級 Planned |
 
 **`CRY-13`** 在使用 A、B 或 C 的各平台，以已登入使用者身份執行的程序無法在無使用者批准釋放的情況下從磁碟獲得密保庫金鑰。
 
-**`CRY-14`** 「hardware-sealed」宣告僅適用於 Windows、macOS、iOS、Android。Linux 一旦 Shipped，密保庫金鑰由作業系統安全儲存保護，複製的應用程式資料資料夾對同一使用者在該平台上並非無用。該限制在宣告出現處重複。
+**`CRY-14`** 「hardware-sealed」宣告僅適用於 Windows、macOS、iOS、visionOS、Android。Linux 一旦 Shipped，密保庫金鑰由作業系統安全儲存保護，複製的應用程式資料資料夾對同一使用者在該平台上並非無用。該限制在宣告出現處重複。
 
 完整層級行為、會話生命週期與 PIN 處理：[M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -176,4 +176,4 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-摘自 2.0 至 2.3.0 Shipped 密碼行為，見 [M0](milestones/m0-foundation.md#33-密碼學與金鑰儲存)、[M1](milestones/m1-secret-safe-vault.md#32-僅位元組級機密處理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，M7 為 Planned 簽名套件。各平台 API 選擇、金鑰庫項名、纜線佈局、精確成本引數按 [披露模型](documentation-set.md#披露模型) 保留。
+摘自 2.0 至 2.3.5 Shipped 密碼行為，見 [M0](milestones/m0-foundation.md#33-密碼學與金鑰儲存)、[M1](milestones/m1-secret-safe-vault.md#32-僅位元組級機密處理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，M7 為 Planned 簽名套件。各平台 API 選擇、金鑰庫項名、纜線佈局、精確成本引數按 [披露模型](documentation-set.md#披露模型) 保留。

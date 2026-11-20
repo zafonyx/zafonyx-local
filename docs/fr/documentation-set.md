@@ -6,7 +6,7 @@ et les jalons restants.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Couvre** | Versions 2.0 à 2.3.0 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
+| **Couvre** | Versions 2.0 à 2.3.5 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
 | **Public cible** | Utilisateurs, revues de sécurité, intégrateurs, prospects |
 | **N'est pas** | Guide d'implémentation, rapport d'audit, ni substitut à votre propre évaluation des menaces |
 
@@ -88,7 +88,7 @@ version, sans jamais inclure de vrais contenus de coffre.
 |---|-----------|---------|--------|-------|
 | M0 | [Fondation et enveloppe produit](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Application multiplateforme, coffre local, déverrouillage boutique unique |
 | M1 | [Coffre sûr pour secrets](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Codes authentificateur, secrets effaçables, hygiène presse-papiers |
-| M2 | [Racine matérielle de confiance](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Clé de coffre enveloppée matériel, présence requise |
+| M2 | [Racine matérielle de confiance](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Clé de coffre enveloppée matériel, présence requise |
 | M3 | [Magasin de données chiffré](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Magasin relationnel chiffré avec migration vérifiée |
 | M4 | [Transfert zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Conteneur sauvegarde scellé, partage unidirectionnel, appariement post-quantique |
 | M5 | [Wallet : cartes bancaires](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Séparation Account / Wallet / Securities, records cartes |

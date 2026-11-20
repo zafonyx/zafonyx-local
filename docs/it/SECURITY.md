@@ -5,7 +5,7 @@ Come segnalare una vulnerabilità in Zafonyx Local, cosa è in ambito e cosa suc
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Release dalla 2.0 alla 2.3.0 |
+| **Si applica a** | Release dalla 2.0 alla 2.3.5 |
 | **Alternativa** | Se il canale privato non è disponibile, apri un ticket minimo in cui richiedi un contatto privato, senza includere dettagli tecnici |
 
 ---

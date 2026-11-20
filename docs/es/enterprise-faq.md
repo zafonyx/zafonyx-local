@@ -7,7 +7,7 @@ sin acuerdo de confidencialidad.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.0 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
 | **Úsese con** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -36,7 +36,7 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 
 | Pregunta | Respuesta |
 |----------|--------|
-| ¿Qué plataformas? | Windows, macOS, iOS y Android, desde una interfaz compartida. Linux está planned; la web no es compatible |
+| ¿Qué plataformas? | Windows, macOS, iOS, visionOS y Android, desde una interfaz compartida. Linux está planned; la web no es compatible |
 | ¿Existe un agente, una extensión del navegador o un servicio en segundo plano? | No. La app es el cliente; no hay ningún componente de servidor ni extensión requerida |
 | ¿Cómo se despliega en una empresa? | Instalación por dispositivo a través de la distribución normal de apps de la plataforma. No existe una compilación específica de MDM; se aplica la gestión de plataforma estándar |
 | ¿Requiere una cuenta? | No. El uso como invitado es una ruta de primera clase — `DAT-07` |

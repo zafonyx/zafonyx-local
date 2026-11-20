@@ -104,7 +104,7 @@ y las páginas del generador en lugar de ocupar un espacio propio en la barra in
 
 - Las capturas de pantalla y la grabación de pantalla se bloquean cuando el SO lo permite, incluida la vista previa
   de app reciente en el móvil.
-- Las versiones de lanzamiento resisten la inspección en tiempo de ejecución cuando el SO lo permite.
+- Las versiones de lanzamiento se niegan a iniciar con un depurador adjunto; la comprobación se ejecuta antes de abrir la bóveda o cualquier clave almacenada.
 - Los informes de fallos son opcionales y excluyen el contenido de la bóveda, las contraseñas, el portapapeles y los PIN.
 - Ningún secreto se escribe en un registro, un informe de fallos ni un archivo de diagnóstico.
 

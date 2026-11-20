@@ -6,7 +6,7 @@ Descrive l’architettura di sicurezza raggiunta, le garanzie mirate e le milest
 | | |
 |---|---|
 | **Document status** | Public |
-| **Copre** | Release 2.0–2.3.0 (Shipped) e 2.4.0–2.6.0 (Planned) |
+| **Copre** | Release 2.0–2.3.5 (Shipped) e 2.4.0–2.6.0 (Planned) |
 | **Pubblico** | Utenti, revisori sicurezza, integratori, clienti potenziali |
 | **Non è** | Guida implementativa, report di audit o sostituto della vostra valutazione delle minacce |
 
@@ -96,7 +96,7 @@ includete mai contenuti reali del vault.
 |---|-----------|---------|--------|-------|
 | M0 | [Fondamenta e guscio del prodotto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multipiattaforma, vault locale, sblocco store una tantum |
 | M1 | [Vault sicuro per i segreti](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Codici authenticator, segreti cancellabili, igiene clipboard |
-| M2 | [Radice di fiducia hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped su quattro piattaforme | Chiave vault hardware-wrapped, rilasciata solo con presenza utente |
+| M2 | [Radice di fiducia hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped su cinque piattaforme | Chiave vault hardware-wrapped, rilasciata solo con presenza utente |
 | M3 | [Archivio dati cifrato](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Store relazionale cifrato con migrazione verificata |
 | M4 | [Trasferimento zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenitore backup sigillato, condivisione unidirezionale, pairing post-quantum |
 | M5 | [Wallet: carte bancarie](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Divisione Account / Wallet / Securities, record carte |

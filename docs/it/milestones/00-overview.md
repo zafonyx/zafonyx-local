@@ -1,8 +1,8 @@
 # 00 — Panoramica milestone
 
 **Prodotto:** Zafonyx Local
-**Linea di release corrente:** 2.3.0
-**Piattaforme:** Windows, macOS, iOS, Android (Linux Planned; web non supportato)
+**Linea di release corrente:** 2.3.5
+**Piattaforme:** Windows, macOS, iOS, visionOS, Android (Linux Planned; web non supportato)
 **Modello:** Local-first. Il vault e la sua chiave restano sul dispositivo; nessun server detiene l’uno o l’altro.
 
 Correlati: [cryptography](../cryptography.md) per la gerarchia chiavi completa,
@@ -156,7 +156,7 @@ La colonna protezione descrive la release corrente. Dove una minaccia era copert
 
 | Milestone | Risultato visibile all’utente | Risultato architetturale |
 |-----------|-------------------------------|--------------------------|
-| M0 | Password manager locale su quattro piattaforme | Modello categoria/voce, cifratura per segreto, lock screen |
+| M0 | Password manager locale su cinque piattaforme | Modello categoria/voce, cifratura per segreto, lock screen |
 | M1 | Codici authenticator nell’app; copy e input più sicuri | Store authenticator separato; gestione segreti a livello byte |
 | M2 | Sblocco con gesto dispositivo; chiave sigillata nel chip | Layer custody chiavi; wrap record; sessione protetta |
 | M3 | Vault transazionale più veloce; reset esplicito anziché corruzione | Store relazionale; migrazione verificata dal vecchio formato |

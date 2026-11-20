@@ -1,12 +1,12 @@
 # Zafonyx Local — Öffentliche Sicherheitsdokumentation
 
 [Zafonyx Local](https://www.zafonyx.com) ist ein lokal ausgerichteter Passwortmanager und Geheimnisspeicher für
-Windows, macOS, iOS und Android. Dieses Repository ist die öffentliche Sicherheitsdokumentation des Produkts: was das Produkt schützt, wie es dafür ausgelegt ist, und was es nicht behauptet.
+Windows, macOS, iOS, visionOS und Android. Dieses Repository ist die öffentliche Sicherheitsdokumentation des Produkts: was das Produkt schützt, wie es dafür ausgelegt ist, und was es nicht behauptet.
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | Versionen 2.0 bis 2.3.0 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
+| **Gilt für** | Versionen 2.0 bis 2.3.5 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
 | **Zielgruppe** | Sicherheitsprüfer, Beschaffungsteams, Integratoren, Nutzer |
 | **Lizenz** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -34,10 +34,10 @@ abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
 
 - **Lokal zuerst.** Tresor und Schlüssel bleiben auf dem Gerät. Es gibt keinen Server, der
   beides hält, keinen Cloud-Sync und kein Konto, das für die Tresornutzung nötig ist.
-- **Vier Plattformen** mit einer gemeinsamen Benutzeroberfläche: Windows, macOS, iOS und Android. Linux ist
+- **Fünf Plattformen** mit einer gemeinsamen Benutzeroberfläche: Windows, macOS, iOS, visionOS und Android. Linux ist
   Planned; Web wird nicht unterstützt und ist kurzfristig nicht Planned.
 - **Einmalkauf** über die Plattform-Stores. Es gibt kein Abonnement und keinen Lizenzserver.
-- **Shipped** bis 2.3.0: hardware-umschlossener Tresorschlüssel, der erst nach Anwesenheit des Nutzers freigegeben wird,
+- **Shipped** bis 2.3.5: hardware-umschlossener Tresorschlüssel, der erst nach Anwesenheit des Nutzers freigegeben wird,
   verschlüsselter relationaler Speicher mit verifizierter Migration, versiegelter Backup-Container, authentifizierte
   post-quantenfähige Übertragung, integrierter Authenticator.
 - **Planned**: Bankkarten in einem Wallet-Bereich (2.4.0), Kryptowährungs-Backup-Datensätze (2.5.0),

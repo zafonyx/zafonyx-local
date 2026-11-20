@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); بدائيات passkey planned لـ 2.6.0 |
+| **Applies to** | 2.0 through 2.3.5 (shipped); بدائيات passkey planned لـ 2.6.0 |
 | **Claim identifiers** | `CRY-nn`، مُشار إليها من [enterprise FAQ](enterprise-faq.md) و[assurance](assurance.md) |
 | **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -104,13 +104,13 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | المنصة | أعلى مستوى متاح |
 |----------|---------------------|
 | Windows | مدعوم بالشريحة حيث موجود (A/B/C)، keystore وإلا (D)، تغليف PIN كأرضية (E) |
-| macOS, iOS | مدعوم بالشريحة بعد مطالبة اعتماد جهاز (A/B) |
+| macOS, iOS, visionOS | مدعوم بالشريحة بعد مطالبة اعتماد جهاز (A/B) |
 | Android | تخزين مدعوم بالعتاد حيث موجود (A/B/C)، تغليف PIN على المحاكيات والأجهزة بلا عتاد (E) |
 | Linux (planned) | keystore (D) مع تغليف PIN كأرضية (E); مستوى بالشريحة planned |
 
 **`CRY-13`** على كل منصة تستخدم A أو B أو C، عملية بنفس المستخدم المسجّل لا تحصل مفتاح الخزنة من القرص دون موافقة المستخدم على الإطلاق.
 
-**`CRY-14`** ادعاء «hardware-sealed» لـ Windows وmacOS وiOS وAndroid فقط. على Linux عند الشحن، مفتاح الخزنة محمي بتخزين نظام آمن، ونسخ مجلد بيانات التطبيق ليست عديمة الفائدة لنفس المستخدم هناك. هذا الحد يُكرَّر حيث يظهر الادعاء.
+**`CRY-14`** ادعاء «hardware-sealed» لـ Windows وmacOS وiOS وvisionOS وAndroid فقط. على Linux عند الشحن، مفتاح الخزنة محمي بتخزين نظام آمن، ونسخ مجلد بيانات التطبيق ليست عديمة الفائدة لنفس المستخدم هناك. هذا الحد يُكرَّر حيث يظهر الادعاء.
 
 سلوك المستوى كاملاً، عمر الجلسة، وPIN: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -177,7 +177,7 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-مشتق من السلوك التشفيري Shipped لـ 2.0 حتى 2.3.0 كما في
+مشتق من السلوك التشفيري Shipped لـ 2.0 حتى 2.3.5 كما في
 [M0](milestones/m0-foundation.md#33-التشفير-وتخزين-المفتاح),
 [M1](milestones/m1-secret-safe-vault.md#32-التعامل-مع-السر-بايتات-فقط),
 [M2](milestones/m2-hardware-root-of-trust.md),

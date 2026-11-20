@@ -5,7 +5,7 @@ Zafonyx Local の脆弱性の報告方法、スコープ、報告後の流れで
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | リリース 2.0 から 2.3.0 |
+| **Applies to** | リリース 2.0 から 2.3.5 |
 | **Alternative** | 非公開チャネルが使えない場合は、技術詳細を含めず非公開連絡先を求める最小の issue を開く |
 
 ---

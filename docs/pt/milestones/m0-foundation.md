@@ -12,7 +12,7 @@
 
 ## 1. Objetivo
 
-Entregar um gerenciador de senhas utilizável no Windows, macOS, iOS e Android, no qual o cofre é local, os segredos são criptografados em repouso e o desbloqueio pago é uma compra única na loja, em vez de uma assinatura ou de uma conta.
+Entregar um gerenciador de senhas utilizável no Windows, macOS, iOS, visionOS e Android, no qual o cofre é local, os segredos são criptografados em repouso e o desbloqueio pago é uma compra única na loja, em vez de uma assinatura ou de uma conta.
 
 O M0 é a base que os marcos de segurança posteriores endurecem. Vários de seus atalhos são a razão pela qual M1–M4 existem.
 
@@ -22,7 +22,7 @@ O M0 é a base que os marcos de segurança posteriores endurecem. Vários de seu
 
 O produto precisava de um shell funcional antes de poder justificar uma arquitetura de segurança:
 
-- Quatro plataformas com regras diferentes de janela, bandeja, empacotamento e loja.
+- Cinco plataformas com regras diferentes de entrada, empacotamento e loja.
 - Um cofre utilizável sem conta, com login social opcional.
 - Um desbloqueio pago que funciona offline e sobrevive à reinstalação sem um servidor de licenças.
 - Um modelo de dados simples o suficiente para entregar: categorias de entradas de login.
@@ -131,7 +131,7 @@ Todo marco posterior remove uma fraqueza concreta do M0 em vez de adicionar um r
 - [x] Um usuário pode criar categorias e entradas, editá-las e movê-las entre categorias.
 - [x] As senhas são texto cifrado em repouso e são descriptografadas apenas na revelação.
 - [x] O app bloqueia sob demanda e após o período de inatividade configurado.
-- [x] O cofre se comporta de forma idêntica nas quatro plataformas distribuídas, com o mesmo modelo de dados.
+- [x] O cofre se comporta de forma idêntica nas cinco plataformas distribuídas, com o mesmo modelo de dados.
 - [x] Uma compra na loja desbloqueia as superfícies pagas e pode ser restaurada.
 - [x] Nenhuma conta é necessária para o uso como convidado.
 - [x] Todas as strings visíveis ao usuário existem nos idiomas suportados.

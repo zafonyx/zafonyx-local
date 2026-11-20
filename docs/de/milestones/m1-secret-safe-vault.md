@@ -52,7 +52,7 @@ Navigation: Desktop-Ziel; mobil von Securities und Generator.
 
 ### 3.4 Bildschirm-Härtung und Diagnose
 
-- Screenshot-Blockierung wo erlaubt; Crashes ohne Tresor und Clipboard.
+- Screenshot-Blockierung wo erlaubt; Release-Builds starten unter angehängtem Debugger nicht, Prüfung vor Öffnen von Tresor oder Schlüssel; Crashes ohne Tresor und Clipboard.
 
 ### 3.5 Release-Qualitätsarbeit
 

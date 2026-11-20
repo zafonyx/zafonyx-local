@@ -7,7 +7,7 @@ local-first product beoordeelt, niet een clouddienst.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.0 (uitgebracht); geplande items gemarkeerd |
+| **Van toepassing op** | 2.0 tot en met 2.3.5 (uitgebracht); geplande items gemarkeerd |
 | **Claim-identificaties** | `DAT-nn` |
 | **Kernpunt** | Er is geen dienst die klantgegevens opslaat, dus de meeste leveranciersvragen over privacy komen neer op "niet van toepassing" |
 

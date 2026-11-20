@@ -12,7 +12,7 @@
 
 ## 1. Obiettivo
 
-Rilasciare un password manager utilizzabile su Windows, macOS, iOS e Android con vault locale, segreti
+Rilasciare un password manager utilizzabile su Windows, macOS, iOS, visionOS e Android con vault locale, segreti
 cifrati a riposo e sblocco a pagamento come acquisto store una tantum anziché abbonamento o account.
 
 M0 è la baseline che le milestone di sicurezza successive induriscono. Diversi suoi compromessi sono il
@@ -24,7 +24,7 @@ motivo per cui esistono M1–M4.
 
 Il prodotto serviva un guscio funzionante prima di giustificare un’architettura di sicurezza:
 
-- Quattro piattaforme con regole diverse per finestra, tray, packaging e store.
+- Cinque piattaforme con regole diverse per input, packaging e store.
 - Vault utilizzabile senza account, con social sign-in opzionale.
 - Sblocco a pagamento che funziona offline e sopravvive alla reinstall senza server di licenza.
 - Modello dati abbastanza semplice da spedire: categorie di voci login.
@@ -133,7 +133,7 @@ Ogni milestone successiva rimuove una debolezza concreta di M0 anziché aggiunge
 - [x] L’utente può creare categorie e voci, modificarle e spostarle tra categorie.
 - [x] Le password sono ciphertext a riposo e si decifrano solo alla rivelazione.
 - [x] L’app si blocca su richiesta e dopo il periodo di inattività configurato.
-- [x] Il vault si comporta allo stesso modo sulle quattro piattaforme Shipped con lo stesso modello dati.
+- [x] Il vault si comporta allo stesso modo sulle cinque piattaforme Shipped con lo stesso modello dati.
 - [x] Un acquisto store sblocca le superfici a pagamento e può essere ripristinato.
 - [x] Nessun account è richiesto per l’uso guest.
 - [x] Tutte le stringhe visibili esistono nelle lingue supportate.

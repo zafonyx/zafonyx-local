@@ -17,7 +17,7 @@
 
 **ラップレコード** — ボールト鍵の唯一の永続コピー: ラップされた鍵と、それを生成した保管ティア。ラップ鍵なしでは無用。
 
-**Hardware-sealed** — セキュリティチップから出せない鍵でラップされ、ユーザー存在後にのみ解放。Windows、macOS、iOS、Android のみ。Linux は Planned。Web は未対応。[暗号設計 §3](cryptography.md#3-鍵の保管ティア)
+**Hardware-sealed** — セキュリティチップから出せない鍵でラップされ、ユーザー存在後にのみ解放。Windows、macOS、iOS、visionOS、Android のみ。Linux は Planned。Web は未対応。[暗号設計 §3](cryptography.md#3-鍵の保管ティア)
 
 **Sealed** — 意図した相手のみが導出できる鍵下の認証付き暗号化。シークレットとコンテナに使い、デバイス記述には使わない。
 

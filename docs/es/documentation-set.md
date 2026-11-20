@@ -6,7 +6,7 @@ y los hitos que quedan.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Cubre** | Versiones 2.0 a 2.3.0 (shipped) y 2.4.0 a 2.6.0 (planned) |
+| **Cubre** | Versiones 2.0 a 2.3.5 (shipped) y 2.4.0 a 2.6.0 (planned) |
 | **Audiencia** | Usuarios, revisores de seguridad, integradores, clientes potenciales |
 | **No** | Guía de implementación, informe de auditoría ni sustituto de su propia evaluación de amenazas |
 
@@ -88,7 +88,7 @@ versión, sin incluir nunca contenido real de bóveda.
 |---|-----------|---------|--------|-------|
 | M0 | [Fundación y envoltorio del producto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multiplataforma, bóveda local, desbloqueo único de tienda |
 | M1 | [Bóveda segura para secretos](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Códigos autenticador, secretos borrables, higiene del portapapeles |
-| M2 | [Raíz de confianza de hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Clave de bóveda envuelta por hardware, presencia requerida |
+| M2 | [Raíz de confianza de hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Clave de bóveda envuelta por hardware, presencia requerida |
 | M3 | [Almacén de datos cifrado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Almacén relacional cifrado con migración verificada |
 | M4 | [Transferencia de confianza cero](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenedor de copia de seguridad sellado, intercambio unidireccional, emparejamiento post-cuántico |
 | M5 | [Cartera: tarjetas bancarias](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Separación Cuenta / Cartera / Valores, registros de tarjetas |

@@ -5,7 +5,7 @@ Decisiones que siguen abiertas en el diseño publicado y los límites del produc
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.0 (shipped); las decisiones abiertas afectan a 2.4.0 a 2.6.0 |
+| **Se aplica a** | 2.0 a 2.3.5 (shipped); las decisiones abiertas afectan a 2.4.0 a 2.6.0 |
 | **Úsese con** | [assurance](assurance.md) y el [threat model](threat-model.md) |
 
 ---
@@ -16,7 +16,7 @@ Decisiones que siguen abiertas en el diseño publicado y los límites del produc
 |---|----------|-----------------|------------------|
 | Q1 | ¿Una clave de acceso vive en su propio almacén o adjunta a una entrada de cuenta? | Una decisión de esquema es costosa de revertir y afecta a la copia de seguridad y la fusión. | Almacén de claves de acceso separado, lista de claves de acceso en la carga de respaldo y enlace opcional no secreto a una entrada de cuenta. Adjuntar claves de acceso a entradas de cuenta choca con el invariante de un tipo de registro por almacén. |
 | Q2 | ¿Qué plataformas entran en el primer lanzamiento de claves de acceso? | El trabajo de integración con el SO difiere mucho por plataforma. | Windows y macOS primero; móvil después; Linux solo mediante un puente local opcional, y solo cuando la plataforma esté Shipped. |
-| Q3 | ¿Un backend de clave respaldado por hardware entra en el alcance de Linux? | Sin él, la afirmación de «clave sellada por hardware» cubre solo Windows, macOS, iOS y Android. | Sin decidir. Hasta entonces, una compilación de Linux usaría almacenamiento seguro del SO y lo indicaría. |
+| Q3 | ¿Un backend de clave respaldado por hardware entra en el alcance de Linux? | Sin él, la afirmación de «clave sellada por hardware» cubre solo Windows, macOS, iOS, visionOS y Android. | Sin decidir. Hasta entonces, una compilación de Linux usaría almacenamiento seguro del SO y lo indicaría. |
 | Q4 | ¿Cómo recupera un usuario un PIN olvidado en un equipo sin gesto del SO ni copia de PIN sellada por hardware? | Esos usuarios no tienen hoy una vía de restablecimiento. | Una recuperación asistida por un par es una opción; la alternativa es decir claramente que la recuperación no está disponible. |
 | Q5 | ¿Los registros de cuenta necesitan un identificador estable? | Tarjetas, elementos del autenticador, registros cripto y claves de acceso ya tienen identificadores propios. Las cuentas siguen direccionándose por categoría y título. | Aplazado hasta que una función necesite enlaces entre registros o un manejo de conflictos más fino. |
 | Q6 | ¿Se construye alguna vez el puente local y la extensión de navegador para claves de acceso? | Añade un servicio en bucle local y mantenimiento por navegador. | Solo como respaldo si el autenticador de plataforma no cubre un navegador u OS admitido. |

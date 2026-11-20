@@ -6,7 +6,7 @@ and what it deliberately does not defend against.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); planned items marked |
+| **Applies to** | 2.0 through 2.3.5 (shipped); planned items marked |
 | **Claim identifiers** | `THR-nn` |
 | **Method** | Asset-based model with STRIDE categories per trust boundary |
 
@@ -102,7 +102,7 @@ would otherwise assume otherwise.
 
 | Risk | Reach | Why accepted |
 |------|-------|--------------|
-| A live compromised process can interfere during a cryptographic operation | Every platform | Hardware wrapping hardens offline copies and resting memory, not a runtime being watched from inside |
+| A live compromised process can interfere during a cryptographic operation | Every platform | Hardware wrapping hardens offline copies and resting memory, not a runtime being watched from inside. Release builds refuse to start under an attached debugger, which narrows this but does not close it |
 | Tier E (PIN-only) resists offline attack only by KDF cost | Devices with no security hardware | The setup screen says so and recommends an OS gesture |
 | No chip-backed tier on Linux (planned) | Linux | Known gap for the planned platform; the hardware-sealed claim is scoped accordingly |
 | Backup passphrase entropy is the user's responsibility | File backups | Only a minimum length is enforced; there is no strength meter |
@@ -134,7 +134,7 @@ here survives a compromised operating system or a live injected process.
 - A claim names the property, not the mechanism. If you need the mechanism to reach a decision,
   that is a question for a written agreement — see [assurance](assurance.md#6-evidence-under-nda).
 - If a platform is not named in a claim, the claim does not cover it.
-- "Hardware-sealed" always means the four-platform scope in
+- "Hardware-sealed" always means the five-platform scope in
   [cryptography §3](cryptography.md#3-key-custody-tiers).
 - Documentation that appears to claim more than this section permits should be reported, not
   assumed to be the stronger reading.

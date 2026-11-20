@@ -1,12 +1,12 @@
 # Zafonyx Local — Documentazione di sicurezza pubblica
 
 [Zafonyx Local](https://www.zafonyx.com) è un password manager e archivio di segreti local-first per
-Windows, macOS, iOS e Android. Questo repository ne contiene la documentazione di sicurezza pubblica: cosa protegge il prodotto, come è progettato per proteggerlo e cosa non dichiara.
+Windows, macOS, iOS, visionOS e Android. Questo repository ne contiene la documentazione di sicurezza pubblica: cosa protegge il prodotto, come è progettato per proteggerlo e cosa non dichiara.
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Release dalla 2.0 alla 2.3.0 (Shipped) e dalla 2.4.0 alla 2.6.0 (Planned) |
+| **Si applica a** | Release dalla 2.0 alla 2.3.5 (Shipped) e dalla 2.4.0 alla 2.6.0 (Planned) |
 | **Destinatari** | Revisori di sicurezza, team procurement, integratori, utenti |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -34,11 +34,11 @@ di procurement, e [SECURITY.md](SECURITY.md) se segnalate una vulnerabilità.
 
 - **Local-first.** Il vault e la sua chiave restano sul dispositivo. Non c’è un server che li
   conservi, nessuna sincronizzazione cloud e nessun account richiesto per usare il vault.
-- **Quattro piattaforme** da un’interfaccia condivisa: Windows, macOS, iOS e Android. Linux è
+- **Cinque piattaforme** da un’interfaccia condivisa: Windows, macOS, iOS, visionOS e Android. Linux è
   planned; il web non è supportato né previsto nel breve periodo.
 - **Acquisto una tantum** tramite gli store di piattaforma. Nessun abbonamento e nessun server
   di licenza.
-- **Shipped** fino a 2.3.0: chiave del vault avvolta in hardware rilasciata solo dopo presenza utente,
+- **Shipped** fino a 2.3.5: chiave del vault avvolta in hardware rilasciata solo dopo presenza utente,
   store relazionale cifrato con migrazione verificata, contenitore di backup sigillato, trasferimento
   post-quantum autenticato, authenticator integrato.
 - **Planned**: carte bancarie in una sezione Wallet (2.4.0), record di backup di criptovalute (2.5.0),

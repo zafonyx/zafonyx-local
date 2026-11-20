@@ -5,7 +5,7 @@ Zafonyx Local 的密碼設計：哪些原語保護什麼、密鑰存放何處、
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）；通行密鑰原語為 2.6.0 Planned |
+| **Applies to** | 2.0 至 2.3.5（Shipped）；通行密鑰原語為 2.6.0 Planned |
 | **Claim identifiers** | `CRY-nn`，見 [enterprise FAQ](enterprise-faq.md) 與 [assurance](assurance.md) |
 | **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -104,13 +104,13 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 平台 | 最佳可用層級 |
 |----------|---------------------|
 | Windows | 有晶片時晶片支撐（A/B/C），否則 OS 金鑰庫（D），PIN 包裹為底線（E） |
-| macOS, iOS | 晶片支撐，裝置憑證提示後釋放（A/B） |
+| macOS, iOS, visionOS | 晶片支撐，裝置憑證提示後釋放（A/B） |
 | Android | 有硬件支撐儲存時（A/B/C），模擬器與無晶片裝置上 PIN 包裹（E） |
 | Linux（Planned） | OS 金鑰庫（D）與 PIN 包裹底線（E）；晶片層級為 Planned |
 
 **`CRY-13`** 在使用層級 A、B 或 C 的各平台，以登入用戶執行的程序無法在用戶批准釋放前從磁碟取得密保庫密鑰。
 
-**`CRY-14`** 「hardware-sealed」聲明僅適用 Windows、macOS、iOS、Android。Linux 發佈後，密保庫密鑰由 OS 安全儲存保護，複製的應用程式資料夾對同一用戶在該處並非不可用。此限制凡聲稱出現處均重複。
+**`CRY-14`** 「hardware-sealed」聲明僅適用 Windows、macOS、iOS、visionOS、Android。Linux 發佈後，密保庫密鑰由 OS 安全儲存保護，複製的應用程式資料夾對同一用戶在該處並非不可用。此限制凡聲稱出現處均重複。
 
 完整層級行為、工作階段生命週期與 PIN 處理：[M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -177,7 +177,7 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-源自 2.0 至 2.3.0 Shipped 密碼行為，見
+源自 2.0 至 2.3.5 Shipped 密碼行為，見
 [M0](milestones/m0-foundation.md#33-密碼學與密鑰儲存)、
 [M1](milestones/m1-secret-safe-vault.md#32-僅位元組秘密處理)、
 [M2](milestones/m2-hardware-root-of-trust.md)、

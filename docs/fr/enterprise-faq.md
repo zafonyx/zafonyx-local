@@ -6,7 +6,7 @@ document détaillé, pour remplir un questionnaire sans appel commercial ni NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
 | **À utiliser avec** | [cryptographie](cryptography.md), [modèle de menace](threat-model.md), [protection des données](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -33,7 +33,7 @@ La plupart des questionnaires supposent un service. Ici c'est une application lo
 
 | Question | Réponse |
 |----------|--------|
-| Quelles plateformes ? | Windows, macOS, iOS, Android, interface partagée. Linux Planned ; web non supporté |
+| Quelles plateformes ? | Windows, macOS, iOS, visionOS, Android, interface partagée. Linux Planned ; web non supporté |
 | Agent, extension, service arrière-plan ? | Non. L'app est le client ; pas de composant serveur ni extension obligatoire |
 | Déploiement entreprise ? | Installation par appareil via distribution app plateforme. Pas de build MDM dédié |
 | Compte requis ? | Non. Mode invité de premier niveau — `DAT-07` |

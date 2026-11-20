@@ -5,7 +5,7 @@ Het cryptografische ontwerp van Zafonyx Local: welke primitieven wat beschermen,
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.0 (Shipped); passkey-primitieven zijn gepland voor 2.6.0 |
+| **Van toepassing op** | 2.0 tot en met 2.3.5 (Shipped); passkey-primitieven zijn gepland voor 2.6.0 |
 | **Claim-identificaties** | `CRY-nn`, waarnaar verwezen wordt vanuit de [enterprise FAQ](enterprise-faq.md) en [assurance](assurance.md) |
 | **Getoetst aan** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -103,13 +103,13 @@ Het product richt zich op een **capability-niveau** en gebruikt het hoogste nive
 | Platform | Best beschikbare niveau |
 |----------|---------------------|
 | Windows | Chip-ondersteund waar aanwezig (A/B/C), anders OS-keystore (D), PIN-wrap als ondergrens (E) |
-| macOS, iOS | Chip-ondersteund, vrijgegeven na een prompt voor apparaatreferentie (A/B) |
+| macOS, iOS, visionOS | Chip-ondersteund, vrijgegeven na een prompt voor apparaatreferentie (A/B) |
 | Android | Hardware-ondersteunde opslag waar aanwezig (A/B/C), PIN-wrap op emulators en apparaten zonder (E) |
 | Linux (gepland) | OS-keystore (D) met PIN-wrap als ondergrens (E); een chip-ondersteund niveau is gepland |
 
 **`CRY-13`** Op elk platform waar niveau A, B of C in gebruik is, kan een proces dat draait als de ingelogde gebruiker de kluissleutel niet van schijf verkrijgen zonder dat de gebruiker een vrijgave goedkeurt.
 
-**`CRY-14`** De claim "hardware-sealed" geldt alleen voor Windows, macOS, iOS en Android. Op Linux, zodra dit wordt uitgebracht, wordt de kluissleutel beschermd door OS-secure-storage, en een gekopieerde app-data-map is daar voor dezelfde gebruiker niet nutteloos. Deze beperking wordt herhaald waar de claim ook verschijnt.
+**`CRY-14`** De claim "hardware-sealed" geldt alleen voor Windows, macOS, iOS, visionOS en Android. Op Linux, zodra dit wordt uitgebracht, wordt de kluissleutel beschermd door OS-secure-storage, en een gekopieerde app-data-map is daar voor dezelfde gebruiker niet nutteloos. Deze beperking wordt herhaald waar de claim ook verschijnt.
 
 Volledig gedrag per niveau, sessielevenstijd en PIN-afhandeling: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -176,7 +176,7 @@ Het noemen van een standaard beschrijft de constructie die wij implementeren. He
 
 ## 8. Provenance
 
-Afgeleid van het uitgebrachte cryptografische gedrag van 2.0 tot en met 2.3.0 zoals beschreven in
+Afgeleid van het uitgebrachte cryptografische gedrag van 2.0 tot en met 2.3.5 zoals beschreven in
 [M0](milestones/m0-foundation.md#36-verpakking),
 [M1](milestones/m1-secret-safe-vault.md#35-releasekwaliteit-werk),
 [M2](milestones/m2-hardware-root-of-trust.md),

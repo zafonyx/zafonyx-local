@@ -1,8 +1,8 @@
 # 00 — Meilenstein-Übersicht
 
 **Produkt:** Zafonyx Local
-**Aktuelle Release-Linie:** 2.3.0
-**Plattformen:** Windows, macOS, iOS, Android (Linux Planned; Web nicht unterstützt)
+**Aktuelle Release-Linie:** 2.3.5
+**Plattformen:** Windows, macOS, iOS, visionOS, Android (Linux Planned; Web nicht unterstützt)
 **Modell:** Local-first. Tresor und Schlüssel auf dem Gerät; kein Server hält beides.
 
 Siehe: [Kryptographie](../cryptography.md) für Schlüsselhierarchie,
@@ -154,7 +154,7 @@ Die Spalte Schutz beschreibt den aktuellen Stand. War eine Bedrohung nur teilwei
 
 | Meilenstein | Nutzerergebnis | Architektonisches Ergebnis |
 |-----------|--------------|----------------------|
-| M0 | Lokaler Manager vier Plattformen | Kategorien/Einträge, Verschlüsselung pro Geheimnis, Sperre |
+| M0 | Lokaler Manager fünf Plattformen | Kategorien/Einträge, Verschlüsselung pro Geheimnis, Sperre |
 | M1 | Auth-Codes in App; sichereres Kopieren | Separater Auth-Store; Byte-Geheimnisse |
 | M2 | Gesten-Entsperrung; Chip-versiegelter Schlüssel | Verwahrungs-Schicht; Wrap; geschützte Session |
 | M3 | Transaktionaler Tresor; expliziter Reset | Relationaler Store; verifizierte Migration |

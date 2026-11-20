@@ -6,7 +6,7 @@ su informe.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | Versiones 2.0 a 2.3.0 |
+| **Se aplica a** | Versiones 2.0 a 2.3.5 |
 | **Alternativa** | Si el canal privado no está disponible, abra un issue mínimo pidiendo contacto privado, sin detalle técnico |
 
 ---

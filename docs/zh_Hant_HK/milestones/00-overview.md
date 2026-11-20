@@ -1,8 +1,8 @@
 # 00 — 里程碑概覽
 
 **Product:** Zafonyx Local
-**Current release line:** 2.3.0
-**Platforms:** Windows、macOS、iOS、Android（Linux Planned；不支援網頁）
+**Current release line:** 2.3.5
+**Platforms:** Windows、macOS、iOS、visionOS、Android（Linux Planned；不支援網頁）
 **Model:** 本機優先。密保庫及其密鑰留在裝置上；沒有伺服器持有二者。
 
 相關：[cryptography](../cryptography.md) 完整密鑰層級，[threat model](../threat-model.md) 對手覆蓋與殘餘風險，[data protection](../data-protection.md) 什麼能離開裝置，以及 [assurance](../assurance.md) 什麼已驗證。
@@ -152,7 +152,7 @@ graph LR
 
 | Milestone | 用戶可見結果 | 架構結果 |
 |-----------|----------------------|------------------------|
-| M0 | 四個平台上的本機密碼管理器 | 類別／項目模型、逐秘密加密、鎖定畫面 |
+| M0 | 五個平台上的本機密碼管理器 | 類別／項目模型、逐秘密加密、鎖定畫面 |
 | M1 | 應用程式內驗證器碼；更安全的複製與輸入 | 獨立驗證器儲存；位元組級秘密處理 |
 | M2 | 以裝置手勢解鎖；密鑰密封於安全晶片 | 密鑰托管層；包裹記錄；受保護會話 |
 | M3 | 更快、交易式密保庫；明確重設取代損壞 | 關聯式儲存；自舊格式經驗證遷移 |

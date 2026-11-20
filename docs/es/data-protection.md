@@ -7,7 +7,7 @@ local-first, no un servicio en la nube.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.0 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
 | **Identificadores de afirmación** | `DAT-nn` |
 | **Punto clave** | No existe ningún servicio que almacene datos de clientes, por lo que la mayoría de las preguntas de privacidad de proveedores se resuelven como «no aplicable» |
 

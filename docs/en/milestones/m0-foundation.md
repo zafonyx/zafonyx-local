@@ -22,7 +22,7 @@ M0 is the baseline that later security milestones harden. Several of its shortcu
 
 The product needed a working shell before it could justify a security architecture:
 
-- Four platforms with different window, tray, packaging, and store rules.
+- Five platforms with different input, packaging, and store rules.
 - A vault usable without an account, with optional social sign-in.
 - A paid unlock that works offline and survives reinstall without a licence server.
 - A data model simple enough to ship: categories of login entries.

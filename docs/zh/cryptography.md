@@ -5,7 +5,7 @@ Zafonyx Local 的密码设计：哪些原语保护什么、密钥存放何处、
 | | |
 |---|---|
 | **Document status** | Public |
-| **适用版本** | 2.0 至 2.3.0（Shipped）；通行密钥原语 Planned 于 2.6.0 |
+| **适用版本** | 2.0 至 2.3.5（Shipped）；通行密钥原语 Planned 于 2.6.0 |
 | **声明标识符** | `CRY-nn`，见 [企业常见问题](enterprise-faq.md) 与 [保障](assurance.md) |
 | **对照标准** | FIPS 197、FIPS 203、FIPS 180-4、RFC 9106、RFC 6238、RFC 8446、WebAuthn Level 2 |
 
@@ -103,13 +103,13 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 平台 | 最佳可用层级 |
 |----------|---------------------|
 | Windows | 有则芯片支撑（A/B/C），否则操作系统密钥库（D），PIN 包裹为底（E） |
-| macOS、iOS | 芯片支撑，设备凭据提示后释放（A/B） |
+| macOS、iOS、visionOS | 芯片支撑，设备凭据提示后释放（A/B） |
 | Android | 有则硬件支撑存储（A/B/C），模拟器与无硬件设备为 PIN 包裹（E） |
 | Linux（Planned） | 操作系统密钥库（D），PIN 包裹为底（E）；芯片层级 Planned |
 
 **`CRY-13`** 在使用 A、B 或 C 的各平台，以已登录用户身份运行的进程无法在无用户批准释放的情况下从磁盘获得密保库密钥。
 
-**`CRY-14`** 「hardware-sealed」声明仅适用于 Windows、macOS、iOS、Android。Linux 一旦 Shipped，密保库密钥由操作系统安全存储保护，复制的应用数据文件夹对同一用户在该平台上并非无用。该限制在声明出现处重复。
+**`CRY-14`** 「hardware-sealed」声明仅适用于 Windows、macOS、iOS、visionOS、Android。Linux 一旦 Shipped，密保库密钥由操作系统安全存储保护，复制的应用数据文件夹对同一用户在该平台上并非无用。该限制在声明出现处重复。
 
 完整层级行为、会话生命周期与 PIN 处理：[M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -176,4 +176,4 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-摘自 2.0 至 2.3.0 Shipped 密码行为，见 [M0](milestones/m0-foundation.md#33-密码学与密钥存储)、[M1](milestones/m1-secret-safe-vault.md#32-仅字节级机密处理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，M7 为 Planned 签名套件。各平台 API 选择、密钥库项名、线缆布局、精确成本参数按 [披露模型](documentation-set.md#披露模型) 保留。
+摘自 2.0 至 2.3.5 Shipped 密码行为，见 [M0](milestones/m0-foundation.md#33-密码学与密钥存储)、[M1](milestones/m1-secret-safe-vault.md#32-仅字节级机密处理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，M7 为 Planned 签名套件。各平台 API 选择、密钥库项名、线缆布局、精确成本参数按 [披露模型](documentation-set.md#披露模型) 保留。

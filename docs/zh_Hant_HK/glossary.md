@@ -18,7 +18,7 @@
 
 **Wrap record** — 密保庫密鑰的唯一持久副本：包裹後的密鑰，以及產生它的托管層級。沒有包裹密鑰則無用。
 
-**Hardware-sealed** — 由無法離開安全晶片的密鑰包裹，僅在用戶在場後釋放。僅適用 Windows、macOS、iOS 與 Android。Linux 為 Planned；不支援網頁。
+**Hardware-sealed** — 由無法離開安全晶片的密鑰包裹，僅在用戶在場後釋放。僅適用 Windows、macOS、iOS、visionOS 與 Android。Linux 為 Planned；不支援網頁。
 [Cryptography §3](cryptography.md#3-密鑰托管層級)
 
 **Sealed** — 在僅預期方可衍生之密鑰下的經驗證加密。用於秘密與容器，非描述裝置。

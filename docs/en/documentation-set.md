@@ -7,7 +7,7 @@ provide, and the milestones that remain.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | Releases 2.0 through 2.3.0 (shipped) and 2.4.0 through 2.6.0 (planned) |
+| **Covers** | Releases 2.0 through 2.3.5 (shipped) and 2.4.0 through 2.6.0 (planned) |
 | **Audience** | Users, security reviewers, integrators, prospective customers |
 | **Not** | An implementation guide, an audit report, or a substitute for your own threat assessment |
 
@@ -97,7 +97,7 @@ version, and never include real vault contents.
 |---|-----------|---------|--------|-------|
 | M0 | [Foundation and product shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Cross-platform app, local vault, one-time store unlock |
 | M1 | [Secret-safe vault](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Authenticator codes, wipeable secrets, clipboard hygiene |
-| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Presence-gated, hardware-wrapped vault key |
+| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Presence-gated, hardware-wrapped vault key |
 | M3 | [Encrypted data store](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Encrypted relational store with verified migration |
 | M4 | [Zero-trust transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Sealed backup container, one-way sharing, post-quantum pairing |
 | M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Account / Wallet / Securities split, card records |

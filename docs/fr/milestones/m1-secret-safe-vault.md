@@ -52,7 +52,7 @@ Navigation : destination bureau ; mobile depuis Securities et générateur.
 
 ### 3.4 Durcissement écran et diagnostic
 
-- Bloc capture écran où permis ; plantages sans coffre ni presse-papiers.
+- Bloc capture écran où permis ; builds release refusent de démarrer sous débogueur, contrôle avant ouverture du coffre ; plantages sans coffre ni presse-papiers.
 
 ### 3.5 Travail qualité version
 

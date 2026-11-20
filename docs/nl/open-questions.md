@@ -5,7 +5,7 @@ Beslissingen die in het gepubliceerde ontwerp nog open zijn, en de beperkingen v
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.0 (geleverd); openstaande beslissingen betreffen 2.4.0 tot en met 2.6.0 |
+| **Van toepassing op** | 2.0 tot en met 2.3.5 (geleverd); openstaande beslissingen betreffen 2.4.0 tot en met 2.6.0 |
 | **Gebruik samen met** | [assurance](assurance.md) en het [dreigingsmodel](threat-model.md) |
 
 ---
@@ -16,7 +16,7 @@ Beslissingen die in het gepubliceerde ontwerp nog open zijn, en de beperkingen v
 |---|----------|----------------|-----------------|
 | Q1 | Leeft een passkey in een eigen opslag, of gekoppeld aan een accountvermelding? | Een schema-beslissing is duur om terug te draaien en beïnvloedt back-up en samenvoeging. | Een aparte passkey-opslag, een passkey-lijst in de back-up-payload, en een optionele niet-geheime koppeling naar een accountvermelding. Passkeys aan accountvermeldingen koppelen conflicteert met de invariant van één recordtype per opslag. |
 | Q2 | Welke platforms vallen binnen de scope voor de eerste passkey-release? | Het werk voor integratie met het besturingssysteem verschilt sterk per platform. | Eerst Windows en macOS; daarna mobiel; Linux alleen via een optionele lokale brug, en pas zodra het platform dit levert. |
-| Q3 | Valt een hardware-ondersteunde sleutelbackend binnen de scope voor Linux? | Zonder een dergelijke backend dekt de claim "hardware-sealed key" alleen Windows, macOS, iOS en Android. | Onbeslist. Tot die tijd zou een Linux-build vertrouwen op OS-beveiligde opslag en dat ook zo vermelden. |
+| Q3 | Valt een hardware-ondersteunde sleutelbackend binnen de scope voor Linux? | Zonder een dergelijke backend dekt de claim "hardware-sealed key" alleen Windows, macOS, iOS, visionOS en Android. | Onbeslist. Tot die tijd zou een Linux-build vertrouwen op OS-beveiligde opslag en dat ook zo vermelden. |
 | Q4 | Hoe herstelt een gebruiker een vergeten PIN op een machine zonder OS-gebaar en zonder hardware-sealed PIN-kopie? | Die gebruikers hebben momenteel geen resetpad. | Een peer-ondersteund herstelpad is een optie; het alternatief is om duidelijk te stellen dat herstel niet beschikbaar is. |
 | Q5 | Hebben accountrecords een stabiele identificatie nodig? | Kaarten, authenticator-items, crypto-records en passkeys hebben al hun eigen identificaties. Accounts worden nog steeds aangesproken via categorie en titel. | Uitgesteld tot een functie cross-record-koppelingen of fijnmaziger conflictbehandeling nodig heeft. |
 | Q6 | Worden de lokale brug en browserextensie ooit gebouwd voor passkeys? | Het voegt een loopback-service en onderhoud per browser toe. | Alleen als terugvaloptie als de platform-authenticator een ondersteunde browser of OS niet kan afdekken. |

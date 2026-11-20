@@ -5,7 +5,7 @@ Gegen wen sich Zafonyx Local verteidigt, welche Assets es schützt, wo Vertrauen
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Claim-Kennungen** | `THR-nn` |
 | **Methode** | Asset-basiertes Modell mit STRIDE-Kategorien pro Vertrauensgrenze |
 
@@ -98,7 +98,7 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 
 | Risiko | Umfang | Warum akzeptiert |
 |------|-------|--------------|
-| Kompromittierter Live-Prozess während Krypto-Operation | Alle Plattformen | Wrap härter gegen Offline-Kopien und ruhenden Speicher, nicht gegen beobachtete Ausführung |
+| Kompromittierter Live-Prozess während Krypto-Operation | Alle Plattformen | Wrap härter gegen Offline-Kopien und ruhenden Speicher, nicht gegen beobachtete Ausführung; Release-Builds starten unter angehängtem Debugger nicht, was dies verengt, aber nicht schließt |
 | Stufe E (nur PIN) hält offline nur durch KDF-Kosten | Ohne Hardware | Setup-Bildschirm sagt das |
 | Keine Chip-Stufe auf Linux (Planned) | Linux | Bekannte Lücke; Hardware-Behauptung begrenzt |
 | Backup-Passphrase-Entropie = Nutzerverantwortung | Dateien | Nur Mindestlänge |
@@ -128,7 +128,7 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 
 - Eine Behauptung benennt die Eigenschaft, nicht den Mechanismus. Mechanismus zur Entscheidung → schriftliche Vereinbarung — [Zusicherung](assurance.md#6-nachweise-unter-nda).
 - Nicht genannte Plattform → Behauptung deckt sie nicht.
-- „Hardware-versiegelt“ = Umfang vier Plattformen in [Kryptographie §3](cryptography.md#3-schlüssel-verwahrungsstufen).
+- „Hardware-versiegelt“ = Umfang fünf Plattformen in [Kryptographie §3](cryptography.md#3-schlüssel-verwahrungsstufen).
 - Dokumentation wirkt stärker als dieser Abschnitt → melden, nicht maximale Lesart annehmen.
 
 ---

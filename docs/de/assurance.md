@@ -5,7 +5,7 @@ Was für Zafonyx Local verifiziert ist, wie, und was nicht. Dieses Dokument hilf
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Claim-Kennungen** | `ASR-nn` |
 | **Zusammen lesen mit** | [offene Fragen](open-questions.md) für Grenzen jeder Behauptung |
 

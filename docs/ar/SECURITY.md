@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 |
+| **Applies to** | 2.0 through 2.3.5 |
 | **Alternative** | إن تعذّر القناة الخاصة، افتح issue أدنى يطلب تواصلاً خاصاً دون تفاصيل تقنية |
 
 ---

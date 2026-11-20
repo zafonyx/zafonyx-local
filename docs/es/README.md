@@ -1,13 +1,13 @@
 # Zafonyx Local — documentación de seguridad pública
 
 [Zafonyx Local](https://www.zafonyx.com) es un gestor de contraseñas y almacén de secretos local-first para
-Windows, macOS, iOS y Android. Este repositorio es su documentación de seguridad pública: qué protege el producto, cómo
+Windows, macOS, iOS, visionOS y Android. Este repositorio es su documentación de seguridad pública: qué protege el producto, cómo
 está diseñado para protegerlo y qué no afirma.
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | Versiones 2.0 a 2.3.0 (shipped) y 2.4.0 a 2.6.0 (planned) |
+| **Se aplica a** | Versiones 2.0 a 2.3.5 (shipped) y 2.4.0 a 2.6.0 (planned) |
 | **Audiencia** | Revisores de seguridad, equipos de compras, integradores, usuarios |
 | **Licencia** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -35,10 +35,10 @@ compras, y [SECURITY.md](SECURITY.md) si está informando de una vulnerabilidad.
 
 - **Local-first.** La bóveda y su clave permanecen en el dispositivo. No hay servidor que retenga
   ninguno de los dos, no hay sincronización en la nube ni cuenta obligatoria para usar la bóveda.
-- **Cuatro plataformas** desde una interfaz compartida: Windows, macOS, iOS y Android. Linux está
+- **Cinco plataformas** desde una interfaz compartida: Windows, macOS, iOS, visionOS y Android. Linux está
   Planned; la web no está soportada ni está Planned a corto plazo.
 - **Compra única** a través de las tiendas de plataforma. No hay suscripción ni servidor de licencias.
-- **Shipped** hasta 2.3.0: clave de bóveda envuelta por hardware liberada solo tras presencia del usuario,
+- **Shipped** hasta 2.3.5: clave de bóveda envuelta por hardware liberada solo tras presencia del usuario,
   almacén relacional cifrado con migración verificada, contenedor de copia de seguridad sellado, transferencia
   post-cuántica autenticada, autenticador integrado.
 - **Planned**: tarjetas bancarias en una sección Cartera (2.4.0), registros de copia de seguridad cripto (2.5.0),

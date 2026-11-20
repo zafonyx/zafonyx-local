@@ -5,7 +5,7 @@ Kryptographisches Design von Zafonyx Local: welche Primitive was schützen, wo S
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); Passkey-Primitive Planned für 2.6.0 |
+| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); Passkey-Primitive Planned für 2.6.0 |
 | **Claim-Kennungen** | `CRY-nn`, zitiert aus [Enterprise-FAQ](enterprise-faq.md) und [Zusicherung](assurance.md) |
 | **Geprüft gegen** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -103,13 +103,13 @@ Das Produkt zielt auf eine **Fähigkeitsstufe** und nutzt die höchste, die das 
 | Plattform | Beste Stufe |
 |----------|-----------|
 | Windows | Chip wenn vorhanden (A/B/C), sonst Keystore (D), PIN-Wrap-Untergrenze (E) |
-| macOS, iOS | Chip nach Geräteidentifikation (A/B) |
+| macOS, iOS, visionOS | Chip nach Geräteidentifikation (A/B) |
 | Android | Hardware-Speicher wenn vorhanden (A/B/C), PIN-Wrap auf Emulatoren/ohne HW (E) |
 | Linux (Planned) | OS-Keystore (D), PIN-Wrap (E); Chip-Stufe Planned |
 
 **`CRY-13`** Auf einer Plattform mit A, B oder C kann kein Nutzer-Prozess den Disk-Schlüssel ohne Nutzer-Genehmigung erhalten.
 
-**`CRY-14`** „Hardware-versiegelt“ = nur Windows, macOS, iOS, Android. Auf ausgeliefertem Linux Schlüssel durch OS Secure Storage; App-Daten-Kopie für denselben Nutzer nicht nutzlos. Grenze überall wiederholt.
+**`CRY-14`** „Hardware-versiegelt“ = nur Windows, macOS, iOS, visionOS, Android. Auf ausgeliefertem Linux Schlüssel durch OS Secure Storage; App-Daten-Kopie für denselben Nutzer nicht nutzlos. Grenze überall wiederholt.
 
 Stufen- und PIN-Detail: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -176,7 +176,7 @@ Eine Norm zu nennen beschreibt die Konstruktion; **nicht** Validierung, Zertifiz
 
 ## Provenance
 
-Abgeleitet vom ausgelieferten kryptographischen Verhalten 2.0–2.3.0 in
+Abgeleitet vom ausgelieferten kryptographischen Verhalten 2.0–2.3.5 in
 [M0](milestones/m0-foundation.md#33-kryptographie-und-schlüsselspeicherung),
 [M1](milestones/m1-secret-safe-vault.md#32-byte-basierte-geheimnisbehandlung),
 [M2](milestones/m2-hardware-root-of-trust.md),

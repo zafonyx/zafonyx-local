@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); عناصر planned مُوسومة |
+| **Applies to** | 2.0 through 2.3.5 (shipped); عناصر planned مُوسومة |
 | **Use with** | [cryptography](cryptography.md)، [threat model](threat-model.md)، [data protection](data-protection.md)، [assurance](assurance.md) |
 
 ---
@@ -32,7 +32,7 @@
 
 | السؤال | الإجابة |
 |----------|--------|
-| أي منصات؟ | Windows وmacOS وiOS وAndroid بواجهة مشتركة. Linux planned؛ الويب غير مدعوم |
+| أي منصات؟ | Windows وmacOS وiOS وvisionOS وAndroid بواجهة مشتركة. Linux planned؛ الويب غير مدعوم |
 | هل وكيل أو ملحق متصفح أو خدمة خلفية؟ | لا. التطبيق هو العميل؛ لا مكوّن خادم ولا ملحق مطلوب |
 | النشر في المؤسسة؟ | تثبيت لكل جهاز عبر توزيع التطبيق العادي للمنصة. لا بناء MDM خاص؛ إدارة المنصة القياسية |
 | هل يتطلب حساباً؟ | لا. الضيف مسار أول — `DAT-07` |

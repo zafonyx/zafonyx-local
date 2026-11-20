@@ -17,7 +17,7 @@
 
 **包裹记录** — 密保库密钥的唯一持久副本：包裹后的密钥，以及产生它的托管层级。无包裹密钥则无用。
 
-**hardware-sealed** — 由无法离开安全芯片的密钥包裹，仅在用户在场后释放。仅适用于 Windows、macOS、iOS、Android。Linux Planned；不支持 Web。[密码学 §3](cryptography.md#3-密钥托管层级)
+**hardware-sealed** — 由无法离开安全芯片的密钥包裹，仅在用户在场后释放。仅适用于 Windows、macOS、iOS、visionOS、Android。Linux Planned；不支持 Web。[密码学 §3](cryptography.md#3-密钥托管层级)
 
 **密封** — 在仅预期方能够派生的密钥下认证加密。用于机密与容器，非描述设备。
 

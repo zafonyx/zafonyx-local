@@ -1,11 +1,11 @@
 # Zafonyx Local — 公開安全文件
 
-[Zafonyx Local](https://www.zafonyx.com) 是適用於 Windows、macOS、iOS 與 Android 的本機優先密碼管理器與秘密儲存。本程式庫是其公開安全文件：產品保護什麼、設計上如何保護，以及它不聲稱什麼。
+[Zafonyx Local](https://www.zafonyx.com) 是適用於 Windows、macOS、iOS、visionOS 與 Android 的本機優先密碼管理器與秘密儲存。本程式庫是其公開安全文件：產品保護什麼、設計上如何保護，以及它不聲稱什麼。
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）及 2.4.0 至 2.6.0（Planned） |
+| **Applies to** | 2.0 至 2.3.5（Shipped）及 2.4.0 至 2.6.0（Planned） |
 | **Audience** | 安全審閱人員、採購團隊、整合方、用戶 |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -30,9 +30,9 @@
 ## 產品是什麼
 
 - **本機優先。** 密保庫及其密鑰留在裝置上。沒有伺服器持有二者，沒有雲端同步，使用密保庫亦無需帳戶。
-- **四大平台**共用同一介面：Windows、macOS、iOS 與 Android。Linux 為 Planned；不支援網頁，短期亦無計劃。
+- **五大平台**共用同一介面：Windows、macOS、iOS、visionOS 與 Android。Linux 為 Planned；不支援網頁，短期亦無計劃。
 - **透過平台商店一次購買。** 無訂閱、無授權伺服器。
-- **Shipped** 至 2.3.0：須用戶在場後才釋放的硬件包裹密保庫密鑰、經驗證遷移的加密關聯式儲存、密封備份容器、經驗證的後量子傳輸、內建驗證器。
+- **Shipped** 至 2.3.5：須用戶在場後才釋放的硬件包裹密保庫密鑰、經驗證遷移的加密關聯式儲存、密封備份容器、經驗證的後量子傳輸、內建驗證器。
 - **Planned**：錢包區中的銀行卡（2.4.0）、加密貨幣備份記錄（2.5.0）、作為平台驗證器的通行密鑰（2.6.0）。Planned 內容為設計，非 Shipped 行為，且凡出現處均會標註。
 
 ---

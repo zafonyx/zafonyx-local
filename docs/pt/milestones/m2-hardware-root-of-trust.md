@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Versão** | 2.2.7 |
-| **Status** | Shipped no Windows, macOS, iOS e Android; Linux está planejado e web não é suportado |
+| **Status** | Shipped no Windows, macOS, iOS, visionOS e Android; Linux está planejado e web não é suportado |
 | **Depende de** | M0, M1 |
 | **Desbloqueia** | M4 (derivação da chave do banco de dados), M7 (presença na plataforma) |
 | **Tema** | A chave do cofre é inutilizável para um processo do mesmo usuário sem a presença do usuário |
@@ -68,7 +68,7 @@ Em vez de uma implementação por plataforma, o produto visa um nível de capaci
 | Plataforma | Custódia disponível |
 |----------|-------------------|
 | Windows | Chip de segurança do dispositivo quando presente, com ou sem um gesto do SO; keystore do SO caso contrário; encapsulamento com PIN do aplicativo como piso |
-| macOS, iOS | Chip de segurança do dispositivo, liberado após um prompt de credencial do dispositivo |
+| macOS, iOS, visionOS | Chip de segurança do dispositivo, liberado após um prompt de credencial do dispositivo |
 | Android | Armazenamento de chaves com respaldo de hardware quando presente; encapsulamento com PIN do aplicativo em emuladores e dispositivos sem ele |
 | Linux (planejado) | Keystore do SO, com encapsulamento com PIN do aplicativo como piso. Um nível com respaldo de chip está planejado |
 
@@ -91,7 +91,7 @@ O registro nunca contém a chave do cofre desencapsulada e nunca contém o PIN e
 - **Novo processo, novo prompt.** Um processo novo sempre exige presença.
 - **Sem rebaixamento silencioso.** Cancelar o prompt deixa o cofre bloqueado. O aplicativo não recorre a um nível mais fraco na mesma tentativa.
 
-Uma vez liberada, a chave não repousa no runtime do aplicativo como um buffer de texto simples de longa duração. No Windows, macOS, iOS e Android, ela é mantida dentro de uma sessão nativa protegida e usada por operação; um despejo de memória (crash dump) não contém uma chave do cofre legível. No Linux, quando for lançado, ela é mantida na memória do processo até que exista um backend nativo.
+Uma vez liberada, a chave não repousa no runtime do aplicativo como um buffer de texto simples de longa duração. No Windows, macOS, iOS, visionOS e Android, ela é mantida dentro de uma sessão nativa protegida e usada por operação; um despejo de memória (crash dump) não contém uma chave do cofre legível. No Linux, quando for lançado, ela é mantida na memória do processo até que exista um backend nativo.
 
 ### 3.5 Regras de PIN
 
@@ -175,7 +175,7 @@ Estas são as garantias que o M2 deve fornecer, declaradas de modo que possam se
 |------------|--------|
 | Um processo vivo que já esteja comprometido poderia interferir durante uma operação | **Aceito e fora do escopo.** O encapsulamento em hardware fortalece cópias offline e a memória em repouso; não derrota injeção de código |
 | O nível somente com PIN pode ser atacado offline | Aceito onde não existe hardware de segurança; a tela de configuração diz isso e recomenda um gesto do SO |
-| Nenhum nível com respaldo de chip no Linux (planejado) | Lacuna conhecida para a plataforma planejada; a afirmação "selado em hardware" está documentada como aplicável apenas a Windows, macOS, iOS e Android |
+| Nenhum nível com respaldo de chip no Linux (planejado) | Lacuna conhecida para a plataforma planejada; a afirmação "selado em hardware" está documentada como aplicável apenas a Windows, macOS, iOS, visionOS e Android |
 | Presença removida após o registro (gesto ou chip indisponível) | O aplicativo recorre ao que o dispositivo suporta agora e informa isso |
 | PIN esquecido sem gesto do SO e sem cópia selada | Não recuperável; o aplicativo declara isso em vez de oferecer um caminho de recuperação inalcançável |
 | Um sistema operacional comprometido | Fora do escopo; nenhum controle em nível de aplicativo sobrevive a isso |

@@ -1,13 +1,13 @@
 # Zafonyx Local — documentation de sécurité publique
 
 [Zafonyx Local](https://www.zafonyx.com) est un gestionnaire de mots de passe et magasin de secrets local-first pour
-Windows, macOS, iOS et Android. Ce dépôt en est la documentation de sécurité publique : ce que le produit protège, comment il
+Windows, macOS, iOS, visionOS et Android. Ce dépôt en est la documentation de sécurité publique : ce que le produit protège, comment il
 est conçu pour le protéger, et ce qu'il ne revendique pas.
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | Versions 2.0 à 2.3.0 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
+| **S'applique à** | Versions 2.0 à 2.3.5 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
 | **Public cible** | Revues de sécurité, équipes d'achat, intégrateurs, utilisateurs |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -35,10 +35,10 @@ d'achat, et [SECURITY.md](SECURITY.md) si vous signalez une vulnérabilité.
 
 - **Local-first.** Le coffre et sa clé restent sur l'appareil. Aucun serveur ne détient
   l'un ou l'autre, pas de synchronisation cloud, pas de compte requis pour utiliser le coffre.
-- **Quatre plateformes** depuis une interface partagée : Windows, macOS, iOS et Android. Linux est
+- **Cinq plateformes** depuis une interface partagée : Windows, macOS, iOS, visionOS et Android. Linux est
   Planned ; le web n'est pas supporté et n'est pas prévu à court terme.
 - **Achat unique** via les boutiques de plateforme. Pas d'abonnement ni de serveur de licence.
-- **Shipped** jusqu'à la 2.3.0 : clé de coffre enveloppée matériel, libérée seulement après présence utilisateur ;
+- **Shipped** jusqu'à la 2.3.5 : clé de coffre enveloppée matériel, libérée seulement après présence utilisateur ;
   magasin relationnel chiffré avec migration vérifiée ; conteneur de sauvegarde scellé ; transfert
   post-quantique authentifié ; authentificateur intégré.
 - **Planned** : cartes bancaires dans une section Wallet (2.4.0), sauvegardes de records crypto (2.5.0),

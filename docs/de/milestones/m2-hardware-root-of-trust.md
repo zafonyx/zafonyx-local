@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 2.2.7 |
-| **Status** | Shipped auf Windows, macOS, iOS und Android; Linux ist Planned; Web wird nicht unterstützt |
+| **Status** | Shipped auf Windows, macOS, iOS, visionOS und Android; Linux ist Planned; Web wird nicht unterstützt |
 | **Hängt ab von** | M0, M1 |
 | **Schaltet frei** | M4 (Datenbankschlüssel-Ableitung), M7 (Plattform-Präsenz) |
 | **Thema** | Tresorschlüssel für keinen Nutzer-Prozess ohne Präsenz nutzbar |
@@ -68,7 +68,7 @@ Statt Implementierung pro Plattform zielt das Produkt auf eine **Fähigkeitsstuf
 | Plattform | Verfügbare Verwahrung |
 |----------|-------------------|
 | Windows | Chip wenn vorhanden, mit oder ohne OS-Geste; sonst Keystore; PIN-Wrap-Untergrenze |
-| macOS, iOS | Chip, Freigabe nach Geräteidentifikation |
+| macOS, iOS, visionOS | Chip, Freigabe nach Geräteidentifikation |
 | Android | Hardware-Speicher wenn vorhanden; PIN-Wrap auf Emulatoren oder ohne Hardware |
 | Linux (Planned) | OS-Keystore mit PIN-Wrap. Chip-Stufe Planned |
 
@@ -91,7 +91,7 @@ Der Datensatz enthält nie einen Klartextschlüssel oder eine lesbare PIN. Keine
 - **Neuer Prozess, neue Abfrage.**
 - **Kein stilles Downgrade.** Abbruch lässt den Tresor gesperrt; keine schwächere Stufe im selben Versuch.
 
-Nach Freigabe kein lang lebender Klartext in der Laufzeit. Auf Windows, macOS, iOS, Android in geschützter nativer Session; Dump ohne lesbaren Schlüssel. Linux: Prozessspeicher bis natives Backend.
+Nach Freigabe kein lang lebender Klartext in der Laufzeit. Auf Windows, macOS, iOS, visionOS, Android in geschützter nativer Session; Dump ohne lesbaren Schlüssel. Linux: Prozessspeicher bis natives Backend.
 
 ### 3.5 PIN-Regeln
 

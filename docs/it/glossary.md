@@ -22,7 +22,7 @@ esportata. Cifra (avvolge) la vault key così che questa non riposi in forma leg
 che l’ha prodotta. Inutile senza la wrapping key.
 
 **Hardware-sealed** — Avvolta da una chiave che non può uscire da un security chip, rilasciata solo dopo
-presenza utente. Vale per Windows, macOS, iOS e Android. Linux è planned; il web non è supportato.
+presenza utente. Vale per Windows, macOS, iOS, visionOS e Android. Linux è planned; il web non è supportato.
 [Cryptography §3](cryptography.md#3-tier-di-custodia-delle-chiavi)
 
 **Sealed** — Cifrato con authenticated encryption sotto una chiave che solo la parte prevista può derivare. Usato per

@@ -6,7 +6,7 @@ permet à un relecteur de séparer une garantie testée d'une intention de conce
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
 | **Identifiants de revendication** | `ASR-nn` |
 | **À lire avec** | [questions ouvertes](open-questions.md) pour les limites de chaque revendication |
 

@@ -5,7 +5,7 @@ Zafonyx Local が何を保持し、どこに保持し、何がデバイス外に
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 から 2.3.0（Shipped）；Planned は明記 |
+| **Applies to** | 2.0 から 2.3.5（Shipped）；Planned は明記 |
 | **Claim identifiers** | `DAT-nn` |
 | **Key point** | 顧客データを保持するサービスがないため、多くのベンダープライバシー質問は「該当なし」に帰着 |
 

@@ -12,7 +12,7 @@
 
 ## 1. Doel
 
-Lever een bruikbare wachtwoordmanager op Windows, macOS, iOS en Android, waarbij de kluis lokaal is, geheimen versleuteld zijn in rust, en de betaalde ontgrendeling een eenmalige store-aankoop is in plaats van een abonnement of een account.
+Lever een bruikbare wachtwoordmanager op Windows, macOS, iOS, visionOS en Android, waarbij de kluis lokaal is, geheimen versleuteld zijn in rust, en de betaalde ontgrendeling een eenmalige store-aankoop is in plaats van een abonnement of een account.
 
 M0 is de basis die latere beveiligingsmijlpalen versterken. Verschillende van de shortcuts ervan zijn de reden dat M1–M4 bestaan.
 
@@ -22,7 +22,7 @@ M0 is de basis die latere beveiligingsmijlpalen versterken. Verschillende van de
 
 Het product had een werkend omhulsel nodig voordat het een beveiligingsarchitectuur kon rechtvaardigen:
 
-- Vier platforms met verschillende venster-, tray-, verpakkings- en storeregels.
+- Vijf platforms met verschillende invoer-, verpakkings- en storeregels.
 - Een kluis die bruikbaar is zonder account, met optionele sociale aanmelding.
 - Een betaalde ontgrendeling die offline werkt en een herinstallatie overleeft zonder licentieserver.
 - Een gegevensmodel dat eenvoudig genoeg is om te leveren: categorieën van login-items.

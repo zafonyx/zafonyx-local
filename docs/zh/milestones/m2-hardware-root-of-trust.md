@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **发布** | 2.2.7 |
-| **Status** | Shipped on Windows, macOS, iOS, and Android; Linux is planned, and web is not supported |
+| **Status** | Shipped on Windows, macOS, iOS, visionOS, and Android; Linux is planned, and web is not supported |
 | **依赖** | M0、M1 |
 | **解锁** | M4（数据库密钥派生）、M7（平台在场） |
 | **主题** | 无用户在场则同用户进程无法使用密保库密钥 |
@@ -68,7 +68,7 @@ M2 之前密保库密钥存于平台安全存储。可防其他用户或其他�
 | 平台 | 可用托管 |
 |----------|-------------------|
 | Windows | 有则设备安全芯片，有或无可选手势；否则操作系统密钥库；应用 PIN 包裹为底 |
-| macOS、iOS | 设备安全芯片，设备凭据提示后释放 |
+| macOS、iOS、visionOS | 设备安全芯片，设备凭据提示后释放 |
 | Android | 有则硬件支撑密钥存储；模拟器与无硬件设备为应用 PIN 包裹 |
 | Linux（Planned） | 操作系统密钥库，应用 PIN 包裹为底。芯片层级 Planned |
 
@@ -91,7 +91,7 @@ M2 之前密保库密钥存于平台安全存储。可防其他用户或其他�
 - **新进程，新提示。** 新进程始终需在场。
 - **禁止静默降级。** 取消提示密保库保持锁定。同次尝试不回退更弱层级。
 
-释放后密钥不以长期明文缓冲区存于应用运行时。Windows、macOS、iOS、Android 上在受保护原生会话内按操作使用；崩溃转储不含可读密保库密钥。Linux 一旦 Shipped，在原生后端存在前存于进程内存。
+释放后密钥不以长期明文缓冲区存于应用运行时。Windows、macOS、iOS、visionOS、Android 上在受保护原生会话内按操作使用；崩溃转储不含可读密保库密钥。Linux 一旦 Shipped，在原生后端存在前存于进程内存。
 
 ### 3.5 PIN 规则
 
@@ -174,7 +174,7 @@ M2 预期提供的保证，表述为可从实现外部检查：
 |------------|--------|
 | 已泄露进程可在操作期间干扰 | **已接受且超出范围。** 硬件包裹加固离线副本与静态内存；不能击败代码注入 |
 | 仅 PIN 层级可离线攻击 | 无安全硬件处已接受；设置屏说明并建议操作系统手势 |
-| Linux（Planned）无芯片层级 | 计划平台已知缺口；「hardware-sealed」记录为仅 Windows、macOS、iOS、Android |
+| Linux（Planned）无芯片层级 | 计划平台已知缺口；「hardware-sealed」记录为仅 Windows、macOS、iOS、visionOS、Android |
 | 注册后移除在场（手势或芯片不可用） | 应用回退设备现支持内容并说明 |
 | 无操作系统手势且无密封副本时忘记 PIN | 不可恢复；应用说明而非提供不可达恢复路径 |
 | 已泄露操作系统 | 超出范围；无应用级控制可幸存 |

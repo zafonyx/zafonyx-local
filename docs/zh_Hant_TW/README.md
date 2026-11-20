@@ -1,13 +1,13 @@
 # Zafonyx Local — 公開安全文件
 
 [Zafonyx Local](https://www.zafonyx.com) 是一款以本機為先的密碼管理與機密儲存應用程式，適用於
-Windows、macOS、iOS 與 Android。本程式庫是其公開安全文件：產品保護什麼、如何設計來保護，
+Windows、macOS、iOS、visionOS 與 Android。本程式庫是其公開安全文件：產品保護什麼、如何設計來保護，
 以及我們不聲稱什麼。
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0 版（Shipped）；2.4.0 至 2.6.0 版（Planned） |
+| **Applies to** | 2.0 至 2.3.5 版（Shipped）；2.4.0 至 2.6.0 版（Planned） |
 | **Audience** | 安全審查人員、採購團隊、整合方、使用者 |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -35,10 +35,10 @@ Windows、macOS、iOS 與 Android。本程式庫是其公開安全文件：產�
 
 - **本機為先。** 密保庫及其金鑰留在裝置上。沒有伺服器持有
   任一方，沒有雲端同步，使用密保庫也不需要帳戶。
-- **四個平台** 共用同一套使用者介面：Windows、macOS、iOS 與 Android。Linux 為
+- **五個平台** 共用同一套使用者介面：Windows、macOS、iOS、visionOS 與 Android。Linux 為
   Planned；網頁版不受支援，近期也無計畫。
 - **一次購買** 透過平台商店。沒有訂閱，也沒有授權伺服器。
-- **Shipped** 至 2.3.0：密保庫金鑰經硬體包裹，僅在使用者存在後釋出；
+- **Shipped** 至 2.3.5：密保庫金鑰經硬體包裹，僅在使用者存在後釋出；
   經驗證移轉的加密關聯式儲存、密封備份容器、經驗證的後量子傳輸、內建驗證器。
 - **Planned**：錢包區段的銀行卡（2.4.0）、加密貨幣備份記錄（2.5.0）、
   作為平台驗證器的通行金鑰（2.6.0）。Planned 內容為設計而非 Shipped

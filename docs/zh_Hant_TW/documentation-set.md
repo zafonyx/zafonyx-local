@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **涵蓋版本** | 2.0 至 2.3.0（Shipped）及 2.4.0 至 2.6.0（Planned） |
+| **涵蓋版本** | 2.0 至 2.3.5（Shipped）及 2.4.0 至 2.6.0（Planned） |
 | **受眾** | 使用者、安全評審、整合方、潛在客戶 |
 | **不是** | 實現指南、審計報告，或替代您自己的威脅評估 |
 
@@ -79,7 +79,7 @@
 |---|-----------|---------|--------|-------|
 | M0 | [基礎與產品外殼](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | 跨平台應用程式、本地密保庫、一次性商店解鎖 |
 | M1 | [機密安全密保庫](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | 驗證器程式碼、可擦除機密、剪貼簿衛生 |
-| M2 | [硬體信任根](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | 需在場、硬體包裹的密保庫金鑰 |
+| M2 | [硬體信任根](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 需在場、硬體包裹的密保庫金鑰 |
 | M3 | [加密資料儲存](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 帶驗證遷移的加密關係型儲存 |
 | M4 | [零信任傳輸](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 密封備份容器、單向共享、後量子配對 |
 | M5 | [Wallet：銀行卡](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | 帳戶 / Wallet / Securities 劃分、卡記錄 |

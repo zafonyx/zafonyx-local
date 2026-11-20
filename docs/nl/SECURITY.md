@@ -6,7 +6,7 @@ deze hebt gemeld.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | Releases 2.0 tot en met 2.3.0 |
+| **Van toepassing op** | Releases 2.0 tot en met 2.3.5 |
 | **Alternatief** | Als het privékanaal niet beschikbaar is, open dan een minimale issue met de vraag om een privécontact, zonder technische details |
 
 ---

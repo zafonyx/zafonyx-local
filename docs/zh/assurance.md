@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **适用版本** | 2.0 至 2.3.0（Shipped）；Planned 项已标注 |
+| **适用版本** | 2.0 至 2.3.5（Shipped）；Planned 项已标注 |
 | **声明标识符** | `ASR-nn` |
 | **配合阅读** | [未决问题](open-questions.md) 中各声明的极限 |
 

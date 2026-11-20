@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 版本 2.0 至 2.3.0 |
+| **Applies to** | 版本 2.0 至 2.3.5 |
 | **Alternative** | 若私有渠道不可用，可开启一条极简议题请求私下联系，不包含任何技术细节 |
 
 ---

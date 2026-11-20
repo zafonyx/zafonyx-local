@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **适用版本** | 2.0 至 2.3.0（Shipped）；Planned 项已标注 |
+| **适用版本** | 2.0 至 2.3.5（Shipped）；Planned 项已标注 |
 | **配合使用** | [密码学](cryptography.md)、[威胁模型](threat-model.md)、[数据保护](data-protection.md)、[保障](assurance.md) |
 
 ---
@@ -32,7 +32,7 @@
 
 | 问题 | 答案 |
 |----------|--------|
-| 哪些平台？ | Windows、macOS、iOS、Android，共用界面。Linux Planned；不支持 Web |
+| 哪些平台？ | Windows、macOS、iOS、visionOS、Android，共用界面。Linux Planned；不支持 Web |
 | 是否有代理、浏览器扩展或后台服务？ | 无。应用即客户端；无服务器组件、无必需扩展 |
 | 企业如何部署？ | 经平台正常应用分发逐设备安装。无 MDM 专用构建；适用标准平台管理 |
 | 是否必须账户？ | 否。访客使用为一等路径——`DAT-07` |

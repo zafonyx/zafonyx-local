@@ -6,7 +6,7 @@ que você a relata.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | Versões 2.0 até 2.3.0 |
+| **Aplica-se a** | Versões 2.0 até 2.3.5 |
 | **Alternativa** | Se o canal privado estiver indisponível, abra uma issue mínima solicitando um contato privado, sem conter nenhum detalhe técnico |
 
 ---

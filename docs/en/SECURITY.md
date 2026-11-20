@@ -6,7 +6,7 @@ report it.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.0 |
+| **Applies to** | Releases 2.0 through 2.3.5 |
 | **Alternative** | If the private channel is unavailable, open a minimal issue asking for a private contact, containing no technical detail |
 
 ---

@@ -5,7 +5,7 @@ O que o Zafonyx Local armazena, onde armazena, o que pode sair do dispositivo e 
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.0 (Shipped); itens planejados marcados |
+| **Aplica-se a** | 2.0 até 2.3.5 (Shipped); itens planejados marcados |
 | **Identificadores de declaração** | `DAT-nn` |
 | **Ponto-chave** | Não existe serviço que armazene dados de clientes, então a maioria das perguntas de privacidade de fornecedor se resolve como "não aplicável" |
 

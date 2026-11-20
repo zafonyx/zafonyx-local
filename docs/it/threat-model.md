@@ -6,7 +6,7 @@ deliberatamente non difende.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.3.5 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `THR-nn` |
 | **Metodo** | Modello basato sugli asset con categorie STRIDE per confine di fiducia |
 
@@ -102,7 +102,7 @@ altrimenti assumerebbe il contrario.
 
 | Rischio | Portata | Perché accettato |
 |------|-------|--------------|
-| Un processo compromesso live può interferire durante un’operazione crittografica | Ogni piattaforma | L’hardware wrapping indurisce copie offline e memoria a riposo, non un runtime osservato dall’interno |
+| Un processo compromesso live può interferire durante un’operazione crittografica | Ogni piattaforma | L’hardware wrapping indurisce copie offline e memoria a riposo, non un runtime osservato dall’interno; le build release rifiutano di avviarsi con un debugger collegato, il che restringe ma non chiude questa via |
 | Tier E (solo PIN) resiste all’attacco offline solo per costo KDF | Dispositivi senza hardware di sicurezza | La schermata di setup lo dice e raccomanda un gesto OS |
 | Nessun tier con chip su Linux (Planned) | Linux | Lacuna nota per la piattaforma prevista; l’affermazione hardware-sealed è scoping di conseguenza |
 | L’entropia della passphrase di backup è responsabilità dell’utente | Backup file | Solo lunghezza minima imposta; nessun indicatore di forza |
@@ -134,7 +134,7 @@ sopravvive a un sistema operativo compromesso o a un processo live iniettato.
 - Un’affermazione nomina la proprietà, non il meccanismo. Se servono i meccanismi per decidere,
   è una questione per un accordo scritto — vedere [assurance](assurance.md#6-prove-sotto-nda).
 - Se una piattaforma non è nominata in un’affermazione, l’affermazione non la copre.
-- «Hardware-sealed» significa sempre l’ambito delle quattro piattaforme in
+- «Hardware-sealed» significa sempre l’ambito delle cinque piattaforme in
   [cryptography §3](cryptography.md#3-tier-di-custodia-delle-chiavi).
 - Documentazione che sembra affermare più di quanto consenta questa sezione va segnalata, non
   interpretata nella lettura più forte.

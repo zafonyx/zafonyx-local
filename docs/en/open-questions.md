@@ -5,7 +5,7 @@ Decisions that are still open in the published design, and the limits of the shi
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); open decisions concern 2.4.0 through 2.6.0 |
+| **Applies to** | 2.0 through 2.3.5 (shipped); open decisions concern 2.4.0 through 2.6.0 |
 | **Use with** | [assurance](assurance.md) and the [threat model](threat-model.md) |
 
 ---
@@ -16,7 +16,7 @@ Decisions that are still open in the published design, and the limits of the shi
 |---|----------|----------------|-----------------|
 | Q1 | Does a passkey live in its own store, or attached to an account entry? | A schema decision is expensive to reverse and affects backup and merge. | A separate passkey store, a passkey list in the backup payload, and an optional non-secret link to an account entry. Attaching passkeys to account entries conflicts with the one-record-type-per-store invariant. |
 | Q2 | Which platforms are in scope for the first passkey release? | The operating-system integration work differs greatly per platform. | Windows and macOS first; mobile next; Linux only through an optional local bridge, and only once the platform ships. |
-| Q3 | Is a hardware-backed key backend in scope for Linux? | Without one, the "hardware-sealed key" claim covers Windows, macOS, iOS, and Android only. | Undecided. Until then a Linux build would rely on OS secure storage and would say so. |
+| Q3 | Is a hardware-backed key backend in scope for Linux? | Without one, the "hardware-sealed key" claim covers Windows, macOS, iOS, visionOS, and Android only. | Undecided. Until then a Linux build would rely on OS secure storage and would say so. |
 | Q4 | How does a user recover a forgotten PIN on a machine with no OS gesture and no hardware-sealed PIN copy? | Those users currently have no reset path. | A peer-assisted recovery path is an option; the alternative is to state plainly that recovery is unavailable. |
 | Q5 | Do account records need a stable identifier? | Cards, authenticator items, crypto records, and passkeys already have their own identifiers. Accounts are still addressed by category and title. | Deferred until a feature needs cross-record links or finer conflict handling. |
 | Q6 | Is the local bridge and browser extension ever built for passkeys? | It adds a loopback service and per-browser maintenance. | Only as a fallback if the platform authenticator cannot cover a supported browser or OS. |

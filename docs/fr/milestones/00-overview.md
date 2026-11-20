@@ -1,8 +1,8 @@
 # 00 — Vue d'ensemble des jalons
 
 **Produit:** Zafonyx Local
-**Ligne de version actuelle:** 2.3.0
-**Plateformes:** Windows, macOS, iOS, Android (Linux Planned ; web non supporté)
+**Ligne de version actuelle:** 2.3.5
+**Plateformes:** Windows, macOS, iOS, visionOS, Android (Linux Planned ; web non supporté)
 **Modèle:** Local-first. Coffre et clé sur l'appareil ; aucun serveur ne détient l'un ou l'autre.
 
 Voir : [cryptographie](../cryptography.md) pour la hiérarchie de clés,
@@ -153,7 +153,7 @@ La colonne protection décrit la version actuelle. Si une menace n'était que pa
 
 | Jalon | Résultat utilisateur | Résultat architectural |
 |-----------|----------------------|-----------------------|
-| M0 | Gestionnaire local quatre plateformes | Catégories/entrées, chiffrement par secret, verrou |
+| M0 | Gestionnaire local cinq plateformes | Catégories/entrées, chiffrement par secret, verrou |
 | M1 | Codes auth. dans l'app ; copie plus sûre | Magasin auth. séparé ; secrets en octets |
 | M2 | Déverrouillage geste ; clé scellée puce | Couche garde ; enveloppe ; session protégée |
 | M3 | Coffre transactionnel ; reset explicite | Magasin relationnel ; migration vérifiée |

@@ -7,7 +7,7 @@ without an NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); planned items marked |
+| **Applies to** | 2.0 through 2.3.5 (shipped); planned items marked |
 | **Use with** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -36,7 +36,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 
 | Question | Answer |
 |----------|--------|
-| What platforms? | Windows, macOS, iOS, and Android, from one shared interface. Linux is planned; web is not supported |
+| What platforms? | Windows, macOS, iOS/iPadOS, visionOS, and Android, from one shared interface. Linux is planned; web is not supported |
 | Is there an agent, a browser extension, or a background service? | No. The app is the client; there is no server component and no required extension |
 | How is it deployed in an enterprise? | Per-device installation through the platform's normal app distribution. There is no MDM-specific build; standard platform management applies |
 | Does it require an account? | No. Guest use is a first-class path — `DAT-07` |

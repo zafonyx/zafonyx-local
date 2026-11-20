@@ -7,7 +7,7 @@ as lacunas fiquem registradas em vez de serem descobertas em um questionário.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.0 (entregues); itens planejados marcados |
+| **Aplica-se a** | 2.0 até 2.3.5 (entregues); itens planejados marcados |
 | **Identificadores de afirmação** | `ASR-nn` |
 | **Leia junto com** | [questões em aberto](open-questions.md) para os limites de cada afirmação |
 

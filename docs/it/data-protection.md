@@ -7,7 +7,7 @@ non un servizio cloud.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.3.5 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `DAT-nn` |
 | **Punto chiave** | Non esiste un servizio che memorizza dati cliente, quindi gran parte delle domande privacy vendor si risolvono con «non applicabile» |
 

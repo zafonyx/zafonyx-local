@@ -5,7 +5,7 @@ Zafonyx Local 儲存什麼、存於何處、什麼能離開裝置、涉及哪些
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）；Planned 項目已標註 |
+| **Applies to** | 2.0 至 2.3.5（Shipped）；Planned 項目已標註 |
 | **Claim identifiers** | `DAT-nn` |
 | **Key point** | 無儲存客戶資料的服務，多數供應商私隱問題可答「不適用」 |
 

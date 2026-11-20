@@ -6,7 +6,7 @@ en waartegen het bewust niet verdedigt.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.0 (uitgebracht); geplande items gemarkeerd |
+| **Van toepassing op** | 2.0 tot en met 2.3.5 (uitgebracht); geplande items gemarkeerd |
 | **Claim-identificaties** | `THR-nn` |
 | **Methode** | Op activa gebaseerd model met STRIDE-categorieën per vertrouwensgrens |
 
@@ -102,7 +102,7 @@ anders zou aannemen.
 
 | Risico | Bereik | Waarom geaccepteerd |
 |------|-------|--------------|
-| Een live gecompromitteerd proces kan tijdens een cryptografische bewerking interfereren | Elk platform | Hardwarematige wikkeling hardt offline kopieën en geheugen in rust, niet een runtime die van binnenuit wordt bekeken |
+| Een live gecompromitteerd proces kan tijdens een cryptografische bewerking interfereren | Elk platform | Hardwarematige wikkeling hardt offline kopieën en geheugen in rust, niet een runtime die van binnenuit wordt bekeken; release-builds weigeren te starten onder een gekoppelde debugger, wat dit beperkt maar niet sluit |
 | Niveau E (alleen PIN) weerstaat offline aanvallen alleen door KDF-kosten | Apparaten zonder beveiligingshardware | Het instelscherm zegt dit en raadt een OS-gebaar aan |
 | Geen chip-ondersteund niveau op Linux (gepland) | Linux | Bekende kloof voor het geplande platform; de hardware-verzegelde claim is dienovereenkomstig afgebakend |
 | Entropie van de back-upwachtwoordzin is de verantwoordelijkheid van de gebruiker | Bestandsback-ups | Alleen een minimale lengte wordt afgedwongen; er is geen sterkte meter |
@@ -134,7 +134,7 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 - Een claim noemt de eigenschap, niet het mechanisme. Als u het mechanisme nodig hebt om een beslissing te nemen,
   is dat een vraag voor een schriftelijke overeenkomst — zie [assurance](assurance.md#6-bewijs-onder-nda).
 - Als een platform niet in een claim wordt genoemd, dekt de claim het niet.
-- "Hardware-verzegeld" betekent altijd de vier-platformscope in
+- "Hardware-verzegeld" betekent altijd de vijf-platformscope in
   [cryptografie §3](cryptography.md#3-bewaringsniveaus-voor-sleutels).
 - Documentatie die meer lijkt te claimen dan deze sectie toestaat, moet worden gemeld, niet
   aangenomen als de sterkere lezing.

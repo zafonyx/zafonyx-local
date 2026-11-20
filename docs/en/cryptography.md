@@ -6,7 +6,7 @@ it takes to release them, and which parts of the design are unproven.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); passkey primitives are planned for 2.6.0 |
+| **Applies to** | 2.0 through 2.3.5 (shipped); passkey primitives are planned for 2.6.0 |
 | **Claim identifiers** | `CRY-nn`, referenced from the [enterprise FAQ](enterprise-faq.md) and [assurance](assurance.md) |
 | **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -127,16 +127,17 @@ a security chip but cannot complete the operation is treated as not having one.
 | Platform | Best available tier |
 |----------|---------------------|
 | Windows | Chip-backed where present (A/B/C), OS keystore otherwise (D), PIN wrap as the floor (E) |
-| macOS, iOS | Chip-backed, released after a device-credential prompt (A/B) |
+| macOS, iOS, visionOS | Chip-backed, released after a device-credential prompt (A/B) |
 | Android | Hardware-backed storage where present (A/B/C), PIN wrap on emulators and devices without it (E) |
 | Linux (planned) | OS keystore (D) with PIN wrap as the floor (E); a chip-backed tier is planned |
 
 **`CRY-13`** On every platform where tier A, B, or C is in use, a process running as the logged-in
 user cannot obtain the vault key from disk without the user approving a release.
 
-**`CRY-14`** The "hardware-sealed" claim applies to Windows, macOS, iOS, and Android only. On
-Linux, once it ships, the vault key is protected by OS secure storage, and a copied app-data
-folder is not useless to the same user there. This limit is repeated wherever the claim appears.
+**`CRY-14`** The "hardware-sealed" claim applies to Windows, macOS, iOS, visionOS, and Android
+only. On Linux, once it ships, the vault key is protected by OS secure storage, and a copied
+app-data folder is not useless to the same user there. This limit is repeated wherever the claim
+appears.
 
 Full tier behaviour, session lifetime, and PIN handling: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -219,7 +220,7 @@ validated, certified, or approved under that standard. See [assurance](assurance
 
 ## 8. Provenance
 
-Derived from the shipped cryptographic behaviour of 2.0 through 2.3.0 as described in
+Derived from the shipped cryptographic behaviour of 2.0 through 2.3.5 as described in
 [M0](milestones/m0-foundation.md#33-cryptography-and-key-storage),
 [M1](milestones/m1-secret-safe-vault.md#32-byte-only-secret-handling),
 [M2](milestones/m2-hardware-root-of-trust.md),

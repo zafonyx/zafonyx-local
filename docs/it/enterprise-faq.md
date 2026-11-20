@@ -7,7 +7,7 @@ senza NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Dalla 2.0 alla 2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | Dalla 2.0 alla 2.3.5 (Shipped); le voci Planned sono indicate |
 | **Da usare con** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -36,7 +36,7 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 
 | Domanda | Risposta |
 |----------|--------|
-| Quali piattaforme? | Windows, macOS, iOS e Android, da un’interfaccia condivisa. Linux è planned; il web non è supportato |
+| Quali piattaforme? | Windows, macOS, iOS, visionOS e Android, da un’interfaccia condivisa. Linux è planned; il web non è supportato |
 | Esiste agent, estensione browser o servizio in background? | No. L’app è il client; non c’è componente server né estensione obbligatoria |
 | Come si distribuisce in enterprise? | Installazione per dispositivo tramite la distribuzione app normale della piattaforma. Nessuna build MDM dedicata; vale la gestione standard della piattaforma |
 | Richiede un account? | No. L’uso guest è un percorso di prima classe — `DAT-07` |

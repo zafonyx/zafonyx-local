@@ -19,7 +19,7 @@ l'appareil et n'est jamais stockée non enveloppée. [Cryptographie §1](cryptog
 
 **Wrap record** — Seule copie durable de la clé du coffre : clé enveloppée et niveau de garde qui l'a produite. Inutile sans clé d'enveloppe.
 
-**Hardware-sealed** — Enveloppée par une clé ne quittant pas la puce, libérée seulement après présence utilisateur. Windows, macOS, iOS et Android seulement. Linux Planned ; web non supporté.
+**Hardware-sealed** — Enveloppée par une clé ne quittant pas la puce, libérée seulement après présence utilisateur. Windows, macOS, iOS, visionOS et Android seulement. Linux Planned ; web non supporté.
 [Cryptographie §3](cryptography.md#3-niveaux-de-garde-de-clé)
 
 **Sealed** — Chiffrement authentifié sous une clé que seule la partie visée peut dériver. Pour secrets et conteneurs, pas pour décrire un appareil.

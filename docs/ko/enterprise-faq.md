@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **적용 대상** | 2.0 ~ 2.3.0 (Shipped), 계획 항목은 표시됨 |
+| **적용 대상** | 2.0 ~ 2.3.5 (Shipped), 계획 항목은 표시됨 |
 | **함께 볼 문서** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -32,7 +32,7 @@
 
 | 질문 | 답변 |
 |----------|--------|
-| 어떤 플랫폼을 지원합니까? | Windows, macOS, iOS, Android를 하나의 공유 인터페이스로 지원합니다. Linux는 계획 중이며 웹은 지원하지 않습니다 |
+| 어떤 플랫폼을 지원합니까? | Windows, macOS, iOS, visionOS, Android를 하나의 공유 인터페이스로 지원합니다. Linux는 계획 중이며 웹은 지원하지 않습니다 |
 | 에이전트, 브라우저 확장, 백그라운드 서비스가 있습니까? | 없습니다. 앱이 클라이언트이며 서버 구성 요소도, 필수 확장도 없습니다 |
 | 엔터프라이즈에서는 어떻게 배포합니까? | 플랫폼의 일반적인 앱 배포를 통한 기기별 설치입니다. MDM 전용 빌드는 없으며 표준 플랫폼 관리가 적용됩니다 |
 | 계정이 필요합니까? | 아닙니다. 게스트 사용은 일급 경로입니다 — `DAT-07` |

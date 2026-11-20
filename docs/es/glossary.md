@@ -22,7 +22,7 @@ exportar. Cifra (envuelve) la clave de bóveda para que no tenga que existir en 
 la produjo. Inútil sin la clave de envoltura.
 
 **Sellado por hardware**: envuelto por una clave que no puede salir de un chip de seguridad y que se libera solo tras la
-presencia del usuario. Se aplica únicamente a Windows, macOS, iOS y Android. Linux está planned; la web no es compatible.
+presencia del usuario. Se aplica únicamente a Windows, macOS, iOS, visionOS y Android. Linux está planned; la web no es compatible.
 [Criptografía §3](cryptography.md#3-niveles-de-custodia-de-clave)
 
 **Sellado**: autenticado y cifrado con una clave que solo la parte prevista puede obtener. Se usa para

@@ -1,8 +1,8 @@
 # 00 — Descripción general de los hitos
 
 **Producto:** Zafonyx Local
-**Línea de versión actual:** 2.3.0
-**Plataformas:** Windows, macOS, iOS, Android (Linux planned; web no compatible)
+**Línea de versión actual:** 2.3.5
+**Plataformas:** Windows, macOS, iOS, visionOS, Android (Linux planned; web no compatible)
 **Modelo:** Local-first. La bóveda y su clave permanecen en el dispositivo; ningún servidor retiene ninguna de las dos.
 
 Relacionado: [criptografía](../cryptography.md) para la jerarquía de claves completa,
@@ -155,7 +155,7 @@ La columna de protección describe la versión actual. Cuando una amenaza se cub
 
 | Hito | Resultado visible para el usuario | Resultado arquitectónico |
 |-----------|----------------------|----------------------|
-| M0 | Un gestor de contraseñas local en cuatro plataformas | Modelo de categoría/entrada, cifrado por secreto, pantalla de bloqueo |
+| M0 | Un gestor de contraseñas local en cinco plataformas | Modelo de categoría/entrada, cifrado por secreto, pantalla de bloqueo |
 | M1 | Códigos de autenticación dentro de la app; copia e introducción más seguras | Almacén de autenticador independiente; manejo de secretos a nivel de bytes |
 | M2 | Desbloquear con un gesto del dispositivo; clave sellada en un chip de seguridad | Capa de custodia de claves; registro de envoltura; sesión protegida |
 | M3 | Bóveda transaccional más rápida; restablecimiento explícito en lugar de corrupción | Almacén relacional; migración verificada del formato antiguo |

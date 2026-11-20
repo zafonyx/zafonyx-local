@@ -1,11 +1,11 @@
 # Zafonyx Local — 公开安全文档
 
-[Zafonyx Local](https://www.zafonyx.com) 是一款面向 Windows、macOS、iOS 与 Android 的本地优先密码管理器与机密存储。本仓库是其公开安全文档：产品保护什么、如何设计以保护之，以及它不声明什么。
+[Zafonyx Local](https://www.zafonyx.com) 是一款面向 Windows、macOS、iOS、visionOS 与 Android 的本地优先密码管理器与机密存储。本仓库是其公开安全文档：产品保护什么、如何设计以保护之，以及它不声明什么。
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **适用版本** | 2.0 至 2.3.0（Shipped）及 2.4.0 至 2.6.0（Planned） |
+| **适用版本** | 2.0 至 2.3.5（Shipped）及 2.4.0 至 2.6.0（Planned） |
 | **受众** | 安全评审人员、采购团队、集成方、用户 |
 | **许可** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -30,9 +30,9 @@
 ## 产品是什么
 
 - **本地优先。** 密保库及其密钥留在设备上。没有服务器持有二者，没有云同步，使用密保库亦无需账户。
-- **四个平台**共用一套用户界面：Windows、macOS、iOS、Android。Linux 为 Planned；不支持 Web，近期亦无计划。
+- **五个平台**共用一套用户界面：Windows、macOS、iOS、visionOS、Android。Linux 为 Planned；不支持 Web，近期亦无计划。
 - **一次性购买**通过平台商店完成。无订阅，无许可服务器。
-- **Shipped** 至 2.3.0：经硬件包裹、仅在用户在场后释放的密保库密钥，带经验证迁移的加密关系型存储，密封备份容器，经认证的后量子传输，内置验证器。
+- **Shipped** 至 2.3.5：经硬件包裹、仅在用户在场后释放的密保库密钥，带经验证迁移的加密关系型存储，密封备份容器，经认证的后量子传输，内置验证器。
 - **Planned**：Wallet 中的银行卡（2.4.0）、加密货币备份记录（2.5.0）、作为平台身份验证器的通行密钥（2.6.0）。Planned 内容为设计，非 Shipped 行为，凡出现处均如此标注。
 
 ---

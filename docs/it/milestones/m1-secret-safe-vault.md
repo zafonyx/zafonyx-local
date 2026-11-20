@@ -105,7 +105,7 @@ mentre il prodotto è desktop-heavy. Rischio residuo accettato: il buffer è can
 ### 3.4 Hardening di schermo e diagnostica
 
 - Screenshot e screen recording bloccati dove l’OS lo consente, inclusa anteprima recent-app su mobile.
-- Le build release resistono all’ispezione runtime dove l’OS lo permette.
+- Le build release rifiutano di avviarsi con un debugger collegato; il controllo avviene prima di aprire il vault o qualsiasi chiave memorizzata.
 - Crash reporting opzionale ed esclude contenuti vault, password, clipboard e PIN.
 - Nessun segreto in log, crash report o file diagnostico.
 

@@ -1,8 +1,8 @@
 # 00 — Mijlpalenoverzicht
 
 **Product:** Zafonyx Local
-**Huidige release-lijn:** 2.3.0
-**Platforms:** Windows, macOS, iOS, Android (Linux gepland; web niet ondersteund)
+**Huidige release-lijn:** 2.3.5
+**Platforms:** Windows, macOS, iOS, visionOS, Android (Linux gepland; web niet ondersteund)
 **Model:** Local-first. De kluis en de sleutel blijven op het apparaat; geen server bewaart een van beide.
 
 Gerelateerd: [cryptografie](../cryptography.md) voor de volledige sleutelhiërarchie,
@@ -155,7 +155,7 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 
 | Mijlpaal | Zichtbaar resultaat voor de gebruiker | Architecturaal resultaat |
 |-----------|----------------------|-----------------------|
-| M0 | Een lokale wachtwoordmanager op vier platforms | Categorie-/itemmodel, versleuteling per geheim, vergrendelscherm |
+| M0 | Een lokale wachtwoordmanager op vijf platforms | Categorie-/itemmodel, versleuteling per geheim, vergrendelscherm |
 | M1 | Authenticatorcodes in de app; veiliger kopiëren en invoeren | Aparte authenticatoropslag; geheimverwerking op byteniveau |
 | M2 | Ontgrendelen met een apparaatgebaar; sleutel verzegeld in een beveiligingschip | Sleutelbewaringslaag; wrap-record; beschermde sessie |
 | M3 | Snellere, transactionele kluis; expliciete reset in plaats van corruptie | Relationele opslag; geverifieerde migratie van het oude formaat |

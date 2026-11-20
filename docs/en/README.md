@@ -7,7 +7,7 @@ is designed to protect it, and what it does not claim.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.0 (shipped) and 2.4.0 through 2.6.0 (planned) |
+| **Applies to** | Releases 2.0 through 2.3.5 (shipped) and 2.4.0 through 2.6.0 (planned) |
 | **Audience** | Security reviewers, procurement teams, integrators, users |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -35,11 +35,11 @@ questionnaire, and [SECURITY.md](SECURITY.md) if you are reporting a vulnerabili
 
 - **Local-first.** The vault and its key stay on the device. There is no server that holds
   either, no cloud sync, and no account required to use the vault.
-- **Four platforms** from one shared user interface: Windows, macOS, iOS, and Android. Linux is
-  planned; web is not supported and is not planned for the near term.
+- **Five platforms** from one shared user interface: Windows, macOS, iOS/iPadOS, visionOS, and
+  Android. Linux is planned; web is not supported and is not planned for the near term.
 - **One-time purchase** through the platform stores. There is no subscription and no licence
   server.
-- **Shipped** through 2.3.0: hardware-wrapped vault key released only after user presence,
+- **Shipped** through 2.3.5: hardware-wrapped vault key released only after user presence,
   encrypted relational store with verified migration, sealed backup container, authenticated
   post-quantum transfer, built-in authenticator.
 - **Planned**: bank cards in a Wallet section (2.4.0), cryptocurrency backup records (2.5.0),

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0 版本 |
+| **Applies to** | 2.0 至 2.3.5 版本 |
 | **Alternative** | 若私人渠道不可用，可開立最少資訊的 issue 詢問私人聯絡方式，勿含技術細節 |
 
 ---

@@ -5,7 +5,7 @@ Zafonyx Local の暗号設計: 何をどのプリミティブで守るか、鍵�
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 から 2.3.0（Shipped）；パスキープリミティブは 2.6.0 で Planned |
+| **Applies to** | 2.0 から 2.3.5（Shipped）；パスキープリミティブは 2.6.0 で Planned |
 | **Claim identifiers** | `CRY-nn`。[エンタープライズ FAQ](enterprise-faq.md) と [assurance](assurance.md) から参照 |
 | **Reviewed against** | FIPS 197、FIPS 203、FIPS 180-4、RFC 9106、RFC 6238、RFC 8446、WebAuthn Level 2 |
 
@@ -103,13 +103,13 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | プラットフォーム | 利用可能な最高ティア |
 |----------|---------------------|
 | Windows | 存在時チップバック（A/B/C）、それ以外 OS キーストア（D）、下限 PIN ラップ（E） |
-| macOS、iOS | チップバック、デバイス資格情報プロンプト後に解放（A/B） |
+| macOS、iOS、visionOS | チップバック、デバイス資格情報プロンプト後に解放（A/B） |
 | Android | 存在時ハードウェアバックストレージ（A/B/C）、エミュレータ・非対応デバイスは PIN ラップ（E） |
 | Linux（Planned） | OS キーストア（D）、下限 PIN ラップ（E）；チップバックティアは Planned |
 
 **`CRY-13`** ティア A、B、C を使用する全プラットフォームで、ログインユーザーとして動くプロセスは、ユーザーが解放を承認しない限りディスクからボールト鍵を得られない。
 
-**`CRY-14`** 「hardware-sealed」主張は Windows、macOS、iOS、Android のみ。Linux 出荷後はボールト鍵は OS セキュアストレージで保護され、コピーした app-data フォルダは同一ユーザーにとって同様に無用にはならない。この限界は主張が現れる箇所すべてで繰り返す。
+**`CRY-14`** 「hardware-sealed」主張は Windows、macOS、iOS、visionOS、Android のみ。Linux 出荷後はボールト鍵は OS セキュアストレージで保護され、コピーした app-data フォルダは同一ユーザーにとって同様に無用にはならない。この限界は主張が現れる箇所すべてで繰り返す。
 
 ティア挙動、セッション寿命、PIN 取り扱いの詳細: [M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -176,4 +176,4 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-2.0 から 2.3.0 の出荷暗号挙動に基づく（[M0](milestones/m0-foundation.md#33-暗号化と鍵の保存)、[M1](milestones/m1-secret-safe-vault.md#32-バイトのみのシークレット取り扱い)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)）、署名スイートは M7 で Planned。プラットフォーム別 API、キーストア項目名、ワイアレイアウト、正確なコストパラメータは [開示モデル](documentation-set.md#開示モデル) の下で非公開。
+2.0 から 2.3.5 の出荷暗号挙動に基づく（[M0](milestones/m0-foundation.md#33-暗号化と鍵の保存)、[M1](milestones/m1-secret-safe-vault.md#32-バイトのみのシークレット取り扱い)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)）、署名スイートは M7 で Planned。プラットフォーム別 API、キーストア項目名、ワイアレイアウト、正確なコストパラメータは [開示モデル](documentation-set.md#開示モデル) の下で非公開。

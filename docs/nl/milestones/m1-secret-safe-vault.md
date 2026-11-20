@@ -104,7 +104,7 @@ Effecten en generator in plaats van een eigen plek in de onderbalk te krijgen.
 
 - Schermafbeeldingen en schermopname worden geblokkeerd waar het besturingssysteem dit toestaat, inclusief de
   voorbeeldweergave van recente apps op mobiel.
-- Release-builds weerstaan runtime-inspectie waar het besturingssysteem dit toestaat.
+- Release-builds weigeren te starten wanneer een debugger is gekoppeld; de controle loopt voordat de kluis of een opgeslagen sleutel wordt geopend.
 - Crashrapportage is optioneel en sluit kluisinhoud, wachtwoorden, klembord en PIN's uit.
 - Geen enkel geheim wordt naar een log, een crashrapport of een diagnostisch bestand geschreven.
 

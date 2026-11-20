@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）；Planned 項目已標註 |
+| **Applies to** | 2.0 至 2.3.5（Shipped）；Planned 項目已標註 |
 | **Claim identifiers** | `ASR-nn` |
 | **Read this with** | 各聲明限制見 [open questions](open-questions.md) |
 

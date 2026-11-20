@@ -6,7 +6,7 @@ reposent, ce qu'il faut pour les libérer, et quelles parties restent non prouv�
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; primitives passkey Planned pour 2.6.0 |
+| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; primitives passkey Planned pour 2.6.0 |
 | **Identifiants de revendication** | `CRY-nn`, cités dans la [FAQ entreprise](enterprise-faq.md) et [assurance](assurance.md) |
 | **Vérifié par rapport à** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -104,13 +104,13 @@ Le produit vise un **niveau de capacité** et utilise le plus élevé que l'appa
 | Plateforme | Meilleur niveau |
 |----------|---------------------|
 | Windows | Puce si présente (A/B/C), trousseau sinon (D), enveloppe PIN plancher (E) |
-| macOS, iOS | Puce, après identification appareil (A/B) |
+| macOS, iOS, visionOS | Puce, après identification appareil (A/B) |
 | Android | Stockage matériel si présent (A/B/C), enveloppe PIN émulateurs/sans matériel (E) |
 | Linux (Planned) | Trousseau OS (D), enveloppe PIN (E) ; niveau puce Planned |
 
 **`CRY-13`** Sur plateforme où A, B ou C est utilisé, un processus du même utilisateur ne peut pas obtenir la clé disque sans approbation utilisateur.
 
-**`CRY-14`** « Hardware-sealed » = Windows, macOS, iOS, Android seulement. Sur Linux Shipped, clé protégée par stockage sécurisé OS ; copie app-data pas inutilisable pour le même utilisateur. Limite répétée partout.
+**`CRY-14`** « Hardware-sealed » = Windows, macOS, iOS, visionOS, Android seulement. Sur Linux Shipped, clé protégée par stockage sécurisé OS ; copie app-data pas inutilisable pour le même utilisateur. Limite répétée partout.
 
 Détail niveaux et PIN : [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -177,7 +177,7 @@ Nommer une norme décrit la construction ; **pas** validation, certification ou 
 
 ## 8. Provenance
 
-Dérivé du comportement cryptographique Shipped 2.0–2.3.0 décrit dans
+Dérivé du comportement cryptographique Shipped 2.0–2.3.5 décrit dans
 [M0](milestones/m0-foundation.md#33-cryptographie-et-stockage-de-clé),
 [M1](milestones/m1-secret-safe-vault.md#32-gestion-des-secrets-uniquement-en-octets),
 [M2](milestones/m2-hardware-root-of-trust.md),

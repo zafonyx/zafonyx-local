@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）；Planned 項目已標示 |
+| **Applies to** | 2.0 至 2.3.5（Shipped）；Planned 項目已標示 |
 | **Claim identifiers** | `ASR-nn` |
 | **Read this with** | [open questions](open-questions.md) 以了解各聲明的限制 |
 

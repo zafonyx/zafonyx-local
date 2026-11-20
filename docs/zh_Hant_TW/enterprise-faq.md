@@ -7,7 +7,7 @@ NDA 即可填寫問卷。
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.0（Shipped）；Planned 項目已標示 |
+| **Applies to** | 2.0 至 2.3.5（Shipped）；Planned 項目已標示 |
 | **Use with** | [cryptography](cryptography.md)、[threat model](threat-model.md)、[data protection](data-protection.md)、[assurance](assurance.md) |
 
 ---
@@ -35,7 +35,7 @@ NDA 即可填寫問卷。
 
 | 問題 | 答案 |
 |----------|--------|
-| 支援哪些平台？ | Windows、macOS、iOS、Android，共用介面。Linux 為 planned；網頁不支援 |
+| 支援哪些平台？ | Windows、macOS、iOS、visionOS、Android，共用介面。Linux 為 planned；網頁不支援 |
 | 是否有代理程式、瀏覽器延伸功能或背景服務？ | 無。應用程式即用戶端；無伺服器元件，亦無必要延伸功能 |
 | 企業如何部署？ | 透過平台一般應用程式散布的每台裝置安裝。無 MDM 專用建置；適用標準平台管理 |
 | 是否需要帳戶？ | 否。訪客使用為一等路徑 — `DAT-07` |

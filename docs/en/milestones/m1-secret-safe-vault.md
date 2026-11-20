@@ -104,7 +104,8 @@ and generator pages rather than taking a bottom-bar slot of its own.
 
 - Screenshots and screen recording are blocked where the OS allows it, including the recent-app
   preview on mobile.
-- Release builds resist runtime inspection where the OS permits.
+- Release builds refuse to start when a debugger is attached; the check runs before the vault or
+  any stored key is opened.
 - Crash reporting is optional and excludes vault contents, passwords, clipboard, and PINs.
 - No secret is written to a log, a crash report, or a diagnostic file.
 

@@ -19,7 +19,7 @@ Gerät und wird nie unverpackt gespeichert. [Kryptographie §1](cryptography.md#
 
 **Wrap-Datensatz** — Die einzige dauerhafte Kopie des Tresorschlüssels: gewrappter Schlüssel plus Verwahrungsstufe, die ihn erzeugt hat. Ohne Wrap-Schlüssel wertlos.
 
-**Hardware-versiegelt** — Von einem Schlüssel gewrappt, der den Chip nicht verlässt, Freigabe nur nach Nutzerpräsenz. Nur Windows, macOS, iOS und Android. Linux Planned; Web nicht unterstützt.
+**Hardware-versiegelt** — Von einem Schlüssel gewrappt, der den Chip nicht verlässt, Freigabe nur nach Nutzerpräsenz. Nur Windows, macOS, iOS, visionOS und Android. Linux Planned; Web nicht unterstützt.
 [Kryptographie §3](cryptography.md#3-schlüssel-verwahrungsstufen)
 
 **Versiegelt** — Authentifiziert verschlüsselt unter einem Schlüssel, den nur die vorgesehene Partei ableiten kann. Für Geheimnisse und Container, nicht zur Gerätebeschreibung.

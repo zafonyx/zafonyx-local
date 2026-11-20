@@ -7,7 +7,7 @@ pretende oferecer e os marcos que ainda restam.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Abrange** | Versões 2.0 a 2.3.0 (lançadas) e 2.4.0 a 2.6.0 (planejadas) |
+| **Abrange** | Versões 2.0 a 2.3.5 (lançadas) e 2.4.0 a 2.6.0 (planejadas) |
 | **Público** | Usuários, revisores de segurança, integradores, clientes em potencial |
 | **Não é** | Um guia de implementação, um relatório de auditoria ou um substituto para sua própria avaliação de ameaças |
 
@@ -97,7 +97,7 @@ versão afetadas, e nunca inclua conteúdos reais do cofre.
 |---|-----------|---------|--------|-------|
 | M0 | [Fundação e shell do produto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multiplataforma, cofre local, desbloqueio único do armazenamento |
 | M1 | [Cofre seguro para segredos](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Códigos autenticadores, segredos apagáveis, higiene da área de transferência |
-| M2 | [Raiz de confiança em hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped em quatro plataformas | Chave do cofre embrulhada em hardware, condicionada à presença |
+| M2 | [Raiz de confiança em hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped em cinco plataformas | Chave do cofre embrulhada em hardware, condicionada à presença |
 | M3 | [Armazenamento de dados criptografado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Armazenamento relacional criptografado com migração verificada |
 | M4 | [Transferência zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contêiner de backup selado, compartilhamento unidirecional, pareamento pós-quântico |
 | M5 | [Carteira: cartões bancários](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Divisão Conta / Carteira / Títulos, registros de cartões |

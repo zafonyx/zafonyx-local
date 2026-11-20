@@ -22,7 +22,7 @@
 沒有包裹金鑰則毫無用處。
 
 **Hardware-sealed（硬體密封）** — 由無法離開安全晶片的金鑰包裹，僅在使用者
-存在後釋出。僅適用於 Windows、macOS、iOS 與 Android。Linux 為 Planned；網頁不受支援。
+存在後釋出。僅適用於 Windows、macOS、iOS、visionOS 與 Android。Linux 為 Planned；網頁不受支援。
 [Cryptography §3](cryptography.md#3-金鑰託管層級)
 
 **Sealed（密封）** — 在僅預期方可衍生之金鑰下經驗證加密。用於

@@ -5,7 +5,7 @@ Zafonyx Local について何が検証されているか、どう検証するか
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 から 2.3.0（Shipped）；Planned は明記 |
+| **Applies to** | 2.0 から 2.3.5（Shipped）；Planned は明記 |
 | **Claim identifiers** | `ASR-nn` |
 | **Read this with** | 各クレームの限界は [未解決事項](open-questions.md) |
 

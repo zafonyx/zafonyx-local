@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); عناصر Planned مُوسومة |
+| **Applies to** | 2.0 through 2.3.5 (shipped); عناصر Planned مُوسومة |
 | **Claim identifiers** | `DAT-nn` |
 | **Key point** | لا خدمة تخزّن بيانات العميل؛ أغلب أسئلة الخصوصية للمورّد = «لا ينطبق» |
 

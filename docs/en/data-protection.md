@@ -7,7 +7,7 @@ product, not a cloud service.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); planned items marked |
+| **Applies to** | 2.0 through 2.3.5 (shipped); planned items marked |
 | **Claim identifiers** | `DAT-nn` |
 | **Key point** | There is no service that stores customer data, so most vendor-privacy questions resolve to "not applicable" |
 

@@ -22,7 +22,7 @@ geëxporteerd. Deze versleutelt (verpakt) de kluissleutel, zodat de kluissleutel
 deze heeft geproduceerd. Zonder de verpakkingssleutel nutteloos.
 
 **Hardware-verzegeld** — Verpakt door een sleutel die een beveiligingschip niet kan verlaten en die alleen vrijkomt na aanwezigheid van de gebruiker. Geldt
-alleen voor Windows, macOS, iOS en Android. Linux is gepland; web wordt niet ondersteund.
+alleen voor Windows, macOS, iOS, visionOS en Android. Linux is gepland; web wordt niet ondersteund.
 [Cryptografie §3](cryptography.md#3-bewaringsniveaus-voor-sleutels)
 
 **Verzegeld** — Authenticated-encrypted onder een sleutel die alleen de bedoelde partij kan afleiden. Gebruikt voor

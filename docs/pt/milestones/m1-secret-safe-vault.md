@@ -105,7 +105,7 @@ celular, enquanto o produto é voltado ao desktop. Risco residual aceito: o buff
 
 - Capturas de tela e gravação de tela são bloqueadas onde o SO permite, incluindo a prévia de aplicativos
   recentes no celular.
-- Builds de release resistem à inspeção em tempo de execução onde o SO permite.
+- Builds de release recusam iniciar com um depurador anexado; a verificação ocorre antes de abrir o cofre ou qualquer chave armazenada.
 - O relatório de falhas é opcional e exclui conteúdos do cofre, senhas, área de transferência e PINs.
 - Nenhum segredo é gravado em um log, um relatório de falhas ou um arquivo de diagnóstico.
 

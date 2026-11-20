@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | リリース 2.0 から 2.3.0（Shipped）および 2.4.0 から 2.6.0（Planned） |
+| **Covers** | リリース 2.0 から 2.3.5（Shipped）および 2.4.0 から 2.6.0（Planned） |
 | **Audience** | ユーザー、セキュリティレビュアー、インテグレーター、見込み顧客 |
 | **Not** | 実装ガイド、監査報告書、自前の脅威評価の代替ではない |
 
@@ -79,7 +79,7 @@
 |---|-----------|---------|--------|-------|
 | M0 | [基盤とプロダクトシェル](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | クロスプラットフォームアプリ、ローカルボールト、ストア買い切りアンロック |
 | M1 | [シークレット安全ボールト](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | オーセンティケーターコード、消去可能シークレット、クリップボード衛生 |
-| M2 | [ハードウェア信頼の根](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | 存在確認ゲート付きハードウェアラップボールト鍵 |
+| M2 | [ハードウェア信頼の根](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 存在確認ゲート付きハードウェアラップボールト鍵 |
 | M3 | [暗号化データストア](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 検証付き移行の暗号化リレーショナルストア |
 | M4 | [ゼロトラスト転送](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 封印バックアップコンテナ、一方向共有、ポスト量子ペアリング |
 | M5 | [Wallet: 銀行カード](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Account / Wallet / Securities 分割、カードレコード |

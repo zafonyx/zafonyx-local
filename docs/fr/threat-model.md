@@ -6,7 +6,7 @@ et ce qu'il ne défend volontairement pas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
 | **Identifiants de revendication** | `THR-nn` |
 | **Méthode** | Modèle par actifs avec catégories STRIDE par limite de confiance |
 
@@ -99,7 +99,7 @@ Accepté, documenté, non traité comme défaut.
 
 | Risque | Portée | Pourquoi accepté |
 |------|-------|--------------|
-| Processus compromis en direct pendant une opération crypto | Toutes plateformes | Enveloppe durcit copies hors ligne et mémoire au repos, pas exécution observée de l'intérieur |
+| Processus compromis en direct pendant une opération crypto | Toutes plateformes | Enveloppe durcit copies hors ligne et mémoire au repos, pas exécution observée de l'intérieur ; les builds release refusent de démarrer sous débogueur, ce qui réduit sans fermer cette voie |
 | Niveau E (PIN seul) résiste hors ligne seulement par coût KDF | Sans matériel | Écran de configuration le dit |
 | Pas de niveau puce sur Linux (Planned) | Linux | Lacune connue ; revendication matérielle bornée |
 | Entropie phrase sauvegarde = responsabilité utilisateur | Fichiers | Longueur minimale seulement |
@@ -129,7 +129,7 @@ Accepté, documenté, non traité comme défaut.
 
 - Une revendication nomme la propriété, pas le mécanisme. Le mécanisme pour décider → accord écrit — [assurance](assurance.md#6-preuves-sous-nda).
 - Plateforme non nommée → revendication ne la couvre pas.
-- « Hardware-sealed » = périmètre quatre plateformes dans [cryptographie §3](cryptography.md#3-niveaux-de-garde-de-clé).
+- « Hardware-sealed » = périmètre cinq plateformes dans [cryptographie §3](cryptography.md#3-niveaux-de-garde-de-clé).
 - Documentation paraissant plus forte que cette section → signaler, ne pas supposer la lecture maximale.
 
 ---

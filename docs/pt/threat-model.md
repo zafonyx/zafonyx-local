@@ -6,7 +6,7 @@ e contra o que ele deliberadamente não se defende.
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.0 (entregue); itens planejados marcados |
+| **Aplica-se a** | 2.0 até 2.3.5 (entregue); itens planejados marcados |
 | **Identificadores de afirmação** | `THR-nn` |
 | **Método** | Modelo baseado em ativos com categorias STRIDE por fronteira de confiança |
 
@@ -103,7 +103,7 @@ de outra forma assumiria o contrário.
 
 | Risco | Alcance | Por que aceito |
 |-------|---------|----------------|
-| Um processo comprometido em execução pode interferir durante uma operação criptográfica | Todas as plataformas | O encapsulamento por hardware reforça cópias offline e memória em repouso, não um runtime observado por dentro |
+| Um processo comprometido em execução pode interferir durante uma operação criptográfica | Todas as plataformas | O encapsulamento por hardware reforça cópias offline e memória em repouso, não um runtime observado por dentro; builds de release recusam iniciar com um depurador anexado, o que estreita mas não fecha essa via |
 | O nível E (apenas PIN) resiste a ataque offline apenas pelo custo do KDF | Dispositivos sem hardware de segurança | A tela de configuração diz isso e recomenda um gesto do SO |
 | Nenhum nível com suporte de chip no Linux (planejado) | Linux | Lacuna conhecida para a plataforma planejada; a afirmação de selagem por hardware tem escopo correspondente |
 | A entropia da frase-senha de backup é responsabilidade do usuário | Backups em arquivo | Apenas um comprimento mínimo é imposto; não há medidor de força |
@@ -135,7 +135,7 @@ aqui sobrevive a um sistema operacional comprometido ou a um processo injetado e
 - Uma afirmação nomeia a propriedade, não o mecanismo. Se você precisa do mecanismo para tomar uma decisão,
   isso é uma questão para um acordo escrito — ver [garantia](assurance.md#6-evidências-sob-nda).
 - Se uma plataforma não é nomeada em uma afirmação, a afirmação não a cobre.
-- "Selado por hardware" sempre significa o escopo de quatro plataformas em
+- "Selado por hardware" sempre significa o escopo de cinco plataformas em
   [criptografia §3](cryptography.md#3-níveis-de-custódia-de-chaves).
 - Documentação que pareça afirmar mais do que esta seção permite deve ser reportada, não
   presumida como a leitura mais forte.

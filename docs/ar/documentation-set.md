@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | 2.0 through 2.3.0 (shipped) و 2.4.0 through 2.6.0 (planned) |
+| **Covers** | 2.0 through 2.3.5 (shipped) و 2.4.0 through 2.6.0 (planned) |
 | **Audience** | مستخدمون، مراجعون أمان، مكاملون، عملاء محتملون |
 | **Not** | دليل تنفيذ، تقرير تدقيق، أو بديل لتقييم تهديداتكم |
 
@@ -83,7 +83,7 @@
 |---|-----------|---------|--------|-------|
 | M0 | [Foundation and product shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | تطبيق عبر المنصات، خزنة محلية، فتح متجر لمرة واحدة |
 | M1 | [Secret-safe vault](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | رموز مصادق، أسرار قابلة للمسح، نظافة الحافظة |
-| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped على أربع منصات | مفتاح خزنة ملفوف بالعتاد، مُقيَّد بالحضور |
+| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped على خمس منصات | مفتاح خزنة ملفوف بالعتاد، مُقيَّد بالحضور |
 | M3 | [Encrypted data store](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | مخزن علائقي مشفر مع ترحيل مُتحقق منه |
 | M4 | [Zero-trust transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | حاوية نسخ احتياطي مختومة، مشاركة أحادية، اقتران ما بعد الكم |
 | M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | تقسيم Account / Wallet / Securities، سجلات بطاقات |

@@ -6,7 +6,7 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; les décisions ouvertes concernent 2.4.0 à 2.6.0 |
+| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; les décisions ouvertes concernent 2.4.0 à 2.6.0 |
 | **À utiliser avec** | [assurance](assurance.md) et le [modèle de menace](threat-model.md) |
 
 ---
@@ -17,7 +17,7 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 |---|----------|-------------------------|----------------------|
 | Q1 | Une passkey vit-elle dans son propre magasin, ou rattachée à une entrée de compte ? | Une décision de schéma est coûteuse à inverser et affecte sauvegarde et fusion. | Un magasin passkey séparé, une liste passkey dans la charge utile de sauvegarde, et un lien optionnel non secret vers une entrée de compte. Rattacher les passkeys aux entrées de compte entre en conflit avec l'invariant un type d'enregistrement par magasin. |
 | Q2 | Quelles plateformes entrent dans le périmètre de la première version passkey ? | L'intégration OS diffère fortement par plateforme. | Windows et macOS d'abord ; mobile ensuite ; Linux seulement via un pont local optionnel, et seulement une fois la plateforme livrée. |
-| Q3 | Un backend de clé matériel est-il dans le périmètre pour Linux ? | Sans cela, la revendication « clé scellée matériel » couvre seulement Windows, macOS, iOS et Android. | Indécis. Jusqu'alors une build Linux s'appuierait sur le stockage sécurisé du SE et le dirait. |
+| Q3 | Un backend de clé matériel est-il dans le périmètre pour Linux ? | Sans cela, la revendication « clé scellée matériel » couvre seulement Windows, macOS, iOS, visionOS et Android. | Indécis. Jusqu'alors une build Linux s'appuierait sur le stockage sécurisé du SE et le dirait. |
 | Q4 | Comment un utilisateur récupère-t-il un code PIN oublié sur une machine sans geste OS ni copie PIN scellée matériel ? | Ces utilisateurs n'ont aujourd'hui aucun chemin de réinitialisation. | Une récupération assistée par un pair est une option ; l'alternative est de dire clairement que la récupération est indisponible. |
 | Q5 | Les enregistrements de compte ont-ils besoin d'un identifiant stable ? | Cartes, entrées d'authentificateur, crypto et passkeys ont déjà leurs identifiants. Les comptes sont encore adressés par catégorie et titre. | Reporté jusqu'à ce qu'une fonctionnalité exige des liens inter-enregistrements ou une gestion de conflits plus fine. |
 | Q6 | Le pont local et l'extension navigateur sont-ils un jour construits pour les passkeys ? | Cela ajoute un service en boucle locale et une maintenance par navigateur. | Seulement en secours si l'authentificateur de plateforme ne peut pas couvrir un navigateur ou OS supporté. |

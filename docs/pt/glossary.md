@@ -23,7 +23,7 @@ cofre, de modo que a chave do cofre não precise repousar em forma legível.
 nível de custódia a produziu. Inútil sem a chave de embrulho.
 
 **Hardware-sealed** — Embrulhada por uma chave que não pode sair de um chip de segurança, liberada
-apenas após a presença do usuário. Aplica-se somente a Windows, macOS, iOS e Android. Linux está
+apenas após a presença do usuário. Aplica-se somente a Windows, macOS, iOS, visionOS e Android. Linux está
 planejado; web não é suportado. [Cryptography §3](cryptography.md#3-níveis-de-custódia-de-chaves)
 
 **Sealed** — Criptografado com autenticação sob uma chave que apenas a parte pretendida pode

@@ -12,7 +12,7 @@
 
 ## 1. Objectif
 
-Livrer un gestionnaire utilisable sur Windows, macOS, iOS et Android : coffre local, secrets chiffrés au repos, déverrouillage payant en achat unique boutique, pas d'abonnement ni de compte.
+Livrer un gestionnaire utilisable sur Windows, macOS, iOS, visionOS et Android : coffre local, secrets chiffrés au repos, déverrouillage payant en achat unique boutique, pas d'abonnement ni de compte.
 
 M0 est la base que les jalons suivants durcissent. Plusieurs raccourcis M0 motivent M1–M4.
 
@@ -22,7 +22,7 @@ M0 est la base que les jalons suivants durcissent. Plusieurs raccourcis M0 motiv
 
 Il fallait une coque fonctionnelle avant de justifier une architecture de sécurité :
 
-- Quatre plateformes, fenêtres, barre système, empaquetage et règles boutique différents.
+- Cinq plateformes aux règles d’entrée, d’empaquetage et de boutique différentes.
 - Coffre utilisable sans compte, connexion sociale optionnelle.
 - Déverrouillage payant hors ligne, survivant à la réinstallation sans serveur de licence.
 - Modèle de données simple : catégories d'entrées de connexion.
@@ -128,7 +128,7 @@ Chaque jalon suivant enlève une faiblesse M0 concrète.
 - [x] Catégories et entrées, édition, déplacement entre catégories.
 - [x] Mots de passe ciphertext au repos, déchiffrement à la révélation seulement.
 - [x] Verrouillage à la demande et après inactivité configurée.
-- [x] Comportement identique sur les quatre plateformes Shipped.
+- [x] Comportement identique sur les cinq plateformes Shipped.
 - [x] Achat boutique déverrouille les surfaces payantes, restaurable.
 - [x] Pas de compte requis pour l'invité.
 - [x] Toutes chaînes visibles dans les langues supportées.
