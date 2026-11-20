@@ -45,3 +45,8 @@ drafts/
 internal/
 private/
 docs/pro-product/
+# --- Local Python envs ---
+.venv/
+.venv-*/
+__pycache__/
+*.pyc

@@ -1,0 +1,151 @@
+# Zafonyx Local — Öffentliche Sicherheitsdokumentation
+
+[Zafonyx Local](https://www.zafonyx.com) ist ein lokal ausgerichteter Passwortmanager und Geheimnisspeicher für
+Windows, macOS, iOS und Android. Dieses Repository ist die öffentliche Sicherheitsdokumentation des Produkts: was das Produkt schützt, wie es dafür ausgelegt ist, und was es nicht behauptet.
+
+| | |
+|---|---|
+| **Document status** | Public |
+| **Applies to** | Releases 2.0 through 2.3.0 (shipped) and 2.4.0 through 2.6.0 (planned) |
+| **Audience** | Sicherheitsprüfer, Beschaffungsteams, Integratoren, Nutzer |
+| **Licence** | [CC BY-ND 4.0](../../LICENSE) |
+
+---
+
+## Dieses Produkt in 30 Minuten bewerten
+
+Sie brauchen weder eine NDA noch ein Verkaufsgespräch noch einen Fragebogen, um zu einer ersten Einschätzung zu kommen. Lesen Sie in
+dieser Reihenfolge und stoppen Sie, sobald Ihr Prüfstandard erfüllt ist.
+
+| Zeit | Lesen | Die beantwortete Frage |
+|------|-------|------------------------|
+| 5 Min | Diese Seite | Was ist es, und was ist es ehrlich nicht? |
+| 10 Min | [Cryptography](cryptography.md) | Welche Primitive, welche Schlüssel, wo sie ruhen, was unbewiesen ist |
+| 5 Min | [Threat model](threat-model.md) | Gegen wen wir uns verteidigen, und gegen wen ausdrücklich nicht |
+| 5 Min | [Data protection](data-protection.md) | Was das Gerät verlassen kann (sehr wenig) und unter wessen Kontrolle |
+| 5 Min | [Assurance](assurance.md) und [open questions](open-questions.md) | Was verifiziert ist, was nur entworfen ist, was unbewiesen ist |
+
+Nutzen Sie anschließend die [enterprise FAQ](enterprise-faq.md), um das oben Genannte auf einen Beschaffungsfragebogen
+abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
+
+---
+
+## Was das Produkt ist
+
+- **Lokal zuerst.** Tresor und Schlüssel bleiben auf dem Gerät. Es gibt keinen Server, der
+  beides hält, keinen Cloud-Sync und kein Konto, das für die Tresornutzung nötig ist.
+- **Vier Plattformen** mit einer gemeinsamen Benutzeroberfläche: Windows, macOS, iOS und Android. Linux ist
+  Planned; Web wird nicht unterstützt und ist kurzfristig nicht Planned.
+- **Einmalkauf** über die Plattform-Stores. Es gibt kein Abonnement und keinen Lizenzserver.
+- **Shipped** bis 2.3.0: hardware-umschlossener Tresorschlüssel, der erst nach Anwesenheit des Nutzers freigegeben wird,
+  verschlüsselter relationaler Speicher mit verifizierter Migration, versiegelter Backup-Container, authentifizierte
+  post-quantenfähige Übertragung, integrierter Authenticator.
+- **Planned**: Bankkarten in einem Wallet-Bereich (2.4.0), Kryptowährungs-Backup-Datensätze (2.5.0),
+  Passkeys als Plattform-Authenticator (2.6.0). Geplantes Material ist Design, kein shipped
+  Verhalten, und ist überall entsprechend gekennzeichnet.
+
+---
+
+## Dokumentenkarte
+
+| Dokument | Beantwortet | Lesen, wenn Sie … |
+|----------|-------------|-------------------|
+| [cryptography.md](cryptography.md) | Primitive, Parameter, Schlüsselhierarchie, Verwahrungsstufen, Claim-IDs | Kryptograph oder Sicherheitsarchitekt sind |
+| [threat-model.md](threat-model.md) | Vermögenswerte, Angreifer, Vertrauensgrenzen, verbleibendes Risiko | Risikobewertung oder Design-Review durchführen |
+| [data-protection.md](data-protection.md) | Datenbestand, Ausgangspfade, Dritte, Aufbewahrung | Datenschutzbeauftragter, DPO oder Rechtsprüfer sind |
+| [assurance.md](assurance.md) | Was verifiziert ist, wie, und was nicht zertifiziert ist | Unsere Behauptungen prüfen statt nur lesen |
+| [enterprise-faq.md](enterprise-faq.md) | Beschaffungsantworten, N/A-Liste, NDA-Grenze | Einen Lieferantenfragebogen ausfüllen |
+| [glossary.md](glossary.md) | Jeder Begriff in diesen Dokumenten | Neu im Produkt oder in der Domäne |
+| [milestones/00-overview.md](milestones/00-overview.md) | Architektur, Abhängigkeiten, übergreifende Invarianten | Das Gesamtsystem auf einer Seite wollen |
+| [milestones/](milestones/) m0–m7 | Ein Dokument pro Meilenstein: Ziel, Problem, Design, verworfene Alternativen, Eigenschaften, Risiken | Eine bestimmte Garantie prüfen |
+| [open-questions.md](open-questions.md) | Offene Umfangsentscheidungen, bekannte Grenzen, Behauptungen lesen | Entscheiden, wie weit jede Behauptung reicht |
+| [SECURITY.md](SECURITY.md) | So melden Sie eine Schwachstelle | Forscher oder Triage eines Findings |
+| [documentation-set.md](documentation-set.md) | Offenlegungsmodell: was wir veröffentlichen, zurückhalten und warum | Prüfen, ob wir konsistent sind |
+
+---
+
+## Was wir veröffentlichen und was wir zurückhalten
+
+Diese Dokumente sind auf dem Niveau verfasst, den kommerzielle Sicherheitsprodukte üblicherweise veröffentlichen: genug,
+damit Leser das Design beurteilen und entscheiden können, ob sie ihm vertrauen — und nicht genug, um das Produkt nachzubauen
+oder einen Angriff auf einen bestimmten Build zu zielen.
+
+**Veröffentlicht**: Produktziele, die Sicherheitseigenschaft jedes Meilensteins, Bedrohungsmodell,
+Designentscheidungen und verworfene Alternativen, kryptographische Primitive und Parameterklassen,
+die nutzerseitige Garantien beeinflussen, die Fähigkeitsstufe einer Plattform, Garantien, die
+von außerhalb der Implementierung prüfbar sind, bekannte Grenzen und die Release-Zeitleiste.
+
+**Zurückgehalten**: plattformspezifische Implementierungsdetails, Repository-Layout, Funktions- und Modulnamen,
+Schema- und Wire-Formate, Paket- und Store-IDs, exakte Tuning-Schwellen und Kostenparameter
+sowie jeder Credential- oder gerätespezifische Wert.
+
+Das vollständige Modell, einschließlich dessen, was unter schriftlicher Vereinbarung verfügbar ist, steht in
+[documentation-set.md](documentation-set.md). Produkttuning-Werte werden als Bereiche oder als
+qualitative Aussagen veröffentlicht. Durch einen veröffentlichten Standard festgelegte Konstanten — Standard-
+TOTP-Periode, Schlüssellänge einer Chiffre — werden exakt genannt, weil deren Zurückhaltung nur einen
+bereits öffentlichen Standard verschleiern würde.
+
+---
+
+## Was wir nicht behaupten
+
+Prüfer sollten jede Lesart stärker als diese Liste verwerfen:
+
+- **Noch keine externe Sicherheitsprüfung oder Zertifizierung.** Es wird weder SOC 2, ISO/IEC 27001, FIPS 140-3
+  noch Common Criteria innehaben noch impliziert. [Assurance](assurance.md) legt fest,
+  was verifiziert ist und was nicht.
+- **Kein Schutz gegen ein kompromittiertes Betriebssystem**, noch gegen Code, der während einer
+  kryptographischen Operation in den laufenden Prozess injiziert wird. Hardware-Umschließung härter Offline-Kopien
+  und ruhenden Speicher; sie ist kein Laufzeit-Sandbox.
+- **Keine Cloud, kein Sync, keine Wiederherstellung.** Es gibt keinen serverseitigen Tresor, kein Schlüssel-Escrow und keinen Weg,
+  eine vergessene Backup-Passphrase wiederherzustellen. Das ist eine Design-Eigenschaft, kein fehlendes Feature.
+- **Keine serverseitig erzwungene Lizenz.** Es gibt keinen Server; Berechtigung wird mit dem
+  Plattform-Store geprüft, nicht gegen einen Lizenzdienst.
+- **Geplante Meilensteine sind Designs.** M5–M7 beschreiben beabsichtigten Umfang; sie sind kein shipped
+  Verhalten und geben keine Garantie, bis sie veröffentlicht sind.
+
+---
+
+## Repository-Layout
+
+```
+README.md                 Repository-Schaltzentrale (alle Locales)
+SECURITY.md               Repository-Sicherheitsschaltzentrale (alle Locales)
+LICENSE                   CC BY-ND 4.0
+Makefile                  einzelner Einstieg für den Dokumentations-Check
+docs/en/                  englisches Dokumentenset (Referenzbaum)
+docs/en/README.md         englische Ausgangsseite
+docs/en/SECURITY.md       englische Schwachstellen-Offenlegungsrichtlinie
+docs/en/documentation-set.md  Offenlegungsmodell und Meilenstein-Index
+docs/en/milestones/       ein Dokument pro Meilenstein, m0 bis m7
+docs/{locale}/            übersetzte Spiegel dieses Baums
+tools/docs_check.py       Offenlegungs- und Konsistenz-Gate
+tools/hooks/              commit-msg-Hook, der einen automatischen Co-Author-Trailer ablehnt
+.github/workflows/        führt das Gate bei jedem Push und Pull Request aus
+```
+
+Das Gate läuft in CI bei jedem Push und Pull Request. Ein Dokument, das das Offenlegungsmodell verlässt —
+oder zwei Dokumente, die widersprechen — bricht den Build, statt erst im Review aufzufallen. Es
+scannt auch die Commit-Historie und lehnt einen Co-Author-Trailer der Commits schreibenden Tooling ab,
+damit ein Agent nie als Mitwirkender dieses Repositorys geführt wird. Lokal führt `make check`
+dasselbe aus. `make self-test` beweist, dass die Regeln noch greifen.
+
+Derselbe Trailer wird vor dem Commit durch den `commit-msg`-Hook abgewiesen. Einmal pro
+Klon aktivieren:
+
+```bash
+git config core.hooksPath tools/hooks
+```
+
+Eine Message mit dem Trailer wird rundweg abgelehnt, damit sie nicht in die Historie gelangt und
+nicht nachträglich umgeschrieben werden muss.
+
+## Schwachstelle melden
+
+Öffnen Sie kein öffentliches Issue. Siehe [SECURITY.md](SECURITY.md) für den privaten Kanal, Umfang und
+was beizufügen ist. Senden Sie niemals echte Tresorinhalte, Passwörter, Seeds oder private Schlüssel.
+
+## Lizenz
+
+Diese Dokumente stehen unter [CC BY-ND 4.0](../../LICENSE): Sie dürfen sie unverändert
+weitergeben, mit Namensnennung. Das Produkt selbst ist proprietär.

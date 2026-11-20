@@ -1,0 +1,139 @@
+# Enterprise FAQ
+
+Antwoorden in inkoopvorm voor een commerciële koper. Elk antwoord is kort en verwijst naar het
+document dat de details bevat, zodat een vragenlijst kan worden ingevuld zonder verkoopgesprek en
+zonder NDA.
+
+| | |
+|---|---|
+| | | | **Document status** | Public |
+| **Van toepassing op** | 2.0 tot en met 2.3.0 (uitgebracht); geplande items gemarkeerd |
+| **Gebruik samen met** | [cryptografie](cryptography.md), [dreigingsmodel](threat-model.md), [gegevensbescherming](data-protection.md), [borging](assurance.md) |
+
+---
+
+## 1. Begin hier: wat voor soort product dit is
+
+De meeste leveranciersvragenlijsten gaan uit van een dienst. Deze gaat uit van een lokale
+applicatie, waardoor een groot blok standaardvragen niet van toepassing is in plaats van
+beantwoord.
+
+| Vraag | Antwoord |
+|----------|--------|
+| Waar worden klantgegevens gehost? | Op het apparaat van de klant zelf. Wij exploiteren geen dienst die ze opslaat — `DAT-01` |
+| Welke regio's verwerken klantgegevens? | Geen. Er is geen server-side verwerking om te lokaliseren |
+| Wie zijn de subverwerkers? | Geen voor kluisinhoud. Platformstores verwerken aankopen; een optionele crashreporter ontvangt alleen crashgegevens — `DAT-08` |
+| Wat is de bewaartermijn van gegevens? | Wat de klant lokaal bewaart. Er bestaat geen server-side kopie — `DAT-09` |
+| Kunnen jullie onze kluis inzien? | Nee. De kluissleutel verlaat het apparaat nooit — `CRY-01` |
+| Kunnen jullie gegevens verstrekken op grond van een juridisch verzoek? | Wij bezitten geen kluisgegevens om te verstrekken. Dit is een structureel feit, geen beleidsbelofte — `DAT-01` |
+| Wat is de RTO/RPO voor een dienststoring? | Niet van toepassing: geen dienst. Beschikbaarheid wordt begrensd door het apparaat en de platformstore |
+
+**Als een rij in een vragenlijst niet met "niet van toepassing" kan worden beantwoord, zeg dat dan
+schriftelijk in plaats van te gokken.** Een fout antwoord op een leveranciersformulier is erger dan
+een leemte.
+
+---
+
+## 2. Implementatie en platforms
+
+| Vraag | Antwoord |
+|----------|--------|
+| Welke platforms? | Windows, macOS, iOS en Android, vanuit één gedeelde interface. Linux is gepland; web wordt niet ondersteund |
+| Is er een agent, een browserextensie of een achtergronddienst? | Nee. De app is de client; er is geen servercomponent en geen vereiste extensie |
+| Hoe wordt het in een onderneming geïmplementeerd? | Installatie per apparaat via de normale app-distributie van het platform. Er is geen MDM-specifieke build; standaard platformbeheer is van toepassing |
+| Is er een account nodig? | Nee. Gastgebruik is een volwaardig pad — `DAT-07` |
+| Werkt het offline? | Volledig, inclusief de betaalde ontgrendeling zodra de store het recht heeft geverifieerd |
+| Is er een beheerconsole? | Nee, en die is ook niet gepland. Er is geen centrale plek waar kluisgegevens of gebruikerslijsten bestaan |
+| Hoe worden updates geleverd? | Via de platformstores, die ze ondertekenen — `ASR-05` |
+| Kunnen we een versie vastzetten? | Afhankelijk van de app-beheermogelijkheden van uw platform; een vervangen versielijn krijgt alleen kritieke fixes |
+
+---
+
+## 3. Cryptografie
+
+| Vraag | Antwoord |
+|----------|--------|
+| Wat beschermt geheimen in rust? | AES-256-GCM, per geheim, telkens een nieuwe nonce — `CRY-04` |
+| Waar leeft de kluissleutel? | Nooit onverpakt in rust; verpakt door een niet-exporteerbare sleutel in de beveiligingschip van het apparaat of de OS-keystore — `CRY-01`, `CRY-13` |
+| Wordt de sleutel zonder gebruikersactie vrijgegeven? | Nee, op chip-ondersteunde niveaus. Aanwezigheid is één keer per app-start vereist — `CRY-13` |
+| Is het post-quantum? | De overdrachtshandshake gebruikt ML-KEM-768, efemeer per sessie — `CRY-06`. Het symmetrische kluiscijfer wordt niet beïnvloed door dat type aanval |
+| Welke KDF beschermt een back-upbestand? | Argon2id, memory-hard, parameters meegegeven in de container en vóór gebruik op grenzen gecontroleerd — `CRY-05` |
+| Is het FIPS-gevalideerd? | Nee. Genoemde standaarden worden gevolgd; er wordt geen validatie geclaimd — [borging §3](assurance.md#3-wat-er-niet-geverifieerd-is) |
+| Kunnen jullie onze kluis opnieuw versleutelen? | Nee. De kluissleutel is naar ontwerp langlevend en er bestaat geen escrow — `CRY-02` |
+| Wat gebeurt er als we een apparaat in een meer laten vallen? | De gegevens zijn weg. Er is naar ontwerp geen herstelpad |
+
+---
+
+## 4. Toegangsbeheer en authenticatie
+
+| Vraag | Antwoord |
+|----------|--------|
+| Hoe authenticeren gebruikers zich bij de kluis? | OS-biometrie, apparaatreferentie of een applicatie-PIN, afhankelijk van het niveau dat het apparaat ondersteunt |
+| Is SSO of SAML beschikbaar? | Nee. Er is geen server om mee te federeren en geen centrale identiteit om te bevestigen |
+| Is MFA beschikbaar? | De kluis heeft geen op wachtwoorden gebaseerde externe login om te beschermen. De aanwezigheidspoort is de controle; op tijd gebaseerde codes bestaan voor de eigen accounts van de gebruiker, niet voor ons product |
+| Hoe wordt privilegescheiding geregeld? | De app draait als de gebruiker; de scheiding ligt tussen de gebruiker en de grens van de beveiligingschip, niet tussen app-rollen — [dreigingsmodel §2](threat-model.md#2-vertrouwensgrenzen) |
+| Wat gebeurt er na herhaalde mislukte PIN-pogingen? | Een begrensd aantal mislukkingen activeert een afkoelperiode, en een chip-ondersteund niveau raakt ook de hardwarematige herhaalpogingslimiet. Exacte drempels worden niet vrijgegeven — zie het [openbaarmakingsmodel](documentation-set.md#openbaarmakingsmodel) |
+
+---
+
+## 5. Gegevensbescherming en privacy
+
+| Vraag | Antwoord |
+|----------|--------|
+| Welke persoonsgegevens verzamelen jullie? | Geen via het product. Geen telemetrie, geen analytics, geen advertentie-identificatoren — `DAT-03` |
+| Is er telemetrie die we moeten uitschakelen? | Er is geen productanalytics. Crashrapportage staat standaard aan en kan worden uitgeschakeld in Instellingen; het sluit kluisgegevens uit — `DAT-04` |
+| Hoe worden gegevens versleuteld tijdens transport? | Overdrachtspayloads worden verzegeld onder een geauthenticeerde post-quantum sessie — `CRY-07` |
+| Hoe worden gegevens versleuteld in rust? | Geauthenticeerde versleuteling per geheim, plus een versleutelde relationele opslag — `CRY-04`, `CRY-11` |
+| Ondersteunen jullie vereisten voor gegevensresidentie? | Er zijn geen server-side gegevens om in een regio te plaatsen |
+| Hoe verwijderen we onze gegevens? | Lokaal: verwijder records, voer de expliciete reset uit of verwijder app-gegevens. Een de-installatie kan op sommige platforms app-gegevens achterlaten, dus reset eerst — `DAT-09` |
+| Zijn jullie GDPR-compliant? | Wij doen in het openbaar geen compliance-claims. De architectuur minimaliseert persoonsgegevens tot bijna nul; beoordeel dat tegen uw eigen regime — [gegevensbescherming §7](data-protection.md#7-nalevingspositie-ronduit-gesteld) |
+
+---
+
+## 6. Kwetsbaarheidsbeheer en borging
+
+| Vraag | Antwoord |
+|----------|--------|
+| Hebben jullie een openbaarmakingsbeleid? | Ja — [SECURITY.md](SECURITY.md), in lijn met ISO/IEC 29147 en ISO/IEC 30111 |
+| Hoe snel bevestigen jullie een melding? | Doel 5 werkdagen; beoordeling 10; fix voor hoge ernst 30. Doelen, geen toezeggingen — [borging §5](assurance.md#5-afhandeling-van-kwetsbaarheden) |
+| Worden jullie geaudit? | Nog niet. Geen SOC 2, geen ISO/IEC 27001, geen penetratietestrapport — `ASR-04` |
+| Hebben jullie een bug bounty? | Nee, en die wordt ook niet geïmpliceerd |
+| Kunnen we jullie SBOM zien? | Nog niet gepubliceerd; beschikbaar op verzoek, publicatie gepland — [borging §3](assurance.md#3-wat-er-niet-geverifieerd-is) |
+| Hanteren jullie een secure development lifecycle? | Ontwikkeling volgt de terminologie van NIST SP 800-218; er wordt geen certificering geclaimd en er is geen uitzonderingsproces gepubliceerd |
+| Wat gebeurt er als een bevinding een gepubliceerde claim tegenspreekt? | De documentatie wordt samen met de code gecorrigeerd — `ASR-08` |
+
+---
+
+## 7. Wat wij wel en niet openbaar beantwoorden
+
+**Wordt openbaar beantwoord, in deze documenten**: primitieven en parameters op klasseniveau,
+sleutelbewaringsniveaus, dreigingsdekking, uitgaande paden, derde partijen, restrisico,
+releasestatus.
+
+**Wordt beantwoord onder een schriftelijke overeenkomst** — zie
+[borging §6](assurance.md#6-evidence-under-nda): bewaringsdetails per platform, testbewijs,
+schema's en wire-formats voor een integrator, architectuurwalkthrough, actuele lijst van bekende
+problemen.
+
+**Wordt helemaal niet beantwoord**: alles wat een lezer in staat zou stellen een specifieke build
+te targeten, en elke compliance-verklaring waartegen wij niet zijn beoordeeld.
+
+---
+
+## 8. Commercieel en levenscyclus
+
+| Vraag | Antwoord |
+|----------|--------|
+| Licentiemodel | Eenmalige aankoop per platformstore, hersteld bij herinstallatie. Geen abonnement, geen licentieserver |
+| Wordt de licentie server-side afgedwongen? | Er bestaat geen server. Het recht wordt geverifieerd met de platformstore |
+| Wat is het supportkanaal? | De publieke issuetracker van deze repository voor documentatievragen; het privékanaal in [SECURITY.md](SECURITY.md) voor kwetsbaarheden |
+| Wat is de roadmap? | 2.4.0 bankkaarten in portemonnee, 2.5.0 back-uprecords voor cryptocurrency, 2.6.0 passkeys. Allemaal ontwerp, niet uitgebracht — zie [mijlpalen](milestones/00-overview.md) |
+| Wat gebeurt er als de leverancier verdwijnt? | De kluis is lokaal en het formaat is op ontwerpniveau gedocumenteerd; back-upcontainers zijn zelfstandig. Leesbaarheid op lange termijn hangt af van de beschikbaarheid van de platformstore en van het stabiel blijven van het ciphertext-formaat — `CRY-02` |
+
+---
+
+## 9. Herkomst
+
+De antwoorden bundelen [cryptografie](cryptography.md), [dreigingsmodel](threat-model.md),
+[gegevensbescherming](data-protection.md), [borging](assurance.md) en de mijlpaaldocumenten.
+Er is geen verkoopmateriaal, contract of interne vragenlijstantwoord overgenomen.

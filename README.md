@@ -19,9 +19,20 @@ product protects, how it is designed to protect it, and what it does not claim.
 | Locale | Documentation | Security policy |
 |--------|---------------|-----------------|
 | English (`en`) | [docs/en/README.md](docs/en/README.md) | [docs/en/SECURITY.md](docs/en/SECURITY.md) |
+| العربية (`ar`) | [docs/ar/README.md](docs/ar/README.md) | [docs/ar/SECURITY.md](docs/ar/SECURITY.md) |
+| Deutsch (`de`) | [docs/de/README.md](docs/de/README.md) | [docs/de/SECURITY.md](docs/de/SECURITY.md) |
+| Español (`es`) | [docs/es/README.md](docs/es/README.md) | [docs/es/SECURITY.md](docs/es/SECURITY.md) |
+| Français (`fr`) | [docs/fr/README.md](docs/fr/README.md) | [docs/fr/SECURITY.md](docs/fr/SECURITY.md) |
+| Italiano (`it`) | [docs/it/README.md](docs/it/README.md) | [docs/it/SECURITY.md](docs/it/SECURITY.md) |
+| 日本語 (`ja`) | [docs/ja/README.md](docs/ja/README.md) | [docs/ja/SECURITY.md](docs/ja/SECURITY.md) |
+| 한국어 (`ko`) | [docs/ko/README.md](docs/ko/README.md) | [docs/ko/SECURITY.md](docs/ko/SECURITY.md) |
+| Nederlands (`nl`) | [docs/nl/README.md](docs/nl/README.md) | [docs/nl/SECURITY.md](docs/nl/SECURITY.md) |
+| Português (`pt`) | [docs/pt/README.md](docs/pt/README.md) | [docs/pt/SECURITY.md](docs/pt/SECURITY.md) |
+| 简体中文 (`zh`) | [docs/zh/README.md](docs/zh/README.md) | [docs/zh/SECURITY.md](docs/zh/SECURITY.md) |
+| 繁體中文（香港） (`zh_Hant_HK`) | [docs/zh_Hant_HK/README.md](docs/zh_Hant_HK/README.md) | [docs/zh_Hant_HK/SECURITY.md](docs/zh_Hant_HK/SECURITY.md) |
+| 繁體中文（台灣） (`zh_Hant_TW`) | [docs/zh_Hant_TW/README.md](docs/zh_Hant_TW/README.md) | [docs/zh_Hant_TW/SECURITY.md](docs/zh_Hant_TW/SECURITY.md) |
 
-Additional locales will appear in this table as translations ship. Folder names match the product
-Flutter locales (`zh`, `zh_Hant_HK`, `zh_Hant_TW`, and others).
+Folder names match the product Flutter locales.
 
 ---
 

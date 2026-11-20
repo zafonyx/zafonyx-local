@@ -16,8 +16,18 @@ English is canonical for meaning.
 | Locale | Full security policy |
 |--------|----------------------|
 | English (`en`) | [docs/en/SECURITY.md](docs/en/SECURITY.md) |
-
-Additional locales will appear in this table as translations ship.
+| العربية (`ar`) | [docs/ar/SECURITY.md](docs/ar/SECURITY.md) |
+| Deutsch (`de`) | [docs/de/SECURITY.md](docs/de/SECURITY.md) |
+| Español (`es`) | [docs/es/SECURITY.md](docs/es/SECURITY.md) |
+| Français (`fr`) | [docs/fr/SECURITY.md](docs/fr/SECURITY.md) |
+| Italiano (`it`) | [docs/it/SECURITY.md](docs/it/SECURITY.md) |
+| 日本語 (`ja`) | [docs/ja/SECURITY.md](docs/ja/SECURITY.md) |
+| 한국어 (`ko`) | [docs/ko/SECURITY.md](docs/ko/SECURITY.md) |
+| Nederlands (`nl`) | [docs/nl/SECURITY.md](docs/nl/SECURITY.md) |
+| Português (`pt`) | [docs/pt/SECURITY.md](docs/pt/SECURITY.md) |
+| 简体中文 (`zh`) | [docs/zh/SECURITY.md](docs/zh/SECURITY.md) |
+| 繁體中文（香港） (`zh_Hant_HK`) | [docs/zh_Hant_HK/SECURITY.md](docs/zh_Hant_HK/SECURITY.md) |
+| 繁體中文（台灣） (`zh_Hant_TW`) | [docs/zh_Hant_TW/SECURITY.md](docs/zh_Hant_TW/SECURITY.md) |
 
 ---
 

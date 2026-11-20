@@ -1,0 +1,118 @@
+# Sicherheitsrichtlinie
+
+Wie Sie eine Schwachstelle in Zafonyx Local melden, was im Umfang liegt und was nach der Meldung geschieht.
+
+| | |
+|---|---|
+| **Document status** | Public |
+| **Applies to** | Releases 2.0 through 2.3.0 |
+| **Alternative** | Wenn der private Kanal nicht verfügbar ist, öffnen Sie ein minimales Issue mit der Bitte um einen privaten Kontakt — ohne technische Details |
+
+---
+
+## Schwachstelle melden
+
+Melden Sie vertraulich über **GitHub Private Vulnerability Reporting** in diesem Repository:
+
+<https://github.com/zafonyx/zafonyx-local/security/advisories/new>
+
+Dieser Kanal ist nur für Sie und die Maintainer sichtbar. Öffnen Sie kein öffentliches Issue, keinen öffentlichen
+Pull Request und keinen Social-Media-Beitrag, der eine vermutete Schwachstelle beschreibt.
+
+### Was beizufügen ist
+
+- Die Plattform und die App-Version, unter der Sie das Problem beobachtet haben.
+- Eine Beschreibung der betroffenen Security property, nicht eine vollständige Exploit-Kette.
+- Reproduktionsschritte, die ausreichen, um das Verhalten zu bestätigen.
+- Ob Sie den Fund bereits an andere weitergegeben haben.
+
+### Was nicht beizufügen ist
+
+- Echte Tresorinhalte, Passwörter, Einmalcode-Seeds, private Schlüssel oder Wiederherstellungswörter.
+- Ihre eigenen Geräteanmeldedaten oder eine Kopie Ihres Tresors.
+- Personenbezogene Daten anderer Personen als Sie selbst.
+
+Reproduzieren Sie gegen einen Tresor, den Sie zu Testzwecken angelegt haben. Wenn ein Proof of Concept ein Geheimnis braucht, verwenden Sie einen Wegwerfwert.
+
+---
+
+## Umfang
+
+**Im Umfang**
+
+- Kryptographisches Design: Verwahrung des Tresorschlüssels, Verschlüsselung pro Geheimnis, Schlüsselableitung, der
+  versiegelte Backup-Container.
+- Lokale ruhende Daten: der Tresor-Speicher, der Wrap-Record und alles, was nach Sperren,
+  Zurücksetzen oder Deinstallation auf der Festplatte bleibt.
+- Backup, Wiederherstellung, Einweg-Freigabe und LAN-Transfer, einschließlich Protokoll-Downgrade und Replay.
+- Geheimnishandhabung in der laufenden App: Puffer, Zwischenablage, Logs, Absturzberichte, Bildschirmaufnahme.
+- Der Plattform-Authenticator-Pfad, sobald Passkey-Unterstützung veröffentlicht ist.
+- Alles, was einem Prozess unter demselben Benutzer Tresorinhalte ohne User-Presence ermöglicht, auf einer Plattform, auf der die hardware-gestützte Stufe beansprucht wird.
+
+**Außerhalb des Umfangs**
+
+- Ein kompromittiertes Betriebssystem, ein gerootetes oder jailbreaktes Gerät mit laufender App oder Code,
+  der während einer kryptographischen Operation in die App injiziert wird. Das ist ein genanntes Restrisiko, kein
+  Defekt — siehe [Threat Model](threat-model.md).
+- Physische Angriffe auf ein entsperrtes Gerät oder ein Gerät mit bekanntem Credential.
+- Verfügbarkeits-Belästigung im LAN, solange ein Pairing-Fenster offen ist, ohne Vertraulichkeits-
+  auswirkung. Das ist ein akzeptiertes Risiko — siehe [open questions](open-questions.md).
+- Schwachstellen in Drittanbieter-Bibliotheken oder Plattform-SDKs. Melden Sie diese upstream; sagen Sie uns nur
+  Bescheid, wenn unsere Nutzung der Bibliothek eine separate Auswirkung erzeugt.
+- Fehlende Features, einschließlich fehlendem Cloud-Sync, Kontowiederherstellung oder serverseitiger
+  Lizenzdurchsetzung. Das ist beabsichtigt.
+- Befunde, die Modifikation des App-Bundles, erneutes Signieren oder Deaktivieren von OS-Schutzmechanismen erfordern.
+
+---
+
+## Safe harbour
+
+Wir werden keine rechtlichen Schritte einleiten und Sie nicht bei einer Plattform melden für Security Research,
+das:
+
+- innerhalb des obigen Umfangs bleibt,
+- Konten, Geräte und Tresore nutzt, die Ihnen gehören oder die Sie testen dürfen,
+- Datenschutzverletzungen, Datenzerstörung und Dienstverschlechterung vermeidet,
+- uns angemessene Zeit zur Behebung vor öffentlicher Offenlegung gibt und
+- keine Daten über das zum Nachweis des Befunds nötige Minimum hinaus exfiltriert.
+
+Wenn Sie unsicher sind, ob Ihre Forschung in diese Erklärung fällt, fragen Sie zuerst über den
+privaten Kanal.
+
+---
+
+## Was Sie erwarten können
+
+Ziele, keine vertraglichen Zusagen. Ratifiziert am 2026-10-28; jährlich überprüft.
+
+| Phase | Ziel |
+|-------|------|
+| Eingangsbestätigung der Meldung | 5 Werktage |
+| Erste Bewertung und Schweregrad | 10 Werktage |
+| Fix oder Milderungsplan bei bestätigtem Problem | 30 Tage bei hoher Schwere |
+| Koordinierte öffentliche Offenlegung | Nach Vereinbarung, normalerweise 90 Tage nach der Meldung |
+
+Wir teilen Ihnen mit, wenn ein Ziel verfehlt wird, und warum. Wir nennen Sie im Advisory, sofern Sie
+nicht um Anonymität bitten.
+
+Advisories werden über GitHub Security Advisories in diesem Repository veröffentlicht; ein CVE wird
+beantragt, wenn der Befund das rechtfertigt.
+
+## Kein Bug-Bounty-Programm
+
+Derzeit gibt es kein bezahltes Bounty-Programm. Wir wollen nicht den Eindruck erwecken, dass eines existiert. Meldungen
+sind dennoch erwünscht, werden von den Maintainern gelesen und gewürdigt.
+
+---
+
+## Unterstützte Versionen
+
+| Release-Zweig | Status | Sicherheitsfixes |
+|---------------|--------|------------------|
+| 2.3.x | Current | Ja |
+|  2.2.x | Superseded | Nur kritische Fixes nach unserem Ermessen |
+| 2.0 – 2.1 | End of life | Nein |
+
+Aktualisieren Sie über den Plattform-Store. Eine Schlüssel-Verwahrungsänderung schreibt den Wrap-Record neu, niemals die
+Tresorinhalte — ein Upgrade verschlüsselt bestehende Einträge nicht neu und gefährdet sie nicht — siehe
+[M2](milestones/m2-hardware-root-of-trust.md#36-upgrade-path).
