@@ -6,9 +6,9 @@ reposent, ce qu'il faut pour les libérer, et quelles parties restent non prouv�
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 à 2.3.0 (Shipped) ; primitives passkey Planned pour 2.6.0 |
-| **Claim identifiers** | `CRY-nn`, cités dans la [FAQ entreprise](enterprise-faq.md) et [assurance](assurance.md) |
-| **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
+| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; primitives passkey Planned pour 2.6.0 |
+| **Identifiants de revendication** | `CRY-nn`, cités dans la [FAQ entreprise](enterprise-faq.md) et [assurance](assurance.md) |
+| **Vérifié par rapport à** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
 Les revendications ici portent sur **les données au repos et en transit entre appareils**. Ce ne sont pas des revendications de bac à sable d'exécution. Lorsqu'une revendication a une limite, elle est dite dans la même section.
 
@@ -47,7 +47,7 @@ clé coffre enveloppée  ──►  clé coffre (32 octets, mémoire seulement, 
 
 **`CRY-02`** Le format ciphertext du coffre est stable entre versions. Un changement de garde réécrit l'enveloppe, pas le contenu ; changer PIN ou niveau ne rechiffre pas les entrées.
 
-**`CRY-03`** La clé base de données n'est pas la clé coffre. Dérivée pour cet usage seul ; exposition d'une dérivée n'expose pas la clé coffre. Voir [M3 §3.1](milestones/m3-encrypted-data-store.md#31-database-and-keys).
+**`CRY-03`** La clé base de données n'est pas la clé coffre. Dérivée pour cet usage seul ; exposition d'une dérivée n'expose pas la clé coffre. Voir [M3 §3.1](milestones/m3-encrypted-data-store.md#31-base-de-données-et-clés).
 
 ---
 
@@ -91,7 +91,7 @@ Les constantes fixées par norme publiée sont citées exactement ci-dessus. Ré
 
 Le produit vise un **niveau de capacité** et utilise le plus élevé que l'appareil peut satisfaire. Détection en temps d'exécution, jamais sur drapeau utilisateur. Appareil annonçant une puce mais incapacité d'opération = traité sans puce.
 
-| Tier | Custody | Libération clé | Dossier app-data copié |
+| Niveau | Garde | Libération clé | Dossier app-data copié |
 |------|---------|-----------------------|------------------------|
 | A | Puce sécurité | Biométrie ou identifiant OS | Déballage impossible |
 | B | Puce | Invite identifiant appareil | Déballage impossible |

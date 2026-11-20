@@ -33,7 +33,7 @@ pull request en geen bericht op sociale media waarin een vermoede kwetsbaarheid 
 - Uw eigen apparaatreferenties of een kopie van uw kluis.
 - Persoonsgegevens van iemand anders dan uzelf.
 
-Reproduceer tegen een kluis die u voor测试 hebt aangemaakt. Als een proof of concept een geheim
+Reproduceer tegen een kluis die u voor testdoeleinden hebt aangemaakt. Als een proof of concept een geheim
 nodig heeft, gebruik dan een wegwerpwaarde.
 
 ---

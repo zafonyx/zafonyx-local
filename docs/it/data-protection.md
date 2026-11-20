@@ -7,9 +7,9 @@ non un servizio cloud.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `DAT-nn` |
-| **Key point** | Non esiste un servizio che memorizza dati cliente, quindi gran parte delle domande privacy vendor si risolvono con «non applicabile» |
+| **Punto chiave** | Non esiste un servizio che memorizza dati cliente, quindi gran parte delle domande privacy vendor si risolvono con «non applicabile» |
 
 Questo documento descrive come il prodotto è progettato per gestire i dati. Non è un parere legale,
 e l’assenza di certificazione è dichiarata anziché attenuata — vedere [assurance](assurance.md).
@@ -25,19 +25,19 @@ produrlo su richiesta — inclusa una richiesta da noi a un cliente, o da un cli
 
 Ne seguono tre conseguenze, risposta a una grande quota di un questionario vendor standard:
 
-1. Non esiste un data processor sul contenuto del vault, perché nessun contenuto del vault è trasmesso.
+1. Non esiste un responsabile del trattamento sul contenuto del vault, perché nessun contenuto del vault è trasmesso.
 2. Non esiste trasferimento transfrontaliero dei dati del vault, perché non esiste trasferimento.
 3. Non esiste periodo di conservazione lato server, perché non esiste copia lato server. La conservazione
    è ciò che l’utente mantiene sul proprio dispositivo.
 
-**`DAT-02`** L’organizzazione non è controller né processor dei contenuti del vault. L’utente detiene
+**`DAT-02`** L’organizzazione non è titolare né responsabile del trattamento dei contenuti del vault. L’utente detiene
 i propri dati; la chiave del vault non lascia mai il suo dispositivo.
 
 ---
 
 ## 2. Inventario dati
 
-| Data | Stored on device | Encrypted | Can leave the device |
+| Dato | Memorizzato sul dispositivo | Cifrato | Può uscire dal dispositivo |
 |------|------------------|-----------|----------------------|
 | Password, seed TOTP, segreti carte, materiale recupero crypto | Sì | Sì, per record | Solo dentro un contenitore sigillato creato o inviato dall’utente |
 | Nomi categoria, titoli voci, note | Sì | Metadata riservati, non cifrati singolarmente a riposo | Solo dentro un contenitore sigillato |
@@ -50,8 +50,8 @@ i propri dati; la chiave del vault non lascia mai il suo dispositivo.
 | Crash e dati diagnostici | Attivi di default; opt-out in Impostazioni | Nessun dato del vault | Sì, al provider crash se abilitato |
 | Usage analytics | **Nessuna raccolta** | n/a | n/a |
 
-**`DAT-03`** Nessuna product analytics è raccolta. Nessun SDK analytics prodotto, nessun behaviour
-tracking, nessun advertising identifier.
+**`DAT-03`** Nessuna analytics di prodotto è raccolta. Nessun SDK analytics prodotto, nessun
+tracciamento del comportamento, nessun identificatore pubblicitario.
 
 **`DAT-04`** Il crash reporting è opzionale, attivo di default, disattivabile in Impostazioni.
 Esclude contenuti vault, password, clipboard, PIN, seed e metadata. Il payload è limitato a quanto
@@ -64,12 +64,12 @@ serve a riprodurre un crash.
 Esistono quattro percorsi: azioni avviate dall’utente, crash reporting attivo di default (opt-out in
 Impostazioni), o flussi acquisto store imposti dalla piattaforma. Nulla altro esce dal dispositivo.
 
-| Path | Trigger | Content | Protection |
+| Percorso | Attivatore | Contenuto | Protezione |
 |------|---------|---------|------------|
 | Esportazione file backup | Azione utente | Contenitore intero sigillato | Sigillato sotto chiave derivata da passphrase; nessun metadata in chiaro; destinazione scelta dall’utente |
 | Trasferimento LAN o condivisione unidirezionale | Azione utente, per sessione | Categorie selezionate e i loro segreti | Sessione post-quantum autenticata; consegna monouso; unidirezionale imposto dal mittente |
 | Acquisto piattaforma | Azione utente | Transazione store, come per ogni app a pagamento | Interamente dallo store sotto i suoi termini |
-| Crash report | Default on; opt-out utente | Stack e dati ambiente, nessun dato vault | Unico terzo che riceve qualcosa |
+| Crash report | Attivo di default; opt-out utente | Stack e dati ambiente, nessun dato vault | Unico terzo che riceve qualcosa |
 
 **`DAT-05`** Il PIN di blocco dispositivo non è trasmesso, non è credenziale di trasferimento e non è
 memorizzato in forma leggibile. La condivisione usa un PIN di sessione per share mostrato sul
@@ -83,24 +83,24 @@ indebolisce il contenitore indipendentemente dal KDF.
 
 ## 4. Terze parti
 
-| Party | Role | Data received |
+| Parte | Ruolo | Dati ricevuti |
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Elaborano l’acquisto una tantum e il restore | Dati transazione e entitlement, come per ogni app a pagamento |
-| Provider crash reporting opzionale | Riceve payload crash mentre il reporting è attivo (default on; opt-out Impostazioni) | Dati tecnici crash, mai dati vault |
+| Provider crash reporting opzionale | Riceve payload crash mentre il reporting è attivo (attivo di default; opt-out Impostazioni) | Dati tecnici crash, mai dati vault |
 | Provider social sign-in opzionali (Google, Apple) | Solo se l’utente sceglie quel sign-in per la superficie profilo | Il fatto del sign-in e il profilo base che il provider condivide |
 
 **`DAT-07`** Il social sign-in è opzionale e riguarda solo account e superficie profilo. Il vault
-funziona pienamente in guest mode e nessuna funzione vault dipende da un account connesso. Un utente
+funziona pienamente in modalità ospite e nessuna funzione vault dipende da un account connesso. Un utente
 che non si connette non invia nulla a un identity provider.
 
-**`DAT-08`** Nessun’altra terza parte è coinvolta. Nessun vendor analytics, rete pubblicitaria, data
-broker o sub-processor sul contenuto del vault.
+**`DAT-08`** Nessun’altra terza parte è coinvolta. Nessun fornitore di analytics, rete pubblicitaria,
+intermediario di dati o sub-responsabile del trattamento sul contenuto del vault.
 
 ---
 
 ## 5. Conservazione ed eliminazione
 
-| Situation | What happens |
+| Situazione | Cosa succede |
 |-----------|--------------|
 | Uso normale | I dati restano sul dispositivo finché l’utente non li cancella |
 | Eliminazione voce o record | Il record è rimosso dallo store |
@@ -111,7 +111,7 @@ broker o sub-processor sul contenuto del vault.
 
 **`DAT-09`** Non c’è wipe silenzioso né cancellazione automatica del vault. Un vault corrotto o non
 apribile produce una spiegazione e un reset esplicito confermato — mai automatico. Vedere
-[M3 §3.5](milestones/m3-encrypted-data-store.md#35-failure-and-reset).
+[M3 §3.5](milestones/m3-encrypted-data-store.md#35-guasti-e-reset).
 
 ---
 
@@ -120,12 +120,12 @@ apribile produce una spiegazione e un reset esplicito confermato — mai automat
 Poiché l’organizzazione non detiene dati vault cliente, il flusso di accesso soggetto usuale non
 si applica ai contenuti del vault:
 
-- **Access** — l’utente ha già i dati sul proprio dispositivo.
-- **Erasure** — locale: cancellare record, resettare il vault o rimuovere dati app.
-- **Portability** — il contenitore di backup è l’export. È un documento sigillato, non un dump
+- **Accesso** — l’utente ha già i dati sul proprio dispositivo.
+- **Cancellazione** — locale: cancellare record, resettare il vault o rimuovere dati app.
+- **Portabilità** — il contenitore di backup è l’export. È un documento sigillato, non un dump
   plaintext, per design.
-- **Rectification** — l’utente modifica i propri record.
-- **Objection to processing** — non c’è elaborazione del contenuto vault a cui opporsi.
+- **Rettifica** — l’utente modifica i propri record.
+- **Opposizione al trattamento** — non c’è elaborazione del contenuto vault a cui opporsi.
 
 **`DAT-10`** Una richiesta che non possiamo soddisfare riguarda dati che non deteniamo. Per i dati
 limitati che gestiamo — un record acquisto nello store, o un crash inviato con reporting attivo —
@@ -150,9 +150,9 @@ la via più rapida è lo store di piattaforma o il processo del provider crash.
 ## 8. Provenance
 
 Consolida i fatti sul flusso dati pubblicati per milestone — in particolare
-[M0 §3.4](milestones/m0-foundation.md#34-feature-set) per la superficie account opzionale,
-[M1 §3.3](milestones/m1-secret-safe-vault.md#33-clipboard-hygiene) per la clipboard,
+[M0 §3.4](milestones/m0-foundation.md#34-insieme-di-funzionalità) per la superficie account opzionale,
+[M1 §3.3](milestones/m1-secret-safe-vault.md#33-igiene-della-clipboard) per la clipboard,
 [M2](milestones/m2-hardware-root-of-trust.md) per il PIN, e
 [M4](milestones/m4-zero-trust-transfer.md) per i due percorsi di uscita — più l’invariante local-first
-in [00-overview §3](milestones/00-overview.md#3-cross-cutting-invariants). Nessun diagramma interno
+in [00-overview §3](milestones/00-overview.md#3-invarianti-trasversali). Nessun diagramma interno
 né contratto vendor è riprodotto.

@@ -18,17 +18,17 @@ Claims hier gaan over **data at rest en data in transit tussen apparaten**. Het 
 Eén kluissleutel van 32 bytes beschermt de kluis. Al het andere is ofwel een wrapper eromheen, ofwel een sleutel die er voor één specifiek doel uit is afgeleid.
 
 ```
-user presence (biometric / device gesture)   or   application PIN
+gebruikersaanwezigheid (biometrie / apparaatgebaar)   of   applicatie-PIN
         │
         ▼
-wrapping key inside the platform security boundary (non-exportable)
+verpakkingssleutel binnen de platformbeveiligingsgrens (niet-exporteerbaar)
         │
         ▼
-wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
-                              ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+verpakte kluissleutel  ──►  kluissleutel (32 bytes, alleen in geheugen, alleen na aanwezigheid)
+                              ├── geauthenticeerde versleuteling per geheim
+                              │     wachtwoorden · authenticatorgeheimen · kaartgeheimen
+                              │     crypto-herstelmateriaal · passkey-privésleutels
+                              └── doelafgeleide sleutels ──► databasesleutel
 ```
 
 | Sleutel | Grootte | Waar deze rust | Levensduur | Beschermt |
@@ -130,7 +130,7 @@ Restgaten op dit gebied — tekst van invoermethoden, plakpaden, klembordbeheerd
 Een back-up is een geversioneerde header plus één authenticated ciphertext over het hele document.
 
 ```
-passphrase ──memory-hard KDF──► wrapping key ──► unwrap content key ──► decrypt document
+passphrase ──memory-hard KDF──► verpakkingssleutel ──► inhoudssleutel ontpakken ──► document ontsleutelen
 ```
 
 - De inhoudssleutel is willekeurig, wordt één keer gebruikt en na gebruik gewist.
@@ -146,7 +146,7 @@ Volledig ontwerp en verworpen alternatieven: [M4](milestones/m4-zero-trust-trans
 
 ## 6. Standaardtoewijzing
 
-Bedоeld zodat een reviewer onze terminologie kan toetsen aan erkende bronnen.
+Bedoeld zodat een reviewer onze terminologie kan toetsen aan erkende bronnen.
 
 | Gebied | Standaard | Hoe dit ontwerp zich verhoudt |
 |------|----------|-------------------------|
@@ -174,7 +174,7 @@ Het noemen van een standaard beschrijft de constructie die wij implementeren. He
 
 ---
 
-## 8. Herkomst
+## 8. Provenance
 
 Afgeleid van het uitgebrachte cryptografische gedrag van 2.0 tot en met 2.3.0 zoals beschreven in
 [M0](milestones/m0-foundation.md#36-verpakking),

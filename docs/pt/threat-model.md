@@ -133,7 +133,7 @@ aqui sobrevive a um sistema operacional comprometido ou a um processo injetado e
 ## 7. Como ler uma afirmação
 
 - Uma afirmação nomeia a propriedade, não o mecanismo. Se você precisa do mecanismo para tomar uma decisão,
-  isso é uma questão para um acordo escrito — ver [garantia](assurance.md#6-evidence-under-nda).
+  isso é uma questão para um acordo escrito — ver [garantia](assurance.md#6-evidências-sob-nda).
 - Se uma plataforma não é nomeada em uma afirmação, a afirmação não a cobre.
 - "Selado por hardware" sempre significa o escopo de quatro plataformas em
   [criptografia §3](cryptography.md#3-níveis-de-custódia-de-chaves).

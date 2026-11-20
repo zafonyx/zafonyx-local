@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Releases** | 2.0 – 2.1 |
+| **Versions** | 2.0 – 2.1 |
 | **Status** | Shipped |
-| **Depends on** | — |
-| **Unlocks** | M1, M2, M3 |
-| **Theme** | Gestionnaire de mots de passe local-first multiplateforme avec déverrouillage boutique unique |
+| **Dépend de** | — |
+| **Débloque** | M1, M2, M3 |
+| **Thème** | Gestionnaire de mots de passe local-first multiplateforme avec déverrouillage boutique unique |
 
 ---
 
@@ -109,9 +109,9 @@ Chaque jalon suivant enlève une faiblesse M0 concrète.
 
 ---
 
-## 6. Components
+## 6. Composants
 
-| Responsibility | Role |
+| Responsabilité | Rôle |
 |---------------|------|
 | Enveloppe app | Navigation, locale, tâches démarrage, intégration bureau |
 | UI coffre | Liste catégories, éditeur, lignes, recherche |

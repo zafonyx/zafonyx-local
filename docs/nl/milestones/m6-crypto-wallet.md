@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — record shape fixed in the 2.4.0 design so it is not reopened |
-| **Depends on** | M5 (Wallet page, per-record store pattern) |
-| **Unlocks** | — |
-| **Theme** | Store crypto backups without becoming a crypto wallet |
+| **Status** | Planned — recordvorm vastgelegd in het 2.4.0-ontwerp zodat het niet opnieuw wordt geopend |
+| **Afhankelijk van** | M5 (Wallet-pagina, opslagpatroon per record) |
+| **Ontsluit** | — |
+| **Thema** | Crypto-back-ups opslaan zonder een cryptowallet te worden |
 
 ---
 

@@ -1,12 +1,12 @@
-# M0 — Foundation und Produkt-Shell
+# M0 — Grundlage und Produkt-Shell
 
 | | |
 |---|---|
-| **Releases** | 2.0 – 2.1 |
+| **Versionen** | 2.0 – 2.1 |
 | **Status** | Shipped |
-| **Depends on** | — |
-| **Unlocks** | M1, M2, M3 |
-| **Theme** | Local-first Passwortmanager auf vier Plattformen mit einmaligem Store-Unlock |
+| **Hängt ab von** | — |
+| **Schaltet frei** | M1, M2, M3 |
+| **Thema** | Local-first Passwortmanager auf vier Plattformen mit einmaliger Store-Entsperrung |
 
 ---
 
@@ -20,7 +20,7 @@ M0 ist die Basis, die folgende Meilensteine härten. Mehrere M0-Shortcuts motivi
 
 ## 2. Problem
 
-Funktionierende Shell vor Rechtfertigung der Security-Architektur:
+Funktionierende Shell vor Rechtfertigung der Sicherheitsarchitektur:
 
 - Vier Plattformen, Fenster, Systemtray, Packaging, unterschiedliche Store-Regeln.
 - Tresor ohne Konto; Social Login optional.
@@ -31,49 +31,49 @@ Funktionierende Shell vor Rechtfertigung der Security-Architektur:
 
 ## 3. Design
 
-### 3.1 Application shell
+### 3.1 Anwendungs-Shell
 
 - Gemeinsame Flutter-Basis, geteilte Navigation.
-- Desktop: Close-to-tray, Menü (Show, Quick Find, Launch at startup, Quit), globaler Such-Shortcut.
+- Desktop: In-Tray-Schließen, Menü (Anzeigen, Schnellsuche, Beim Start starten, Beenden), globaler Such-Shortcut.
 - Optionaler Start beim OS-Login.
 - Mobil: Bottom-Navigation; Desktop: Sidebar, gleiche Ziele.
 - Lokalisierte UI; 13 Sprachen.
 
-### 3.2 Vault-Datenmodell
+### 3.2 Tresor-Datenmodell
 
 Karte Kategoriename → sortierte Eintragsliste, ein persistiertes Dokument.
 
-Ein Eintrag: Titel, Passwort, optionale Notiz, letztes Update. Nur Passwort ist Ciphertext; Titel und Notiz = vertrauliche Metadaten. Eindeutiger Titel pro Kategorie, begrenzte Länge.
+Ein Eintrag: Titel, Passwort, optionale Notiz, letztes Update. Nur das Passwort ist Chiffretext; Titel und Notiz = vertrauliche Metadaten. Eindeutiger Titel pro Kategorie, begrenzte Länge.
 
 - Kategoriereihenfolge = Schlüsselreihenfolge; neueste Einträge zuerst.
 - Erstinstallation: zwei Beispielkategorien.
 
-### 3.3 Cryptography and key storage
+### 3.3 Kryptographie und Schlüsselspeicherung
 
 - 32-Byte-Tresorschlüssel bei Erstnutzung erzeugt.
 - Jedes Passwort: authentifizierte Verschlüsselung, Zufalls-Nonce.
-- Schlüssel durch plattformsicheren Speicher geschützt; Hardware-Wrap und Presence kommen in M2.
+- Schlüssel durch plattformsicheren Speicher geschützt; Hardware-Wrap und Präsenz kommen in M2.
 
-### 3.4 Feature set
+### 3.4 Funktionsumfang
 
-| Area | Behaviour |
+| Bereich | Verhalten |
 |------|-----------|
-| Vault | Kategorien, add/edit/delete, verschieben, eindeutige Titel |
+| Tresor | Kategorien, hinzufügen/bearbeiten/löschen, verschieben, eindeutige Titel |
 | Generator | Länge und Zeichensätze, Stärkeanzeige, Kopieren |
 | Security | Score + schwach/wiederverwendet/alt, Sprung zum Eintrag |
-| Search | Multi-Term-Match, Anführungszeichen |
+| Suche | Mehrbegriffs-Abgleich, Anführungszeichen |
 | Backup | JSON-Export, Merge nach Update-Datum |
-| Lock | PIN-Screen, optionale Biometrie, Auto-Lock, manuell |
+| Sperre | PIN-Bildschirm, optionale Biometrie, Auto-Sperre, manuell |
 | Accounts | E-Mail, Google, Apple, Gast |
-| Settings | Sprache, Theme, Clipboard, Datenverwaltung |
+| Einstellungen | Sprache, Design, Clipboard, Datenverwaltung |
 | Profile | Konto und Nutzungsinfos |
 
-### 3.5 Paid unlock
+### 3.5 Kostenpflichtige Entsperrung
 
-- Einmaliger Non-Consumable-Kauf über Stores.
+- Einmaliger nicht verbrauchbarer Kauf über Stores.
 - Wiederherstellung unterstützt; Offline-Nutzung nach geprüfter Berechtigung.
 
-### 3.6 Packaging
+### 3.6 Paketierung
 
 - Desktop- und Mobile-Builds aus gemeinsamer Pipeline.
 - Native Store-Distribution und ggf. Publisher-Download.
@@ -81,63 +81,63 @@ Ein Eintrag: Titel, Passwort, optionale Notiz, letztes Update. Nur Passwort ist 
 
 ---
 
-## 4. Decisions surviving M0
+## 4. Entscheidungen, die M0 überleben
 
 1. **Nur lokaler Tresor.** Kein Server speichert Tresor oder Schlüssel.
 2. **Kategorie→Eintrag-Modell.** Bleibt Konten-Store in M5; andere Typen = separate Stores.
 3. **Authentifizierte Verschlüsselung pro Geheimnis.** Primitive danach unverändert.
-4. **Einzelner Store-Unlock.** Nur Härtung der Berechtigungs-State-Machine.
+4. **Einzelne Store-Entsperrung.** Nur Härtung der Berechtigungs-State-Machine.
 5. **Nutzung ohne Konto.** Gastmodus first-class.
 6. **Eindeutiger Titel pro Kategorie.** Später durch verschlüsselte DB erzwungen (M3).
 7. **13 Sprachen.** Jedes neue Feature fügt Strings überall hinzu.
 
 ---
 
-## 5. Limitations forcing later milestones
+## 5. Einschränkungen, die spätere Meilensteine erzwingen
 
-| Limitation | Closed by |
+| Einschränkung | Geschlossen durch |
 |------------|-----------|
 | Schlüssel nur durch OS Secure Storage geschützt | M2 — Hardware/OS-Wrap + Geste |
 | Passwörter als nicht löschbare unveränderliche Strings | M1 — löschbare Puffer, geschützte Eingabe |
 | Clipboard hielt Geheimnisse unbegrenzt | M1 — Auto-Clear |
 | Ganzer Tresor als ein Dokument neu geschrieben | M3 — verschlüsselter relationaler Store |
 | Backup unter Vertraulichkeitslatte für ausgehende Datei | M4 — versiegelter Container |
-| Transfer unter Zero-Trust auf untrusted Netz | M4 — post-quanten-authentifizierte Session |
+| Transfer unter Zero-Trust auf nicht vertrauenswürdigem Netz | M4 — post-quanten-authentifizierte Session |
 | Kein Authenticator, Wallet, Passkeys | M1, M5 / M6, M7 |
 
 Jeder Folgemeilenstein entfernt eine konkrete M0-Schwäche.
 
 ---
 
-## 6. Components
+## 6. Komponenten
 
-| Responsibility | Role |
+| Verantwortung | Rolle |
 |----------------|------|
-| App shell | Navigation, Locale, Startaufgaben, Desktop-Integration |
-| Vault UI | Kategorienliste, Editor, Zeilen, Suche |
-| Crypto service | Tresorschlüssel-Zugriff, Verschlüsselung pro Geheimnis |
-| Lock service | PIN-Prüfung, Lock-State |
-| Security score | Liest nur Konten-Store |
-| Purchase services | IAP und Berechtigung |
-| Localization | String-Kataloge alle Sprachen |
+| App-Shell | Navigation, Locale, Startaufgaben, Desktop-Integration |
+| Tresor-UI | Kategorienliste, Editor, Zeilen, Suche |
+| Krypto-Dienst | Tresorschlüssel-Zugriff, Verschlüsselung pro Geheimnis |
+| Sperr-Dienst | PIN-Prüfung, Sperr-Zustand |
+| Sicherheits-Score | Liest nur Konten-Store |
+| Kauf-Dienste | IAP und Berechtigung |
+| Lokalisierung | String-Kataloge alle Sprachen |
 
 ---
 
 ## 7. Security properties
 
 - [x] Kategorien und Einträge, Bearbeitung, Verschieben zwischen Kategorien.
-- [x] Passwörter ciphertext at rest, Entschlüsselung nur bei Offenlegung.
+- [x] Passwörter im Ruhezustand verschlüsselt, Entschlüsselung nur bei Offenlegung.
 - [x] Sperren auf Abruf und nach konfigurierter Inaktivität.
-- [x] Identisches Verhalten auf allen vier shipped Plattformen.
+- [x] Identisches Verhalten auf allen vier ausgelieferten Plattformen.
 - [x] Store-Kauf entsperrt kostenpflichtige Flächen, wiederherstellbar.
 - [x] Kein Konto für Gast erforderlich.
 - [x] Alle sichtbaren Strings in unterstützten Sprachen.
 
-Historische M0-Properties: shipped Verhalten, kein neuer Testplan.
+Historische M0-Eigenschaften: ausgeliefertes Verhalten, kein neuer Testplan.
 
 ---
 
-## 8. Risks carried to M1
+## 8. An M1 weitergegebene Risiken
 
 - Schlüssel so sicher wie Secure-Storage-Datei (M2).
 - Geheimnisse als unveränderliche Strings (M1).
@@ -149,4 +149,4 @@ Historische M0-Properties: shipped Verhalten, kein neuer Testplan.
 
 ## Provenance
 
-Abgeleitet vom shipped Verhalten 2.0–2.1 und öffentlicher Historie. Implementierungs-IDs gemäß [Offenlegungsmodell](../documentation-set.md) zurückgehalten.
+Abgeleitet vom ausgelieferten Verhalten 2.0–2.1 und öffentlicher Historie. Implementierungs-IDs gemäß [Offenlegungsmodell](../documentation-set.md) zurückgehalten.

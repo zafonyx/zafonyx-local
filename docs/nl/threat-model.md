@@ -8,7 +8,7 @@ en waartegen het bewust niet verdedigt.
 | | | | **Document status** | Public |
 | **Van toepassing op** | 2.0 tot en met 2.3.0 (uitgebracht); geplande items gemarkeerd |
 | **Claim-identificaties** | `THR-nn` |
-| **Methode** | Activagebaseerd model met STRIDE-categorieën per vertrouwensgrens |
+| **Methode** | Op activa gebaseerd model met STRIDE-categorieën per vertrouwensgrens |
 
 Dit is een samenvatting geschreven voor beoordeling, geen vervanging voor uw eigen inschatting. Waar dit
 document en [openstaande vragen](open-questions.md) van elkaar afwijken, wint de beperking.
@@ -132,7 +132,7 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 ## 7. Een claim lezen
 
 - Een claim noemt de eigenschap, niet het mechanisme. Als u het mechanisme nodig hebt om een beslissing te nemen,
-  is dat een vraag voor een schriftelijke overeenkomst — zie [assurance](assurance.md#6-evidence-under-nda).
+  is dat een vraag voor een schriftelijke overeenkomst — zie [assurance](assurance.md#6-bewijs-onder-nda).
 - Als een platform niet in een claim wordt genoemd, dekt de claim het niet.
 - "Hardware-verzegeld" betekent altijd de vier-platformscope in
   [cryptografie §3](cryptography.md#3-bewaringsniveaus-voor-sleutels).
@@ -141,7 +141,7 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 
 ---
 
-## 8. Herkomst
+## 8. Provenance
 
 Consolideert het dreigingsmateriaal dat per mijlpaal is gepubliceerd — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-probleem),
 [M4 §1](milestones/m4-zero-trust-transfer.md#1-doel), [openstaande vragen §4](open-questions.md#4-hoe-je-een-beveiligingsclaim-hier-leest)

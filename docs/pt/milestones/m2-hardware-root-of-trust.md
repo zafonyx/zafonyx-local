@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Versão** | 2.2.7 |
-| **Status** | Shipped on Windows, macOS, iOS, and Android; Linux is planned, and web is not supported |
+| **Status** | Shipped no Windows, macOS, iOS e Android; Linux está planejado e web não é suportado |
 | **Depende de** | M0, M1 |
 | **Desbloqueia** | M4 (derivação da chave do banco de dados), M7 (presença na plataforma) |
 | **Tema** | A chave do cofre é inutilizável para um processo do mesmo usuário sem a presença do usuário |

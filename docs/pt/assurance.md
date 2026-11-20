@@ -113,7 +113,7 @@ documentação assim como no código, e ambos são corrigidos.
 
 ---
 
-## 6. Evidence under NDA
+## 6. Evidências sob NDA
 
 Quando um engajamento genuinamente precisa de mais do que este repositório contém — detalhes por plataforma,
 esquemas, layouts de transmissão, evidências de teste — isso é compartilhado sob um acordo escrito e nunca em um

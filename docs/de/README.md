@@ -6,9 +6,9 @@ Windows, macOS, iOS und Android. Dieses Repository ist die öffentliche Sicherhe
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.0 (shipped) and 2.4.0 through 2.6.0 (planned) |
-| **Audience** | Sicherheitsprüfer, Beschaffungsteams, Integratoren, Nutzer |
-| **Licence** | [CC BY-ND 4.0](../../LICENSE) |
+| **Gilt für** | Versionen 2.0 bis 2.3.0 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
+| **Zielgruppe** | Sicherheitsprüfer, Beschaffungsteams, Integratoren, Nutzer |
+| **Lizenz** | [CC BY-ND 4.0](../../LICENSE) |
 
 ---
 
@@ -20,12 +20,12 @@ dieser Reihenfolge und stoppen Sie, sobald Ihr Prüfstandard erfüllt ist.
 | Zeit | Lesen | Die beantwortete Frage |
 |------|-------|------------------------|
 | 5 Min | Diese Seite | Was ist es, und was ist es ehrlich nicht? |
-| 10 Min | [Cryptography](cryptography.md) | Welche Primitive, welche Schlüssel, wo sie ruhen, was unbewiesen ist |
-| 5 Min | [Threat model](threat-model.md) | Gegen wen wir uns verteidigen, und gegen wen ausdrücklich nicht |
-| 5 Min | [Data protection](data-protection.md) | Was das Gerät verlassen kann (sehr wenig) und unter wessen Kontrolle |
-| 5 Min | [Assurance](assurance.md) und [open questions](open-questions.md) | Was verifiziert ist, was nur entworfen ist, was unbewiesen ist |
+| 10 Min | [Kryptographie](cryptography.md) | Welche Primitive, welche Schlüssel, wo sie ruhen, was unbewiesen ist |
+| 5 Min | [Bedrohungsmodell](threat-model.md) | Gegen wen wir uns verteidigen, und gegen wen ausdrücklich nicht |
+| 5 Min | [Datenschutz](data-protection.md) | Was das Gerät verlassen kann (sehr wenig) und unter wessen Kontrolle |
+| 5 Min | [Zusicherung](assurance.md) und [offene Fragen](open-questions.md) | Was verifiziert ist, was nur entworfen ist, was unbewiesen ist |
 
-Nutzen Sie anschließend die [enterprise FAQ](enterprise-faq.md), um das oben Genannte auf einen Beschaffungsfragebogen
+Nutzen Sie anschließend die [Enterprise-FAQ](enterprise-faq.md), um das oben Genannte auf einen Beschaffungsfragebogen
 abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
 
 ---
@@ -41,7 +41,7 @@ abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
   verschlüsselter relationaler Speicher mit verifizierter Migration, versiegelter Backup-Container, authentifizierte
   post-quantenfähige Übertragung, integrierter Authenticator.
 - **Planned**: Bankkarten in einem Wallet-Bereich (2.4.0), Kryptowährungs-Backup-Datensätze (2.5.0),
-  Passkeys als Plattform-Authenticator (2.6.0). Geplantes Material ist Design, kein shipped
+  Passkeys als Plattform-Authenticator (2.6.0). Geplantes Material ist Design, kein ausgeliefertes
   Verhalten, und ist überall entsprechend gekennzeichnet.
 
 ---
@@ -92,7 +92,7 @@ bereits öffentlichen Standard verschleiern würde.
 Prüfer sollten jede Lesart stärker als diese Liste verwerfen:
 
 - **Noch keine externe Sicherheitsprüfung oder Zertifizierung.** Es wird weder SOC 2, ISO/IEC 27001, FIPS 140-3
-  noch Common Criteria innehaben noch impliziert. [Assurance](assurance.md) legt fest,
+  noch Common Criteria innehaben noch impliziert. [Zusicherung](assurance.md) legt fest,
   was verifiziert ist und was nicht.
 - **Kein Schutz gegen ein kompromittiertes Betriebssystem**, noch gegen Code, der während einer
   kryptographischen Operation in den laufenden Prozess injiziert wird. Hardware-Umschließung härter Offline-Kopien
@@ -101,7 +101,7 @@ Prüfer sollten jede Lesart stärker als diese Liste verwerfen:
   eine vergessene Backup-Passphrase wiederherzustellen. Das ist eine Design-Eigenschaft, kein fehlendes Feature.
 - **Keine serverseitig erzwungene Lizenz.** Es gibt keinen Server; Berechtigung wird mit dem
   Plattform-Store geprüft, nicht gegen einen Lizenzdienst.
-- **Geplante Meilensteine sind Designs.** M5–M7 beschreiben beabsichtigten Umfang; sie sind kein shipped
+- **Geplante Meilensteine sind Designs.** M5–M7 beschreiben beabsichtigten Umfang; sie sind kein ausgeliefertes
   Verhalten und geben keine Garantie, bis sie veröffentlicht sind.
 
 ---

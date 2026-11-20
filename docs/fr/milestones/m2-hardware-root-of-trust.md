@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Release** | 2.2.7 |
+| **Version** | 2.2.7 |
 | **Status** | Shipped sur Windows, macOS, iOS et Android ; Linux est Planned ; le web n'est pas supporté |
-| **Depends on** | M0, M1 |
-| **Unlocks** | M4 (dérivation de clé base de données), M7 (présence plateforme) |
-| **Theme** | La clé du coffre est inutilisable par un processus du même utilisateur sans présence |
+| **Dépend de** | M0, M1 |
+| **Débloque** | M4 (dérivation de clé base de données), M7 (présence plateforme) |
+| **Thème** | La clé du coffre est inutilisable par un processus du même utilisateur sans présence |
 
 ---
 
@@ -55,7 +55,7 @@ Trois propriétés en découlent :
 
 Plutôt qu'une implémentation par plateforme, le produit vise un **niveau de capacité** et prend le meilleur que l'appareil supporte. Les niveaux sont ordonnés ; l'appareil utilise toujours le plus élevé qu'il peut satisfaire.
 
-| Tier | Custody | Presence | Dossier app-data copié |
+| Niveau | Garde | Présence | Dossier app-data copié |
 |------|---------|----------|------------------------|
 | A | Puce de sécurité | Biométrie ou identification OS | Impossible à déballer |
 | B | Puce de sécurité | Invite identification appareil | Impossible à déballer |
@@ -65,7 +65,7 @@ Plutôt qu'une implémentation par plateforme, le produit vise un **niveau de ca
 
 **Couverture plateforme**
 
-| Platform | Custody disponible |
+| Plateforme | Garde disponible |
 |----------|-------------------|
 | Windows | Puce si présente, avec ou sans geste OS ; trousseau sinon ; enveloppe PIN en plancher |
 | macOS, iOS | Puce, libérée après identification appareil |
@@ -95,7 +95,7 @@ Une fois libérée, la clé ne reste pas en clair durable dans le runtime. Sur W
 
 ### 3.5 Règles PIN
 
-| Rule | Behaviour |
+| Règle | Comportement |
 |------|-----------|
 | Format | PIN numérique borné, longueur minimale imposée |
 | Quand demandé | Une fois par démarrage ; pas sur verrou UI ou reprise barre |
@@ -135,11 +135,11 @@ Un coffre n'est jamais re-clé pour récupérer d'un échec d'enveloppe. Un enre
 
 ---
 
-## 5. Components
+## 5. Composants
 
 Niveau responsabilité, pas structure de code :
 
-| Responsibility | Role |
+| Responsabilité | Rôle |
 |----------------|------|
 | Détection capacité | Niveau satisfaisable à l'exécution |
 | Enveloppement clé | Envelopper et déballer dans la frontière plateforme |
@@ -166,9 +166,9 @@ Structure interne par plateforme non publiée.
 
 ---
 
-## 7. Risks and open items
+## 7. Risques et points ouverts
 
-| Risk / gap | Status |
+| Risque / lacune | Status |
 |------------|--------|
 | Processus déjà compromis pendant une opération | **Accepté hors périmètre** |
 | Niveau PIN seul attaquable hors ligne | Accepté sans matériel ; écran de configuration |

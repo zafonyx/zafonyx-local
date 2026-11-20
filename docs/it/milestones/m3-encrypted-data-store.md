@@ -1,34 +1,34 @@
-# M3 — Encrypted data store
+# M3 — Archivio dati cifrato
 
 | | |
 |---|---|
 | **Release** | 2.2.8 |
 | **Status** | Shipped |
-| **Depends on** | M0, M1 |
-| **Unlocks** | M4 (transactional merge target), M5 / M6 (per-record stores) |
-| **Theme** | Sostituire un vault whole-document con uno store relazionale cifrato e una migrazione verificata |
+| **Dipende da** | M0, M1 |
+| **Sblocca** | M4 (target di merge transazionale), M5 / M6 (store per record) |
+| **Tema** | Sostituire un vault a documento intero con uno store relazionale cifrato e una migrazione verificata |
 
 ---
 
-## 1. Goal
+## 1. Obiettivo
 
-Spostare il vault da due documenti cifrati a uno store cifrato con scritture per record e migrazione one-time verificata. Dopo la migrazione lo store è l’unica fonte di verità e i vecchi documenti sono rimossi.
+Spostare il vault da due documenti cifrati a uno store cifrato con scritture per record e migrazione una sola volta verificata. Dopo la migrazione lo store è l’unica fonte di verità e i vecchi documenti sono rimossi.
 
 Il formato segreto non cambia: password e segreti authenticator restano authenticated ciphertext sotto la vault key. Cambia solo il contenitore.
 
 ---
 
-## 2. Problem
+## 2. Problema
 
 Account e voci authenticator erano ciascuno un singolo documento memorizzato.
 
-| Problem | Consequence |
-|---------|-------------|
+| Problema | Conseguenza |
+|----------|-------------|
 | Ogni salvataggio riscriveva l’intero vault | Ogni scrittura parziale rischiava l’intero vault |
 | Nessuna transazione | Un edit fallito poteva lasciare voci e link inconsistenti |
 | Due documenti indipendenti | Link account, voce e authenticator potevano divergere |
 | Nessuna query per record | Load e search materializzavano tutto |
-| Nessun vincolo | Titoli duplicati e link orfani erano enforced solo nel codice app |
+| Nessun vincolo | Titoli duplicati e link orfani erano imposti solo nel codice app |
 
 Lo store ha anche bisogno di una propria chiave, derivata solo per questo scopo, così la database key non è la vault key.
 
@@ -36,37 +36,37 @@ Lo store ha anche bisogno di una propria chiave, derivata solo per questo scopo,
 
 ## 3. Design
 
-### 3.1 Database and keys
+### 3.1 Database e chiavi
 
 - Un singolo file database cifrato per dispositivo.
 - Una build che non può confermare il layer di cifratura rifiuta di aprire lo store anziché scrivere un vault non cifrato.
 - La database key **non** è la vault key. È derivata dalla vault key solo per questo scopo, così una chiave derivata non espone l’altra.
 - La derivazione avviene nel platform key layer ovunque sia disponibile un security chip, così la vault key non entra nel runtime applicazione per questo scopo. Su Linux, una volta Shipped, avviene in process.
 
-### 3.2 Data model
+### 3.2 Modello dati
 
-Un record set per tipo di record, più metadata versione schema che registra anche se la migrazione è completata.
+Un insieme di record per tipo di record, più metadata versione schema che registra anche se la migrazione è completata.
 
 Proprietà chiave:
 
 - Categorie, voci e authenticator sono record separati anziché un documento, così una scrittura tocca solo ciò che è cambiato.
 - Una categoria ha identificatore stabile, così riordino o rename dell’albero non ri-punta le voci sotto di essa.
-- I titoli voce sono unici nella categoria, enforced dallo store anziché dal codice app.
+- I titoli voce sono unici nella categoria, imposti dallo store anziché dal codice app.
 - Un record authenticator si riferisce ad al massimo una voce, così rename categoria o spostamento voce non richiede follow-up write.
 - Eliminare una voce stacca il record authenticator invece di cancellarlo.
-- L’integrità referenziale è enforced dallo store: nessun record orfano e nessun titolo duplicato da alcun code path.
+- L’integrità referenziale è imposta dallo store: nessun record orfano e nessun titolo duplicato da alcun code path.
 
 Definizioni colonne, indici e encoding identificatori sono trattenuti sotto il disclosure model.
 
-### 3.3 Access layer
+### 3.3 Layer di accesso
 
-- Letture e scritture passano da un unico access layer; nessuna schermata o percorso import tocca direttamente il motore storage.
+- Letture e scritture passano da un unico livello di accesso; nessuna schermata o percorso import tocca direttamente il motore storage.
 - Il layer espone operazioni categoria, voce e authenticator e mantiene gli invarianti sopra.
 - Dopo la migrazione non esiste fallback read/write al formato pre-2.2.8.
 
-### 3.4 Migration
+### 3.4 Migrazione
 
-La migrazione dal formato pre-2.2.8 è un’operazione **verificata, reversibile, one-time**. Parte all’apertura dello store e segue tre regole:
+La migrazione dal formato pre-2.2.8 è un’operazione **verificata, reversibile, eseguita una sola volta**. Parte all’apertura dello store e segue tre regole:
 
 1. **Import in una transazione.** Un import parziale è impossibile.
 2. **Verifica prima di fidarsi.** Il contenuto importato è riletto e confrontato con la sorgente. Solo un match completo conta come successo.
@@ -76,7 +76,7 @@ Il formato precedente è cancellato solo dopo verifica riuscita. Una migrazione 
 
 Passi di verifica, identificatori e garanzie d’ordine sono dettaglio implementativo e sono trattenuti.
 
-### 3.5 Failure and reset
+### 3.5 Guasti e reset
 
 - Se lo store o la sua chiave non si aprono, la lock screen spiega perché e offre un reset esplicito confermato invece di lasciare l’app inutilizzabile.
 - Il reset è avviato dall’utente. Nessun wipe silenzioso e non parte mai automaticamente.
@@ -84,15 +84,15 @@ Passi di verifica, identificatori e garanzie d’ordine sono dettaglio implement
 
 ---
 
-## 4. Decisions and rejected alternatives
+## 4. Decisioni e alternative rifiutate
 
-| Decision | Why |
-|----------|-----|
-| Record normalizzati, non un documento memorizzato | Scritture per record, vincoli store-enforced, aggiornamenti link transazionali |
+| Decisione | Perché |
+|-----------|--------|
+| Record normalizzati, non un documento memorizzato | Scritture per record, vincoli imposti dallo store, aggiornamenti link transazionali |
 | Identificatori categoria stabili | Rename e riordino non ri-puntano le voci |
-| Unicità titolo enforced dallo store | La regola prodotto diventa impossibile da violare da qualsiasi code path |
+| Unicità titolo imposta dallo store | La regola prodotto diventa impossibile da violare da qualsiasi code path |
 | Link authenticator one-to-one | Rename e spostamenti non richiedono follow-up write |
-| Key derivation per scopo | La database key non è la vault key |
+| Derivazione chiave per scopo | La database key non è la vault key |
 | Derivazione nel key layer dove esiste chip | Tiene la vault key fuori dal runtime applicazione |
 | Import verificato, poi purge | Il formato vecchio resta autorevole finché il nuovo store è provato corretto |
 | Dialog reset esplicito | Uno store illeggibile non deve brickare l’app in silenzio |
@@ -101,15 +101,15 @@ Rifiutato: conservare i vecchi documenti come fallback read dopo migrazione (due
 
 ---
 
-## 5. Components
+## 5. Componenti
 
-| Responsibility | Role |
-|---------------|------|
-| Store service | Apertura, gestione chiave, versioning schema, stato migrazione, segnalazione reset |
-| Key derivation | Derivazione purpose-specific dalla vault key |
-| Access layer | Operazioni categoria, voce e authenticator con invarianti record |
-| Reset dialog | Spiega vault illeggibile e conferma reset |
-| Account UI | Lettura e scrittura tramite access layer |
+| Responsabilità | Ruolo |
+|----------------|-------|
+| Servizio store | Apertura, gestione chiave, versionamento schema, stato migrazione, segnalazione reset |
+| Derivazione chiave | Derivazione per scopo dalla vault key |
+| Livello di accesso | Operazioni categoria, voce e authenticator con invarianti record |
+| Dialog di reset | Spiega vault illeggibile e conferma reset |
+| UI account | Lettura e scrittura tramite il livello di accesso |
 
 ---
 
@@ -127,10 +127,10 @@ Rifiutato: conservare i vecchi documenti come fallback read dopo migrazione (due
 
 ---
 
-## 7. Risks and open items
+## 7. Rischi e voci aperte
 
-| Risk | Mitigation |
-|------|------------|
+| Rischio | Mitigazione |
+|---------|-------------|
 | Un bug di migrazione perde dati vault | Una transazione, verifica completa, rollback, sorgente conservata a ogni fallimento |
 | Titoli duplicati nel formato vecchio in una categoria | Vince il più recente; la collisione è mostrata anziché risolta in silenzio |
 | Layer cifratura assente o sostituito in una build | Lo store rifiuta di aprirsi anziché scrivere plaintext |

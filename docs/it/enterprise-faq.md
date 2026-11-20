@@ -1,135 +1,135 @@
-# Enterprise FAQ
+# FAQ enterprise
 
-Procurement-shaped answers for a commercial buyer. Each answer is short and points at the
-document that carries the detail, so a questionnaire can be filled without a sales call and
-without an NDA.
+Risposte in forma di procurement per un acquirente commerciale. Ogni risposta è breve e punta al
+documento che contiene il dettaglio, così un questionario si compila senza call commerciali e
+senza NDA.
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); planned items marked |
-| **Use with** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
+| **Si applica a** | Dalla 2.0 alla 2.3.0 (Shipped); le voci Planned sono indicate |
+| **Da usare con** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
 
-## 1. Start here: what kind of product this is
+## 1. Da qui: che tipo di prodotto è
 
-Most vendor questionnaires assume a service. This one is a local application, which makes a large
-block of standard questions inapplicable rather than answered.
+La maggior parte dei questionari fornitore presuppone un servizio. Questo è un’applicazione locale, quindi un ampio
+blocco di domande standard è «non applicabile» anziché risposto.
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| Where is customer data hosted? | On the customer's own device. We operate no service that stores it — `DAT-01` |
-| Which regions process customer data? | None. There is no server-side processing to locate |
-| Who are the sub-processors? | None for vault content. Platform stores handle purchases; an optional crash reporter receives crash data only — `DAT-08` |
-| What is the data-retention period? | Whatever the customer keeps locally. No server-side copy exists — `DAT-09` |
-| Can you access our vault? | No. The vault key never leaves the device — `CRY-01` |
-| Can you produce data under a legal request? | We hold no vault data to produce. This is stated as a structural fact, not a policy promise — `DAT-01` |
-| What is the RTO/RPO for a service outage? | Not applicable: no service. Availability is bounded by the device and the platform store |
+| Dove sono ospitati i dati del cliente? | Sul dispositivo del cliente. Non gestiamo alcun servizio che li conservi — `DAT-01` |
+| Quali regioni elaborano i dati del cliente? | Nessuna. Non c’è elaborazione lato server da collocare |
+| Chi sono i subprocessori? | Nessuno per i contenuti del vault. Gli store di piattaforma gestiscono gli acquisti; un crash reporter opzionale riceve solo dati di crash — `DAT-08` |
+| Qual è il periodo di conservazione dei dati? | Quello che il cliente mantiene in locale. Nessuna copia lato server — `DAT-09` |
+| Potete accedere al nostro vault? | No. La vault key non lascia mai il dispositivo — `CRY-01` |
+| Potete produrre dati su richiesta legale? | Non conserviamo dati del vault da produrre. È un fatto strutturale, non una promessa di policy — `DAT-01` |
+| Quali sono RTO/RPO per un’interruzione del servizio? | Non applicabile: non c’è servizio. La disponibilità dipende dal dispositivo e dallo store di piattaforma |
 
-**If a questionnaire row cannot be answered "not applicable", say so in writing rather than
-guessing.** A wrong answer on a vendor form is worse than a gap.
+**Se una riga del questionario non può essere «non applicabile», dichiaratelo per iscritto invece di
+indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 
 ---
 
-## 2. Deployment and platforms
+## 2. Distribuzione e piattaforme
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| What platforms? | Windows, macOS, iOS, and Android, from one shared interface. Linux is planned; web is not supported |
-| Is there an agent, a browser extension, or a background service? | No. The app is the client; there is no server component and no required extension |
-| How is it deployed in an enterprise? | Per-device installation through the platform's normal app distribution. There is no MDM-specific build; standard platform management applies |
-| Does it require an account? | No. Guest use is a first-class path — `DAT-07` |
-| Does it work offline? | Fully, including the paid unlock once the store has verified entitlement |
-| Is there an admin console? | No, and none is planned. There is no central place where vault data or user lists exist |
-| How are updates delivered? | Through the platform stores, which sign them — `ASR-05` |
-| Can we pin a version? | Per your platform's app-management capability; a superseded line gets critical fixes only |
+| Quali piattaforme? | Windows, macOS, iOS e Android, da un’interfaccia condivisa. Linux è planned; il web non è supportato |
+| Esiste agent, estensione browser o servizio in background? | No. L’app è il client; non c’è componente server né estensione obbligatoria |
+| Come si distribuisce in enterprise? | Installazione per dispositivo tramite la distribuzione app normale della piattaforma. Nessuna build MDM dedicata; vale la gestione standard della piattaforma |
+| Richiede un account? | No. L’uso guest è un percorso di prima classe — `DAT-07` |
+| Funziona offline? | Sì, incluso lo sblocco a pagamento una volta verificato l’entitlement nello store |
+| C’è una console admin? | No, e non è prevista. Non esiste un punto centrale con dati del vault o elenchi utenti |
+| Come arrivano gli aggiornamenti? | Tramite gli store di piattaforma, che li firmano — `ASR-05` |
+| Possiamo bloccare una versione? | Secondo la gestione app della vostra piattaforma; una linea superata riceve solo fix critici |
 
 ---
 
-## 3. Cryptography
+## 3. Crittografia
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| What protects secrets at rest? | AES-256-GCM, per secret, fresh nonce each time — `CRY-04` |
-| Where does the vault key live? | Never at rest unwrapped; wrapped by a non-exportable key in the device security chip or OS keystore — `CRY-01`, `CRY-13` |
-| Is the key released without user action? | No, on chip-backed tiers. Presence is required once per app start — `CRY-13` |
-| Is it post-quantum? | The transfer handshake uses ML-KEM-768, ephemeral per session — `CRY-06`. The symmetric vault cipher is unaffected by that class of attack |
-| What KDF protects a backup file? | Argon2id, memory-hard, parameters carried in the container and bounds-checked before use — `CRY-05` |
-| Is it FIPS-validated? | No. Named standards are followed; no validation is claimed — [assurance §3](assurance.md#3-cosa-non-è-verificato) |
-| Can you re-key our vault? | No. The vault key is long-lived by design and no escrow exists — `CRY-02` |
-| What happens if we drop a device in a lake? | The data is gone. There is no recovery path, by design |
+| Cosa protegge i segreti a riposo? | AES-256-GCM, per segreto, nonce nuovo ogni volta — `CRY-04` |
+| Dove vive la vault key? | Mai a riposo non avvolta; avvolta da una chiave non esportabile nel security chip del dispositivo o nel keystore del SO — `CRY-01`, `CRY-13` |
+| La chiave esce senza azione utente? | No, sui livelli chip-backed. La presenza è richiesta una volta per avvio app — `CRY-13` |
+| È post-quantum? | L’handshake di trasferimento usa ML-KEM-768, effimero per sessione — `CRY-06`. Il cifrario simmetrico del vault non è coinvolto in quella classe di attacco |
+| Quale KDF protegge un file di backup? | Argon2id, memory-hard, parametri nel contenitore e controllati a limiti prima dell’uso — `CRY-05` |
+| È validato FIPS? | No. Si seguono standard nominati; nessuna validazione dichiarata — [assurance §3](assurance.md#3-cosa-non-è-verificato) |
+| Potete rifare la chiave del nostro vault? | No. La vault key è long-lived per design e non esiste escrow — `CRY-02` |
+| Cosa succede se il dispositivo finisce in un lago? | I dati sono persi. Non esiste recovery path, per design |
 
 ---
 
-## 4. Access control and authentication
+## 4. Controllo accessi e autenticazione
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| How do users authenticate to the vault? | OS biometric, device credential, or an application PIN, depending on the tier the device supports |
-| Is SSO or SAML available? | No. There is no server to federate with, and no central identity to assert |
-| Is MFA available? | The vault has no password-based remote login to protect. The presence gate is the control; time-based codes exist for the user's own accounts, not for our product |
-| How is privilege separation handled? | The app runs as the user; separation is between the user and the security chip boundary, not between app roles — [threat model §2](threat-model.md#2-confini-di-fiducia) |
-| What happens after repeated failed PIN attempts? | A bounded number of failures triggers a cooldown, and a chip-backed tier also hits the hardware retry limit. Exact thresholds are withheld — see the [disclosure model](documentation-set.md#modello-di-disclosure) |
+| Come si autenticano gli utenti al vault? | Biometrica del SO, device credential o application PIN, secondo il livello supportato dal dispositivo |
+| SSO o SAML disponibili? | No. Non c’è server con cui federarsi né identità centrale da asserire |
+| MFA disponibile? | Il vault non ha login remoto basato su password da proteggere. Il gate di presenza è il controllo; i codici temporali servono agli account dell’utente, non al nostro prodotto |
+| Come è gestita la separazione dei privilegi? | L’app gira come l’utente; la separazione è tra utente e confine del security chip, non tra ruoli app — [threat model §2](threat-model.md#2-confini-di-fiducia) |
+| Cosa succede dopo tentativi PIN falliti ripetuti? | Un numero limitato di fallimenti attiva un cooldown; un livello chip-backed rispetta anche il limite hardware di retry. Le soglie esatte sono trattenute — vedi il [modello di disclosure](documentation-set.md#modello-di-disclosure) |
 
 ---
 
-## 5. Data protection and privacy
+## 5. Protezione dati e privacy
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| What personal data do you collect? | None through the product. No telemetry, no analytics, no advertising identifiers — `DAT-03` |
-| Is there telemetry we must disable? | There is no product analytics. Crash reporting is on by default and can be turned off in Settings; it excludes vault data — `DAT-04` |
-| How is data encrypted in transit? | Transfer payloads are sealed under an authenticated post-quantum session — `CRY-07` |
-| How is data encrypted at rest? | Per-secret authenticated encryption, plus an encrypted relational store — `CRY-04`, `CRY-11` |
-| Do you support data residency requirements? | There is no server-side data to place in a region |
-| How do we delete our data? | Locally: delete records, run the explicit reset, or remove app data. An uninstall may leave app data on some platforms, so reset first — `DAT-09` |
-| Are you GDPR compliant? | We do not make compliance claims in public. The architecture minimises personal data to near zero; assess that against your own regime — [data protection §7](data-protection.md#7-postura-di-conformità-dichiarata-chiaramente) |
+| Quali dati personali raccogliete? | Nessuno tramite il prodotto. Niente telemetria, analytics o identificatore pubblicitario — `DAT-03` |
+| C’è telemetry da disabilitare? | Non c’è product analytics. Il crash reporting è attivo di default e si disattiva in Impostazioni; esclude i dati del vault — `DAT-04` |
+| Come sono cifrati i dati in transito? | I payload di trasferimento sono sigillati sotto sessione post-quantum autenticata — `CRY-07` |
+| Come sono cifrati i dati a riposo? | Cifratura autenticata per segreto, più store relazionale cifrato — `CRY-04`, `CRY-11` |
+| Supportate requisiti di data residency? | Non esistono dati lato server da collocare in una regione |
+| Come eliminiamo i nostri dati? | In locale: eliminare record, reset esplicito o rimuovere app data. La disinstallazione può lasciare dati su alcune piattaforme: reset prima — `DAT-09` |
+| Siete conformi GDPR? | Non facciamo claim di conformità in pubblico. L’architettura riduce i dati personali quasi a zero; valutatelo nel vostro regime — [data protection §7](data-protection.md#7-postura-di-conformità-dichiarata-chiaramente) |
 
 ---
 
-## 6. Vulnerability management and assurance
+## 6. Gestione vulnerabilità e assurance
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| Do you have a disclosure policy? | Yes — [SECURITY.md](SECURITY.md), aligned with ISO/IEC 29147 and ISO/IEC 30111 |
-| How fast do you acknowledge a report? | Target 5 business days; assessment 10; high-severity fix 30. Targets, not commitments — [assurance §5](assurance.md#5-gestione-delle-vulnerabilità) |
-| Are you audited? | Not yet. No SOC 2, no ISO/IEC 27001, no penetration-test report — `ASR-04` |
-| Do you have a bug bounty? | No, and none is implied |
-| Can we see your SBOM? | Not published yet; available on request, publication planned — [assurance §3](assurance.md#3-cosa-non-è-verificato) |
-| Do you run a secure development lifecycle? | Development follows NIST SP 800-218 vocabulary; no certification is claimed and no exception process is published |
-| What happens when a finding contradicts a published claim? | The documentation is corrected along with the code — `ASR-08` |
+| Avete una policy di disclosure? | Sì — [SECURITY.md](SECURITY.md), allineata a ISO/IEC 29147 e ISO/IEC 30111 |
+| Quanto tempo per l’acknowledgment? | Target 5 giorni lavorativi; assessment 10; fix alta gravità 30. Target, non impegni — [assurance §5](assurance.md#5-gestione-delle-vulnerabilità) |
+| Siete sottoposti ad audit? | Non ancora. Nessun SOC 2, ISO/IEC 27001, report penetration-test — `ASR-04` |
+| Avete un bug bounty? | No, e non è implicato |
+| Possiamo vedere la SBOM? | Non ancora pubblicata; su richiesta, pubblicazione pianificata — [assurance §3](assurance.md#3-cosa-non-è-verificato) |
+| Seguite un secure development lifecycle? | Lo sviluppo segue il vocabolario NIST SP 800-218; nessuna certificazione dichiarata |
+| Se un finding contraddice un claim pubblicato? | Si corregge la documentazione insieme al codice — `ASR-08` |
 
 ---
 
-## 7. What we will and will not answer publicly
+## 7. Cosa rispondiamo e non rispondiamo in pubblico
 
-**Will answer publicly, in these documents**: primitives and parameters at class level, key
-custody tiers, threat coverage, egress paths, third parties, residual risk, release status.
+**Rispondiamo in pubblico, in questi documenti**: primitive e parametri a livello di classe, livelli di
+custodia delle chiavi, copertura threat, egress paths, terze parti, rischio residuo, stato release.
 
-**Will answer under a written agreement** — see
-[assurance §6](assurance.md#6-prove-sotto-nda): per-platform custody detail, test evidence,
-schemas and wire formats for an integrator, architecture walkthrough, current known-issue list.
+**Rispondiamo sotto accordo scritto** — vedi
+[assurance §6](assurance.md#6-prove-sotto-nda): dettaglio custodia per piattaforma, evidenze di test,
+schema e wire format per integratori, percorso guidato dell’architettura, elenco dei problemi noti.
 
-**Will not answer at all**: anything that would let a reader target a specific build, and any
-statement of compliance we have not been assessed against.
+**Non rispondiamo mai**: ciò che permetterebbe di mirare una build specifica, o dichiarazioni di conformità
+senza assessment.
 
 ---
 
-## 8. Commercial and lifecycle
+## 8. Commerciale e ciclo di vita
 
-| Question | Answer |
+| Domanda | Risposta |
 |----------|--------|
-| Licensing model | One-time purchase per platform store, restored across reinstalls. No subscription, no licence server |
-| Is the licence enforced server-side? | No server exists. Entitlement is verified with the platform store |
-| What is the support channel? | The public issue tracker of this repository for documentation questions; the private channel in [SECURITY.md](SECURITY.md) for vulnerabilities |
-| What is the roadmap? | 2.4.0 wallet bank cards, 2.5.0 cryptocurrency backup records, 2.6.0 passkeys. All are design, not shipped — see [milestones](milestones/00-overview.md) |
-| What happens if the vendor disappears? | The vault is local and the format is documented at design level; backup containers are self-contained. Long-term readability depends on platform store availability and on the ciphertext format remaining stable — `CRY-02` |
+| Modello di licenza | Acquisto una tantum per store di piattaforma, ripristinabile dopo reinstall. Nessun abbonamento né server di licenze |
+| La licenza è imposta lato server? | Non esiste server. L’entitlement è verificato con lo store di piattaforma |
+| Canale di supporto | Issue tracker pubblico di questo repository per domande sulla documentazione; canale privato in [SECURITY.md](SECURITY.md) per vulnerabilità |
+| Roadmap | 2.4.0 carte bancarie wallet, 2.5.0 record backup criptovalute, 2.6.0 passkeys. Tutto design, non Shipped — vedi [milestones](milestones/00-overview.md) |
+| Se il vendor scompare | Il vault è locale e il formato è documentato a livello design; i contenitori backup sono autocontenuti. La leggibilità a lungo termine dipende dagli store e dalla stabilità del ciphertext — `CRY-02` |
 
 ---
 
 ## 9. Provenance
 
-Answers consolidate [cryptography](cryptography.md), [threat model](threat-model.md),
-[data protection](data-protection.md), [assurance](assurance.md), and the milestone documents.
-No sales material, contract, or internal questionnaire response is reproduced.
+Le risposte consolidano [cryptography](cryptography.md), [threat model](threat-model.md),
+[data protection](data-protection.md), [assurance](assurance.md) e i documenti milestone.
+Non si riproducono materiale commerciale, contratti o risposte interne a questionari.

@@ -6,8 +6,8 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 à 2.3.0 (Shipped) ; les décisions ouvertes concernent 2.4.0 à 2.6.0 |
-| **Use with** | [assurance](assurance.md) et le [modèle de menace](threat-model.md) |
+| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; les décisions ouvertes concernent 2.4.0 à 2.6.0 |
+| **À utiliser avec** | [assurance](assurance.md) et le [modèle de menace](threat-model.md) |
 
 ---
 

@@ -1,16 +1,16 @@
-# M1 — Secret-safe vault
+# M1 — Vault sicuro per i segreti
 
 | | |
 |---|---|
-| **Releases** | 2.2.0 – 2.2.7 |
+| **Release** | 2.2.0 – 2.2.7 |
 | **Status** | Shipped |
-| **Depends on** | M0 |
-| **Unlocks** | M2, M3 |
-| **Theme** | Non trattare i segreti plaintext come testo immutabile; aggiungere l’authenticator integrato |
+| **Dipende da** | M0 |
+| **Sblocca** | M2, M3 |
+| **Tema** | Non trattare i segreti plaintext come testo immutabile; aggiungere l’authenticator integrato |
 
 ---
 
-## 1. Goal
+## 1. Obiettivo
 
 Rendere difendibile la gestione dei segreti da parte dell’app prima dell’hardware key custody:
 
@@ -23,7 +23,7 @@ M1 non cambia dove vive la vault key; è M2.
 
 ---
 
-## 2. Problem
+## 2. Problema
 
 M0 teneva password decifrate in valori testo immutabili. Il testo immutabile non può essere azzerato, quindi
 una password poteva sopravvivere in memoria fino al GC — e in un crash dump dopo. Tre gap concreti:
@@ -36,13 +36,13 @@ una password poteva sopravvivere in memoria fino al GC — e in un crash dump do
 
 ## 3. Design
 
-### 3.1 Built-in authenticator
+### 3.1 Authenticator integrato
 
-**Record model** (livello prodotto):
+**Modello del record** (a livello di prodotto):
 
 Un record authenticator ha identificatore univoco, label e issuer per display, segreto come ciphertext
 sotto la stessa protezione di una password, algoritmo, cifre e periodo così i codici importati
-corrispondono alla fonte, riferimento opzionale a voce account collegata e ora ultimo aggiornamento.
+corrispondono alla fonte, riferimento opzionale a voce account collegata e ora di ultimo aggiornamento.
 
 - I nuovi segreti usano di default i parametri TOTP standard.
 - Gli account importati mantengono algoritmo, cifre e periodo propri così i codici generati
@@ -51,7 +51,7 @@ corrispondono alla fonte, riferimento opzionale a voce account collegata e ora u
 - Il link è bidirezionale: link, unlink, rename e move mantengono entrambe le parti coerenti. Riferimenti
   obsoleti sono puliti al load.
 
-**Import surface:**
+**Superficie di import:**
 
 - Generare nuovo segreto, incollare segreto esistente o URI di provisioning standard.
 - Scansione QR pairing su mobile; camera o scelta immagine su desktop.
@@ -59,69 +59,69 @@ corrispondono alla fonte, riferimento opzionale a voce account collegata e ora u
 - Soppressione duplicati per segreto o issuer + label.
 - Account counter-based da export saltati con avviso; un segreto mezzo parsato non è mai memorizzato.
 
-**Navigation:**
+**Navigazione:**
 
 L’authenticator è destinazione propria su desktop. Su mobile si raggiunge da Securities e generator
 anziché occupare uno slot bottom-bar dedicato.
 
-**Integration:**
+**Integrazione:**
 
 - Una voce account può collegare, creare o scollegare un record authenticator.
 - Una voce collegata può copiare il codice corrente senza aprire la schermata authenticator.
 - Quick search offre seconda azione copy solo se la voce è collegata.
 - Tutte le copy passano dal servizio clipboard.
 
-### 3.2 Byte-only secret handling
+### 3.2 Gestione dei segreti solo a byte
 
 - Un segreto decifrato è in buffer byte cancellabile e azzerato quando non è più mostrato.
 - Ogni buffer ha esattamente un proprietario. I helper borrow; solo il proprietario clear.
 - Nessun segreto decifrato è convertito in stringa immutabile nel flusso vault.
 - Il logging registra solo lifecycle ed errori, mai contenuti.
 
-**PIN entry:**
+**Inserimento PIN:**
 
 - L’inserimento PIN usa keypad cifre dedicato, non campo testo generico, così le cifre non restano
   in valore testo ordinario mentre l’utente digita.
 - Le cifre sono in buffer cancellabile per la vita dell’inserimento.
 - La verifica PIN lavora sui byte direttamente, non su valore testo.
 
-**Free-form password entry:**
+**Inserimento password libero:**
 
 - Campo password sicuro dedicato non passa il valore a campo testo ordinario durante editing.
 - Toggle obscure/reveal, incolla e clear clipboard opzionale dopo incolla.
 - Al salvataggio il buffer va direttamente nel percorso cifratura e viene clear subito dopo. Nessun round-trip testo.
 - Schermate cloud sign-in possono ancora usare input testo ordinario; sono fuori dal vault.
 
-**Rejected:** isolamento off-heap o locked-memory per input segreto. L’opzione disponibile copriva solo mobile,
+**Rifiutato:** isolamento off-heap o locked-memory per input segreto. L’opzione disponibile copriva solo mobile,
 mentre il prodotto è desktop-heavy. Rischio residuo accettato: il buffer è cancellabile ma non off-heap.
 
-### 3.3 Clipboard hygiene
+### 3.3 Igiene della clipboard
 
 - Un solo servizio clipboard è l’unico percorso di copy per i segreti.
 - Impostazione opzionale: sovrascrivere clipboard con testo random, poi clear dopo breve delay.
 - La cronologia clipboard piattaforma è ripulita dove l’OS lo consente.
 - Lo stesso servizio serve account, quick search e codici authenticator.
 
-### 3.4 Screen and diagnostic hardening
+### 3.4 Hardening di schermo e diagnostica
 
 - Screenshot e screen recording bloccati dove l’OS lo consente, inclusa anteprima recent-app su mobile.
 - Le build release resistono all’ispezione runtime dove l’OS lo permette.
 - Crash reporting opzionale ed esclude contenuti vault, password, clipboard e PIN.
 - Nessun segreto in log, crash report o file diagnostico.
 
-### 3.5 Release-quality work
+### 3.5 Lavoro di qualità release
 
 - Auto-start al login OS.
 - Canale supporto in-app.
-- **2.2.6 — product rename.** Il nome user-facing è cambiato. L’identità pacchetto è preservata così
+- **2.2.6 — rinomina del prodotto.** Il nome rivolto all’utente è cambiato. L’identità pacchetto è preservata così
   gli update mantengono dati vault e acquisti.
 
 ---
 
-## 4. Decisions and rejected alternatives
+## 4. Decisioni e alternative rifiutate
 
-| Decision | Why |
-|----------|-----|
+| Decisione | Perché |
+|-----------|--------|
 | Record authenticator separati, non campi su voce account | Un segreto può esistere senza voce; la voce serve solo riferimento non segreto |
 | Parametri importati rispettati per record | Altrimenti i codici importati divergono silenziosamente dall’app sorgente |
 | Nessun nuovo tab mobile bottom | La barra è già piena; link da Securities e generator bastano |
@@ -132,19 +132,19 @@ mentre il prodotto è desktop-heavy. Rischio residuo accettato: il buffer è can
 
 ---
 
-## 5. Components
+## 5. Componenti
 
-| Responsibility | Role |
-|---------------|------|
-| Authenticator records | Modello record, manutenzione link, merge, re-cifratura all’import |
-| Code generation and parsing | Algoritmi TOTP standard e URI di provisioning |
-| QR capture | Camera su mobile, camera o immagine su desktop |
-| Authenticator UI | Lista, dettaglio, editor, review import |
-| Secure buffers | Buffer byte e cifre cancellabili, un proprietario ciascuno |
-| Protected input | PIN pad e campo password sicuro |
-| Lock service | Verifica PIN su byte |
-| Clipboard service | Unico percorso copy segreti, con auto-clear |
-| Navigation | Destinazioni e indici |
+| Responsabilità | Ruolo |
+|----------------|-------|
+| Record authenticator | Modello record, manutenzione link, merge, re-cifratura all’import |
+| Generazione e parsing dei codici | Algoritmi TOTP standard e URI di provisioning |
+| Acquisizione QR | Camera su mobile, camera o immagine su desktop |
+| UI authenticator | Lista, dettaglio, editor, revisione import |
+| Buffer sicuri | Buffer byte e cifre cancellabili, un proprietario ciascuno |
+| Input protetto | PIN pad e campo password sicuro |
+| Servizio di blocco | Verifica PIN su byte |
+| Servizio clipboard | Unico percorso di copia dei segreti, con auto-clear |
+| Navigazione | Destinazioni e indici |
 
 ---
 
@@ -163,10 +163,10 @@ mentre il prodotto è desktop-heavy. Rischio residuo accettato: il buffer è can
 
 ---
 
-## 7. Risks and residual gaps
+## 7. Rischi e lacune residue
 
-| Risk | Status |
-|------|--------|
+| Rischio | Stato |
+|---------|-------|
 | Un valore input-method esiste brevemente come testo con focus sul campo | Accettato; fuori controllo app |
 | Incolla o generazione password creano brevi copie testo | Accettato e documentato |
 | Tastiera OS, accessibilità e clipboard manager sono fuori app | Accettato |

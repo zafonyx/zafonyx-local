@@ -93,7 +93,7 @@ Samengevat uit [SECURITY.md](SECURITY.md), dat gezaghebbend is:
 
 ---
 
-## 6. Evidence under NDA
+## 6. Bewijs onder NDA
 
 Waar een samenwerking werkelijk meer nodig heeft dan deze repository bevat — detail per platform, schema's, wire-layouts, testbewijs — wordt dat gedeeld onder een schriftelijke overeenkomst en nooit in een publieke repository. Wat dat dekt en wat niet:
 
@@ -130,7 +130,7 @@ Claims dragen identificatoren zodat een reviewer ze kan citeren, en zodat deze r
 
 ---
 
-## 8. Herkomst
+## 8. Provenance
 
 Opgebouwd uit de eigenschappenlijsten en risicosecties van
 [M0](milestones/m0-foundation.md#7-security-properties) tot en met

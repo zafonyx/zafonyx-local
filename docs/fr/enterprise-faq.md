@@ -6,8 +6,8 @@ document détaillé, pour remplir un questionnaire sans appel commercial ni NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
-| **Use with** | [cryptographie](cryptography.md), [modèle de menace](threat-model.md), [protection des données](data-protection.md), [assurance](assurance.md) |
+| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **À utiliser avec** | [cryptographie](cryptography.md), [modèle de menace](threat-model.md), [protection des données](data-protection.md), [assurance](assurance.md) |
 
 ---
 

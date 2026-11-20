@@ -6,9 +6,9 @@ deliberatamente non difende.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `THR-nn` |
-| **Method** | Modello basato sugli asset con categorie STRIDE per confine di fiducia |
+| **Metodo** | Modello basato sugli asset con categorie STRIDE per confine di fiducia |
 
 Questa è una sintesi per la revisione, non un sostituto della vostra valutazione. Se questo
 documento e [open questions](open-questions.md) divergono, prevale la limitazione.
@@ -17,16 +17,16 @@ documento e [open questions](open-questions.md) divergono, prevale la limitazion
 
 ## 1. Asset
 
-| Asset | Why it matters | Where it lives |
-|-------|----------------|----------------|
-| Vault secrets | Password, seed TOTP, segreti delle carte, materiale di recupero crypto | Ciphertext su disco; plaintext solo in buffer cancellabile alla rivelazione |
-| Vault metadata | Nomi categoria, titoli voci, note, conteggi | Riservato, memorizzato come metadata; sigillato dentro un contenitore di backup |
+| Asset | Perché conta | Dove vive |
+|-------|--------------|-----------|
+| Segreti del vault | Password, seed TOTP, segreti delle carte, materiale di recupero crypto | Ciphertext su disco; plaintext solo in buffer cancellabile alla rivelazione |
+| Metadata del vault | Nomi categoria, titoli voci, note, conteggi | Riservato, memorizzato come metadata; sigillato dentro un contenitore di backup |
 | Vault key | Una chiave da 32 byte apre tutto | Mai a riposo non wrappata; rilasciata solo dopo presenza utente |
 | Device credential | Sblocca l’app; può sigillare una copia del PIN | Mai trasmessa, mai usata come credenziale di trasferimento |
-| Backup passphrase | L’unica chiave di un contenitore uscito dal dispositivo | Nota solo all’utente; nessun escrow, nessun recupero |
+| Passphrase di backup | L’unica chiave di un contenitore uscito dal dispositivo | Nota solo all’utente; nessun escrow, nessun recupero |
 | Pairing token | Porta l’entropia per una sessione di trasferimento | Mostrato localmente, mai trasmesso |
-| Passkey private keys (Planned) | Autenticazione verso relying party | Ciphertext a riposo; plaintext solo durante la firma |
-| Entitlement state | Se le superfici a pagamento sono sbloccate | Store di piattaforma; nessuna licenza lato server |
+| Chiavi private passkey (Planned) | Autenticazione verso relying party | Ciphertext a riposo; plaintext solo durante la firma |
+| Stato entitlement | Se le superfici a pagamento sono sbloccate | Store di piattaforma; nessuna licenza lato server |
 
 **`THR-01`** La riservatezza di un segreto include i suoi metadata. Un nome di categoria o un titolo
 di voce è trattato come riservato quanto la password accanto.
@@ -37,36 +37,36 @@ di voce è trattato come riservato quanto la password accanto.
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ Device                                                   │
+│ Dispositivo                                              │
 │  ┌──────────────────────────┐   ┌─────────────────────┐  │
-│  │ App process              │   │ Security boundary   │  │
-│  │  vault key (in memory)   │──►│  non-exportable     │  │
-│  │  wipeable secret buffers │   │  wrapping key       │  │
+│  │ Processo app             │   │ Confine di sicurezza│  │
+│  │  vault key (in memoria)  │──►│  non esportabile    │  │
+│  │  buffer segreti cancellabili│ │  chiave di wrapping│  │
 │  └──────────────────────────┘   └─────────────────────┘  │
 │  ┌──────────────────────────┐                            │
-│  │ Local storage            │                            │
+│  │ Storage locale           │                            │
 │  │  ciphertext · wrap record│                            │
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
-            │                                   │
-            │ untrusted network                 │ platform store
-            ▼                                   ▼
-   pairing peer / LAN observer          purchase entitlement
+        │                                   │
+        │ rete non fidata                   │ store di piattaforma
+        ▼                                   ▼
+   peer di pairing / osservatore LAN    entitlement di acquisto
 ```
 
-| Boundary | Crossing it requires | What a failure exposes |
+| Confine | Attraversarlo richiede | Cosa espone un fallimento |
 |----------|----------------------|------------------------|
-| User → app | Biometrica OS, credenziale dispositivo o PIN applicazione | Vault sbloccato per quella sessione |
-| App → security boundary | Un’operazione su chiave che il confine esegue, mai export della chiave | Nulla: la wrapping key non può essere letta |
-| App → local storage | Nulla; chiunque giri come l’utente può leggere i file | Solo ciphertext e wrap record |
-| App → network | Un trasferimento esplicito avviato dall’utente | Un payload sigillato monouso |
-| App → platform store | Un acquisto o restore | Stato entitlement; nessun dato del vault |
+| Utente → app | Biometrica OS, credenziale dispositivo o PIN applicazione | Vault sbloccato per quella sessione |
+| App → confine di sicurezza | Un’operazione su chiave che il confine esegue, mai export della chiave | Nulla: la wrapping key non può essere letta |
+| App → storage locale | Nulla; chiunque giri come l’utente può leggere i file | Solo ciphertext e wrap record |
+| App → rete | Un trasferimento esplicito avviato dall’utente | Un payload sigillato monouso |
+| App → store di piattaforma | Un acquisto o restore | Stato entitlement; nessun dato del vault |
 
 ---
 
 ## 3. Avversari e copertura
 
-| # | Adversary | Capability | Covered? | How |
+| # | Avversario | Capacità | Coperto? | Come |
 |---|-----------|-----------|----------|-----|
 | **`THR-02`** | Ladro opportunista | Ha il dispositivo o una copia della cartella app-data; nessuna credenziale | Sì, su tier A–C | Il wrap record non si unwrap senza presenza |
 | **`THR-03`** | Malware come utente loggato | Legge ogni file che l’utente può leggere; non apre l’UI | Sì, su tier A–C | Rilasciare la chiave richiede un gesto che il malware non può forgiare |
@@ -84,14 +84,14 @@ di voce è trattato come riservato quanto la password accanto.
 
 ## 4. Sintesi STRIDE
 
-| Category | Example against this product | Control |
+| Categoria | Esempio contro questo prodotto | Controllo |
 |----------|------------------------------|---------|
-| Spoofing | Un peer falso che risponde a una richiesta di pairing | Pairing token più PIN di sessione; ogni rifiuto appare identico al peer |
-| Tampering | Alterare header di backup o corpo di trasferimento | Header interamente autenticato; ogni direzione con chiave propria; ogni modifica rifiutata |
-| Repudiation | — | Non applicabile: nessuna azione lato server da ripudiare |
-| Information disclosure | Metadata in un backup; segreti in log o crash dump | Metadata sigillati con il contenuto; buffer solo byte; logging esclude i contenuti |
-| Denial of service | Esaurire memoria con header KDF craftato; occupare finestra pairing | Parametri verificati prima dell’uso; squatting accettato come disturbo di disponibilità |
-| Elevation of privilege | Leggere il wrap record per la chiave; firma passkey silenziosa | Wrapping key non esportabile; gate di presenza; nessun percorso di assertion silenziosa |
+| Falsificazione | Un peer falso che risponde a una richiesta di pairing | Pairing token più PIN di sessione; ogni rifiuto appare identico al peer |
+| Manomissione | Alterare header di backup o corpo di trasferimento | Header interamente autenticato; ogni direzione con chiave propria; ogni modifica rifiutata |
+| Ripudio | — | Non applicabile: nessuna azione lato server da ripudiare |
+| Divulgazione di informazioni | Metadata in un backup; segreti in log o crash dump | Metadata sigillati con il contenuto; buffer solo byte; logging esclude i contenuti |
+| Negazione del servizio | Esaurire memoria con header KDF craftato; occupare finestra pairing | Parametri verificati prima dell’uso; squatting accettato come disturbo di disponibilità |
+| Elevazione dei privilegi | Leggere il wrap record per la chiave; firma passkey silenziosa | Wrapping key non esportabile; gate di presenza; nessun percorso di assertion silenziosa |
 
 ---
 
@@ -100,12 +100,12 @@ di voce è trattato come riservato quanto la password accanto.
 Accettato, documentato e non trattato come difetto. Ognuno è dichiarato nel prodotto dove un utente
 altrimenti assumerebbe il contrario.
 
-| Risk | Reach | Why accepted |
+| Rischio | Portata | Perché accettato |
 |------|-------|--------------|
 | Un processo compromesso live può interferire durante un’operazione crittografica | Ogni piattaforma | L’hardware wrapping indurisce copie offline e memoria a riposo, non un runtime osservato dall’interno |
 | Tier E (solo PIN) resiste all’attacco offline solo per costo KDF | Dispositivi senza hardware di sicurezza | La schermata di setup lo dice e raccomanda un gesto OS |
 | Nessun tier con chip su Linux (Planned) | Linux | Lacuna nota per la piattaforma prevista; l’affermazione hardware-sealed è scoping di conseguenza |
-| L’entropia della passphrase di backup è responsabilità dell’utente | Backup file | Solo lunghezza minima enforced; nessun strength meter |
+| L’entropia della passphrase di backup è responsabilità dell’utente | Backup file | Solo lunghezza minima imposta; nessun indicatore di forza |
 | Passphrase di backup persa è irrecuperabile | Backup file | Per design: nessun escrow, nessun server, nessuna back door |
 | Un host sulla stessa rete può occupare una finestra di pairing | Trasferimento LAN | Disturbo di disponibilità; nessun impatto sulla riservatezza |
 | I metadata sono plaintext a riposo sul dispositivo | Storage locale | Stesso modello dei titoli voce; i segreti sono ciò che è cifrato e il confine è il dispositivo |
@@ -118,7 +118,7 @@ sopravvive a un sistema operativo compromesso o a un processo live iniettato.
 
 ## 6. Copertura per milestone
 
-| Milestone | Threat closed or narrowed |
+| Milestone | Minaccia chiusa o ridotta |
 |-----------|----------------------------|
 | M0 | Baseline: vault locale, cifratura per segreto, blocco PIN |
 | M1 | Durata dei segreti in memoria, esposizione clipboard, esposizione crash dump |
@@ -143,7 +143,7 @@ sopravvive a un sistema operativo compromesso o a un processo live iniettato.
 
 ## 8. Provenance
 
-Consolida il materiale sulle minacce pubblicato per milestone — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problem),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-goal), [open questions §4](open-questions.md#4-come-leggere-unaffermazione-di-sicurezza-qui)
-— e gli invarianti trasversali in [00-overview §3](milestones/00-overview.md#3-cross-cutting-invariants).
+Consolida il materiale sulle minacce pubblicato per milestone — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problema),
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-obiettivo), [open questions §4](open-questions.md#4-come-leggere-unaffermazione-di-sicurezza-qui)
+— e gli invarianti trasversali in [00-overview §3](milestones/00-overview.md#3-invarianti-trasversali).
 Nessun artefatto interno di threat model è citato o riprodotto.

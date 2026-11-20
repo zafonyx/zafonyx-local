@@ -5,12 +5,12 @@ Was Zafonyx Local speichert, wo, was das Gerät verlassen kann und welche Dritte
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); geplante Punkte gekennzeichnet |
-| **Claim identifiers** | `DAT-nn` |
-| **Key point** | Kein Service speichert Kundendaten: die meisten Anbieterfragen → „nicht anwendbar“ |
+| **Gilt für** | 2.0 bis 2.3.0 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Claim-Kennungen** | `DAT-nn` |
+| **Kernpunkt** | Kein Service speichert Kundendaten: die meisten Anbieterfragen → „nicht anwendbar“ |
 
 Dieses Dokument beschreibt die vorgesehene Datenverarbeitung. Es ist keine Rechtsberatung;
-fehlende Zertifizierung wird klar genannt — siehe [assurance](assurance.md).
+fehlende Zertifizierung wird klar genannt — siehe [Zusicherung](assurance.md).
 
 ---
 
@@ -33,17 +33,17 @@ Drei Folgen für viele Anbieter-Fragebögen:
 
 ## 2. Dateninventar
 
-| Data | On device | Encrypted | Can leave device |
+| Daten | Auf dem Gerät | Verschlüsselt | Kann das Gerät verlassen |
 |------|------------------|-----------|----------------------|
 | Passwörter, TOTP-Seeds, Kartengeheimnisse, Krypto-Recovery-Material | Ja | Ja, pro Datensatz | Nur in vom Nutzer erstelltem oder gesendetem versiegeltem Container |
-| Kategorien, Titel, Notizen | Ja | Metadaten vertraulich, kein Einzelverschlüsselung at rest | Nur in versiegeltem Container |
-| Tresorschlüssel | Nein — Speicher nach Presence | n/a | Nie |
-| Wrap record | Ja | Enthält nur wrapped key | Nie |
-| Application PIN | Keine lesbare Kopie | Hardware-sealed wenn verfügbar | Nie |
+| Kategorien, Titel, Notizen | Ja | Metadaten vertraulich, keine Einzelverschlüsselung im Ruhezustand | Nur in versiegeltem Container |
+| Tresorschlüssel | Nein — Speicher nach Präsenz | n/a | Nie |
+| Wrap-Datensatz | Ja | Enthält nur gewrappten Schlüssel | Nie |
+| Anwendungs-PIN | Keine lesbare Kopie | Hardware-versiegelt wenn verfügbar | Nie |
 | Backup-Passphrase | Nein | Nie gespeichert | Nie |
-| Pairing token | Angezeigt, nicht gespeichert | n/a | Nie übertragen |
+| Pairing-Token | Angezeigt, nicht gespeichert | n/a | Nie übertragen |
 | Kauf-Berechtigung | Plattform-Store | n/a | Nur an ausstellenden Store |
-| Crash-/Diagnosedaten | Standard an; Opt-out Einstellungen | Keine Tresordaten | Ja, an Crash-Anbieter wenn aktiv |
+| Crash-/Diagnosedaten | Standardmäßig an; Opt-out in Einstellungen | Keine Tresordaten | Ja, an Crash-Anbieter wenn aktiv |
 | Nutzungsanalytics | **Keine Erfassung** | n/a | n/a |
 
 **`DAT-03`** Keine Produkt-Analytics. Kein Analytics-SDK, kein Verhaltens-Tracking, keine Werbe-IDs.
@@ -55,14 +55,14 @@ Schließen Tresor, Passwörter, Clipboard, PIN, Seeds und Metadaten aus. Payload
 
 ## 3. Ausgabepfade
 
-Vier Pfade: Nutzeraktionen, Crashes (Opt-out Einstellungen) oder plattformbedingte Käufe. Nichts anderes verlässt das Gerät.
+Vier Pfade: Nutzeraktionen, Crashes (Opt-out in Einstellungen) oder plattformbedingte Käufe. Nichts anderes verlässt das Gerät.
 
-| Path | Trigger | Content | Protection |
+| Pfad | Auslöser | Inhalt | Schutz |
 |------|---------|---------|------------|
-| Backup-Datei-Export | Nutzeraktion | Ganzer versiegelter Container | Versiegelt unter passphrase-abgeleitetem Schlüssel; keine Klartext-Metadaten |
-| LAN-Transfer oder Einweg-Freigabe | Nutzeraktion, pro Session | Gewählte Kategorien und Geheimnisse | Post-quanten-authentifizierte Session; One-shot-Lieferung; sendeseitig einweg |
+| Backup-Datei-Export | Nutzeraktion | Ganzer versiegelter Container | Versiegelt unter passphrasen-abgeleitetem Schlüssel; keine Klartext-Metadaten |
+| LAN-Transfer oder Einweg-Freigabe | Nutzeraktion, pro Session | Gewählte Kategorien und Geheimnisse | Post-quanten-authentifizierte Session; Einmal-Auslieferung; sendeseitig einweg |
 | Plattform-Kauf | Nutzeraktion | Store-Transaktion | Vollständig unter Store-Bedingungen |
-| Crash-Report | Default on; Opt-out | Stack und Umgebung, kein Tresor | Einziger Dritter mit Datenempfang |
+| Crash-Report | Standardmäßig an; Opt-out | Stack und Umgebung, kein Tresor | Einziger Dritter mit Datenempfang |
 
 **`DAT-05`** Die Gerätesperr-PIN wird nie übertragen, ist kein Transfer-Credential, nie im Klartext gespeichert. Freigabe nutzt Session-PIN auf dem sendenden Gerät.
 
@@ -72,11 +72,11 @@ Vier Pfade: Nutzeraktionen, Crashes (Opt-out Einstellungen) oder plattformbeding
 
 ## 4. Dritte
 
-| Party | Role | Data received |
+| Partei | Rolle | Empfangene Daten |
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Einmalkauf und Wiederherstellung | Transaktion und Berechtigung wie jede kostenpflichtige App |
 | Optionaler Crash-Anbieter | Crashes solange Reporting an | Technische Daten, nie Tresor |
-| Optionale Social Login (Google, Apple) | Wenn für Profil-Oberfläche gewählt | Login-Fakt und Basisprofil |
+| Optionaler Social Login (Google, Apple) | Wenn für Profil-Oberfläche gewählt | Login-Fakt und Basisprofil |
 
 **`DAT-07`** Social Login optional, nur Konto-/Profil-Oberfläche. Tresor voll nutzbar als Gast; keine Tresorfunktion hängt von angemeldetem Konto ab.
 
@@ -86,7 +86,7 @@ Vier Pfade: Nutzeraktionen, Crashes (Opt-out Einstellungen) oder plattformbeding
 
 ## 5. Aufbewahrung und Löschung
 
-| Situation | Effect |
+| Situation | Wirkung |
 |-----------|--------------|
 | Normaler Gebrauch | Daten auf Gerät bis Nutzer löscht |
 | Eintrag löschen | Aus Store entfernt |
@@ -95,7 +95,7 @@ Vier Pfade: Nutzeraktionen, Crashes (Opt-out Einstellungen) oder plattformbeding
 | Crash-Reports | Aufbewahrung laut Anbieter-Richtlinie; wir erhalten keinen Tresor |
 | Serverdaten | Keine |
 
-**`DAT-09`** Kein stilles Löschen oder Auto-Delete. Korrupter Tresor → Erklärung und explizit bestätigter Reset. Siehe [M3 §3.5](milestones/m3-encrypted-data-store.md#35-failure-and-reset).
+**`DAT-09`** Kein stilles Löschen oder automatisches Löschen. Korrupter Tresor → Erklärung und explizit bestätigter Reset. Siehe [M3 §3.5](milestones/m3-encrypted-data-store.md#35-fehler-und-zurücksetzen).
 
 ---
 
@@ -115,8 +115,8 @@ Da die Organisation keinen Kundentresor hält, gilt der klassische Zugriffsfluss
 
 ## 7. Compliance-Haltung, klar benannt
 
-- **Keine beanspruchte Zertifizierung.** Kein SOC 2, ISO/IEC 27001, FIPS 140-3. Siehe [assurance](assurance.md).
-- **Datenminimierung durch Architektur**, nicht durch Policy: kein Server zu misconfigurieren, keine DB zu verletzen, kein Schlüssel zu subponieren.
+- **Keine beanspruchte Zertifizierung.** Kein SOC 2, ISO/IEC 27001, FIPS 140-3. Siehe [Zusicherung](assurance.md).
+- **Datenminimierung durch Architektur**, nicht durch Policy: kein Server falsch zu konfigurieren, keine DB zu verletzen, kein Schlüssel zu unterschlagen.
 - **Eigene Pflichten des Kunden** — Register, DPIAs, Lieferantenregister — oft erfüllt durch „nichts verlässt das Gerät außer Nutzeraktion“, je nach Regime zu bestätigen.
 - **Wir qualifizieren das Produkt nicht als konform mit einem bestimmten Text.** Solche Aussagen gehören in eine unterzeichnete Vereinbarung, nicht in öffentliche Docs.
 
@@ -124,7 +124,7 @@ Da die Organisation keinen Kundentresor hält, gilt der klassische Zugriffsfluss
 
 ## Provenance
 
-Konsolidiert veröffentlichte Flussfakten aus Meilensteinen — [M0 §3.4](milestones/m0-foundation.md#34-feature-set) optionale Konto-Oberfläche,
+Konsolidiert veröffentlichte Flussfakten aus Meilensteinen — [M0 §3.4](milestones/m0-foundation.md#34-funktionsumfang) optionale Konto-Oberfläche,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-clipboard-hygiene) Clipboard,
 [M2](milestones/m2-hardware-root-of-trust.md) für PIN,
-[M4](milestones/m4-zero-trust-transfer.md) für beide Ausgabepfade — plus local-first-Invariante in [00-overview §3](milestones/00-overview.md#3-übergreifende-invarianten). Keine internen Flussdiagramme oder Lieferantenverträge reproduziert.
+[M4](milestones/m4-zero-trust-transfer.md) für beide Ausgabepfade — plus local-first-Invariante in [00-Übersicht §3](milestones/00-overview.md#3-übergreifende-invarianten). Keine internen Flussdiagramme oder Lieferantenverträge reproduziert.

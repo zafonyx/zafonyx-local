@@ -6,9 +6,9 @@ cosa serve per rilasciarle e quali parti del design non sono dimostrate.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0–2.3.0 (Shipped); primitive passkey Planned per 2.6.0 |
+| **Si applica a** | 2.0–2.3.0 (Shipped); primitive passkey Planned per 2.6.0 |
 | **Claim identifiers** | `CRY-nn`, citati da [enterprise FAQ](enterprise-faq.md) e [assurance](assurance.md) |
-| **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
+| **Verificato contro** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
 Le affermazioni qui riguardano **dati a riposo e dati in transito tra dispositivi**. Non sono
 affermazioni di sandboxing runtime. Dove un’affermazione ha un limite, il limite è nella stessa sezione.
@@ -21,29 +21,29 @@ Una chiave vault da 32 byte protegge il vault. Tutto il resto è un wrapper atto
 derivata per uno scopo specifico.
 
 ```
-user presence (biometric / device gesture)   or   application PIN
+presenza utente (biometrica / gesto dispositivo)   o   PIN applicazione
         │
         ▼
-wrapping key inside the platform security boundary (non-exportable)
+chiave di wrapping dentro il confine di sicurezza della piattaforma (non esportabile)
         │
         ▼
-wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
-                              ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+vault key avvolta  ──►  vault key (32 byte, solo in memoria, solo dopo presenza)
+                              ├── cifratura autenticata per segreto
+                              │     password · segreti authenticator · segreti carte
+                              │     materiale di recupero crypto · chiavi private passkey
+                              └── chiavi derivate per scopo ──► chiave database
 ```
 
-| Key | Size | Where it rests | Lifetime | Protects |
+| Chiave | Dimensione | Dove riposa | Durata | Protegge |
 |-----|------|----------------|----------|----------|
-| Vault key | 32 bytes | Never at rest unwrapped | Process lifetime after presence | Every secret record |
-| Wrapping key | Platform-defined | Inside the security chip or OS keystore, non-exportable | Device lifetime | The vault key |
-| Wrap record | Contains the wrapped vault key | On disk | Device lifetime | Nothing by itself; useless without the wrapping key |
-| Database key | Derived from the vault key | Never at rest | Per store open | The relational store |
-| Backup content key | Random per backup | Never at rest | One container, then wiped | The backup document |
-| Passphrase wrapping key | Derived by KDF | Never written | One container open | The backup content key |
-| Session direction keys | Derived per transfer | Never at rest | One transfer session | One direction of a transfer |
-| Per-secret nonce | Random per encryption | Stored beside the ciphertext | Per ciphertext | Nonce uniqueness only |
+| Vault key | 32 byte | Mai a riposo non avvolta | Per la vita del processo, dopo la presenza | Ogni record segreto |
+| Wrapping key | Definito dalla piattaforma | Dentro il security chip o il keystore del SO, non esportabile | Per la vita del dispositivo | La vault key |
+| Wrap record | Contiene la vault key avvolta | Su disco | Per la vita del dispositivo | Nulla da solo; inutile senza la wrapping key |
+| Database key | Derivata dalla vault key | Mai a riposo | Per ogni apertura dello store | Lo store relazionale |
+| Content key del backup | Random per backup | Mai a riposo | Un contenitore, poi azzerata | Il documento di backup |
+| Chiave di wrapping della passphrase | Derivata da KDF | Mai scritta | Per l’apertura di un contenitore | La content key del backup |
+| Chiavi di direzione della sessione | Derivate per trasferimento | Mai a riposo | Una sessione di trasferimento | Una direzione di un trasferimento |
+| Nonce per segreto | Random per cifratura | Memorizzato accanto al ciphertext | Per ciphertext | Solo unicità del nonce |
 
 **`CRY-01`** La chiave vault non lascia il dispositivo e non è mai memorizzata unwrapped. Solo un wrap
 record riposa su disco.
@@ -53,23 +53,23 @@ wrap record, non i contenuti del vault, quindi cambiare PIN o tier di custodia n
 
 **`CRY-03`** La database key non è la vault key. È derivata dalla vault key solo per quello scopo, così
 l’esposizione di una chiave derivata non espone la vault key. Vedere
-[M3 §3.1](milestones/m3-encrypted-data-store.md#31-database-and-keys).
+[M3 §3.1](milestones/m3-encrypted-data-store.md#31-database-e-chiavi).
 
 ---
 
 ## 2. Primitive
 
-| Purpose | Primitive | Parameter class | Standard | Claim |
+| Scopo | Primitiva | Classe di parametro | Standard | Claim |
 |---------|-----------|-----------------|----------|-------|
-| Secret encryption at rest | AES-256-GCM | 256-bit key, 96-bit nonce, 128-bit tag | FIPS 197, SP 800-38D | `CRY-04` |
-| Backup passphrase stretching | Argon2id | Memory-hard; parameters travel with the container and are bounded-checked before use | RFC 9106 | `CRY-05` |
-| Transfer key agreement | ML-KEM-768 | Post-quantum KEM, ephemeral per session | FIPS 203 | `CRY-06` |
-| Session transport sealing | Authenticated encryption with per-direction keys | One key per direction per session | — | `CRY-07` |
-| One-time codes | TOTP | SHA-1, SHA-256, SHA-512; standard digit counts and periods | RFC 6238 | `CRY-08` |
-| Integrity hashing | SHA-2 family | 256-bit and above | FIPS 180-4 | `CRY-09` |
-| Elliptic-curve signatures (planned) | ES256 and EdDSA over COSE keys | WebAuthn credential keys | WebAuthn L2, RFC 9052 | `CRY-10` |
-| Encrypted relational store | SQLCipher over SQLite, keyed by the database key | Build refuses to open an unencrypted store | — | `CRY-11` |
-| Randomness | OS CSPRNG | Every key, nonce, token, and session PIN | — | `CRY-12` |
+| Cifratura dei segreti a riposo | AES-256-GCM | Chiave a 256 bit, nonce a 96 bit, tag a 128 bit | FIPS 197, SP 800-38D | `CRY-04` |
+| Allungamento della passphrase di backup | Argon2id | Memory-hard; i parametri viaggiano col contenitore e sono verificati nei limiti prima dell’uso | RFC 9106 | `CRY-05` |
+| Accordo chiave di trasferimento | ML-KEM-768 | KEM post-quantum, effimero per sessione | FIPS 203 | `CRY-06` |
+| Sigillatura del trasporto di sessione | Cifratura autenticata con chiavi per direzione | Una chiave per direzione per sessione | — | `CRY-07` |
+| Codici monouso | TOTP | SHA-1, SHA-256, SHA-512; conteggi cifre e periodi standard | RFC 6238 | `CRY-08` |
+| Hashing di integrità | Famiglia SHA-2 | 256 bit e oltre | FIPS 180-4 | `CRY-09` |
+| Firme a curva ellittica (planned) | ES256 ed EdDSA su chiavi COSE | Chiavi credenziali WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Store relazionale cifrato | SQLCipher su SQLite, con chiave database | La build rifiuta di aprire uno store non cifrato | — | `CRY-11` |
+| Casualità | CSPRNG del SO | Ogni chiave, nonce, token e PIN di sessione | — | `CRY-12` |
 
 **`CRY-04`** Ogni record segreto è cifrato autenticato singolarmente sotto la vault key con nonce
 random fresco. Un nonce non è mai riusato sotto la stessa chiave.
@@ -110,25 +110,25 @@ rationale sono in [documentation-set.md](documentation-set.md#modello-di-disclos
 ## 3. Tier di custodia delle chiavi
 
 Il prodotto punta a un **tier di capacità** e usa il più alto che il dispositivo soddisfa. Il rilevamento
-è a runtime e non deriva da un flag utente. Un dispositivo che riporta un chip di sicurezza ma non
+è in fase di esecuzione e non deriva da un flag utente. Un dispositivo che riporta un chip di sicurezza ma non
 completa l’operazione è trattato come senza chip.
 
-| Tier | Custody | What releases the key | Copied app-data folder |
+| Tier | Custodia | Cosa rilascia la chiave | Cartella app-data copiata |
 |------|---------|-----------------------|------------------------|
-| A | Device security chip | OS biometric or device credential | Cannot unwrap |
-| B | Device security chip | Device credential prompt | Cannot unwrap |
-| C | Device security chip | Application PIN, verified inside the chip | Cannot unwrap; chip-enforced retry limit |
-| D | OS keystore, no chip | OS gesture | Cannot unwrap silently; weaker if the whole user profile is copied |
-| E | Memory-hard wrap from the application PIN | Application PIN | Can be attacked offline; used only when nothing above is available |
+| A | Chip di sicurezza dispositivo | Biometrica SO o credenziale dispositivo | Non può fare unwrap |
+| B | Chip di sicurezza dispositivo | Prompt credenziale dispositivo | Non può fare unwrap |
+| C | Chip di sicurezza dispositivo | PIN applicazione, verificato nel chip | Non può fare unwrap; limite retry imposto dal chip |
+| D | Keystore SO, senza chip | Gesto SO | Non può fare unwrap in silenzio; più debole se l’intero profilo utente è copiato |
+| E | Wrap memory-hard dal PIN applicazione | PIN applicazione | Attaccabile offline; usato solo quando nulla sopra è disponibile |
 
-**Platform coverage**
+**Copertura piattaforma**
 
-| Platform | Best available tier |
+| Piattaforma | Miglior tier disponibile |
 |----------|---------------------|
-| Windows | Chip-backed where present (A/B/C), OS keystore otherwise (D), PIN wrap as the floor (E) |
-| macOS, iOS | Chip-backed, released after a device-credential prompt (A/B) |
-| Android | Hardware-backed storage where present (A/B/C), PIN wrap on emulators and devices without it (E) |
-| Linux (planned) | OS keystore (D) with PIN wrap as the floor (E); a chip-backed tier is planned |
+| Windows | Chip-backed dove presente (A/B/C), altrimenti keystore SO (D), wrap PIN applicazione come livello minimo (E) |
+| macOS, iOS | Chip-backed, rilasciato dopo prompt credenziale dispositivo (A/B) |
+| Android | Key storage hardware-backed dove presente (A/B/C), wrap PIN applicazione su emulatori e dispositivi senza (E) |
+| Linux (planned) | Keystore SO (D) con wrap PIN applicazione come livello minimo (E); un tier con chip è Planned |
 
 **`CRY-13`** Su ogni piattaforma dove è in uso il tier A, B o C, un processo che gira come utente loggato
 non può ottenere la vault key da disco senza che l’utente approvi un rilascio.
@@ -161,7 +161,7 @@ piè di pagina.
 Un backup è un header versionato più un ciphertext autenticato sull’intero documento.
 
 ```
-passphrase ──memory-hard KDF──► wrapping key ──► unwrap content key ──► decrypt document
+passphrase ──KDF memory-hard──► chiave di wrapping ──► unwrap della content key ──► decifra documento
 ```
 
 - La content key è random, usata una volta e azzerata dopo l’uso.
@@ -183,16 +183,16 @@ Design completo e alternative scartate: [M4](milestones/m4-zero-trust-transfer.m
 
 Fornita così un revisore può confrontare il nostro vocabolario con fonti riconosciute.
 
-| Area | Standard | How this design relates |
+| Area | Standard | Come si collega questo design |
 |------|----------|-------------------------|
-| Symmetric encryption | FIPS 197, NIST SP 800-38D | AES-256-GCM nella costruzione standard |
-| Key management vocabulary | NIST SP 800-57 Part 1 | «Wrap», «derived key» e «key lifetime» nel senso standard |
-| Post-quantum KEM | FIPS 203 (ML-KEM) | ML-KEM-768 |
-| Password hashing / KDF | RFC 9106 (Argon2) | Argon2id, memory-hard |
-| One-time passwords | RFC 6238 (TOTP) | Per-record parameters preserved on import |
-| Transport authentication | RFC 8446 vocabulary | Non TLS; il pattern di sealing segue lo stesso modello a record autenticati |
-| WebAuthn credentials | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
-| Vulnerability handling | ISO/IEC 29147, ISO/IEC 30111 | Riferito in [SECURITY.md](SECURITY.md) |
+| Cifratura simmetrica | FIPS 197, NIST SP 800-38D | AES-256-GCM nella costruzione standard |
+| Vocabolario di gestione delle chiavi | NIST SP 800-57 Part 1 | «Wrap», «derived key» e «key lifetime» nel senso standard |
+| KEM post-quantum | FIPS 203 (ML-KEM) | ML-KEM-768 |
+| Hashing password / KDF | RFC 9106 (Argon2) | Argon2id, memory-hard |
+| Password monouso | RFC 6238 (TOTP) | Parametri per record preservati all’import |
+| Autenticazione del trasporto | Vocabolario RFC 8446 | Non TLS; il pattern di sealing segue lo stesso modello a record autenticati |
+| Credenziali WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| Gestione delle vulnerabilità | ISO/IEC 29147, ISO/IEC 30111 | Riferito in [SECURITY.md](SECURITY.md) |
 
 Citare uno standard descrive la costruzione che implementiamo. **Non** significa che il prodotto sia
 validato, certificato o approvato sotto quello standard. Vedere [assurance](assurance.md).
@@ -216,8 +216,8 @@ validato, certificato o approvato sotto quello standard. Vedere [assurance](assu
 ## 8. Provenance
 
 Derivato dal comportamento crittografico Shipped da 2.0 a 2.3.0 come descritto in
-[M0](milestones/m0-foundation.md#33-cryptography-and-key-storage),
-[M1](milestones/m1-secret-safe-vault.md#32-byte-only-secret-handling),
+[M0](milestones/m0-foundation.md#33-crittografia-e-custodia-delle-chiavi),
+[M1](milestones/m1-secret-safe-vault.md#32-gestione-dei-segreti-solo-a-byte),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), e
 [M4](milestones/m4-zero-trust-transfer.md), con M7 per le suite di firma Planned. Scelte API per

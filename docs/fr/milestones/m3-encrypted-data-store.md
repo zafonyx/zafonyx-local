@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Release** | 2.2.8 |
+| **Version** | 2.2.8 |
 | **Status** | Shipped |
-| **Depends on** | M0, M1 |
-| **Unlocks** | M4 (cible fusion transactionnelle), M5 / M6 (magasins par enregistrement) |
-| **Theme** | Remplacer un coffre document entier par un magasin relationnel chiffré et migration vérifiée |
+| **Dépend de** | M0, M1 |
+| **Débloque** | M4 (cible fusion transactionnelle), M5 / M6 (magasins par enregistrement) |
+| **Thème** | Remplacer un coffre document entier par un magasin relationnel chiffré et migration vérifiée |
 
 ---
 
@@ -36,7 +36,7 @@ Le magasin a aussi sa clé dérivée pour cet usage seul : la clé base ≠ clé
 
 ## 3. Conception
 
-### 3.1 Database and keys
+### 3.1 Base de données et clés
 
 - Un fichier base chiffrée par appareil.
 - Build ne pouvant pas confirmer le chiffrement refuse d'ouvrir plutôt que d'écrire en clair.
@@ -101,9 +101,9 @@ Rejeté : garder anciens documents en repli lecture ; migrer champs auth. inline
 
 ---
 
-## 5. Components
+## 5. Composants
 
-| Responsibility | Role |
+| Responsabilité | Rôle |
 |---------------|------|
 | Service magasin | Ouverture, clés, version schéma, migration, signal reset |
 | Dérivation clé | Dérivation usage depuis clé coffre |
@@ -127,9 +127,9 @@ Rejeté : garder anciens documents en repli lecture ; migrer champs auth. inline
 
 ---
 
-## 7. Risks and open items
+## 7. Risques et points ouverts
 
-| Risk | Mitigation |
+| Risque | Atténuation |
 |------|------------|
 | Bug migration perd données | Transaction unique, vérification complète, rollback, source conservée |
 | Titres dupliqués ancien format | Plus récent gagne ; collision signalée |

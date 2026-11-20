@@ -130,7 +130,7 @@ inzageprocedure niet van toepassing op kluisinhoud:
 - **Wissing** — lokaal uitgevoerd: records verwijderen, de kluis resetten of appgegevens
   verwijderen.
 - **Overdraagbaarheid** — de back-upcontainer is de export. Het is een verzegeld document, geen
-  platte-tekst-dump, by design.
+  platte-tekst-dump, naar ontwerp.
 - **Rectificatie** — de gebruiker bewerkt zijn eigen records.
 - **Bezwaar tegen verwerking** — er is geen verwerking van kluisinhoud om bezwaar tegen te maken.
 
@@ -157,7 +157,7 @@ crashrapportageprovider.
 
 ---
 
-## 8. Herkomst
+## 8. Provenance
 
 Bundelt de per mijlpaal gepubliceerde gegevensstroomfeiten — met name
 [M0 §3.4](milestones/m0-foundation.md#36-verpakking) voor het optionele accountoppervlak,

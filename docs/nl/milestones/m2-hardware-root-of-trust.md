@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.2.7 |
-| **Status** | Shipped on Windows, macOS, iOS, and Android; Linux is planned, and web is not supported |
+| **Status** | Shipped op Windows, macOS, iOS en Android; Linux is gepland en web wordt niet ondersteund |
 | **Afhankelijk van** | M0, M1 |
 | **Ontsluit** | M4 (afleiding van databasesleutel), M7 (platformaanwezigheid) |
 | **Thema** | De kluissleutel is onbruikbaar voor een proces van dezelfde gebruiker zonder gebruikersaanwezigheid |

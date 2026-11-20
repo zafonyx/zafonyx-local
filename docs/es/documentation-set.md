@@ -6,9 +6,9 @@ y los hitos que quedan.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | Versiones 2.0 a 2.3.0 (shipped) y 2.4.0 a 2.6.0 (planned) |
-| **Audience** | Usuarios, revisores de seguridad, integradores, clientes potenciales |
-| **Not** | Guía de implementación, informe de auditoría ni sustituto de su propia evaluación de amenazas |
+| **Cubre** | Versiones 2.0 a 2.3.0 (shipped) y 2.4.0 a 2.6.0 (planned) |
+| **Audiencia** | Usuarios, revisores de seguridad, integradores, clientes potenciales |
+| **No** | Guía de implementación, informe de auditoría ni sustituto de su propia evaluación de amenazas |
 
 ¿Nuevo en el conjunto? Empiece por la [portada del locale](README.md) para la ruta de evaluación de
 30 minutos, o por [00-overview](milestones/00-overview.md) para toda la arquitectura en una página.
@@ -90,10 +90,10 @@ versión, sin incluir nunca contenido real de bóveda.
 | M1 | [Bóveda segura para secretos](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Códigos autenticador, secretos borrables, higiene del portapapeles |
 | M2 | [Raíz de confianza de hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Clave de bóveda envuelta por hardware, presencia requerida |
 | M3 | [Almacén de datos cifrado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Almacén relacional cifrado con migración verificada |
-| M4 | [Transferencia zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenedor de copia de seguridad sellado, intercambio unidireccional, emparejamiento post-cuántico |
-| M5 | [Wallet: tarjetas bancarias](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Separación Account / Wallet / Securities, registros de tarjetas |
-| M6 | [Wallet: criptomoneda](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Copias de seguridad cripto solo almacenamiento |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | Almacenamiento de passkeys y autenticador de plataforma |
+| M4 | [Transferencia de confianza cero](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenedor de copia de seguridad sellado, intercambio unidireccional, emparejamiento post-cuántico |
+| M5 | [Cartera: tarjetas bancarias](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Separación Cuenta / Cartera / Valores, registros de tarjetas |
+| M6 | [Cartera: criptomonedas](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Copias de seguridad cripto solo almacenamiento |
+| M7 | [Claves de acceso](milestones/m7-passkeys.md) | 2.6.0 | Planned | Almacenamiento de claves de acceso y autenticador de plataforma |
 
 Véase [open-questions.md](open-questions.md) para decisiones de alcance abiertas y límites de cada afirmación.
 
@@ -114,7 +114,7 @@ Véase [open-questions.md](open-questions.md) para decisiones de alcance abierta
    vive en un búfer borrable con un único propietario.
 3. **Sin degradación silenciosa.** Las barreras de versión y protocolo rechazan un par antiguo en lugar de una ruta más débil.
 4. **Los metadatos son datos.** Nombres de categoría, títulos y notas son tan confidenciales como los secretos.
-5. **Un tipo de registro por almacén.** Cuentas, autenticador, tarjetas, copias cripto y passkeys no comparten lista ni esquema.
+5. **Un tipo de registro por almacén.** Cuentas, autenticador, tarjetas, copias cripto y claves de acceso no comparten lista ni esquema.
 6. **Las afirmaciones tienen límites.** Una garantía aquí cubre datos en reposo y transporte en red. No sobrevive a un SO comprometido ni a un proceso inyectado en vivo.
 
 ## Convenciones

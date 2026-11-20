@@ -6,9 +6,9 @@ et les jalons restants.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | Versions 2.0 à 2.3.0 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
-| **Audience** | Utilisateurs, revues de sécurité, intégrateurs, prospects |
-| **Not** | Guide d'implémentation, rapport d'audit, ni substitut à votre propre évaluation des menaces |
+| **Couvre** | Versions 2.0 à 2.3.0 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
+| **Public cible** | Utilisateurs, revues de sécurité, intégrateurs, prospects |
+| **N'est pas** | Guide d'implémentation, rapport d'audit, ni substitut à votre propre évaluation des menaces |
 
 Nouveau sur le jeu ? Commencez par la [page d'accueil locale](README.md) pour le parcours d'évaluation
 en 30 minutes, ou par [00-overview](milestones/00-overview.md) pour l'architecture complète en une page.
@@ -99,7 +99,7 @@ Voir [open-questions.md](open-questions.md) pour les décisions de périmètre o
 
 ## Légende des statuts
 
-| Status | Meaning |
+| Status | Signification |
 |--------|---------|
 | Shipped | Disponible dans une build publiée |
 | In progress | Partiellement disponible ; pas complet sur chaque plateforme supportée |

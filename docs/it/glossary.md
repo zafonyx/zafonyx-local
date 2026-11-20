@@ -1,133 +1,132 @@
-#Glossary
+# Glossario
 
-Every term used across these documents, defined once, with the place it is explained in full.
+Ogni termine usato in questi documenti, definito una volta, con il punto in cui è spiegato per intero.
 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | All documents in this repository |
+| **Si applica a** | Tutti i documenti in questo repository |
 
 ---
 
-##Keys and cryptography
+## Chiavi e crittografia
 
-**Vault key** — The single 32-byte symmetric key that protects vault contents. It never leaves the
-device and is never stored unwrapped. [Cryptography §1](cryptography.md#1-gerarchia-delle-chiavi)
+**Vault key** — L’unica chiave simmetrica da 32 byte che protegge i contenuti del vault. Non lascia mai il
+dispositivo e non è mai memorizzata non avvolta. [Cryptography §1](cryptography.md#1-gerarchia-delle-chiavi)
 
-**Wrapping key** — A key held inside a device security chip or OS keystore that cannot be
-exported. It encrypts (wraps) the vault key so the vault key need not rest in readable form.
+**Wrapping key** — Chiave nel security chip del dispositivo o nel keystore del SO che non può essere
+esportata. Cifra (avvolge) la vault key così che questa non riposi in forma leggibile.
 [M2](milestones/m2-hardware-root-of-trust.md)
 
-**Wrap record** — The only durable copy of the vault key: the wrapped key, plus which custody tier
-produced it. Useless without the wrapping key.
+**Wrap record** — L’unica copia durevole della vault key: la chiave avvolta, più il livello di custodia
+che l’ha prodotta. Inutile senza la wrapping key.
 
-**Hardware-sealed** — Wrapped by a key that cannot leave a security chip, released only after user
-presence. Applies to Windows, macOS, iOS, and Android only. Linux is planned; web is not supported.
+**Hardware-sealed** — Avvolta da una chiave che non può uscire da un security chip, rilasciata solo dopo
+presenza utente. Vale per Windows, macOS, iOS e Android. Linux è planned; il web non è supportato.
 [Cryptography §3](cryptography.md#3-tier-di-custodia-delle-chiavi)
 
-**Sealed** — Authenticated-encrypted under a key only the intended party can derive. Used for
-secrets and containers, not for describing a device.
+**Sealed** — Cifrato con authenticated encryption sotto una chiave che solo la parte prevista può derivare. Usato per
+segreti e contenitori, non per descrivere un dispositivo.
 
-**Content key** — A random key, used once per backup container, that wraps each record's
-ciphertext inside the document. Wiped after use.
+**Content key** — Chiave casuale, una per contenitore di backup, che avvolge il ciphertext di ogni record
+nel documento. Cancellata dopo l’uso.
 
-**Database key** — A key derived from the vault key solely to open the encrypted relational store.
-It is not the vault key. [M3 §3.1](milestones/m3-encrypted-data-store.md#31-database-and-keys)
+**Database key** — Chiave derivata dalla vault key solo per aprire lo store relazionale cifrato.
+Non è la vault key. [M3 §3.1](milestones/m3-encrypted-data-store.md#31-database-e-chiavi)
 
-**Purpose-derived key** — Any key derived from the vault key for exactly one use, so that its
-exposure does not expose the vault key.
+**Purpose-derived key** — Qualsiasi chiave derivata dalla vault key per un solo uso, così che la sua
+esposizione non esponga la vault key.
 
-**Protected session** — The native session, available on chip-backed platforms, that holds the
-released vault key and performs operations, so no long-lived plaintext key sits in the app.
+**Protected session** — Sessione nativa, sulle piattaforme con chip, che conserva la vault key rilasciata ed esegue operazioni, senza chiave plaintext di lunga vita nell’app.
 
-**KDF (key derivation function)** — A deliberately slow function turning a passphrase into a key.
-This product uses a memory-hard one for backups. [Cryptography §2](cryptography.md#2-primitive)
+**KDF (funzione di derivazione delle chiavi)** — Funzione deliberatamente lenta che trasforma una passphrase in chiave.
+Questo prodotto usa una KDF memory-hard per i backup. [Cryptography §2](cryptography.md#2-primitive)
 
-**Nonce** — A random value used once per encryption. Reuse under the same key is catastrophic for
-authenticated encryption, so each encryption gets a fresh one.
+**Nonce** — Valore casuale usato una volta per cifratura. Il riuso sotto la stessa chiave è catastrofico per
+l’authenticated encryption; ogni cifratura ha un nonce nuovo.
 
-**Authenticated encryption** — Encryption that also detects tampering, so a modified ciphertext is
-rejected rather than decrypted to garbage.
+**Cifratura autenticata** — Cifratura che rileva anche manomissioni: un ciphertext modificato è
+rifiutato invece di essere decifrato in dati inconsistenti.
 
-**CSPRNG** — The operating system's cryptographically secure random generator; the only source of
-key material, nonces, tokens, and session PINs here.
-
----
-
-##Custody and access
-
-**Custody tier** — The ranked capability level a device achieves for holding the vault key, from a
-chip-backed presence gate down to an application-PIN wrap. A device uses the highest tier it can
-satisfy. [Cryptography §3](cryptography.md#3-tier-di-custodia-delle-chiavi)
-
-**User presence** — Proof that a human is at the device: a biometric, a device credential, or a
-PIN verified inside a chip. Required to release the vault key; a background process cannot supply
-it. [Cryptography §1](cryptography.md#1-gerarchia-delle-chiavi)
-
-**Application PIN** — A device credential used to unlock the app. Never transmitted, never used as
-a transfer credential, never stored in readable form.
-
-**Device credential** — A biometric or lock credential owned by the operating system, distinct
-from the application PIN.
+**CSPRNG** — Generatore casuale crittograficamente sicuro del sistema operativo; unica fonte qui di
+materiale di chiave, nonce, token e session PIN.
 
 ---
 
-##Records and storage
+## Custodia e accesso
 
-**Record type** — A class of stored item with its own store and its own backup key: accounts,
-authenticator items, bank cards, crypto records, passkeys. Types never share a list.
-[M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-and-information-architecture)
+**Custody tier** — Livello di capability che un dispositivo raggiunge per conservare la vault key, da un
+gate di presenza su chip fino a un wrap con application PIN. Il dispositivo usa il livello più alto che può
+soddisfare. [Cryptography §3](cryptography.md#3-tier-di-custodia-delle-chiavi)
 
-**Account store** — The original category-to-entries model holding logins. It holds nothing else.
+**User presence** — Prova che un umano è al dispositivo: biometrica, device credential o
+PIN verificato dentro un chip. Richiesta per rilasciare la vault key; un processo in background non può fornirla.
+[Cryptography §1](cryptography.md#1-gerarchia-delle-chiavi)
 
-**Encrypted relational store** — The single encrypted database that replaced whole-document
-storage, enabling per-record writes and store-enforced constraints.
+**Application PIN** — Credenziale dispositivo per sbloccare l’app. Mai trasmessa, mai usata come
+credenziale di trasferimento, mai memorizzata in forma leggibile.
+
+**Device credential** — Biometrica o credenziale di blocco del sistema operativo, distinta
+dall’application PIN.
+
+---
+
+## Record e archiviazione
+
+**Record type** — Classe di elemento memorizzato con proprio store e propria chiave di backup: account,
+voci authenticator, carte bancarie, record crypto, passkey. I tipi non condividono un elenco.
+[M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigazione-e-architettura-dellinformazione)
+
+**Account store** — Il modello originale categoria → voci con i login. Non contiene altro.
+
+**Encrypted relational store** — L’unico database cifrato che ha sostituito l’archiviazione a documento intero,
+abilitando scritture per record e vincoli imposti dallo store.
 [M3](milestones/m3-encrypted-data-store.md)
 
-**Metadata** — Category names, titles, notes, counts. Confidential; sealed inside a backup or a
-transfer payload as if it were a secret. [Threat model §1](threat-model.md#1-asset)
+**Metadata** — Nomi categoria, titoli, note, conteggi. Riservati; sigillati in un backup o in un
+payload di trasferimento come se fossero un segreto. [Threat model §1](threat-model.md#1-asset)
 
-**Wipeable buffer** — A byte buffer that can be zeroed, used for every decrypted secret instead of
-an immutable string, and the reason a secret need not survive to garbage collection or a crash
-dump. [M1 §3.2](milestones/m1-secret-safe-vault.md#32-byte-only-secret-handling)
-
----
-
-##Backup and transfer
-
-**Container** — The single backup format: a versioned header plus one authenticated ciphertext
-over the whole document. Used for file backup and LAN transfer alike.
-[M4 §3.1](milestones/m4-zero-trust-transfer.md#31-sealed-backup-container)
-
-**Pairing token** — High-entropy data exchanged out of band to authorise a transfer. Never
-transmitted over the network, so it cannot be captured in flight.
-
-**Session PIN** — A low-entropy PIN generated per share and shown on the sending device. It
-proves the receiver can see the sending screen; it never contributes to session keys.
-
-**One-way sharing** — A share where the receiver can only fetch. Enforced by the sender refusing
-the write path for the whole session, not by receiver behaviour.
-
-**No silent downgrade** — Refusing an old peer rather than serving it a weaker protocol. There is
-no fallback path.
-
-**One-shot delivery** — A transfer payload is served once and then no longer advertised.
-
-**Merge** — Combining received records into a local vault: same identifier keeps the newer update,
-an unknown identifier is appended, and an unknown record type is left untouched.
+**Wipeable buffer** — Buffer di byte azzerabile, usato per ogni segreto decifrato al posto di
+una stringa immutabile, così il segreto non sopravvive a garbage collection o crash dump.
+[M1 §3.2](milestones/m1-secret-safe-vault.md#32-gestione-dei-segreti-solo-a-byte)
 
 ---
 
-##Assurance
+## Backup e trasferimento
 
-**Claim identifier** — A stable label such as `CRY-04` or `THR-09`, defined once and citable from
-a questionnaire or a review note. [Assurance §7](assurance.md#7-tracciabilità)
+**Container** — L’unico formato di backup: intestazione versionata più un ciphertext autenticato
+sull’intero documento. Usato per backup su file e trasferimento LAN.
+[M4 §3.1](milestones/m4-zero-trust-transfer.md#31-contenitore-di-backup-sigillato)
 
-**Security property** — A statement about behaviour that can be checked from outside the
-implementation, including its negative cases.
+**Pairing token** — Dati ad alta entropia scambiati out of band per autorizzare un trasferimento. Mai
+trasmessi in rete, quindi non intercettabili in volo.
 
-**Residual risk** — Exposure that remains after the design, accepted on the record rather than
-left implicit. [Threat model §5](threat-model.md#5-rischio-residuo)
+**Session PIN** — PIN a bassa entropia generato per ogni share e mostrato sul dispositivo mittente.
+Dimostra che il ricevente vede lo schermo mittente; non contribuisce alle chiavi di sessione.
 
-**Disclosure model** — The rule set for what these documents publish and what they withhold, and
-why. [documentation-set.md](documentation-set.md#modello-di-disclosure)
+**One-way sharing** — Condivisione in cui il ricevente può solo scaricare. Imposta il mittente rifiutando
+la via di scrittura per l’intera sessione, non il comportamento del ricevente.
+
+**No silent downgrade** — Rifiuto di un peer vecchio invece di servirgli un protocollo più debole. Non esiste
+percorso di fallback.
+
+**One-shot delivery** — Il payload di trasferimento viene servito una volta e poi non è più annunciato.
+
+**Merge** — Unione di record ricevuti nel vault locale: stesso identificatore mantiene l’aggiornamento più recente,
+identificatore sconosciuto viene aggiunto, tipo di record sconosciuto resta intatto.
+
+---
+
+## Assurance
+
+**Claim identifier** — Etichetta stabile come `CRY-04` o `THR-09`, definita una volta e citabile da
+un questionario o una nota di revisione. [Assurance §7](assurance.md#7-tracciabilità)
+
+**Security property** — Affermazione sul comportamento verificabile dall’esterno
+dell’implementazione, inclusi i casi negativi.
+
+**Residual risk** — Esposizione che resta dopo il design, accettata formalmente anziché
+lasciata implicita. [Threat model §5](threat-model.md#5-rischio-residuo)
+
+**Disclosure model** — Insieme di regole su cosa questi documenti pubblicano e cosa trattenono, e
+perché. [documentation-set.md](documentation-set.md#modello-di-disclosure)

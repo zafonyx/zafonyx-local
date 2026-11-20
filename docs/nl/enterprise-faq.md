@@ -111,7 +111,7 @@ sleutelbewaringsniveaus, dreigingsdekking, uitgaande paden, derde partijen, rest
 releasestatus.
 
 **Wordt beantwoord onder een schriftelijke overeenkomst** — zie
-[borging §6](assurance.md#6-evidence-under-nda): bewaringsdetails per platform, testbewijs,
+[borging §6](assurance.md#6-bewijs-onder-nda): bewaringsdetails per platform, testbewijs,
 schema's en wire-formats voor een integrator, architectuurwalkthrough, actuele lijst van bekende
 problemen.
 
@@ -132,7 +132,7 @@ te targeten, en elke compliance-verklaring waartegen wij niet zijn beoordeeld.
 
 ---
 
-## 9. Herkomst
+## 9. Provenance
 
 De antwoorden bundelen [cryptografie](cryptography.md), [dreigingsmodel](threat-model.md),
 [gegevensbescherming](data-protection.md), [borging](assurance.md) en de mijlpaaldocumenten.

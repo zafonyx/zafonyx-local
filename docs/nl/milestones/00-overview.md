@@ -186,9 +186,9 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 4. **Ontwerp** — het model en de garanties, op capaciteitsniveau in plaats van implementatieniveau.
 5. **Beslissingen en verworpen alternatieven** — waarom dit ontwerp, en wat bewust niet is gebouwd.
 6. **Componenten** — verantwoordelijkheden, niet codestructuur.
-7. **Beveiligingseigenschappen** — uitspraken die van buiten de implementatie controleerbaar zijn, inclusief negatieve gevallen.
+7. **Security properties** — uitspraken die van buiten de implementatie controleerbaar zijn, inclusief negatieve gevallen.
 8. **Risico's** — resterende blootstelling en openstaande punten.
-9. **Herkomst** — één regel die zegt dat de samenvatting is afgeleid van geleverd gedrag, zonder interne artefacten te citeren.
+9. **Provenance** — één regel die zegt dat de samenvatting is afgeleid van geleverd gedrag, zonder interne artefacten te citeren.
 
 Pas voordat je details toevoegt het [openbaarmakingsmodel](../documentation-set.md) toe. De test voor elke zin:
 

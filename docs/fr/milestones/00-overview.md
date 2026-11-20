@@ -1,9 +1,9 @@
 # 00 — Vue d'ensemble des jalons
 
-**Product:** Zafonyx Local
-**Current release line:** 2.3.0
-**Platforms:** Windows, macOS, iOS, Android (Linux Planned ; web non supporté)
-**Model:** Local-first. Coffre et clé sur l'appareil ; aucun serveur ne détient l'un ou l'autre.
+**Produit:** Zafonyx Local
+**Ligne de version actuelle:** 2.3.0
+**Plateformes:** Windows, macOS, iOS, Android (Linux Planned ; web non supporté)
+**Modèle:** Local-first. Coffre et clé sur l'appareil ; aucun serveur ne détient l'un ou l'autre.
 
 Voir : [cryptographie](../cryptography.md) pour la hiérarchie de clés,
 [modèle de menace](../threat-model.md) pour adversaires et risque résiduel,
@@ -61,13 +61,13 @@ La clé coffre fait toujours 32 octets et le format ciphertext ne change pas. Ch
 
 ```mermaid
 graph LR
-  M0[M0 Foundation] --> M1[M1 Secret-safe vault]
-  M1 --> M2[M2 Hardware root of trust]
-  M1 --> M3[M3 Encrypted data store]
-  M2 --> M4[M4 Zero-trust transfer]
+  M0[M0 Fondation] --> M1[M1 Coffre sûr]
+  M1 --> M2[M2 Racine matérielle de confiance]
+  M1 --> M3[M3 Magasin de données chiffré]
+  M2 --> M4[M4 Transfert zero-trust]
   M3 --> M4
-  M4 --> M5[M5 Wallet: bank cards]
-  M5 --> M6[M6 Crypto wallet]
+  M4 --> M5[M5 Wallet : cartes bancaires]
+  M5 --> M6[M6 Wallet : cryptomonnaie]
   M5 --> M7[M7 Passkeys]
   M2 --> M7
 ```
@@ -134,7 +134,7 @@ La colonne protection décrit la version actuelle. Si une menace n'était que pa
 
 ## 6. Calendrier de versions
 
-| Release | Jalon | Status | Titre |
+| Version | Jalon | Status | Titre |
 |---------|-----------|--------|----------|
 | 2.0 – 2.1 | M0 | Shipped | Coque app, coffre local, déverrouillage boutique |
 | 2.2.0 | M1 | Shipped | Authentificateur intégré |
@@ -178,12 +178,12 @@ La colonne protection décrit la version actuelle. Si une menace n'était que pa
 
 ## 9. Comment ajouter ou modifier un document jalon
 
-1. **Snapshot** — version, Status, dépendances, déblocage.
+1. **Aperçu** — version, Status, dépendances, déblocage.
 2. **Objectif** — propriété établie.
 3. **Problème** — ce que l'état précédent ne garantissait pas.
 4. **Conception** — modèle et garanties, niveau capacité.
 5. **Décisions et alternatives rejetées.**
-6. **Components** — responsabilités, pas structure code.
+6. **Composants** — responsabilités, pas structure code.
 7. **Security properties** — vérifiables de l'extérieur, cas négatifs.
 8. **Risques** — exposition résiduelle et points ouverts.
 9. **Provenance** — une ligne, comportement Shipped, pas artefacts internes.

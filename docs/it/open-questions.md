@@ -5,8 +5,8 @@ Decisioni ancora aperte nel design pubblicato e limiti del prodotto già rilasci
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.0 (shipped); open decisions concern 2.4.0 through 2.6.0 |
-| **Use with** | [assurance](assurance.md) e il [threat model](threat-model.md) |
+| **Si applica a** | Dalla 2.0 alla 2.3.0 (Shipped); le decisioni aperte riguardano dalla 2.4.0 alla 2.6.0 |
+| **Da usare con** | [assurance](assurance.md) e il [threat model](threat-model.md) |
 
 ---
 

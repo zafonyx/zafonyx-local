@@ -6,9 +6,9 @@ et ce qu'il ne défend volontairement pas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
-| **Claim identifiers** | `THR-nn` |
-| **Method** | Modèle par actifs avec catégories STRIDE par limite de confiance |
+| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **Identifiants de revendication** | `THR-nn` |
+| **Méthode** | Modèle par actifs avec catégories STRIDE par limite de confiance |
 
 Résumé pour revue, pas substitut à votre propre évaluation. Si ce document et [open questions](open-questions.md) divergent, la limitation l'emporte.
 

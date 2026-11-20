@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.6.0 |
-| **Status** | Planned — roadmap only, no implementation |
+| **Status** | Planned — alleen roadmap, geen implementatie |
 | **Afhankelijk van** | M2 (hardware-aanwezigheid), M4 (verzegelde back-up en samenvoeging), M5 (opslagpatroon per record) |
 | **Ontsluit** | — |
 | **Thema** | WebAuthn-referenties opslaan en fungeren als platform-authenticator |
@@ -81,10 +81,10 @@ Sleutelregels:
 
 ```
 browser / app → OS WebAuthn UI → Zafonyx Local credential provider
-  create: validate relying-party identifier → generate a key pair
-          → store the encrypted private key → return attestation
-  get:    match credential and relying-party identifier
-          → require user presence → sign the challenge → return assertion
+  create: relying-party-identificatie valideren → een sleutelpaar genereren
+          → de versleutelde privésleutel opslaan → attestatie retourneren
+  get:    referentie en relying-party-identificatie matchen
+          → gebruikersaanwezigheid vereisen → de challenge ondertekenen → assertion retourneren
 ```
 
 Het OS-gebaar is de controle op gebruikersaanwezigheid. Een platform-authenticator mag niet stilzwijgend ondertekenen.
@@ -93,8 +93,8 @@ Het OS-gebaar is de controle op gebruikersaanwezigheid. Een platform-authenticat
 
 | Methode | Status |
 |--------|--------|
-| App-PIN | Done |
-| Apparaatbiometrie | Done |
+| App-PIN | Voltooid |
+| Apparaatbiometrie | Voltooid |
 | Hardwaresleutel als ontgrendelmethode | Optioneel, niet vereist |
 
 ### 3.5 Overdracht

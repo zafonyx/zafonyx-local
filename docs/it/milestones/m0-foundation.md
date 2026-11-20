@@ -1,16 +1,16 @@
-# M0 — Foundation and product shell
+# M0 — Fondamenta e guscio del prodotto
 
 | | |
 |---|---|
-| **Releases** | 2.0 – 2.1 |
+| **Release** | 2.0 – 2.1 |
 | **Status** | Shipped |
-| **Depends on** | — |
-| **Unlocks** | M1, M2, M3 |
-| **Theme** | Password manager local-first multipiattaforma con sblocco store una tantum |
+| **Dipende da** | — |
+| **Sblocca** | M1, M2, M3 |
+| **Tema** | Password manager local-first multipiattaforma con sblocco store una tantum |
 
 ---
 
-## 1. Goal
+## 1. Obiettivo
 
 Rilasciare un password manager utilizzabile su Windows, macOS, iOS e Android con vault locale, segreti
 cifrati a riposo e sblocco a pagamento come acquisto store una tantum anziché abbonamento o account.
@@ -20,7 +20,7 @@ motivo per cui esistono M1–M4.
 
 ---
 
-## 2. Problem
+## 2. Problema
 
 Il prodotto serviva un guscio funzionante prima di giustificare un’architettura di sicurezza:
 
@@ -33,49 +33,49 @@ Il prodotto serviva un guscio funzionante prima di giustificare un’architettur
 
 ## 3. Design
 
-### 3.1 Application shell
+### 3.1 Guscio applicativo
 
 - Un codebase Flutter con shell di navigazione condivisa.
-- Desktop si chiude nel system tray invece di uscire, con menu tray (show, quick search, launch at startup, quit) e hotkey quick-search globale che apre una finestra di ricerca compatta.
+- Desktop si chiude nel system tray invece di uscire, con menu tray (mostra, ricerca rapida, avvia all’avvio, esci) e hotkey quick-search globale che apre una finestra di ricerca compatta.
 - Avvio opzionale al login OS.
 - Mobile usa bottom navigation; desktop una sidebar con le stesse destinazioni.
 - UI localizzata; il prodotto spedisce 13 lingue.
 
-### 3.2 Vault data model
+### 3.2 Modello dati del vault
 
 Mappa da nome categoria a lista ordinata di voci, persistita come documento unico.
 
-Una voce ha titolo, password, nota opzionale e ora ultimo aggiornamento. Solo la password è
+Una voce ha titolo, password, nota opzionale e ora di ultimo aggiornamento. Solo la password è
 ciphertext; titolo e nota sono metadata riservati. Un titolo è univoco nella categoria e la lunghezza
 è limitata.
 
-- L’ordine delle categorie è l’ordine delle chiavi mappa; le voci sono più recenti per prima per updated time.
+- L’ordine delle categorie è l’ordine delle chiavi mappa; le voci sono più recenti per prima per ora di aggiornamento.
 - La prima installazione crea due categorie di esempio.
 
-### 3.3 Cryptography and key storage
+### 3.3 Crittografia e custodia delle chiavi
 
 - Una vault key da 32 byte è generata al primo uso.
 - Ogni password è cifratura autenticata con nonce random.
 - La vault key era protetta da secure storage di piattaforma; hardware wrapping e presenza per uso
   arrivano in M2.
 
-### 3.4 Feature set
+### 3.4 Insieme di funzionalità
 
-| Area | Behaviour |
-|------|-----------|
-| Vault | Categorie, add / edit / delete, spostamento tra categorie, titoli univoci |
-| Generator | Lunghezza e set caratteri regolabili, indicatore forza, copy |
-| Security | Score più lista password deboli / riusate / vecchie, drill nella voce |
-| Search | Match multi-termine con frasi tra virgolette |
-| Backup | Export JSON e merge per updated time |
-| Lock | Lock screen PIN, biometrics opzionale, auto-lock, lock manuale |
-| Accounts | Email, Google, Apple, guest mode |
+| Area | Comportamento |
+|------|---------------|
+| Vault | Categorie, aggiungi / modifica / elimina, spostamento tra categorie, titoli univoci |
+| Generator | Lunghezza e set caratteri regolabili, indicatore forza, copia |
+| Security | Punteggio più lista password deboli / riusate / vecchie, approfondimento nella voce |
+| Search | Corrispondenza multi-termine con frasi tra virgolette |
+| Backup | Export JSON e merge per ora di aggiornamento |
+| Lock | Schermata di blocco con PIN, biometria opzionale, blocco automatico, blocco manuale |
+| Accounts | Email, Google, Apple, modalità ospite |
 | Settings | Lingua, tema, comportamento clipboard, gestione dati |
 | Profile | Informazioni account e utilizzo |
 
-### 3.5 Paid unlock
+### 3.5 Sblocco a pagamento
 
-- Acquisto non consumable una tantum tramite gli store di piattaforma.
+- Acquisto non consumabile una tantum tramite gli store di piattaforma.
 - Il restore è supportato, incluso uso offline di un entitlement già verificato.
 
 ### 3.6 Packaging
@@ -86,22 +86,22 @@ ciphertext; titolo e nota sono metadata riservati. Un titolo è univoco nella ca
 
 ---
 
-## 4. Decisions that survived M0
+## 4. Decisioni sopravvissute a M0
 
 1. **Vault solo locale.** Nessun server memorizza vault o chiave.
 2. **Modello categoria → voce.** Resta l’account store in M5; altri tipi di record hanno store propri.
 3. **Cifratura autenticata per segreto.** Resta la primitiva in ogni milestone successiva.
 4. **Sblocco store una tantum.** Invariato; indurito solo lo state machine dell’entitlement.
-5. **Uso senza account.** Guest mode resta percorso di primo livello.
-6. **Titolo univoco per categoria.** Ancora enforced dal database cifrato in M3.
+5. **Uso senza account.** La modalità ospite resta percorso di primo livello.
+6. **Titolo univoco per categoria.** Ancora imposto dal database cifrato in M3.
 7. **13 lingue.** Ogni feature successiva aggiunge stringhe in tutte.
 
 ---
 
-## 5. Limitations that forced later milestones
+## 5. Limitazioni che hanno imposto le milestone successive
 
-| Limitation | Closed by |
-|------------|-----------|
+| Limitazione | Chiusa da |
+|-------------|-----------|
 | La vault key era protetta solo da secure storage OS | M2 — wrap hardware / OS con gesto utente |
 | Le password decifrate vivevano in valori testo immutabili non azzerabili | M1 — buffer cancellabili e input protetto |
 | La clipboard teneva i segreti copiati indefinitamente | M1 — auto-clear |
@@ -114,17 +114,17 @@ Ogni milestone successiva rimuove una debolezza concreta di M0 anziché aggiunge
 
 ---
 
-## 6. Components
+## 6. Componenti
 
-| Responsibility | Role |
-|---------------|------|
-| App shell | Navigazione, locale, task avvio, integrazione desktop |
-| Vault UI | Lista categorie, editor voci, righe voci, ricerca |
-| Cryptographic service | Accesso vault key e cifratura per segreto |
-| Lock service | Verifica PIN e stato lock |
-| Security scoring | Legge solo l’account store |
-| Purchase services | In-app purchase piattaforma e stato entitlement |
-| Localization | Cataloghi stringhe condivisi per ogni lingua supportata |
+| Responsabilità | Ruolo |
+|----------------|-------|
+| Guscio app | Navigazione, locale, attività di avvio, integrazione desktop |
+| UI vault | Lista categorie, editor voci, righe voci, ricerca |
+| Servizio crittografico | Accesso vault key e cifratura per segreto |
+| Servizio di blocco | Verifica PIN e stato di blocco |
+| Valutazione della sicurezza | Legge solo l’account store |
+| Servizi di acquisto | Acquisto in-app di piattaforma e stato entitlement |
+| Localizzazione | Cataloghi stringhe condivisi per ogni lingua supportata |
 
 ---
 
@@ -142,7 +142,7 @@ Le proprietà M0 sono storiche: descrivono cosa è Shipped, non un nuovo piano d
 
 ---
 
-## 8. Risks carried into M1
+## 8. Rischi portati in M1
 
 - La vault key è sicura quanto il file secure-storage (M2 chiude questo).
 - La gestione segreti si appoggia a testo immutabile (M1 chiude questo).

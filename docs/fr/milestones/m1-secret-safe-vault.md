@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Releases** | 2.2.0 – 2.2.7 |
+| **Versions** | 2.2.0 – 2.2.7 |
 | **Status** | Shipped |
-| **Depends on** | M0 |
-| **Unlocks** | M2, M3 |
-| **Theme** | Ne plus traiter les secrets en clair comme texte immuable ; authentificateur intégré |
+| **Dépend de** | M0 |
+| **Débloque** | M2, M3 |
+| **Thème** | Ne plus traiter les secrets en clair comme texte immuable ; authentificateur intégré |
 
 ---
 
@@ -72,7 +72,7 @@ Navigation : destination bureau ; mobile depuis Securities et générateur.
 
 ---
 
-## 5. Components
+## 5. Composants
 
 Auth., génération codes, QR, UI auth., tampons sécurisés, saisie protégée, verrou, presse-papiers, navigation.
 
@@ -89,7 +89,7 @@ Auth., génération codes, QR, UI auth., tampons sécurisés, saisie protégée,
 
 ---
 
-## 7. Risks and residual gaps
+## 7. Risques et lacunes résiduelles
 
 IME texte bref, collage, gestionnaires OS hors app acceptés. Tampons effaçables pas hors tas accepté. Document unique auth. fermé en M3 ; clé lisible même utilisateur fermée en M2.
 

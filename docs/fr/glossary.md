@@ -5,7 +5,7 @@ Chaque terme utilisé dans ces documents, défini une fois, avec le lieu où il 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Tous les documents de ce dépôt |
+| **S'applique à** | Tous les documents de ce dépôt |
 
 ---
 
@@ -26,7 +26,7 @@ l'appareil et n'est jamais stockée non enveloppée. [Cryptographie §1](cryptog
 
 **Content key** — Clé aléatoire, une fois par conteneur de sauvegarde, enveloppant chaque ciphertext dans le document. Effacée après usage.
 
-**Database key** — Clé dérivée du coffre uniquement pour ouvrir le magasin relationnel chiffré. Ce n'est pas la clé du coffre. [M3 §3.1](milestones/m3-encrypted-data-store.md#31-database-and-keys)
+**Database key** — Clé dérivée du coffre uniquement pour ouvrir le magasin relationnel chiffré. Ce n'est pas la clé du coffre. [M3 §3.1](milestones/m3-encrypted-data-store.md#31-base-de-données-et-clés)
 
 **Purpose-derived key** — Toute clé dérivée du coffre pour un usage précis, afin qu'une exposition n'expose pas la clé du coffre.
 
@@ -57,7 +57,7 @@ l'appareil et n'est jamais stockée non enveloppée. [Cryptographie §1](cryptog
 ## Enregistrements et stockage
 
 **Record type** — Classe d'élément stocké avec son magasin et sa clé de sauvegarde : comptes, authentificateur, cartes, crypto, passkeys. Les types ne partagent jamais une liste.
-[M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-and-information-architecture)
+[M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-et-architecture-de-linformation)
 
 **Account store** — Modèle catégorie → entrées pour les identifiants. Rien d'autre.
 

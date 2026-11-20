@@ -83,7 +83,7 @@ een specifieke build.
 
 Dieper implementatiemateriaal wordt niet gepubliceerd. Waar een samenwerking dit werkelijk nodig
 heeft, wordt het alleen gedeeld onder een schriftelijke overeenkomst, en nooit in een openbare
-repository — zie [waarborging §6](assurance.md#6-evidence-under-nda).
+repository — zie [waarborging §6](assurance.md#6-bewijs-onder-nda).
 
 **Beveiligingsmeldingen**
 
@@ -99,7 +99,7 @@ versie, en voeg nooit echte kluisinhoud toe.
 |---|----------|---------|--------|-------|
 | M0 | [Fundament en productomhulsel](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Cross-platform app, lokale kluis, eenmalige ontgrendeling van de opslag |
 | M1 | [Geheimveilige kluis](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Authenticatorcodes, wisbare geheimen, klembordhygiëne |
-| M2 | [Hardware-root-of-trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Aanwezigheidsgestuurde, hardware-verpakte kluissleutel |
+| M2 | [Hardware-root-of-trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped op vier platforms | Aanwezigheidsgestuurde, hardware-verpakte kluissleutel |
 | M3 | [Versleutelde gegevensopslag](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Versleutelde relationele opslag met geverifieerde migratie |
 | M4 | [Zero-trust-overdracht](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Verzegelde back-upcontainer, eenrichtingsdeling, post-quantum koppeling |
 | M5 | [Wallet: bankkaarten](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Splitsing Account / Wallet / Securities, kaartrecords |

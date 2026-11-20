@@ -6,7 +6,7 @@ passe après votre signalement.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Versions 2.0 à 2.3.0 |
+| **S'applique à** | Versions 2.0 à 2.3.0 |
 | **Alternative** | Si le canal privé n'est pas disponible, ouvrez un ticket minimal demandant un contact privé, sans détail technique |
 
 ---

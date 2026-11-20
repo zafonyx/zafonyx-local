@@ -7,8 +7,8 @@ est conçu pour le protéger, et ce qu'il ne revendique pas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Versions 2.0 à 2.3.0 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
-| **Audience** | Revues de sécurité, équipes d'achat, intégrateurs, utilisateurs |
+| **S'applique à** | Versions 2.0 à 2.3.0 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
+| **Public cible** | Revues de sécurité, équipes d'achat, intégrateurs, utilisateurs |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
 ---

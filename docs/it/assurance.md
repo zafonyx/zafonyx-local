@@ -7,9 +7,9 @@ di tenere le lacune in evidenza anziché scoprirle in un questionario.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.3.0 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `ASR-nn` |
-| **Read this with** | [open questions](open-questions.md) per i limiti di ogni affermazione |
+| **Da leggere con** | [open questions](open-questions.md) per i limiti di ogni affermazione |
 
 ---
 
@@ -18,7 +18,7 @@ di tenere le lacune in evidenza anziché scoprirle in un questionario.
 Ogni proprietà di sicurezza Shipped è controllata da un test che fallisce se la proprietà si rompe.
 Le proprietà sono elencate per milestone; questa tabella indica come vengono verificate.
 
-| Property | Check | Milestone |
+| Proprietà | Verifica | Milestone |
 |----------|-------|-----------|
 | I segreti sono ciphertext a riposo e si decifrano solo alla rivelazione | Round-trip e ispezione a riposo | M0, M1 |
 | Una cartella app-data copiata non restituisce la chiave del vault su piattaforma con hardware | Tentativo copia-e-apertura su dispositivi reali | M2 |
@@ -67,9 +67,9 @@ regge solo quando nulla va storto non è una garanzia.
 Detto chiaramente, perché un revisore lo scoprirà comunque e una sorpresa costa più fiducia
 di una lacuna dichiarata.
 
-| Not done | What it means for you |
+| Non fatto | Cosa significa per voi |
 |----------|----------------------|
-| **Nessun audit di sicurezza di terze parti** | Nessuna società indipendente ha revisionato questo design o questa implementazione. Tutta l’assurance qui è first-party |
+| **Nessun audit di sicurezza di terze parti** | Nessuna società indipendente ha revisionato questo design o questa implementazione. Tutta l’assurance qui è di prima parte |
 | **Nessun report di penetration test** | Non esiste nulla da condividere, pubblicamente o sotto NDA |
 | **Nessuna certificazione** | Nessun SOC 2, ISO/IEC 27001, FIPS 140-3 o Common Criteria. Qualsiasi certificato visto per un prodotto dal nome simile non è questo prodotto |
 | **Nessuna verifica formale** | Il design è revisionato e testato, non dimostrato |
@@ -79,7 +79,7 @@ di una lacuna dichiarata.
 | **Nessuna affermazione di sandbox runtime** | Un processo live iniettato è fuori ambito; vedere il [threat model](threat-model.md#5-rischio-residuo) |
 
 **`ASR-04`** L’assenza di un audit è dichiarata, non insinuata. Dove una garanzia si appoggia solo a test
-first-party, questo documento lo dice.
+di prima parte, questo documento lo dice.
 
 ---
 
@@ -118,15 +118,15 @@ Dove un impegno richiede davvero più di quanto contiene questo repository — d
 schemi, layout wire, prove di test — si condivide solo sotto accordo scritto e mai in un repository
 pubblico. Cosa copre e cosa no:
 
-**Available under a written agreement**
+**Disponibile sotto accordo scritto**
 
 - Dettaglio implementativo della custodia per piattaforma e il tier di ogni classe di dispositivo.
 - Prove di test per le proprietà del §1 e la matrice dispositivi usata.
 - Documentazione di schema e wire format, per un integratore che deve interoperare.
-- Walkthrough architetturale con i maintainer.
+- Percorso guidato dell’architettura con i manutentori.
 - Elenco corrente di problemi noti e stato della remediation.
 
-**Not available under any agreement**
+**Non disponibile sotto alcun accordo**
 
 - La chiave del vault, i dati di un cliente o qualsiasi valore per dispositivo.
 - Pareri di audit che non esistono. Un NDA non crea prove.
@@ -142,7 +142,7 @@ repository.
 
 Le affermazioni portano identificatori così un revisore può citarle e questo repository può controllarsi:
 
-| Prefix | Document |
+| Prefisso | Documento |
 |--------|----------|
 | `CRY-nn` | [cryptography](cryptography.md) |
 | `THR-nn` | [threat model](threat-model.md) |

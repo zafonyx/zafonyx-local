@@ -108,8 +108,8 @@ adivinhar.** Uma resposta errada em um formulário de fornecedor é pior do que 
 custódia de chaves, cobertura de ameaças, caminhos de saída, terceiros, risco residual, status de release.
 
 **Responderemos sob um acordo escrito** — veja
-[garantia §6](assurance.md#6-evidence-under-nda): detalhe de custódia por plataforma, evidências de teste,
-esquemas e formatos de transmissão para um integrador, walkthrough de arquitetura, lista atual de problemas conhecidos.
+[garantia §6](assurance.md#6-evidências-sob-nda): detalhe de custódia por plataforma, evidências de teste,
+esquemas e formatos de transmissão para um integrador, apresentação da arquitetura, lista atual de problemas conhecidos.
 
 **Não responderemos de forma alguma**: qualquer coisa que permita a um leitor direcionar um build específico, e qualquer
 declaração de conformidade contra a qual não tenhamos sido avaliados.

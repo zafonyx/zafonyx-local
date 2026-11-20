@@ -6,9 +6,9 @@ permite a un revisor separar una garantía probada de una intención de diseño 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 a 2.3.0 (shipped); elementos planned marcados |
-| **Claim identifiers** | `ASR-nn` |
-| **Read this with** | [preguntas abiertas](open-questions.md) para los límites de cada afirmación |
+| **Se aplica a** | 2.0 a 2.3.0 (shipped); elementos planned marcados |
+| **Identificadores de afirmación** | `ASR-nn` |
+| **Léase con** | [preguntas abiertas](open-questions.md) para los límites de cada afirmación |
 
 ---
 
@@ -19,17 +19,17 @@ Las propiedades se listan por hito; esta tabla indica cómo se comprueban.
 
 | Propiedad | Comprobación | Hito |
 |----------|-------|-----------|
-| Secretos en ciphertext en reposo, descifrados solo al revelar | Ida y vuelta e inspección en reposo | M0, M1 |
-| Copia de la carpeta app-data no da la clave en plataforma con hardware | Intento copiar-abrir en dispositivos reales | M2 |
+| Secretos en texto cifrado en reposo, descifrados solo al revelar | Ida y vuelta e inspección en reposo | M0, M1 |
+| Copiar la carpeta de datos de la app no da la clave en plataforma con hardware | Intento de copiar-abrir en dispositivos reales | M2 |
 | Liberar la clave exige presencia; cancelar deja la bóveda bloqueada | Prueba negativa por nivel | M2 |
-| Corregir un envoltorio fallido no re-clava ni deja una bóveda inutilizable | Inyección de fallo durante actualización del envoltorio | M2 |
+| Corregir un envoltorio fallido no recifra ni deja una bóveda inutilizable | Inyección de fallo durante la actualización del envoltorio | M2 |
 | La migración lleva cada registro y borra el formato antiguo tras verificación | Comparación completa y rollback ante fallo inyectado | M3 |
 | Títulos duplicados y enlaces huérfanos rechazados por el almacén | Intento desde cada ruta de escritura | M3 |
-| El contenedor solo se abre con la frase secreta correcta y rechaza cualquier alteración | Ida y vuelta, corrupción de un bit en cuerpo y cabecera | M4 |
+| El contenedor solo se abre con la frase de contraseña correcta y rechaza cualquier alteración | Ida y vuelta, corrupción de un bit en cuerpo y cabecera | M4 |
 | La transferencia exige token de emparejamiento y PIN de sesión | Pruebas negativas por pares | M4 |
 | Token incorrecto y PIN incorrecto fallan de forma idéntica | Comparación de comportamiento observable | M4 |
 | Versión antigua de protocolo rechazada antes de conectar | Intento de degradación | M4 |
-| El receptor no puede escribir en la bóveda del emisor | Intento de escritura durante el intercambio | M4 |
+| El receptor no puede escribir en la bóveda del emisor | Intento de escritura durante la compartición | M4 |
 | Los códigos importados coinciden con la app origen | Verificación cruzada con generadores de referencia | M1 |
 
 **`ASR-01`** Una propiedad de seguridad solo es Shipped si una prueba puede fallar sobre ella. Sin prueba ejecutable, está **diseñada**, no garantizada.
@@ -46,8 +46,8 @@ Al nivel útil para un revisor, sin publicar un plan de pruebas que cartografiar
 - **Pruebas negativas** para cada barrera: credencial incorrecta, aviso cancelado, entrada alterada, par degradado, mensaje rejugado.
 - **Inyección de fallos** en los dos puntos que pueden perder datos: actualización del envoltorio y migración del almacén.
 - **Matriz de dispositivos** para niveles de custodia, hardware y emuladores, incluido sin chip.
-- **Comparación conductual** para indistinguibilidad — un token malo debe parecer un PIN malo al par.
-- **Pruebas en servicio real** para integración passkey una vez iniciada, no solo un RP simulado.
+- **Comparación conductual** para indistinguibilidad — un token malo debe parecer un PIN malo ante el par.
+- **Pruebas en servicio real** para la integración de claves de acceso una vez iniciada, no solo un RP simulado.
 
 **`ASR-03`** Las pruebas cubren el fallo, no solo el éxito.
 
@@ -59,8 +59,8 @@ Expresado claramente: un revisor descubrirá estas lagunas; la sorpresa cuesta m
 
 | No hecho | Consecuencia para usted |
 |----------|----------------------|
-| **Sin auditoría de seguridad de terceros** | Ninguna empresa independiente ha revisado diseño o implementación. Toda assurance aquí es de primera parte |
-| **Sin informe de prueba de intrusión** | Ninguno para compartir, público o bajo NDA |
+| **Sin auditoría de seguridad de terceros** | Ninguna empresa independiente ha revisado diseño o implementación. Toda la assurance aquí es de primera parte |
+| **Sin informe de prueba de intrusión** | Ninguno que compartir, público o bajo NDA |
 | **Sin certificación** | Sin SOC 2, ISO/IEC 27001, FIPS 140-3 ni Common Criteria |
 | **Sin verificación formal** | Diseño revisado y probado, no demostrado |
 | **Sin bug bounty** | Informes bienvenidos y acreditados; no remunerados |
@@ -76,7 +76,7 @@ Expresado claramente: un revisor descubrirá estas lagunas; la sorpresa cuesta m
 
 **`ASR-05`** Las builds pasan por tiendas de plataforma, que firman y entregan actualizaciones. Sin canal side-load ni auto-actualización desde un endpoint del vendedor.
 
-**`ASR-06`** Una actualización preserva la bóveda: identidad de paquete estable, cambio de custodia reescribe el envoltorio no el contenido; ni recifrado ni invalidación de compra.
+**`ASR-06`** Una actualización preserva la bóveda: identidad de paquete estable, el cambio de custodia reescribe el envoltorio y no el contenido; ni recifrado ni invalidación de compra.
 
 **`ASR-07`** Versiones soportadas y política de parches en [SECURITY.md](SECURITY.md). Línea superseded: solo parches críticos, a nuestra discreción; fin de vida: ninguno.
 
@@ -87,10 +87,10 @@ Expresado claramente: un revisor descubrirá estas lagunas; la sorpresa cuesta m
 Resumen de [SECURITY.md](SECURITY.md), documento que hace fe:
 
 - Informe privado vía GitHub Private Vulnerability Reporting en este repositorio.
-- Objetivos: acuse en 5 días hábiles, evaluación en 10, corrección gravedad alta en 30,
+- Objetivos: acuse en 5 días hábiles, evaluación en 10, corrección de gravedad alta en 30,
   divulgación coordinada normalmente 90 días tras el informe. Objetivos, no compromisos contractuales.
 - Avisos vía GitHub Security Advisories, CVE solicitado si procede.
-- Safe harbour para investigación de buena fe en el alcance.
+- Safe harbour para investigación de buena fe dentro del alcance.
 
 **`ASR-08`** Una vulnerabilidad que contradiga una afirmación pública se trata como defecto de documentación y de código; ambos se corrigen.
 
@@ -103,8 +103,8 @@ Cuando un compromiso necesita más que este repositorio — detalle por platafor
 **Disponible bajo acuerdo escrito**
 
 - Detalle de implementación de custodia por plataforma y nivel por clase de dispositivo.
-- Pruebas para las propiedades del §1 y matriz de dispositivos usada.
-- Documentación de esquema y formato de cable para integrador que deba interoperar.
+- Pruebas para las propiedades del §1 y la matriz de dispositivos usada.
+- Documentación de esquema y formato de cable para un integrador que deba interoperar.
 - Revisión de arquitectura con los mantenedores.
 - Lista de problemas conocidos y estado de remediación.
 
@@ -129,7 +129,7 @@ Las afirmaciones llevan identificadores para citación y verificación automáti
 | `DAT-nn` | [protección de datos](data-protection.md) |
 | `ASR-nn` | este documento |
 
-**`ASR-10`** Cada identificador se define una vez y cada referencia resuelve. La comprobación es automática en CI en cada push y pull request: fallo por identificador colgante o duplicado, enlace o ancla rota, tabla de versiones incoherente, documento fuera del modelo de divulgación, conjunto reducido que vacía el control, o commit que acredita una herramienta automatizada como co-autor.
+**`ASR-10`** Cada identificador se define una vez y cada referencia resuelve. La comprobación es automática en CI en cada push y pull request: fallo por identificador colgante o duplicado, enlace o ancla rota, tabla de versiones incoherente, documento fuera del modelo de divulgación, conjunto reducido que vacía el control, o commit que acredita a una herramienta automatizada como co-autor.
 
 ---
 

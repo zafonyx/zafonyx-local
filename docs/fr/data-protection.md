@@ -6,9 +6,9 @@ sont impliqués. Pour un DPO ou un juriste évaluant un produit local-first, pas
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
-| **Claim identifiers** | `DAT-nn` |
-| **Key point** | Aucun service ne stocke les données client : la plupart des questions fournisseur = « non applicable » |
+| **S'applique à** | 2.0 à 2.3.0 (Shipped) ; éléments Planned indiqués |
+| **Identifiants de revendication** | `DAT-nn` |
+| **Point clé** | Aucun service ne stocke les données client : la plupart des questions fournisseur = « non applicable » |
 
 Ce document décrit la conception prévue du traitement des données. Ce n'est pas un avis juridique ;
 l'absence de certification est dite clairement — voir [assurance](assurance.md).

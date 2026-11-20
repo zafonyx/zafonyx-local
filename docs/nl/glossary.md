@@ -5,7 +5,7 @@ Elke term die in deze documenten wordt gebruikt, één keer gedefinieerd, met de
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **Applies to** | Alle documenten in deze repository |
+| **Van toepassing op** | Alle documenten in deze repository |
 
 ---
 

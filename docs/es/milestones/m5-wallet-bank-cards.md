@@ -1,34 +1,34 @@
-# M5 — Billetera: tarjetas bancarias
+# M5 — Cartera: tarjetas bancarias
 
 | | |
 |---|---|
 | **Lanzamiento** | 2.4.0 |
 | **Status** | Planned — diseño completo, implementación no iniciada |
 | **Depende de** | M3 (almacenamiento por registro), M4 (patrón de clave de respaldo) |
-| **Desbloquea** | M6 (registros criptográficos en la misma página) |
-| **Tema** | Divida la bóveda por tipo de registro en lugar de agregar "tipos" a las cuentas |
+| **Desbloquea** | M6 (registros cripto en la misma página) |
+| **Tema** | Dividir la bóveda por tipo de registro en lugar de añadir «tipos» a las cuentas |
 
 ---
 
 ## 1. Objetivo
 
-Proporcione a las tarjetas bancarias su propia sección, tipo de registro, almacén y clave de respaldo, mientras mantiene el almacén de cuentas solo para la cuenta. Reemplace el generador de contraseñas y los destinos de seguridad separados con una página **Seguridades**.
+Dar a las tarjetas bancarias su propia sección, tipo de registro, almacén y clave de respaldo, manteniendo el almacén de cuentas solo para cuentas. Reemplazar el generador de contraseñas y los destinos de seguridad separados con una página **Valores**.
 
-Una tarjeta no es una cuenta. Tiene número, titular, caducidad, código de seguridad y PIN; colocarlos en una fila de cuenta hace que la carga, la búsqueda, la puntuación de seguridad y la combinación de la cuenta traten las que no son contraseñas como contraseñas.
+Una tarjeta no es una cuenta. Tiene número, titular, caducidad, código de seguridad y PIN; ponerlos en una fila de cuenta hace que la carga, la búsqueda, la puntuación de seguridad y la fusión de cuentas traten las no-contraseñas como contraseñas.
 
 ---
 
 ## 2. Problema
 
-La bóveda es un mapa de categorías de entradas de inicio de sesión. Agregar tarjetas forzaría un campo "tipo" y columnas de tarjetas en cada entrada de cuenta. Se consideraron tres enfoques:
+La bóveda es un mapa de categorías de entradas de inicio de sesión. Añadir tarjetas forzaría un campo «tipo» y columnas de tarjeta en cada entrada de cuenta. Se consideraron tres enfoques:
 
 | Enfoque | Veredicto |
 |----------|---------|
-| **A — tipos dentro de la tienda de cuentas** | Rechazar. La carga de cuentas, la búsqueda, la puntuación de seguridad, el recuento de perfiles y la fusión se vuelven conscientes; los números de las tarjetas se encuentran junto a las contraseñas |
-| **B: una lista de billetera compartida con un campo de tipo** | Rechazar. Dos esquemas comparten una lista; un descifrado de tarjeta incorrecto y un descifrado de criptografía incorrecto fallan como una sola importación; cada versión debe tolerar filas que no puede editar |
-| **C: una tienda por tipo de registro** | Elegir. Las cuentas, los elementos de autenticación, las tarjetas y los registros criptográficos mantienen cada uno un esquema y una clave de respaldo |
+| **A — tipos dentro de la tienda de cuentas** | Rechazado. La carga de cuentas, la búsqueda, la puntuación de seguridad, el recuento del perfil y la fusión se vuelven conscientes de tipos; los números de tarjeta quedan junto a las contraseñas |
+| **B — una lista de cartera compartida con un campo de tipo** | Rechazado. Dos esquemas comparten una lista; un descifrado de tarjeta erróneo y un descifrado cripto erróneo fallan como una sola importación; cada versión debe tolerar filas que no puede editar |
+| **C — una tienda por tipo de registro** | Elegido. Cuentas, elementos de autenticador, tarjetas y registros cripto mantienen cada uno un esquema y una clave de respaldo |
 
-C sigue el patrón que el almacén de autenticación ya estableció, por lo que es la extensión de menor riesgo.
+C sigue el patrón que el almacén de autenticador ya estableció, por lo que es la extensión de menor riesgo.
 
 ---
 
@@ -39,24 +39,24 @@ C sigue el patrón que el almacén de autenticación ya estableció, por lo que 
 Destinos en orden:
 
 1. **Cuenta**: la página de la bóveda actual, solo cuentas. La etiqueta cambia de Bóveda a Cuenta. Las categorías, la edición en línea, el enlace del autenticador y la búsqueda se comportan como hoy.
-2. **Monedero** — nueva página. 2.4.0 muestra tarjetas bancarias.
-3. **Seguridades**: generador de contraseñas y estado de seguridad de la cuenta en una sola página. Generador y Seguridad se eliminan como destinos.
-4. **Authenticator**: el escritorio mantiene el elemento de la barra lateral; El móvil lo abre desde Valores.
-5. **Transferir**, **Configuración**: sin cambios.
+2. **Cartera** — nueva página. 2.4.0 muestra tarjetas bancarias.
+3. **Valores**: generador de contraseñas y estado de seguridad de la cuenta en una sola página. Generador y Seguridad se eliminan como destinos.
+4. **Autenticador**: el escritorio mantiene el elemento de la barra lateral; el móvil lo abre desde Valores.
+5. **Transferencia**, **Ajustes**: sin cambios.
 6. **Perfil**: información de cuenta y uso.
 
-Navegación inferior del móvil: Cuenta, Monedero, Valores, Transferencia, Configuración.
+Navegación inferior del móvil: Cuenta, Cartera, Valores, Transferencia, Ajustes.
 
-- El autenticador sigue siendo su propia tienda y no se fusiona con los Valores.
+- El autenticador sigue siendo su propia tienda y no se fusiona con Valores.
 
 ### 3.2 Tienda de cuentas sin cambios
 
-El almacén de cuentas sigue siendo un mapa de categorías de entradas de inicio de sesión: un título, la contraseña como texto cifrado, un
-descripción opcional, hora de la última actualización y referencia de autenticador opcional.
+El almacén de cuentas sigue siendo un mapa de categorías de entradas de inicio de sesión: un título, la contraseña como texto cifrado, una
+descripción opcional, la hora de la última actualización y una referencia de autenticador opcional.
 
-Ningún campo amable. No hay número de tarjeta, código de seguridad, PIN, clave privada ni palabras de recuperación en una cuenta. Los inicios de sesión en servicios de pago permanecen como cuentas.
+Ningún campo de tipo. Sin número de tarjeta, código de seguridad, PIN, clave privada ni palabras de recuperación en una cuenta. Los inicios de sesión en servicios de pago siguen siendo cuentas.
 
-El estado de seguridad y el recuento de contraseñas del perfil siguen leyendo solo el almacén de cuentas. Una tarjeta no debe cambiar la puntuación ni el total de la contraseña.
+El estado de seguridad y el recuento de contraseñas del perfil siguen leyendo solo el almacén de cuentas. Una tarjeta no debe cambiar la puntuación ni el total de contraseñas.
 
 Un identificador de cuenta estable sigue fuera del alcance de esta versión.
 
@@ -65,69 +65,70 @@ Un identificador de cuenta estable sigue fuera del alcance de esta versión.
 Las tarjetas viven en su propia lista plana, sin categorías.
 
 Un registro de tarjeta contiene su propio identificador, una etiqueta de visualización, un nombre de titular opcional, la marca, el
-número de tarjeta, los últimos cuatro dígitos para mostrar, un vencimiento opcional, un código de seguridad opcional, un
-PIN de tarjeta opcional, notas opcionales y hora de última actualización.
+número de tarjeta, los últimos cuatro dígitos para mostrar, una caducidad opcional, un código de seguridad opcional, un
+PIN de tarjeta opcional, notas opcionales y la hora de la última actualización.
 
-El **número de tarjeta, el código de seguridad y el PIN de la tarjeta son texto cifrado**. El identificador, etiqueta, titular.
-El nombre, la marca, los últimos cuatro dígitos, la caducidad, las notas y las marcas de tiempo son metadatos confidenciales. el almacenado
-El valor de los últimos cuatro se deriva al guardar y nunca contiene el número entero.
+El **número de tarjeta, el código de seguridad y el PIN de tarjeta son texto cifrado**. El identificador, la etiqueta, el nombre
+del titular, la marca, los últimos cuatro dígitos, la caducidad, las notas y las marcas de tiempo son metadatos confidenciales. El valor
+almacenado de los últimos cuatro se deriva al guardar y nunca contiene el número completo.
 
 Validación:
 
-- Número de tarjeta: sólo dígitos, delimitados por longitud. Un fallo en la suma de comprobación es una advertencia, no un bloqueo.
-- Código de seguridad y PIN de la tarjeta, cuando estén presentes: cadenas de dígitos cortos, acotados en longitud.
-- El valor de los últimos cuatro almacenados se vuelve a calcular cada vez que se guarda o se vuelve a cifrar el número. No se confía en un valor restaurado que no esté de acuerdo con el número descifrado.
+- Número de tarjeta: solo dígitos, acotado en longitud. Un fallo de suma de comprobación es una advertencia, no un bloqueo.
+- Código de seguridad y PIN de tarjeta, cuando están presentes: cadenas de dígitos cortas, acotadas en longitud.
+- El valor de los últimos cuatro almacenado se recalcula cada vez que se guarda o se recifra el número. No se confía en un valor restaurado que no concuerde con el número descifrado.
 
-La fila de la lista muestra la etiqueta, la marca, el número enmascarado y la caducidad. El número completo, el código de seguridad y el PIN permanecen ocultos hasta que se revelan. La copia pasa por el servicio del portapapeles: el número como acción principal, el código de seguridad solo cuando existe.
+La fila de la lista muestra la etiqueta, la marca, el número enmascarado y la caducidad. El número completo, el código de seguridad y el PIN permanecen ocultos hasta que se revelan. La copia pasa por el servicio de portapapeles: el número como acción principal, el código de seguridad solo cuando existe.
 
-No hay enlace de autenticación en una tarjeta. Sin escaneo de tarjetas, búsqueda de emisores ni tokenización de red. Etiqueta sugerida cuando está vacía: marca más las últimas cuatro.
+No hay enlace de autenticador en una tarjeta. Sin escaneo de tarjetas, búsqueda de emisores ni tokenización de red. Etiqueta sugerida cuando está vacía: marca más los últimos cuatro.
 
 ### 3.4 Cifrado
 
-Reutilice la clave de la bóveda y el mismo servicio de cifrado autenticado como contraseñas y secretos del autenticador:
+Reutiliza la clave de bóveda y el mismo servicio de cifrado autenticado que las contraseñas y los secretos del autenticador:
 
-- Tarjeta: número, código de seguridad, PIN.- Cuenta: solo contraseña, sin cambios.
+- Tarjeta: número, código de seguridad, PIN.
+- Cuenta: solo contraseña, sin cambios.
 
 Reglas:
 
-- La clave del almacén permanece en la capa de clave de hardware o del sistema operativo.
-- Descifrar sólo para revelar, editar, copiar o volver a cifrar al restaurar.
-- Borrar bytes descifrados después de su uso.
-- Nunca registre un número de tarjeta, código de seguridad o PIN.
-- Al restaurar, descifre cada secreto presente con la clave del contenedor y vuelva a cifrarlo con la clave local. Un secreto fallido falla en esa lista; nunca escriba una lista de tarjetas parcial.
-- Al cargar, no reemplace un secreto fallido con un valor vacío; déjalo y muéstralo como ilegible.
+- La clave del almacén permanece en la capa de clave de hardware o del SO.
+- Descifrar solo para revelar, editar, copiar o recifrar al restaurar.
+- Borrar los bytes descifrados después de su uso.
+- Nunca registrar un número de tarjeta, código de seguridad o PIN.
+- Al restaurar, descifrar cada secreto presente con la clave del contenedor y recifrarlo con la clave local. Un secreto fallido falla en esa lista; nunca se escribe una lista de tarjetas parcial.
+- Al cargar, no reemplazar un secreto fallido con un valor vacío; dejarlo y mostrarlo como ilegible.
 - Los secretos opcionales vacíos se omiten y no se almacenan como texto cifrado vacío.
 
 ### 3.5 Copia de seguridad y transferencia
 
-- La carga útil de respaldo mantiene el documento de la cuenta y la lista de autenticadores, y puede agregar una lista de tarjetas.
+- La carga útil de respaldo mantiene el documento de cuenta y la lista de autenticador, y puede añadir una lista de tarjetas.
 - Se omite una lista de tarjetas vacía.
-- Restaurar orden: cuentas, luego elementos autenticadores, luego tarjetas.
-- Fusionar coincidencias solo en el identificador: el mismo identificador mantiene la hora actualizada más reciente; se adjunta un identificador desconocido; las tarjetas nunca coinciden por etiqueta; Los campos desconocidos de una tarjeta se conservan.
-- Una versión anterior que importa un archivo más nuevo combina cuentas y elementos de autenticación e ignora la lista de tarjetas. Las tarjetas se sincronizan solo entre versiones que las conocen, por lo que se recomienda a los usuarios actualizar cada dispositivo emparejado antes de depender de los elementos de Wallet.
-- Una lista de registros desconocidos nunca se incorpora a los datos de la cuenta.
+- Orden de restauración: cuentas, luego elementos de autenticador, luego tarjetas.
+- La fusión coincide solo por identificador: el mismo identificador conserva la hora de actualización más reciente; un identificador desconocido se añade; las tarjetas nunca coinciden por etiqueta; los campos desconocidos de una tarjeta se conservan.
+- Una versión anterior que importa un archivo más nuevo fusiona cuentas y elementos de autenticador e ignora la lista de tarjetas. Las tarjetas se sincronizan solo entre versiones que las conocen, por lo que se recomienda a los usuarios actualizar cada dispositivo emparejado antes de depender de los elementos de Cartera.
+- Una lista de registros desconocida nunca se incorpora a los datos de cuenta.
 
-### 3.6 Página de billetera
+### 3.6 Página de cartera
 
-Siga la página del autenticador, no la fila de la cuenta en línea:
+Sigue la página del autenticador, no la fila de cuenta en línea:
 
-- Título del encabezado Monedero.
-- Agregar abre un editor de tarjetas en blanco.
+- Título de cabecera Cartera.
+- Añadir abre un editor de tarjetas en blanco.
 - Lista, detalle y editor de un registro.
-- Etiqueta de filtros de búsqueda, nombre del titular, marca, últimos cuatro y vencimiento; **no** descifra el número.
+- La búsqueda filtra por etiqueta, nombre del titular, marca, últimos cuatro y caducidad; **no** descifra el número.
 - Eliminar elimina solo la tarjeta; no toca cuentas ni registros de autenticador.
 
 ### 3.7 Página de valores
 
 Un destino, dos bloques en un desplazamiento (o dos segmentos si un teléfono es demasiado corto):
 
-1. **Generador** — el generador de contraseñas actual; mantenga el enlace del autenticador móvil.
-2. **Seguridad**: el informe de salud actual (puntuación, débil, reutilizado, antiguo); todavía lee únicamente el almacén de cuentas; Profundizar en un problema abre esa entrada de cuenta.
+1. **Generador** — el generador de contraseñas actual; mantiene el enlace del autenticador móvil.
+2. **Seguridad** — el informe de salud actual (puntuación, débil, reutilizada, antigua); sigue leyendo únicamente el almacén de cuentas; profundizar en un problema abre esa entrada de cuenta.
 
-Generador y Seguridad ya no existen como destinos; ambos aparecen sólo dentro de Valores. el
-El autenticador mantiene su propia ruta, por lo que ninguna página muestra una de las dos sin la otra.
+Generador y Seguridad ya no existen como destinos; ambos aparecen solo dentro de Valores. El
+autenticador mantiene su propia ruta, por lo que ninguna página muestra uno sin el otro.
 
-La búsqueda rápida de cuentas sigue siendo solo para cuentas. Las tarjetas se copian de Wallet.
+La búsqueda rápida de cuentas sigue siendo solo para cuentas. Las tarjetas se copian desde Cartera.
 
 ---
 
@@ -135,14 +136,14 @@ La búsqueda rápida de cuentas sigue siendo solo para cuentas. Las tarjetas se 
 
 | Decisión | Por qué |
 |----------|-----|
-| Tienda de tarjetas separada | Un esquema, un dominio de error, combinación independiente y clave de respaldo |
-| La tienda de cuentas sigue siendo solo para cuentas | La puntuación, la búsqueda y la combinación de seguridad mantienen su significado actual |
-| Exhibición enmascarada, revelación a pedido | Una lista de cartas en la pantalla es el principal riesgo de navegar por los hombros |
-| Sólo los últimos cuatro dígitos de la lista | Suficiente para reconocer una tarjeta sin exponer el número |
-| El error en la suma de comprobación es una advertencia | Un número válido pero inusual no debe poder guardarse |
+| Tienda de tarjetas separada | Un esquema, un dominio de error, fusión independiente y clave de respaldo |
+| La tienda de cuentas sigue siendo solo para cuentas | La puntuación, la búsqueda y la fusión de seguridad mantienen su significado actual |
+| Visualización enmascarada, revelación a demanda | Una lista de tarjetas en pantalla es el principal riesgo de espionaje de hombro |
+| Solo los últimos cuatro dígitos en la lista | Suficiente para reconocer una tarjeta sin exponer el número |
+| El error de suma de comprobación es una advertencia | Un número válido pero inusual no debe quedar imposible de guardar |
 | Conservar campos desconocidos en un registro | El campo de un cliente más nuevo no debe ser eliminado por un guardado anterior |
 
-Rechazado: un campo tipo en cuentas, una lista de billetera compartida, almacenamiento de un número de tarjeta en texto sin formato y escaneo de tarjetas o tokenización de red en esta versión.
+Rechazado: un campo tipo en cuentas, una lista de cartera compartida, almacenar un número de tarjeta en texto plano y el escaneo de tarjetas o la tokenización de red en esta versión.
 
 ---
 
@@ -151,10 +152,10 @@ Rechazado: un campo tipo en cuentas, una lista de billetera compartida, almacena
 | Responsabilidad | Rol |
 |---------------|------|
 | Registros de tarjetas | Campos, validación, derivación de los últimos cuatro, preservación de campos desconocidos |
-| Tienda de tarjetas | Cargar, guardar, exportar, volver a cifrar al restaurar, fusionar por identificador |
-| Integración de respaldo | Lista de tarjetas opcionales en la carga útil, restaurar pedido |
-| Navegación de aplicaciones | Cuenta / Monedero / Destinos de valores y mapeo de índices |
-| Interfaz de usuario de billetera | Listar, detallar, editar, revelar y copiar |
+| Tienda de tarjetas | Cargar, guardar, exportar, recifrar al restaurar, fusionar por identificador |
+| Integración de respaldo | Lista de tarjetas opcional en la carga útil, orden de restauración |
+| Navegación de la app | Destinos Cuenta / Cartera / Valores y mapeo de índices |
+| Interfaz de usuario de cartera | Listar, detallar, editar, revelar y copiar |
 | Interfaz de usuario de valores | Aloja el generador y el informe de seguridad |
 | Localización | Nuevas cadenas en todos los idiomas admitidos |
 
@@ -162,15 +163,16 @@ Rechazado: un campo tipo en cuentas, una lista de billetera compartida, almacena
 
 ## 6. Security properties
 
-- [ ] El destino de la cuenta tiene la etiqueta Cuenta y solo edita registros de cuenta.
-- [ ] Generador y Seguridad son un destino de Valores; el autenticador todavía es accesible.
+- [ ] El destino de cuenta tiene la etiqueta Cuenta y solo edita registros de cuenta.
+- [ ] Generador y Seguridad son un destino de Valores; el autenticador sigue siendo accesible.
 - [ ] Las tarjetas viven en su propio conjunto de registros, no en la tienda de cuentas.
-- [ ] El número, el código de seguridad y el PIN son texto cifrado; Las listas muestran sólo los últimos cuatro dígitos.
-- [] La copia de seguridad y la transferencia llevan la lista de tarjetas y vuelven a cifrar los secretos de las tarjetas.
-- [] El comportamiento de fusión de cuentas no cambia; la puntuación de seguridad y el recuento de contraseñas ignoran las tarjetas.
-- [] Una versión anterior a Wallet aún puede importar cuentas y elementos de autenticación desde un archivo que también contiene tarjetas.
-- [] La eliminación de una tarjeta no afecta las cuentas ni los registros del autenticador.
-- [] La búsqueda nunca descifra un número de tarjeta.- [] Una versión anterior ignora la lista de tarjetas sin reescribirla.
+- [ ] El número, el código de seguridad y el PIN son texto cifrado; las listas muestran solo los últimos cuatro dígitos.
+- [ ] La copia de seguridad y la transferencia llevan la lista de tarjetas y recifran los secretos de tarjeta.
+- [ ] El comportamiento de fusión de cuentas no cambia; la puntuación de seguridad y el recuento de contraseñas ignoran las tarjetas.
+- [ ] Una versión anterior a Cartera aún puede importar cuentas y elementos de autenticador desde un archivo que también contiene tarjetas.
+- [ ] Eliminar una tarjeta no afecta a las cuentas ni a los registros de autenticador.
+- [ ] La búsqueda nunca descifra un número de tarjeta.
+- [ ] Una versión anterior ignora la lista de tarjetas sin reescribirla.
 
 ---
 
@@ -178,14 +180,14 @@ Rechazado: un campo tipo en cuentas, una lista de billetera compartida, almacena
 
 | Riesgo | Mitigación |
 |------|------------|
-| Los metadatos de la tarjeta (etiqueta, titular, últimos cuatro, vencimiento) son texto sin formato en reposo | Aceptado, mismo modelo que los títulos de entrada; los secretos están cifrados |
+| Los metadatos de la tarjeta (etiqueta, titular, últimos cuatro, caducidad) son texto plano en reposo | Aceptado, mismo modelo que los títulos de entrada; los secretos están cifrados |
 | Un error de restauración podría eliminar campos futuros desconocidos | Preservar campos desconocidos; nunca reconstruir la lista a partir de un modelo parcial |
-| Los clientes mayores ignoran silenciosamente la lista de tarjetas | Nota de la versión: actualice todos los dispositivos emparejados antes de confiar en Wallet |
-| Reutilización del índice de navegación después de eliminar Generador/Seguridad | Mapear o restablecer el índice almacenado |
-| Aún no hay un identificador de cuenta estable | Las tarjetas utilizan su propio identificador y no dependen de la identidad de la cuenta |
+| Los clientes antiguos ignoran silenciosamente la lista de tarjetas | Nota de versión: actualice todos los dispositivos emparejados antes de confiar en Cartera |
+| Reutilización del índice de navegación tras eliminar Generador/Seguridad | Mapear o restablecer el índice almacenado |
+| Aún no hay un identificador de cuenta estable | Las tarjetas usan su propio identificador y no dependen de la identidad de la cuenta |
 
 ---
 
 ## 8. Provenance
 
-Resume el alcance de 2.4.0 según lo previsto. Las claves de almacenamiento, las ubicaciones de origen y los identificadores internos se retienen según el modelo de divulgación en el [índice](../documentation-set.md).
+Resume el alcance de 2.4.0 según lo previsto. Las claves de almacenamiento, las ubicaciones de origen y los identificadores internos se retienen según el modelo de divulgación del [índice](../documentation-set.md).

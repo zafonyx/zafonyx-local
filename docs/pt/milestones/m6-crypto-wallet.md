@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — record shape fixed in the 2.4.0 design so it is not reopened |
+| **Status** | Planned — formato do registro fixado no design da 2.4.0 para não ser reaberto |
 | **Depende de** | M5 (página Carteira, padrão de armazenamento por registro) |
 | **Desbloqueia** | — |
 | **Tema** | Armazenar backups de criptomoedas sem se tornar uma carteira de criptomoedas |
@@ -53,7 +53,7 @@ Um registro de criptomoedas contém seu próprio identificador, a rede, um nome 
 email opcional, o endereço público, um memo ou destination tag opcional, um caminho de derivação
 opcional e um horário da última atualização — além de até quatro campos secretos.
 
-As **palavras de recuperação, a passphrase extra, a chave privada e a chave pública estendida são ciphertext**. Todos
+As **palavras de recuperação, a passphrase extra, a chave privada e a chave pública estendida são texto cifrado**. Todos
 os outros campos são metadados confidenciais. Pelo menos um entre palavras de recuperação, chave privada ou chave
 pública estendida é obrigatório.
 
@@ -90,7 +90,7 @@ A entrada BNB significa uma carteira da BNB chain, não um login de exchange, ch
 - Nunca registre em log palavras de recuperação, a passphrase extra, uma chave privada ou uma chave pública estendida.
 - Na restauração, recriptografe cada segredo presente com a chave local. Um segredo com falha faz falhar essa lista; nunca grave uma lista de criptomoedas parcial.
 - No carregamento, não substitua um segredo com falha por um valor vazio; exiba-o como ilegível.
-- Segredos opcionais vazios são omitidos, não armazenados como ciphertext vazio.
+- Segredos opcionais vazios são omitidos, não armazenados como texto cifrado vazio.
 
 ### 3.5 UI da Carteira
 
@@ -145,7 +145,7 @@ Rejeitados: tipos de conta, uma lista de carteira compartilhada, geração de se
 
 - [ ] Registros de criptomoedas ficam em seu próprio conjunto de registros, não na lista de cartões nem no armazenamento de contas.
 - [ ] Registros de Bitcoin, Ethereum e BNB são salvos com a rede definida e exibem essa rede.
-- [ ] Palavras de recuperação, passphrase extra, chave privada e chave pública estendida são ciphertext em repouso.
+- [ ] Palavras de recuperação, passphrase extra, chave privada e chave pública estendida são texto cifrado em repouso.
 - [ ] Email, endereço, memo e caminho de derivação são exibidos como texto claro.
 - [ ] Pelo menos um entre palavras de recuperação, chave privada ou chave pública estendida é obrigatório.
 - [ ] O aplicativo não gera chaves, não deriva endereços nem exibe saldo.
@@ -161,7 +161,7 @@ Rejeitados: tipos de conta, uma lista de carteira compartilhada, geração de se
 | Risco | Mitigação |
 |------|------------|
 | Uma frase de recuperação ou chave privada é o segredo de maior valor no aplicativo | Criptografar em repouso, mascarar por padrão, revelar sob demanda, nunca registrar em log, limpar buffers |
-| Segredos restaurados podem ser ciphertext sob a chave de outro dispositivo | Recritografar na restauração; falhar a lista inteira em vez de gravar uma parcial |
+| Segredos restaurados podem ser texto cifrado sob a chave de outro dispositivo | Recritografar na restauração; falhar a lista inteira em vez de gravar uma parcial |
 | Usuários podem esperar funcionalidade de carteira | O texto da UI declara apenas armazenamento; sem controles de saldo, envio ou recebimento |
 | Um caminho de derivação pode ser confundido com um caminho validado | Rotulá-lo como texto fornecido pelo usuário; nunca derivar um endereço |
 | Ainda não há identificador de conta estável | Registros de criptomoedas usam seu próprio identificador e não dependem da identidade da conta |

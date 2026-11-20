@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Release** | 2.5.0 |
+| **Version** | 2.5.0 |
 | **Status** | Planned — forme enregistrement fixée en conception 2.4.0 |
-| **Depends on** | M5 (page Wallet, magasin par type) |
-| **Unlocks** | — |
-| **Theme** | Stocker sauvegardes crypto sans devenir un wallet crypto |
+| **Dépend de** | M5 (page Wallet, magasin par type) |
+| **Débloque** | — |
+| **Thème** | Stocker sauvegardes crypto sans devenir un wallet crypto |
 
 ---
 
@@ -30,23 +30,23 @@ Ni compte ni carte : phrase seed, réseaux multiples, champs publics vs secrets.
 
 ## 3. Conception
 
-### 3.1 Record type
+### 3.1 Type d'enregistrement
 
 Liste plate propre, clé sauvegarde propre, fusion après cartes, builds 2.4.0 ignorent liste crypto.
 
-### 3.2 Fields
+### 3.2 Champs
 
 Identifiant, réseau, actif, libellé, e-mail, adresse, mémo, chemin dérivation, horodatage ; secrets : mots récupération, passphrase, clé privée, xpub — **ciphertext**. Au moins un secret requis.
 
-### 3.3 Networks
+### 3.3 Réseaux
 
 Table par réseau du matériel typique ; forme adresse = avertissement non bloquant ; BNB = chaîne BNB, pas login exchange (reste comptes).
 
-### 3.4 Encryption
+### 3.4 Chiffrement
 
 Même service que mots de passe/cartes ; pas de log secrets ; restauration tout-ou-rien par liste.
 
-### 3.5 Wallet UI
+### 3.5 Interface Wallet
 
 Section crypto sur page Wallet ; éditeur par réseau ; masquage champs secrets.
 
@@ -58,7 +58,7 @@ Magasin séparé ; pas stockage actif chaîne.
 
 ---
 
-## 5. Components
+## 5. Composants
 
 Service records crypto, UI Wallet, sauvegarde.
 
@@ -71,7 +71,7 @@ Service records crypto, UI Wallet, sauvegarde.
 
 ---
 
-## 7. Risks and open items
+## 7. Risques et points ouverts
 
 Utilisateur confond stockage et wallet actif — libellés UI.
 

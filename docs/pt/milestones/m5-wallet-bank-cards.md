@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.4.0 |
-| **Status** | Planned — design complete, implementation not started |
+| **Status** | Planned — design concluído, implementação não iniciada |
 | **Depende de** | M3 (armazenamento por registro), M4 (padrão de chave de backup) |
 | **Desbloqueia** | M6 (registros de cripto na mesma página) |
 | **Tema** | Dividir o cofre por tipo de registro em vez de adicionar "tipos" às contas |

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.4.0 |
-| **Status** | Planned — design complete, implementation not started |
+| **Status** | Planned — ontwerp voltooid, implementatie niet gestart |
 | **Afhankelijk van** | M3 (opslag per record), M4 (patroon voor back-upsleutels) |
 | **Ontsluit** | M6 (crypto-records op dezelfde pagina) |
 | **Thema** | De kluis opsplitsen per recordtype in plaats van "soorten" aan accounts toe te voegen |

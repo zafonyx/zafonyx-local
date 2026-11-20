@@ -6,8 +6,8 @@ su informe.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Versiones 2.0 a 2.3.0 |
-| **Alternative** | Si el canal privado no está disponible, abra un issue mínimo pidiendo contacto privado, sin detalle técnico |
+| **Se aplica a** | Versiones 2.0 a 2.3.0 |
+| **Alternativa** | Si el canal privado no está disponible, abra un issue mínimo pidiendo contacto privado, sin detalle técnico |
 
 ---
 
@@ -44,12 +44,12 @@ valor desechable.
 
 - Diseño criptográfico: custodia de la clave de bóveda, cifrado por secreto, derivación de claves,
   contenedor de copia de seguridad sellado.
-- Datos locales en reposo: el almacén de la bóveda, el registro de envoltorio y todo lo que
+- Datos locales en reposo: el almacén de la bóveda, el registro de envoltura y todo lo que
   quede en disco tras bloqueo, restablecimiento o desinstalación.
 - Copia de seguridad, restauración, intercambio unidireccional y transferencia LAN, incluida degradación de
   protocolo y rejugado.
 - Manejo de secretos en la app en ejecución: búferes, portapapeles, registros, informes de fallo, captura de pantalla.
-- La ruta de autenticador de plataforma, una vez publicado el soporte de passkeys.
+- La ruta de autenticador de plataforma, una vez publicado el soporte de claves de acceso.
 - Cualquier cosa que permita a un proceso del mismo usuario obtener contenido de bóveda sin
   presencia del usuario, en una plataforma donde se afirma el nivel respaldado por hardware.
 
@@ -119,6 +119,6 @@ bienvenidos, los leen los mantenedores y se acreditan.
 | 2.0 – 2.1 | End of life | No |
 
 Actualice mediante la tienda de la plataforma. Un cambio de custodia de clave reescribe
-el registro de envoltorio y nunca el contenido de la bóveda: actualizar no recifra ni
+el registro de envoltura y nunca el contenido de la bóveda: actualizar no recifra ni
 pone en riesgo entradas existentes — véase
 [M2](milestones/m2-hardware-root-of-trust.md#36-ruta-de-actualización).

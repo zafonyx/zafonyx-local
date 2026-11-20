@@ -56,10 +56,10 @@ Elk geheim in het document is bovendien verzegeld onder een willekeurige per-bac
 **Sleutelhiërarchie**
 
 ```
-passphrase  --memory-hard KDF-->  wrapping key
+passphrase  --memory-hard KDF-->  verpakkingssleutel
                                    │
                                    ▼
-                            unwrap content key  ──►  decrypt document
+                            inhoudssleutel ontpakken  ──►  document ontsleutelen
 ```
 
 - De omhullende sleutel verlaat nooit het geheugen en wordt nergens weggeschreven.
@@ -189,7 +189,7 @@ Verworpen: de containersleutel afleiden uit de sleutels van de overdrachtsessie.
 |--------|--------|
 | Een host op hetzelfde netwerk kan een koppelingsvenster bezetten met nepverzoeken | Geaccepteerde beschikbaarheidsoverlast; geen impact op vertrouwelijkheid |
 | Passphrase-entropie is de echte limiet voor bestandsback-ups | Alleen een minimale lengte wordt afgedwongen; er is geen sterkte-indicator |
-| Geen herstel voor een verloren back-up-passphrase | By design; vermeld in het dialoogvenster |
+| Geen herstel voor een verloren back-up-passphrase | Naar ontwerp; vermeld in het dialoogvenster |
 | Platte tekst bestaat kortstondig in het geheugen tijdens back-up | Onvermijdelijk met per-record versleuteling; één record tegelijk, buffer gewist |
 | Eén container betekent één blast radius | Geaccepteerd; de tamper- en round-trip-eigenschappen hierboven zijn de waarborg |
 | Memory-hard KDF-kosten op oudere telefoons | Parameters reizen mee met de container en zijn gedimensioneerd voor oudere mid-range hardware |

@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Release** | 2.4.0 |
+| **Version** | 2.4.0 |
 | **Status** | Planned — conception complète, implémentation non démarrée |
-| **Depends on** | M3 (stockage par enregistrement), M4 (modèle clé sauvegarde) |
-| **Unlocks** | M6 (records crypto sur la même page) |
-| **Theme** | Séparer le coffre par type d'enregistrement au lieu d'ajouter des « kinds » aux comptes |
+| **Dépend de** | M3 (stockage par enregistrement), M4 (modèle clé sauvegarde) |
+| **Débloque** | M6 (records crypto sur la même page) |
+| **Thème** | Séparer le coffre par type d'enregistrement au lieu d'ajouter des « kinds » aux comptes |
 
 ---
 
@@ -34,23 +34,23 @@ C prolonge le magasin auth. existant.
 
 ## 3. Conception
 
-### 3.1 Navigation and information architecture
+### 3.1 Navigation et architecture de l'information
 
 Account (ex-Vault), Wallet (cartes 2.4.0), Securities (générateur + santé), Auth. (bureau barre latérale), Transfer, Settings, Profile. Barre mobile : Account, Wallet, Securities, Transfer, Settings.
 
-### 3.2 Account store unchanged
+### 3.2 Magasin de comptes inchangé
 
 Carte catégories connexions inchangée : pas de kind, pas de champs carte/crypto sur compte. Score sécurité et compteur mots de passe = magasin comptes seulement. Identifiant stable compte hors périmètre 2.4.0.
 
-### 3.3 Bank card records
+### 3.3 Enregistrements de cartes bancaires
 
 Liste plate cartes : libellé, titulaire, marque, numéro, quatre derniers, expiration, CVV, PIN optionnels, notes. **Numéro, CVV, PIN = ciphertext** ; reste = métadonnées confidentielles. Validation longueurs ; checksum avertissement. Copie via presse-papiers service. Pas de lien auth. ni scan émetteur.
 
-### 3.4 Encryption
+### 3.4 Chiffrement
 
 Même clé coffre et service chiffrement que mots de passe ; effacement après usage ; échec restauration = échec liste, pas écriture partielle.
 
-### 3.5 Backup and transfer
+### 3.5 Sauvegarde et transfert
 
 Liste cartes optionnelle dans charge sauvegarde ; clé propre ; fusion après comptes et auth. ; ignore sur builds antérieures.
 
@@ -62,7 +62,7 @@ Magasin séparé (C), pas kind (A), pas liste mixte (B).
 
 ---
 
-## 5. Components
+## 5. Composants
 
 UI Account, Wallet cartes, Securities, service cartes, intégration sauvegarde.
 
@@ -77,7 +77,7 @@ UI Account, Wallet cartes, Securities, service cartes, intégration sauvegarde.
 
 ---
 
-## 7. Risks and open items
+## 7. Risques et points ouverts
 
 UX Wallet nouvelle ; pas d'identifiant stable compte pour liens cartes (Q5 open questions).
 

@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| **Release** | 2.3.0 |
+| **Version** | 2.3.0 |
 | **Status** | Shipped |
-| **Depends on** | M2 (clé enveloppée), M3 (cible fusion) |
-| **Unlocks** | M5 / M6 (extension clés sauvegarde), M7 (motifs session) |
-| **Theme** | Un conteneur sauvegarde scellé et session transfert authentifiée post-quantique |
+| **Dépend de** | M2 (clé enveloppée), M3 (cible fusion) |
+| **Débloque** | M5 / M6 (extension clés sauvegarde), M7 (motifs session) |
+| **Thème** | Un conteneur sauvegarde scellé et session transfert authentifiée post-quantique |
 
 ---
 
@@ -125,9 +125,9 @@ Rejeté : dériver clé conteneur des clés session (autre conception requise).
 
 ---
 
-## 5. Components
+## 5. Composants
 
-| Responsibility | Role |
+| Responsabilité | Rôle |
 |----------------|------|
 | Service conteneur | Sceller, ouvrir, valider paramètres, authentifier en-tête |
 | Constructeur charge | Re-sceller depuis clé coffre vers clé contenu et retour |
@@ -167,9 +167,9 @@ Rejeté : dériver clé conteneur des clés session (autre conception requise).
 
 ---
 
-## 7. Risks and residual gaps
+## 7. Risques et lacunes résiduelles
 
-| Risk | Status |
+| Risque | Status |
 |------|--------|
 | Hôte réseau occupe fenêtre appariement | Gêne disponibilité acceptée |
 | Entropie phrase = limite sauvegardes fichier | Longueur minimale seulement |

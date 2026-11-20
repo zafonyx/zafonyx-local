@@ -1,16 +1,16 @@
-# M2 — Hardware root of trust
+# M2 — Radice di fiducia hardware
 
 | | |
 |---|---|
 | **Release** | 2.2.7 |
-| **Status** | Shipped on Windows, macOS, iOS, and Android; Linux is planned, and web is not supported |
-| **Depends on** | M0, M1 |
-| **Unlocks** | M4 (database key derivation), M7 (platform presence) |
-| **Theme** | La vault key è inutilizzabile a un processo dello stesso utente senza presenza dell’utente |
+| **Status** | Shipped su Windows, macOS, iOS e Android; Linux è Planned e il web non è supportato |
+| **Dipende da** | M0, M1 |
+| **Sblocca** | M4 (derivazione della database key), M7 (presenza di piattaforma) |
+| **Tema** | La vault key è inutilizzabile a un processo dello stesso utente senza presenza dell’utente |
 
 ---
 
-## 1. Goal
+## 1. Obiettivo
 
 Prima di M2 la vault key riposava nello storage sicuro della piattaforma. Ciò protegge da un altro utente o da un’altra macchina, ma non da un processo già in esecuzione come utente connesso. M2 cambia dove riposa la chiave e cosa serve per rilasciarla:
 
@@ -22,16 +22,16 @@ Il ciphertext del vault non cambia. La vault key resta di 32 byte e il formato d
 
 ---
 
-## 2. Problem
+## 2. Problema
 
 Lo storage sicuro protegge solo il file, non la chiave:
 
 | Situazione | Prima di M2 |
-|-----------|-------------|
+|------------|-------------|
 | Altro utente sulla stessa macchina | Protetto |
 | Cartella app-data copiata su un’altra macchina | Protetto |
 | Malware in esecuzione come utente connesso | **La chiave è leggibile senza alcun prompt** |
-| Schermata di blocco o toggle biometrico | **Nessun effetto — l’attaccante non apre mai l’UI** |
+| Schermata di blocco o interruttore biometrico | **Nessun effetto — l’attaccante non apre mai l’UI** |
 
 Le ultime due righe sono il motivo dell’esistenza di M2. Un blocco lato utente non è un confine della chiave: chiunque possa leggere la voce di secure storage come utente connesso può decifrare il vault senza mostrare un prompt.
 
@@ -41,22 +41,22 @@ Le ultime due righe sono il motivo dell’esistenza di M2. Un blocco lato utente
 
 ## 3. Design
 
-### 3.1 Principle
+### 3.1 Principio
 
-La chiave è avvolta, non memorizzata. La chiave di unwrapping vive in un confine di sicurezza che l’applicazione non può leggere, e l’operazione di unwrap è gated da un gesto utente o da una credenziale dispositivo.
+La chiave è avvolta, non memorizzata. La chiave di unwrapping vive in un confine di sicurezza che l’applicazione non può leggere, e l’operazione di unwrap è condizionata da un gesto utente o da una credenziale dispositivo.
 
 Ne seguono tre proprietà:
 
 1. **Wrap non esportabile.** La chiave di wrapping non esiste in una forma copiabile fuori dal dispositivo.
-2. **Rilascio gated da presenza.** L’unwrapping richiede approvazione biometrica, credenziale dispositivo o PIN dispositivo — non un semplice file read.
+2. **Rilascio condizionato da presenza.** L’unwrapping richiede approvazione biometrica, credenziale dispositivo o PIN dispositivo — non una semplice lettura di un file.
 3. **Ciphertext stabile.** Cambiare come la chiave è avvolta non riscrive mai il contenuto del vault.
 
-### 3.2 Capability tiers
+### 3.2 Tier di capacità
 
 Invece di un’implementazione per piattaforma, il prodotto punta a un capability tier e sceglie il migliore che il dispositivo supporta. I tier sono ordinati; un dispositivo usa sempre il più alto che può soddisfare.
 
-| Tier | Custody | Presence | Cartella app-data copiata |
-|------|---------|----------|---------------------------|
+| Tier | Custodia | Presenza | Cartella app-data copiata |
+|------|----------|----------|---------------------------|
 | A | Chip di sicurezza dispositivo | Biometrica SO o credenziale dispositivo | Non può fare unwrap |
 | B | Chip di sicurezza dispositivo | Prompt credenziale dispositivo | Non può fare unwrap |
 | C | Chip di sicurezza dispositivo | PIN applicazione, verificato nel chip | Non può fare unwrap; limite retry imposto dal chip |
@@ -65,16 +65,16 @@ Invece di un’implementazione per piattaforma, il prodotto punta a un capabilit
 
 **Copertura piattaforma**
 
-| Platform | Custody available |
-|----------|-------------------|
-| Windows | Chip di sicurezza dove presente, con o senza gesto SO; altrimenti keystore SO; wrap PIN applicazione come floor |
+| Piattaforma | Custodia disponibile |
+|-------------|----------------------|
+| Windows | Chip di sicurezza dove presente, con o senza gesto SO; altrimenti keystore SO; wrap PIN applicazione come livello minimo |
 | macOS, iOS | Chip di sicurezza, rilasciato dopo prompt credenziale dispositivo |
 | Android | Key storage hardware-backed dove presente; wrap PIN applicazione su emulatori e dispositivi senza |
-| Linux (planned) | Keystore SO, con wrap PIN applicazione come floor. Un tier con chip è Planned |
+| Linux (planned) | Keystore SO, con wrap PIN applicazione come livello minimo. Un tier con chip è Planned |
 
-Il rilevamento capability avviene a runtime e non deriva mai da un flag impostato dall’utente. Un dispositivo che segnala un chip ma non completa l’operazione è trattato come senza chip.
+Il rilevamento capability avviene in fase di esecuzione e non deriva mai da un flag impostato dall’utente. Un dispositivo che segnala un chip ma non completa l’operazione è trattato come senza chip.
 
-### 3.3 What is stored
+### 3.3 Cosa è memorizzato
 
 Sul disco riposa solo un **wrap record**:
 
@@ -84,7 +84,7 @@ Sul disco riposa solo un **wrap record**:
 
 Il record non contiene mai la vault key non avvolta e mai il PIN in forma leggibile. Il wrap record è l’unica copia persistente; non esiste copia lato server né escrow.
 
-### 3.4 Presence and session behaviour
+### 3.4 Presenza e comportamento della sessione
 
 - **Una volta per avvio applicazione.** Il gesto è richiesto all’avvio, non a ogni sblocco UI.
 - **Il lock UI mantiene la sessione.** Bloccare la finestra o riprendere dal tray non scarta la chiave e non richiede di nuovo il prompt.
@@ -93,21 +93,21 @@ Il record non contiene mai la vault key non avvolta e mai il PIN in forma leggib
 
 Una volta rilasciata, la chiave non riposa nel runtime applicazione come buffer plaintext di lunga durata. Su Windows, macOS, iOS e Android è tenuta in una sessione nativa protetta e usata per operazione; un crash dump non contiene una vault key leggibile. Su Linux, una volta Shipped, resta in memoria di processo finché non esiste un backend nativo.
 
-### 3.5 PIN rules
+### 3.5 Regole PIN
 
-| Rule | Behaviour |
-|------|-----------|
-| Format | PIN numerico limitato, con lunghezza minima imposta |
-| When asked | Una volta per avvio applicazione; non su lock UI o ripresa da tray |
-| Wrong entries | Dopo un numero limitato di fallimenti consecutivi, ulteriori tentativi sono rifiutati per un breve cooldown; un successo azzera il contatore |
-| Chip-enforced limit | Dove il tier usa un chip, i fallimenti ripetuti colpiscono anche il limite hardware; l’app non lo reimposta |
-| Changing the PIN | Re-wrap della stessa vault key; contenuto vault invariato |
-| Forgotten PIN | Reimpostabile dove il dispositivo supporta gesto SO più copia PIN sigillata nel chip. Dove non lo supporta, l’app dichiara che il recupero non è disponibile |
-| Stored PIN | Mai recuperabile in forma leggibile. Dove un chip può sigillarlo, esiste una copia sigillata; altrimenti non esiste copia leggibile |
+| Regola | Comportamento |
+|--------|---------------|
+| Formato | PIN numerico limitato, con lunghezza minima imposta |
+| Quando è richiesto | Una volta per avvio applicazione; non su lock UI o ripresa da tray |
+| Inserimenti errati | Dopo un numero limitato di fallimenti consecutivi, ulteriori tentativi sono rifiutati per un breve cooldown; un successo azzera il contatore |
+| Limite imposto dal chip | Dove il tier usa un chip, i fallimenti ripetuti colpiscono anche il limite hardware; l’app non lo reimposta |
+| Cambio del PIN | Re-wrap della stessa vault key; contenuto vault invariato |
+| PIN dimenticato | Reimpostabile dove il dispositivo supporta gesto SO più copia PIN sigillata nel chip. Dove non lo supporta, l’app dichiara che il recupero non è disponibile |
+| PIN memorizzato | Mai recuperabile in forma leggibile. Dove un chip può sigillarlo, esiste una copia sigillata; altrimenti non esiste copia leggibile |
 
 La lunghezza esatta del PIN, il conteggio fallimenti e il cooldown sono valori di tuning e sono trattenuti. Ciò che l’utente osserva è il comportamento sopra, e ogni affermazione su di esso è limitata a quello.
 
-### 3.6 Upgrade path
+### 3.6 Percorso di aggiornamento
 
 Un vault creato prima di M2 viene migrato al primo avvio dopo l’upgrade:
 
@@ -120,10 +120,10 @@ Un vault non viene mai re-keyed per recuperare da un fallimento di wrapping. Un 
 
 ---
 
-## 4. Decisions and rejected alternatives
+## 4. Decisioni e alternative rifiutate
 
-| Rejected | Why |
-|----------|-----|
+| Rifiutata | Perché |
+|-----------|--------|
 | Sigillare la chiave al chip senza autorizzazione | Qualsiasi processo a quel boot potrebbe fare unwrap, violando il requisito |
 | Credential store SO leggibile da ogni processo stesso utente | È esattamente la minaccia che M2 affronta |
 | Flag biometrico «passed» come gate | Un booleano non lega la chiave; può essere segnalato senza rilascio chiave |
@@ -135,18 +135,18 @@ Un vault non viene mai re-keyed per recuperare da un fallimento di wrapping. Un 
 
 ---
 
-## 5. Components
+## 5. Componenti
 
 Pubblicato a livello di responsabilità, non struttura codice:
 
-| Responsibility | Role |
-|----------------|------|
-| Capability detection | Determinare quale tier il dispositivo può soddisfare, a runtime |
-| Key wrapping | Avvolgere e aprire la vault key nel confine di sicurezza piattaforma |
-| Protected session | Tenere la chiave rilasciata per la vita del processo senza copia leggibile a riposo |
-| PIN custody | Impostare, cambiare, verificare e — dove supportato — reimpostare il PIN senza memorizzarlo in chiaro |
-| Lifecycle | Cold start, migrazione, stati di fallimento e lockout |
-| Lock service | Stato lock, limiti retry e messaggi recovery lato utente |
+| Responsabilità | Ruolo |
+|----------------|-------|
+| Rilevamento capability | Determinare quale tier il dispositivo può soddisfare, in fase di esecuzione |
+| Avvolgimento chiave | Avvolgere e aprire la vault key nel confine di sicurezza piattaforma |
+| Sessione protetta | Tenere la chiave rilasciata per la vita del processo senza copia leggibile a riposo |
+| Custodia PIN | Impostare, cambiare, verificare e — dove supportato — reimpostare il PIN senza memorizzarlo in chiaro |
+| Ciclo di vita | Avvio a freddo, migrazione, stati di fallimento e blocco |
+| Servizio di blocco | Stato di blocco, limiti di tentativi e messaggi di recupero lato utente |
 
 La struttura interna di ogni implementazione piattaforma non è pubblicata.
 
@@ -168,10 +168,10 @@ Queste sono le garanzie che M2 deve fornire, enunciate in modo verificabile dall
 
 ---
 
-## 7. Risks and open items
+## 7. Rischi e voci aperte
 
-| Risk / gap | Status |
-|------------|--------|
+| Rischio / gap | Stato |
+|---------------|-------|
 | Un processo live già compromesso potrebbe interferire durante un’operazione | **Accettato e fuori ambito.** Il wrapping hardware indurisce copie offline e memoria a riposo; non sconfigge injection di codice |
 | Il tier solo PIN è attaccabile offline | Accettato dove non esiste hardware di sicurezza; la schermata di setup lo dice e raccomanda un gesto SO |
 | Nessun tier chip-backed su Linux (planned) | Lacuna nota per la piattaforma prevista; l’affermazione «hardware-sealed» si applica solo a Windows, macOS, iOS e Android |

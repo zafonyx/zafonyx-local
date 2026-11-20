@@ -7,9 +7,9 @@ está diseñado para protegerlo y qué no afirma.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Versiones 2.0 a 2.3.0 (shipped) y 2.4.0 a 2.6.0 (planned) |
-| **Audience** | Revisores de seguridad, equipos de compras, integradores, usuarios |
-| **Licence** | [CC BY-ND 4.0](../../LICENSE) |
+| **Se aplica a** | Versiones 2.0 a 2.3.0 (shipped) y 2.4.0 a 2.6.0 (planned) |
+| **Audiencia** | Revisores de seguridad, equipos de compras, integradores, usuarios |
+| **Licencia** | [CC BY-ND 4.0](../../LICENSE) |
 
 ---
 
@@ -41,8 +41,8 @@ compras, y [SECURITY.md](SECURITY.md) si está informando de una vulnerabilidad.
 - **Shipped** hasta 2.3.0: clave de bóveda envuelta por hardware liberada solo tras presencia del usuario,
   almacén relacional cifrado con migración verificada, contenedor de copia de seguridad sellado, transferencia
   post-cuántica autenticada, autenticador integrado.
-- **Planned**: tarjetas bancarias en una sección Wallet (2.4.0), registros de copia de seguridad cripto (2.5.0),
-  passkeys como autenticador de plataforma (2.6.0). El material Planned es diseño, no comportamiento
+- **Planned**: tarjetas bancarias en una sección Cartera (2.4.0), registros de copia de seguridad cripto (2.5.0),
+  claves de acceso como autenticador de plataforma (2.6.0). El material Planned es diseño, no comportamiento
   Shipped, y se etiqueta como tal donde aparece.
 
 ---

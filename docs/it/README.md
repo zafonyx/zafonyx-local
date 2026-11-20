@@ -6,8 +6,8 @@ Windows, macOS, iOS e Android. Questo repository ne contiene la documentazione d
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.0 (shipped) and 2.4.0 through 2.6.0 (planned) |
-| **Audience** | Security reviewers, procurement teams, integrators, users |
+| **Si applica a** | Release dalla 2.0 alla 2.3.0 (Shipped) e dalla 2.4.0 alla 2.6.0 (Planned) |
+| **Destinatari** | Revisori di sicurezza, team procurement, integratori, utenti |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
 ---
@@ -17,7 +17,7 @@ Windows, macOS, iOS e Android. Questo repository ne contiene la documentazione d
 Non servono NDA, call commerciali o questionari per un’opinione di primo livello. Leggete in
 quest’ordine e fermatevi quando il vostro standard di revisione è soddisfatto.
 
-| Time | Read | The question it answers |
+| Tempo | Da leggere | La domanda a cui risponde |
 |------|------|-------------------------|
 | 5 min | Questa pagina | Cos’è e cosa onestamente non è? |
 | 10 min | [Cryptography](cryptography.md) | Quali primitive, quali chiavi, dove riposano, cosa non è dimostrato |
@@ -49,16 +49,16 @@ di procurement, e [SECURITY.md](SECURITY.md) se segnalate una vulnerabilità.
 
 ## Mappa dei documenti
 
-| Document | Answers | Read it if you are |
+| Documento | Risponde a | Leggetelo se siete |
 |----------|---------|--------------------|
 | [cryptography.md](cryptography.md) | Primitive, parametri, gerarchia delle chiavi, livelli di custodia, identificatori di claim | Un crittografo o un architetto della sicurezza |
-| [threat-model.md](threat-model.md) | Asset, avversari, confini di fiducia, rischio residuo | Una valutazione del rischio o una design review |
+| [threat-model.md](threat-model.md) | Asset, avversari, confini di fiducia, rischio residuo | Una valutazione del rischio o una revisione del design |
 | [data-protection.md](data-protection.md) | Inventario dati, percorsi di egress, terze parti, conservazione | Un responsabile privacy, DPO o revisore legale |
 | [assurance.md](assurance.md) | Cosa è verificato, come e cosa non è certificato | Chi controlla le nostre affermazioni anziché leggerle |
 | [enterprise-faq.md](enterprise-faq.md) | Risposte in forma di procurement, elenco N/A, limite NDA | Compilare un questionario fornitore |
 | [glossary.md](glossary.md) | Ogni termine usato in questi documenti | Nuovi al prodotto o al dominio |
 | [milestones/00-overview.md](milestones/00-overview.md) | Architettura, dipendenze, invarianti trasversali | Voler vedere l’intero sistema in una pagina |
-| [milestones/](milestones/) m0–m7 | Un documento per milestone: goal, problema, design, alternative scartate, proprietà, rischi | Esaminare una garanzia specifica |
+| [milestones/](milestones/) m0–m7 | Un documento per milestone: obiettivo, problema, design, alternative scartate, proprietà, rischi | Esaminare una garanzia specifica |
 | [open-questions.md](open-questions.md) | Decisioni di ambito aperte, limitazioni note, come leggere un claim | Decidere fin dove arriva ogni affermazione |
 | [SECURITY.md](SECURITY.md) | Come segnalare una vulnerabilità | Un ricercatore, o triage di un finding |
 | [documentation-set.md](documentation-set.md) | Il modello di disclosure: cosa pubblichiamo, cosa tratteniamo e perché | Verificare che siamo coerenti |
@@ -71,13 +71,13 @@ Questi documenti sono scritti al livello che i prodotti di sicurezza commerciali
 normalmente: abbastanza perché un lettore giudichi il design e decida se fidarsi, e non abbastanza
 per reimplementare il prodotto o mirare un attacco a una build specifica.
 
-**Published**: obiettivi di prodotto, la security property che ogni milestone stabilisce, threat model,
+**Pubblicato**: obiettivi di prodotto, la security property che ogni milestone stabilisce, threat model,
 scelte di design e alternative rifiutate, primitive crittografiche e classi di parametri che
 influenzano le garanzie rivolte all’utente, il livello di capability su cui si appoggia una piattaforma,
 garanzie verificabili dall’esterno dell’implementazione, limitazioni note e timeline di release.
 
-**Withheld**: dettagli di implementazione per piattaforma, layout del repository, nomi di funzioni e moduli,
-schema e formati on wire, identificatori di pacchetti e store, soglie di tuning e parametri di costo esatti,
+**Trattenuto**: dettagli di implementazione per piattaforma, layout del repository, nomi di funzioni e moduli,
+schema e formati in transito, identificatori di pacchetti e store, soglie di tuning e parametri di costo esatti,
 e qualsiasi credenziale o valore per dispositivo.
 
 Il modello completo, incluso ciò che è disponibile sotto accordo scritto, è in
@@ -98,9 +98,9 @@ I revisori dovrebbero scontare qualsiasi lettura più forte di questo elenco:
 - **Nessuna protezione contro un sistema operativo compromesso**, né contro codice iniettato nel
   processo in esecuzione durante un’operazione crittografica. Il wrapping hardware indurisce le copie offline
   e la memoria a riposo; non è una sandbox di runtime.
-- **Nessun cloud, sync né recovery.** Non c’è vault lato server, escrow di chiavi né modo
+- **Nessun cloud, sync né recupero.** Non c’è vault lato server, escrow di chiavi né modo
   di recuperare una passphrase di backup dimenticata. È una proprietà di design, non una funzione mancante.
-- **Nessuna licenza enforced dal server.** Non c’è server, quindi l’entitlement è verificato con lo
+- **Nessuna licenza imposta dal server.** Non c’è server, quindi l’entitlement è verificato con lo
   store di piattaforma anziché con un servizio di licensing.
 - **Le milestone Planned sono design.** M5–M7 descrivono l’ambito previsto; non sono comportamento
   Shipped e non portano garanzia fino al rilascio.
@@ -110,25 +110,25 @@ I revisori dovrebbero scontare qualsiasi lettura più forte di questo elenco:
 ## Layout del repository
 
 ```
-README.md                 repository switchboard (all locales)
-SECURITY.md               repository security switchboard (all locales)
+README.md                 switchboard del repository (tutte le lingue)
+SECURITY.md               switchboard di sicurezza del repository (tutte le lingue)
 LICENSE                   CC BY-ND 4.0
-Makefile                  single entry point for the documentation check
-docs/en/                  English document set (this tree)
-docs/en/README.md         this page
-docs/en/SECURITY.md       English vulnerability disclosure policy
-docs/en/documentation-set.md  disclosure model and milestones index
-docs/en/milestones/       one document per milestone, m0 through m7
-docs/{locale}/            translated mirrors of this tree
-tools/docs_check.py       disclosure and consistency gate
-tools/hooks/              commit-msg hook rejecting an automated co-author trailer
-.github/workflows/        runs the gate on every push and pull request
+Makefile                  unico punto di ingresso per il controllo della documentazione
+docs/en/                  insieme di documenti in inglese
+docs/en/README.md         questa pagina (in inglese)
+docs/en/SECURITY.md       policy di divulgazione delle vulnerabilità in inglese
+docs/en/documentation-set.md  modello di disclosure e indice delle milestone
+docs/en/milestones/       un documento per milestone, da m0 a m7
+docs/{locale}/            specchi tradotti di questo albero
+tools/docs_check.py       gate di disclosure e coerenza
+tools/hooks/              hook commit-msg che rifiuta un trailer co-author automatizzato
+.github/workflows/        esegue il gate a ogni push e pull request
 ```
 
 Il gate gira in CI su ogni push e pull request: un documento che esce dal modello di disclosure
 — o due documenti che dissentono — fa fallire la build anziché essere colti in review. Esamina
 anche la cronologia dei commit e rifiuta un trailer co-author dallo strumento che scrive i
-commit, così un agente non viene mai accreditato come contributor di questo repository. In locale, `make check`
+commit, così un agente non viene mai accreditato come collaboratore di questo repository. In locale, `make check`
 esegue la stessa cosa. `make self-test` dimostra che le regole scattano ancora.
 
 Lo stesso trailer è rifiutato prima che esista un commit dall’hook `commit-msg`. Abilitatelo una volta per

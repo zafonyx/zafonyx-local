@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Release** | 2.6.0 |
-| **Status** | Planned — roadmap only, no implementation |
-| **Depends on** | M2 (hardware presence), M4 (sealed backup and merge), M5 (per-record store pattern) |
-| **Unlocks** | — |
-| **Theme** | Store WebAuthn credentials and act as a platform authenticator |
+| **Status** | Planned — apenas roadmap, sem implementação |
+| **Depende de** | M2 (presença por hardware), M4 (backup selado e mesclagem), M5 (padrão de armazenamento por registro) |
+| **Desbloqueia** | — |
+| **Tema** | Armazenar credenciais WebAuthn e atuar como autenticador de plataforma |
 
 ---
 
@@ -51,10 +51,10 @@ Registro conceitual:
 
 Um registro de credencial contém um identificador público de credencial, o identificador da
 relying party, um user handle, a chave pública, a chave privada, um contador de assinatura
-opcional, os transportes suportados pela credencial, um rótulo de exibição e timestamps de
+opcional, os transportes suportados pela credencial, um rótulo de exibição e carimbos de data/hora de
 criação e atualização.
 
-Apenas a **chave privada é ciphertext**, descriptografada durante a assinatura e apagada
+Apenas a **chave privada é texto cifrado**, descriptografada durante a assinatura e apagada
 imediatamente depois. A chave pública e o identificador da credencial não são segredos; o
 identificador da relying party, o user handle e o contador são metadados confidenciais.
 
@@ -63,9 +63,9 @@ Regras principais:
 - A chave privada nunca é armazenada em texto claro e é apagada imediatamente após a assinatura.
 - A chave pública e o identificador da credencial não são segredos.
 - O identificador da relying party e o user handle são necessários para associar uma asserção ao serviço e à conta corretos.
-- O contador de assinatura é preservado através de backup e merge.
+- O contador de assinatura é preservado através de backup e mesclagem.
 
-**A alocação de armazenamento é uma decisão em aberto.** Uma proposta inicial anexava uma passkey a uma entrada de conta. Isso conflita com o invariante de um tipo de registro por store que os itens de autenticador, cartões e registros de cripto seguem. A forma recomendada é um store de passkeys separado e uma lista de passkeys no payload de backup, com um vínculo opcional não secreto a uma entrada de conta. Qualquer que seja a escolha, ela deve ser resolvida antes da implementação; veja [open-questions.md](../open-questions.md).
+**A alocação de armazenamento é uma decisão em aberto.** Uma proposta inicial anexava uma passkey a uma entrada de conta. Isso conflita com o invariante de um tipo de registro por armazenamento que os itens de autenticador, cartões e registros de cripto seguem. A forma recomendada é um armazenamento de passkeys separado e uma lista de passkeys no payload de backup, com um vínculo opcional não secreto a uma entrada de conta. Qualquer que seja a escolha, ela deve ser resolvida antes da implementação; veja [open-questions.md](../open-questions.md).
 
 ### 3.3 Autenticador de plataforma
 
@@ -81,11 +81,11 @@ Regras principais:
 **Fluxo:**
 
 ```
-browser / app → OS WebAuthn UI → Zafonyx Local credential provider
-  create: validate relying-party identifier → generate a key pair
-          → store the encrypted private key → return attestation
-  get:    match credential and relying-party identifier
-          → require user presence → sign the challenge → return assertion
+navegador / app → UI WebAuthn do SO → provedor de credenciais do Zafonyx Local
+  criar:  validar o identificador da relying party → gerar um par de chaves
+          → armazenar a chave privada criptografada → retornar a attestation
+  obter:  corresponder credencial e identificador da relying party
+          → exigir presença do usuário → assinar o desafio → retornar a assertion
 ```
 
 O gesto do SO é a verificação de presença do usuário. Um autenticador de plataforma não deve assinar silenciosamente.
@@ -94,13 +94,13 @@ O gesto do SO é a verificação de presença do usuário. Um autenticador de pl
 
 | Método | Status |
 |--------|--------|
-| PIN do app | Done |
-| Biometria do dispositivo | Done |
+| PIN do app | Concluído |
+| Biometria do dispositivo | Concluído |
 | Chave de segurança de hardware como método de desbloqueio | Opcional, não obrigatório |
 
 ### 3.5 Transferência
 
-Passkeys devem viajar no mesmo contêiner de backup selado que contas e itens de autenticador, recriptografadas sob a chave de destino. O padrão de merge é o estabelecido no M4: mesmo identificador, o tempo de atualização mais recente vence.
+Passkeys devem viajar no mesmo contêiner de backup selado que contas e itens de autenticador, recriptografadas sob a chave de destino. O padrão de mesclagem é o estabelecido no M4: mesmo identificador, o tempo de atualização mais recente vence.
 
 ### 3.6 Daemon local e extensão de navegador (opcional, por último)
 
@@ -124,7 +124,7 @@ real. Nenhuma ponte está projetada ou agendada.
 
 Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, assinatura sem presença do usuário e um serviço separado de sincronização de passkeys na nuvem.
 
-**Em aberto:** se as passkeys ficam em um store separado ou embutidas em uma entrada de conta, e quais plataformas estão no escopo para 2.6.0.
+**Em aberto:** se as passkeys ficam em um armazenamento separado ou embutidas em uma entrada de conta, e quais plataformas estão no escopo para 2.6.0.
 
 ---
 
@@ -132,8 +132,8 @@ Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, as
 
 | Responsabilidade | Papel |
 |---------------|------|
-| Registros de passkey | Campos, chaves de correspondência, merge, lista de backup |
-| Integração com o store criptografado | Novo conjunto de registros e uma atualização de schema |
+| Registros de passkey | Campos, chaves de correspondência, mesclagem, lista de backup |
+| Integração com o armazenamento criptografado | Novo conjunto de registros e uma atualização de esquema |
 | Motor WebAuthn | Tratamento de desafios, codificação, construção de asserções |
 | Provedores de plataforma | Registro no SO e a ponte para o app, por plataforma |
 | Backup e transferência | Lista opcional de passkeys, recriptografia na restauração |
@@ -144,11 +144,11 @@ Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, as
 ## 6. Security properties
 
 - [ ] Uma passkey pode ser criada a partir de um navegador ou app nativo através do prompt do SO, com o app como provedor.
-- [ ] A chave privada é ciphertext em repouso e texto claro apenas durante a assinatura.
+- [ ] A chave privada é texto cifrado em repouso e texto claro apenas durante a assinatura.
 - [ ] Uma asserção exige um gesto de presença do usuário; não há caminho de assinatura silenciosa.
 - [ ] A correspondência de relying party e user handle impede que uma credencial seja usada para outro serviço.
-- [ ] O contador de assinatura é atualizado após uma asserção e sobrevive a backup e merge.
-- [ ] Uma passkey faz round-trip pelo contêiner de backup selado e pela transferência local com recriptografia.
+- [ ] O contador de assinatura é atualizado após uma asserção e sobrevive a backup e mesclagem.
+- [ ] Uma passkey faz ida e volta pelo contêiner de backup selado e pela transferência local com recriptografia.
 - [ ] Cada plataforma suportada documenta seu caminho de provedor; uma plataforma não suportada mostra um estado claro em vez de falhar de forma opaca.
 - [ ] Nenhuma extensão de navegador é necessária para o caminho principal.
 
@@ -162,7 +162,7 @@ Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, as
 | Linux não tem uma API uniforme de autenticador de plataforma | Manter 2.6.0 para Windows e macOS; revisitar Linux quando a plataforma for entregue |
 | Attestation e validação de relying party são fáceis de errar | Preferir APIs de plataforma; testar com serviços reais |
 | Passkeys são de alto valor e difíceis de fazer backup | Incluí-las no backup selado e na transferência desde o primeiro dia |
-| Store separado vs registro embutido | Decidir antes do trabalho de schema; o restante da arquitetura favorece um store separado |
+| Armazenamento separado vs registro embutido | Decidir antes do trabalho de esquema; o restante da arquitetura favorece um armazenamento separado |
 | A assinatura exige um cofre desbloqueado | Definir o fluxo de desbloqueio e presença; nunca manter a chave do cofre em um buffer de texto claro de longa duração |
 | Lacunas de cobertura de navegadores | O daemon e a extensão são o fallback, não o plano |
 
@@ -170,4 +170,4 @@ Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, as
 
 ## 8. Provenance
 
-Resume o escopo de 2.6.0 conforme planejado; nenhuma parte dele está implementada. Superfícies de API de plataforma, bundle identifiers e localizações de código-fonte são omitidos sob o modelo de divulgação no [índice](../documentation-set.md).
+Resume o escopo de 2.6.0 conforme planejado; nenhuma parte dele está implementada. Superfícies de API de plataforma, identificadores de bundle e localizações de código-fonte são omitidos sob o modelo de divulgação no [índice](../documentation-set.md).

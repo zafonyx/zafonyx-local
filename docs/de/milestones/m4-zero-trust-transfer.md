@@ -1,12 +1,12 @@
-# M4 — Zero-trust transfer
+# M4 — Zero-Trust-Transfer
 
 | | |
 |---|---|
-| **Release** | 2.3.0 |
+| **Version** | 2.3.0 |
 | **Status** | Shipped |
-| **Depends on** | M2 (wrapped key), M3 (merge target) |
-| **Unlocks** | M5 / M6 (backup key extension), M7 (session patterns) |
-| **Theme** | Versiegelter Backup-Container und post-quanten-authentifizierte Transfer-Session |
+| **Hängt ab von** | M2 (gewrappter Schlüssel), M3 (Merge-Ziel) |
+| **Schaltet frei** | M5 / M6 (Backup-Schlüssel-Erweiterung), M7 (Session-Muster) |
+| **Thema** | Versiegelter Backup-Container und post-quanten-authentifizierte Transfer-Session |
 
 ---
 
@@ -18,7 +18,7 @@
 - Gerätesperr-PIN verlässt nie das Gerät.
 - Alter Peer abgelehnt, kein schwächeres Protokoll.
 
-M4 vereint drei frühere Pfade — Backup, Einweg-Share, LAN — unter einem Design und einer Bar.
+M4 vereint drei frühere Pfade — Backup, Einweg-Freigabe, LAN — unter einem Design und einer Bar.
 
 ---
 
@@ -26,12 +26,12 @@ M4 vereint drei frühere Pfade — Backup, Einweg-Share, LAN — unter einem Des
 
 Vor 2.3.0 teilten die drei Pfade weder Design noch Bar. Vier Lücken:
 
-| Gap | Unacceptable because |
+| Lücke | Nicht akzeptabel, weil |
 |-----|----------------------|
-| Metadaten außerhalb Ciphertext | Kategorien und Titel aus Datei lesbar |
-| Container-Key ohne genug Entropie | Ausgehende Datei muss offline halten |
+| Metadaten außerhalb des Chiffretexts | Kategorien und Titel aus Datei lesbar |
+| Container-Schlüssel ohne genug Entropie | Ausgehende Datei muss offline halten |
 | Control plane nicht voll versiegelt | LAN-Beobachter lernt zu viel |
-| Device credential als Transfer-ID wiederverwendet | Share darf Gerätesperr-PIN nicht verlangen |
+| Geräte-Credential als Transfer-ID wiederverwendet | Freigabe darf Gerätesperr-PIN nicht verlangen |
 
 Alte Pfade entfernt; alte Peers abgelehnt.
 
@@ -39,103 +39,103 @@ Alte Pfade entfernt; alte Peers abgelehnt.
 
 ## 3. Design
 
-### 3.1 Sealed backup container
+### 3.1 Versiegelter Backup-Container
 
-Ein Format für Datei und LAN: versionierter Header + authentifizierter Ciphertext über Ganzdokument. Header: Version, KDF-Parameter, gewrappter Content key — nichts über Payload.
+Ein Format für Datei und LAN: versionierter Header + authentifizierter Chiffretext über das Ganzdokument. Header: Version, KDF-Parameter, gewrappter Content-Schlüssel — nichts über die Nutzlast.
 
 Inhalt: Konten (Kategorien, Titel, Beschreibungen, Timestamps, Auth-Links), Auth-Datensätze, Listen zukünftiger Typen.
 
-Jedes Geheimnis bleibt unter **Content key** versiegelt, zufällig pro Backup; einmalig, danach gelöscht.
+Jedes Geheimnis bleibt unter dem **Content-Schlüssel** versiegelt, zufällig pro Backup; einmalig, danach gelöscht.
 
-**Hierarchy**
+**Hierarchie**
 
 ```
-passphrase  --memory-hard KDF-->  wrap key
+Passphrase  --memory-hard KDF-->  Wrap-Schlüssel
                                         │
                                         ▼
-                                 content key unwrap  ──►  document
+                                 Content-Schlüssel entpacken  ──►  Dokument
 ```
 
-- Wrap key nie geschrieben.
-- Datei-Passphrase: Nutzerwahl, Mindestlänge; keine Recovery.
-- LAN: Token + Session PIN; PIN allein öffnet abgefangene Payload nicht.
+- Wrap-Schlüssel nie geschrieben.
+- Datei-Passphrase: Nutzerwahl, Mindestlänge; keine Wiederherstellung.
+- LAN: Token + Session-PIN; die PIN allein öffnet eine abgefangene Nutzlast nicht.
 - Header vollständig authentifiziert.
-- KDF-Parameter vor Ausführung bounded.
+- KDF-Parameter vor Ausführung begrenzt.
 - Falsche Passphrase und Korruption kryptographisch nicht unterscheidbar.
 - Legacy-Formate abgelehnt.
 
-### 3.2 Buffer discipline
+### 3.2 Puffer-Disziplin
 
-- Ciphertext → löschbarer Puffer → re-seal → sofortiges Clear.
-- Kein unveränderlicher Text in Backup/Restore.
-- Ein Owner des Content key nach Öffnung.
+- Chiffretext → löschbarer Puffer → Neu-Versiegeln → sofortiges Löschen.
+- Kein unveränderlicher Text in Backup/Wiederherstellung.
+- Ein Owner des Content-Schlüssels nach Öffnung.
 
-### 3.3 One-way sharing
+### 3.3 Einweg-Freigabe
 
-- Sender wählt Kategorien; zeitlich begrenzter Pairing-Code + frische Session PIN.
-- PIN auf Sender-Screen, nicht im Code.
-- Empfänger beweist PIN, holt Container, merged; sendet nichts.
-- Payload: gewählte Kategorien und Auth an Einträgen darin.
-- Einweg sendeseitig: Schreiben ganze Session abgelehnt.
-- One-shot delivery; wiederholte PIN-Fehler schließen Fenster.
+- Sender wählt Kategorien; zeitlich begrenzter Pairing-Code + frische Session-PIN.
+- PIN auf dem Sender-Bildschirm, nicht im Code.
+- Empfänger beweist die PIN, holt den Container, führt zusammen; sendet nichts.
+- Nutzlast: gewählte Kategorien und Auth an Einträgen darin.
+- Einweg sendeseitig: Schreiben während der ganzen Session abgelehnt.
+- Einmal-Auslieferung; wiederholte PIN-Fehler schließen das Fenster.
 - Nie Gerätesperr-PIN.
 
-### 3.4 Authenticated transfer session
+### 3.4 Authentifizierte Transfer-Session
 
-Gleiche Rollen und Setup für Sync und Share: ephemerer ML-KEM Public Key, Token+PIN-Proof, Richtungsschlüssel, versiegelte Bodies.
+Gleiche Rollen und gleiches Setup für Sync und Freigabe: ephemerer ML-KEM-Public-Key, Token+PIN-Nachweis, Richtungsschlüssel, versiegelte Bodies.
 
 **Security properties:**
 
-- High-entropy Token, nie übertragen.
-- Low-entropy PIN, nicht in Session-Keys.
+- High-Entropy-Token, nie übertragen.
+- Low-Entropy-PIN, nicht in Session-Schlüsseln.
 - Ephemeres Austauschmaterial; Replay abgelehnt.
-- Kurze Session, Keys am Ende zerstört.
+- Kurze Session, Schlüssel am Ende zerstört.
 - Identische Ablehnungen für falschen Token oder PIN.
-- Empfänger lehnt Session ohne lokale Lock-ID ab.
-- Explizite Protokollversion; kein Fallback; entfernter Endpoint abgelehnt.
+- Empfänger lehnt Session ohne lokale Sperr-ID ab.
+- Explizite Protokollversion; kein Fallback; entfernter Endpunkt abgelehnt.
 
-### 3.5 User interface
+### 3.5 Benutzeroberfläche
 
-- Zwei Modi Sync und Share hinter Paywall.
-- Session PIN unter Pairing-Code.
+- Zwei Modi Sync und Freigabe hinter der Paywall.
+- Session-PIN unter dem Pairing-Code.
 - Advertising stoppt bei etablierter Session, Seitenwechsel oder Moduswechsel.
-- Share: Kategorie gewählt, Countdown.
+- Freigabe: Kategorie gewählt, Countdown.
 - Ergebnis: übertragener Inhalt, nicht lokale Tresorgröße.
-- Sync-Scan akzeptiert auch Share-Code.
+- Sync-Scan akzeptiert auch den Freigabe-Code.
 
 ---
 
-## 4. Decisions and rejected alternatives
+## 4. Entscheidungen und verworfene Alternativen
 
-| Decision | Why |
+| Entscheidung | Warum |
 |----------|-----|
 | Ein Container für Datei und Transfer | Eine Implementierung, ein Format zu auditieren |
-| Memory-hard KDF + Datei-Passphrase | Numerisches Secret reicht offline nicht |
-| Token + Session PIN | Entropie im Token, nicht in Eingabe |
-| Zufälliger Content key pro Backup | Ciphertext-Form pro Datensatz |
+| Memory-hard KDF + Datei-Passphrase | Numerisches Geheimnis reicht offline nicht |
+| Token + Session-PIN | Entropie im Token, nicht in der Eingabe |
+| Zufälliger Content-Schlüssel pro Backup | Chiffretext-Form pro Datensatz |
 | ML-KEM-768 | Post-quantum, Ziel-Bibliotheken |
-| PIN bei Pairing bewiesen, nicht Key-Material | Schwache PIN darf Session nicht schwächen |
-| Session PIN pro Share auf Sender-Screen | Ersetzt wiederverwendbare Lock-PIN |
-| Pairing und Delivery einmalig | Begrenztes Exposure-Fenster |
-| Schreiben ganze Share-Session abgelehnt | Sendeseitig einweg |
+| PIN bei Pairing bewiesen, nicht Schlüsselmaterial | Schwache PIN darf die Session nicht schwächen |
+| Session-PIN pro Freigabe auf dem Sender-Bildschirm | Ersetzt wiederverwendbare Sperr-PIN |
+| Pairing und Auslieferung einmalig | Begrenztes Expositions-Fenster |
+| Schreiben während der ganzen Freigabe-Session abgelehnt | Sendeseitig einweg |
 | Kein Downgrade | Erzwingt entfernten Austausch nicht |
 | Entfernte Container-Formate abgelehnt | Schwachen Pfad nicht halten |
 
-Verworfen: Container-Key aus Session-Keys ableiten (anderes Design nötig).
+Verworfen: Container-Schlüssel aus Session-Schlüsseln ableiten (anderes Design nötig).
 
 ---
 
-## 5. Components
+## 5. Komponenten
 
-| Responsibility | Role |
+| Verantwortung | Rolle |
 |----------------|------|
-| Container service | Seal, open, validate params, authenticate header |
-| Payload builder | Re-seal from vault key to content key and back |
-| Passphrase dialogues | Backup export / restore |
-| Transfer service | Advertise, session lifetime, one-way |
-| Session layer | Ephemeral exchange, pairing proof, per-direction seal |
-| Merge service | Open, re-encrypt locally, summary |
-| Transfer UI | Sync, share, scan, progress |
+| Container-Dienst | Versiegeln, öffnen, Parameter prüfen, Header authentifizieren |
+| Nutzlast-Builder | Neu-Versiegeln vom Tresorschlüssel zum Content-Schlüssel und zurück |
+| Passphrasen-Dialoge | Backup-Export / Wiederherstellung |
+| Transfer-Dienst | Ankündigen, Session-Lebensdauer, einweg |
+| Session-Schicht | Ephemerer Austausch, Pairing-Nachweis, Versiegelung pro Richtung |
+| Merge-Dienst | Öffnen, lokal neu verschlüsseln, Zusammenfassung |
+| Transfer-UI | Sync, Freigabe, Scan, Fortschritt |
 
 ---
 
@@ -143,44 +143,44 @@ Verworfen: Container-Key aus Session-Keys ableiten (anderes Design nötig).
 
 **Container**
 
-- [x] Cross-device open nur mit Passphrase; Tampering abgelehnt.
-- [x] Header ohne Klartext-Payload-Metadaten.
-- [x] Geheimnisse ciphertext im Dokument.
-- [x] Cost-Parameter vor teurer Arbeit bounded.
-- [x] Entfernte Formate und Malformed Entries abgelehnt.
+- [x] Geräteübergreifendes Öffnen nur mit Passphrase; Manipulation abgelehnt.
+- [x] Header ohne Klartext-Nutzlast-Metadaten.
+- [x] Geheimnisse als Chiffretext im Dokument.
+- [x] Kostenparameter vor teurer Arbeit begrenzt.
+- [x] Entfernte Formate und fehlerhafte Einträge abgelehnt.
 
-**Restore and transfer**
+**Wiederherstellung und Transfer**
 
-- [x] Payload: Token **und** Session PIN.
+- [x] Nutzlast: Token **und** Session-PIN.
 - [x] Falscher Token und falsche PIN: identisch beobachtbarer Fehler.
-- [x] Kategorien, Titel, Geheimnisse absent aus Request/Response-Bodies.
-- [x] Restored secrets re-encrypted unter Zielschlüssel.
-- [x] Peer ohne aktuelle Version vor Connect abgelehnt.
+- [x] Kategorien, Titel, Geheimnisse abwesend aus Request-/Response-Bodies.
+- [x] Wiederhergestellte Geheimnisse unter dem Zielschlüssel neu verschlüsselt.
+- [x] Peer ohne aktuelle Version vor der Verbindung abgelehnt.
 
-**Sharing**
+**Freigabe**
 
-- [x] Session PIN pro Share; Gerätesperr-PIN nicht akzeptiert.
-- [x] Wiederholte PIN-Fehler schließen Fenster.
-- [x] Empfänger kann nicht in Sender-Tresor schreiben.
-- [x] Payload = gewählte Kategorien + verknüpfte Auth.
-- [x] One-shot delivery nach erfolgreichem Fetch.
+- [x] Session-PIN pro Freigabe; Gerätesperr-PIN nicht akzeptiert.
+- [x] Wiederholte PIN-Fehler schließen das Fenster.
+- [x] Empfänger kann nicht in den Sender-Tresor schreiben.
+- [x] Nutzlast = gewählte Kategorien + verknüpfte Auth.
+- [x] Einmal-Auslieferung nach erfolgreichem Abruf.
 
 ---
 
-## 7. Risks and residual gaps
+## 7. Risiken und verbleibende Lücken
 
-| Risk | Status |
+| Risiko | Status |
 |------|--------|
 | LAN-Host blockiert Pairing-Fenster | Verfügbarkeits-Belästigung akzeptiert |
 | Passphrase-Entropie = Limit für Datei-Backups | Nur Mindestlänge |
-| Verlorene Passphrase unrecoverable | By design |
+| Verlorene Passphrase nicht wiederherstellbar | By design |
 | Kurzer Klartext im Speicher beim Backup | Unvermeidlich; Puffer gelöscht |
-| Ein Container = ein Blast radius | Akzeptiert |
+| Ein Container = ein Wirkungsbereich | Akzeptiert |
 | KDF-Kosten auf alten Phones | Parameter für Mid-Tier-Geräte |
-| Sync und Share teilen Session | Properties decken beide |
+| Sync und Freigabe teilen die Session | Eigenschaften decken beide |
 
 ---
 
 ## Provenance
 
-Abgeleitet vom shipped Verhalten 2.3.0 und öffentlicher Historie. Wire-Layouts, Feldnamen, Pfade, Statuscodes unter [Offenlegungsmodell](../documentation-set.md) zurückgehalten.
+Abgeleitet vom ausgelieferten Verhalten 2.3.0 und öffentlicher Historie. Wire-Layouts, Feldnamen, Pfade, Statuscodes unter [Offenlegungsmodell](../documentation-set.md) zurückgehalten.

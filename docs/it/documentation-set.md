@@ -6,9 +6,9 @@ Descrive l’architettura di sicurezza raggiunta, le garanzie mirate e le milest
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | Release 2.0–2.3.0 (Shipped) e 2.4.0–2.6.0 (Planned) |
-| **Audience** | Utenti, revisori sicurezza, integratori, clienti potenziali |
-| **Not** | Guida implementativa, report di audit o sostituto della vostra valutazione delle minacce |
+| **Copre** | Release 2.0–2.3.0 (Shipped) e 2.4.0–2.6.0 (Planned) |
+| **Pubblico** | Utenti, revisori sicurezza, integratori, clienti potenziali |
+| **Non è** | Guida implementativa, report di audit o sostituto della vostra valutazione delle minacce |
 
 Nuovo all’insieme? Partite dalla [pagina principale della locale](README.md) per il percorso di
 valutazione in 30 minuti, o da [00-overview](milestones/00-overview.md) per tutta l’architettura in una pagina.
@@ -17,7 +17,7 @@ valutazione in 30 minuti, o da [00-overview](milestones/00-overview.md) per tutt
 
 ## L’insieme di documenti
 
-| Document | What it covers |
+| Documento | Cosa copre |
 |----------|----------------|
 | [cryptography](cryptography.md) | Primitive, gerarchia chiavi, tier di custodia, policy parametri, cosa non è affermato |
 | [threat-model](threat-model.md) | Asset, avversari, confini di fiducia, sintesi STRIDE, rischio residuo |
@@ -41,7 +41,7 @@ Questi documenti seguono il livello di disclosure che i prodotti di sicurezza co
 normalmente per materiale pubblico: sufficiente perché lettore, revisore o cliente potenziale
 giudichi il design, e non sufficiente per scrivere il software o mirare un attacco a una build specifica.
 
-**Published**
+**Pubblicato**
 
 - Obiettivi prodotto e la proprietà di sicurezza che ogni milestone stabilisce.
 - Threat model, design scelto e alternative scartate.
@@ -51,7 +51,7 @@ giudichi il design, e non sufficiente per scrivere il software o mirare un attac
 - Limitazioni note e rischio residuo.
 - Timeline release e dipendenze milestone.
 
-**Withheld**
+**Trattenuto**
 
 - Dettaglio implementativo per piattaforma: scelte API, sequenze di chiamata, moduli e classi, bridge nativi.
 - Layout repository, percorsi file, nomi funzione, percorsi test.
@@ -62,7 +62,7 @@ giudichi il design, e non sufficiente per scrivere il software o mirare un attac
 - Valori esatti di tuning per costi, timeout, budget retry, limiti dimensione.
 - Qualsiasi credenziale, segreto o valore per dispositivo.
 
-**The line between the two**
+**La linea tra i due**
 
 - **Le costanti standard sono pubblicate esattamente.** Un periodo TOTP predefinito, dimensione chiave
   cipher, lunghezza tag — fissate da uno standard pubblicato e nasconderle oscurerebbe solo qualcosa già
@@ -76,13 +76,13 @@ giudichi il design, e non sufficiente per scrivere il software o mirare un attac
   build specifica? Nomina un artefatto interno, documento o persona? Una frase che fallisce una di queste
   è riscritta o tagliata.
 
-**On request**
+**Su richiesta**
 
 Materiale implementativo più profondo non è pubblicato. Dove un impegno lo richiede davvero, si condivide
 solo sotto accordo scritto e mai in un repository pubblico — vedere
 [assurance §6](assurance.md#6-prove-sotto-nda).
 
-**Security reports**
+**Segnalazioni di sicurezza**
 
 Se credete di aver trovato una vulnerabilità, segnalatela in privato tramite il canale in
 [SECURITY.md](SECURITY.md). Non aprite un issue pubblico. Indicate piattaforma e versione e non
@@ -90,33 +90,33 @@ includete mai contenuti reali del vault.
 
 ---
 
-## Milestones
+## Milestone
 
-| # | Milestone | Release | Status | Theme |
+| # | Milestone | Release | Status | Tema |
 |---|-----------|---------|--------|-------|
-| M0 | [Foundation and product shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multipiattaforma, vault locale, sblocco store una tantum |
-| M1 | [Secret-safe vault](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Codici authenticator, segreti cancellabili, igiene clipboard |
-| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Chiave vault hardware-wrapped, gated da presenza |
-| M3 | [Encrypted data store](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Store relazionale cifrato con migrazione verificata |
-| M4 | [Zero-trust transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenitore backup sigillato, condivisione unidirezionale, pairing post-quantum |
-| M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Split Account / Wallet / Securities, record carte |
-| M6 | [Wallet: cryptocurrency](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Record backup crypto solo storage |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | Storage passkey e authenticator di piattaforma |
+| M0 | [Fondamenta e guscio del prodotto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multipiattaforma, vault locale, sblocco store una tantum |
+| M1 | [Vault sicuro per i segreti](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Codici authenticator, segreti cancellabili, igiene clipboard |
+| M2 | [Radice di fiducia hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped su quattro piattaforme | Chiave vault hardware-wrapped, rilasciata solo con presenza utente |
+| M3 | [Archivio dati cifrato](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Store relazionale cifrato con migrazione verificata |
+| M4 | [Trasferimento zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenitore backup sigillato, condivisione unidirezionale, pairing post-quantum |
+| M5 | [Wallet: carte bancarie](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Divisione Account / Wallet / Securities, record carte |
+| M6 | [Wallet: criptovalute](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Record backup crypto solo storage |
+| M7 | [Passkey](milestones/m7-passkeys.md) | 2.6.0 | Planned | Storage passkey e authenticator di piattaforma |
 
 Leggere [open-questions.md](open-questions.md) per decisioni di ambito aperte e limiti di ogni affermazione.
 
-## Status legend
+## Legenda degli status
 
-| Status | Meaning |
+| Status | Significato |
 |--------|---------|
 | Shipped | Disponibile in una build rilasciata |
 | In progress | Parzialmente disponibile; non completo su ogni piattaforma supportata |
 | Planned | Il design esiste, l’implementazione non è iniziata |
 
-## Ground rules
+## Regole di base
 
 1. **Le proprietà di sicurezza sono invarianti, non feature.** Le regole in
-   [00-overview](milestones/00-overview.md#3-cross-cutting-invariants) valgono per ogni milestone.
+   [00-overview](milestones/00-overview.md#3-invarianti-trasversali) valgono per ogni milestone.
    Indebolirne una richiede un record di decisione esplicito.
 2. **I segreti sono byte, non testo.** Un segreto decifrato non è mai tenuto come stringa immutabile;
    vive in un buffer cancellabile con un solo proprietario.
@@ -128,7 +128,7 @@ Leggere [open-questions.md](open-questions.md) per decisioni di ambito aperte e 
 6. **Le affermazioni sono scoping.** Una garanzia qui copre dati a riposo e trasporto di rete. Non
    afferma di sopravvivere a un OS compromesso o a un processo live iniettato.
 
-## Conventions
+## Convenzioni
 
 - «Vault key» indica la chiave simmetrica da 32 byte che protegge i contenuti del vault.
 - «Sealed» indica cifratura autenticata sotto una chiave che solo la parte prevista può derivare.
