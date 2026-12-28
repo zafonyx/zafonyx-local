@@ -19,13 +19,15 @@ documento y [preguntas abiertas](open-questions.md) no estén de acuerdo, gana l
 
 | Activo | Por qué importa | Dónde vive |
 |-------|----------------|----------------|
-| Secretos de la bóveda | Contraseñas, semillas de códigos de un solo uso, secretos de tarjetas, material de recuperación criptográfica | Texto cifrado en disco; texto plano solo en un búfer borrable mientras se revela |
-| Metadatos de la bóveda | Nombres de categoría, títulos de entrada, notas, recuentos | Confidenciales, almacenados como metadatos; sellados dentro de un contenedor de respaldo |
+| Secretos de la bóveda | Contraseñas de inicio de sesión, semillas de autenticador, claves privadas SSH, secretos de claves de API, claves privadas de pares de claves, claves privadas de claves de acceso, secretos de tarjetas (planned), material de recuperación criptográfica (planned) | Texto cifrado en disco; texto plano solo en un búfer borrable mientras se revela |
+| Metadatos de la bóveda | Nombres de categoría, títulos de entrada, notas, nombres de usuario, hosts de destino, endpoints de API, claves públicas, recuentos | Confidenciales, almacenados como metadatos; sellados dentro de un contenedor de respaldo |
 | Clave de bóveda | Una clave de 32 bytes abre todo | Nunca en reposo desenvuelta; liberada solo tras presencia del usuario |
 | Credencial del dispositivo | Desbloquea la app; puede sellar una copia del PIN | Nunca transmitida, nunca usada como credencial de transferencia |
 | Frase de contraseña de respaldo | La única clave de un contenedor que ha salido del dispositivo | Conocida solo por el usuario; sin escrow, sin recuperación |
 | Token de emparejamiento | Lleva la entropía de una sesión de transferencia | Mostrado localmente, nunca transmitido |
 | Claves privadas de claves de acceso | Autenticación ante partes confiables | Texto cifrado en reposo; texto plano solo al firmar |
+| Concesiones del agente SSH | Aprobaciones recordadas durante la vida de un proceso | Solo en memoria; se descartan cuando la bóveda se bloquea o el agente se desactiva |
+| Copia local de Autollenado (Apple) | Campos de inicio de sesión que la extensión de Autollenado del sistema puede ofrecer | Sellada bajo una clave derivada por propósito en el dispositivo; se borra cuando la bóveda se bloquea o el Autollenado se desactiva |
 | Estado de titularidad | Si las superficies pagas están desbloqueadas | Tienda de plataforma o, para la compilación de máquina única, el servicio de pagos del vendedor; nunca datos de la bóveda |
 
 **`THR-01`** La confidencialidad de un secreto cubre sus metadatos. Un nombre de categoría o un título
@@ -77,8 +79,10 @@ de entrada se trata con la misma confidencialidad que la contraseña que aparece
 | **`THR-08`** | Par que fuerza un intercambio más débil | Versión antigua de protocolo, mensajes rejugados | Sí | Puerta de versión explícita, sin respaldo; repetición rechazada |
 | **`THR-09`** | Proceso del mismo usuario durante una operación criptográfica | Inyecta o engancha mientras la bóveda está abierta | **No** | Riesgo residual declarado; véase §5 |
 | **`THR-10`** | Espía de hombro | Fotografía la pantalla | En parte | Visualización enmascarada, revelación a demanda, captura de pantalla bloqueada cuando el SO lo permite |
-| **`THR-11`** | Observador del portapapeles y del historial | Lee los gestores del portapapeles y el historial del SO | En parte | Ruta de copia única, borrado automático, historial de plataforma eliminado cuando está permitido |
+| **`THR-11`** | Observador del portapapeles y del historial | Lee los gestores del portapapeles y el historial del SO | En parte | Ruta de copia única, borrado acotado por tipo, borrado al volver a la app, interruptor para desactivar el portapapeles; historial de plataforma eliminado cuando está permitido, y la entrega armada de Windows teclea el secreto sin escribir en el portapapeles |
 | **`THR-12`** | SO o hipervisor comprometido | Control total de memoria y E/S | **No** | Fuera del alcance de cualquier diseño a nivel de aplicación |
+| **`THR-14`** | Proceso local que solicita una firma SSH | Se ejecuta como el usuario que inició sesión; pide al agente SSH que firme | Sí, sujeto al estado de la bóveda | La bóveda debe estar desbloqueada; cada solicitud pide aprobación en la app y confirma la identidad con autenticación del SO/dispositivo cuando está disponible; la aprobación recordada solo existe en memoria hasta el bloqueo; los hosts opcionales de la entrada limitan qué servidores reciben la clave; la clave se usa solo para firmar y se borra después |
+| **`THR-15`** | App o sitio web malicioso que solicita el Autollenado de contraseñas | Presenta una identidad de sitio o app al proveedor de Autollenado del sistema | En parte | Solo se ofrecen entradas de inicio de sesión con un sitio coincidente o una app vinculada; el proveedor del sistema entrega el relleno; se requiere presencia del usuario; sin portapapeles; bloquear la bóveda detiene los rellenos; los dominios web falsificados no se confían sobre la lista de permitidos del navegador, y los sufijos públicos de varias etiquetas coinciden solo de forma exacta |
 
 ---
 
@@ -107,6 +111,7 @@ asumiría lo contrario.
 | Sin nivel respaldado por chip en Linux (planned) | Linux | Brecha conocida para la plataforma planned; la afirmación de sellado por hardware tiene el alcance correspondiente |
 | La entropía de la frase de contraseña de respaldo es responsabilidad del usuario | Copias de seguridad de archivos | Solo se aplica una longitud mínima; no hay medidor de fuerza |
 | La frase de contraseña de respaldo perdida es irrecuperable | Copias de seguridad de archivos | Por diseño: sin escrow, sin servicio de recuperación, sin puerta trasera |
+| Perder una clave vinculada al hardware (Windows Hello quitado, TPM borrado o perfil movido) puede impedir abrir la bóveda en ese PC | Plataformas vinculadas al hardware | Restaure desde una copia de seguridad exportada o sincronice desde otro dispositivo; sin recuperación por el vendedor |
 | Un host de la misma red puede ocupar una ventana de emparejamiento | Transferencia LAN | Molestia de disponibilidad; sin impacto en la confidencialidad |
 | Los metadatos son texto plano en reposo en el dispositivo | Almacenamiento local | Mismo modelo que los títulos de entrada; los secretos son lo que se cifra y el límite del dispositivo es el límite |
 | Un sistema operativo comprometido vence todo lo anterior | Cada plataforma | Ningún control a nivel de aplicación sobrevive |
@@ -125,8 +130,10 @@ aquí sobrevive a un sistema operativo comprometido ni a un proceso inyectado en
 | M2 | Robo de claves a nivel de archivo y malware del mismo usuario sin presencia (`THR-02`, `THR-03`) |
 | M3 | Corrupción de todo el documento y escrituras parciales; integridad transaccional |
 | M4 | Confidencialidad de la copia de seguridad, confidencialidad de la transferencia, degradación y repetición (`THR-05`–`THR-08`) |
+| 2.3.4 (shipped) | Autollenado de contraseñas: ciclo de vida de la copia local, puerta de bloqueo, coincidencia de sitio y app |
+| 2.3.8 (shipped) | Aislamiento de campos de los tipos de entrada de la bóveda; almacenamiento de claves privadas SSH y aprobación de firma por solicitud (`THR-14`) |
+| M7 (2.4.0) | Almacenamiento de claves de acceso, claves privadas cifradas, aserción con puerta de presencia |
 | M5–M6 (planned) | Aislamiento de registros de cartera; secretos de tarjetas bancarias y recuperación cripto |
-| M7 | Almacenamiento de claves de acceso, claves privadas cifradas, aserción con puerta de presencia |
 
 ---
 
@@ -135,7 +142,7 @@ aquí sobrevive a un sistema operativo comprometido ni a un proceso inyectado en
 - Una afirmación nombra la propiedad, no el mecanismo. Si necesita el mecanismo para llegar a una decisión,
   esa es una pregunta para un acuerdo escrito; consulte [assurance](assurance.md#6-evidencia-bajo-nda).
 - Si una plataforma no se menciona en una afirmación, la afirmación no la cubre.
-- «Sellado por hardware» siempre significa el alcance de cinco plataformas en
+- «Sellado por hardware» siempre significa el alcance de cuatro plataformas en
   [criptografía §3](cryptography.md#3-niveles-de-custodia-de-clave).
 - La documentación que parezca afirmar más de lo que permite esta sección debe reportarse, no
   asumirse como la lectura más fuerte.

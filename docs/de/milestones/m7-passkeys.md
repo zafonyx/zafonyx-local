@@ -20,7 +20,7 @@ Ausgeliefert in 2.4.0. Auf einer Plattform mit System-Provider leitet das Betrie
 
 ## 2. Problem
 
-Vor 2.4.0 speicherte der Tresor Passwörter, Authenticator-Codes und Eintragstypen, aber keine WebAuthn-Credentials. Da Dienste zu Passkeys übergehen, wird ein Passwort-Manager, der keinen halten kann, zu einer unvollständigen Aufzeichnung der Konten eines Nutzers.
+Vor 2.4.0 speicherte der Tresor Passwörter, Authenticator-Codes und Eintragstypen, aber keine WebAuthn-Credentials. Da Dienste zu Passkeys übergehen, wird ein Tresor, der keinen halten kann, zu einer unvollständigen Aufzeichnung der Konten eines Nutzers.
 
 Ein Passkey ist weder ein Passwort noch ein Authenticator-Seed:
 
@@ -69,7 +69,7 @@ Wesentliche Regeln:
 | iOS / iPadOS | System-Credential-Provider unter iOS/iPadOS 17 oder neuer, aktiviert in Einstellungen → Allgemein → AutoFill & Passwörter. Browser nutzen das System-Sheet, sodass Zafonyx Local dort gewählt werden kann. Face ID, Touch ID oder der Gerätecode entsperrt eine Anfrage |
 | Android | Credential-Provider unter Android 14 oder neuer; Zafonyx Local kann als Credential-Provider für Apps und Chrome gewählt werden. Ältere Android-Versionen speichern und synchronisieren Passkeys, ohne als Provider zu agieren |
 
-Für Linux (geplant) oder visionOS wird keine Plattform-Authenticator-Integration beansprucht. Auf Linux werden Passkeys nur gespeichert und synchronisiert.
+Für Linux (geplant) wird keine Plattform-Authenticator-Integration beansprucht. Auf Linux werden Passkeys nur gespeichert und synchronisiert.
 
 **Standardarbeit:** WebAuthn Level 2 oder höher, COSE-Schlüsselkodierung, CBOR sowie ES256 auf P-256-Schlüsseln, unter Verwendung gepflegter Bibliotheken statt handgeschriebener Primitive. Die Registrierung nutzt `none`-Attestation; Packed-Attestation ist nicht implementiert.
 
@@ -159,7 +159,7 @@ Verworfen: ein reines Erweiterungs-Produkt, ein privater Schlüssel im Klartext,
 | Risiko | Status |
 |------|--------|
 | OS-Authenticator-APIs unterscheiden sich pro Plattform und erfordern eine Provider-Registrierung | Pro Plattform ausgeliefert; die App-seitige Schnittstelle bleibt schmal |
-| Keine Plattform-Authenticator-Integration unter Linux (geplant) oder visionOS | Bekannte Lücke; Plattform-Authenticator-Integration wird für keines von beiden beansprucht, und Linux speichert und synchronisiert Passkeys nur |
+| Keine Plattform-Authenticator-Integration unter Linux (geplant) | Bekannte Lücke; Plattform-Authenticator-Integration wird dort nicht beansprucht, und Linux speichert und synchronisiert Passkeys nur |
 | Attestation ist `none` | Akzeptiert; eine Relying Party, die Attestation verlangt, wird nicht unterstützt |
 | Passkeys sind wertvoll und schwer zu sichern | Von Tag eins an in versiegeltes Backup und Transfer aufgenommen |
 | Signieren erfordert einen entsperrten Tresor | Präsenz-Gate vor dem Signieren; der Tresorschlüssel wird nie in einem langlebigen Klartext-Puffer gehalten |

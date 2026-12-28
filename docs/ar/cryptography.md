@@ -26,9 +26,13 @@ wrapping key inside the platform security boundary (non-exportable)
         ▼
 wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
                               ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+                              │     passwords · authenticator secrets
+                              │     passkey private keys · SSH private keys
+                              │     API key secrets · key-pair private keys
+                              │     card secrets · crypto recovery material
+                              └── purpose-derived keys
+                                      ├── database key
+                                      └── local Autofill copy key (Apple)
 ```
 
 | المفتاح | الحجم | أين يستقر | العمر | يحمي |
@@ -65,7 +69,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | مخزن علائقي مشفر | SQLCipher على SQLite بمفتاح database key | البناء يرفض فتح مخزن غير مشفر | — | `CRY-11` |
 | العشوائية | CSPRNG للنظام | كل مفتاح وnonce ورمز وPIN جلسة | — | `CRY-12` |
 
-**`CRY-04`** كل سجل سري مشفّر مصدق بمفتاح الخزنة مع nonce عشوائي جديد. لا إعادة استخدام nonce تحت نفس المفتاح.
+**`CRY-04`** كل سجل سري — بما في ذلك كلمات مرور تسجيل الدخول وأسرار المصادق ومفاتيح passkey الخاصة ومفاتيح SSH الخاصة وأسرار مفاتيح API والمفاتيح الخاصة لأزواج المفاتيح — مشفّر مصدق فردياً بمفتاح الخزنة مع nonce عشوائي جديد. لا إعادة استخدام nonce تحت نفس المفتاح.
 
 **`CRY-05`** عبارة النسخ الاحتياطي تُمدّد بـ KDF memory-hard تُقرأ معاملاته من الحاوية وتُفحص حدودها *قبل* تشغيل KDF، فملف مصوّغ لا يستنفد ذاكرة الجهاز.
 
@@ -103,14 +107,14 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 | المنصة | أعلى مستوى متاح |
 |----------|---------------------|
-| Windows | مدعوم بالشريحة حيث موجود (A/B/C)، keystore وإلا (D)، تغليف PIN كأرضية (E) |
-| macOS, iOS, visionOS | مدعوم بالشريحة بعد مطالبة اعتماد جهاز (A/B) |
-| Android | تخزين مدعوم بالعتاد حيث موجود (A/B/C)، تغليف PIN على المحاكيات والأجهزة بلا عتاد (E) |
+| Windows | TPM 2.0 مع Windows Hello حيث موجود (A/B/C)، keystore النظام وإلا (D)، تغليف PIN كأرضية (E) |
+| macOS, iOS | Secure Enclave، يُحرَّر بعد مطالبة اعتماد جهاز (A/B) |
+| Android | Android Keystore / StrongBox حيث موجود (A/B/C)، تغليف PIN على المحاكيات والأجهزة بلا ذلك (E) |
 | Linux (planned) | keystore (D) مع تغليف PIN كأرضية (E); مستوى بالشريحة planned |
 
 **`CRY-13`** على كل منصة تستخدم A أو B أو C، عملية بنفس المستخدم المسجّل لا تحصل مفتاح الخزنة من القرص دون موافقة المستخدم على الإطلاق.
 
-**`CRY-14`** ادعاء «hardware-sealed» لـ Windows وmacOS وiOS وvisionOS وAndroid فقط. على Linux عند الشحن، مفتاح الخزنة محمي بتخزين نظام آمن، ونسخ مجلد بيانات التطبيق ليست عديمة الفائدة لنفس المستخدم هناك. هذا الحد يُكرَّر حيث يظهر الادعاء.
+**`CRY-14`** ادعاء «hardware-sealed» لـ Windows وmacOS وiOS وAndroid فقط. على Linux عند الشحن، مفتاح الخزنة محمي بتخزين نظام آمن، ونسخ مجلد بيانات التطبيق ليست عديمة الفائدة لنفس المستخدم هناك. هذا الحد يُكرَّر حيث يظهر الادعاء.
 
 سلوك المستوى كاملاً، عمر الجلسة، وPIN: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -121,6 +125,10 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 **`CRY-15`** السر المفكوك في buffer بايت قابل للمسح بمالك واحد، ويُمسح عند عدم العرض. لا يُحوَّل السر لنوع نص ثابت داخل مسار الخزنة، فلا يبقى لجمع القمامة أو dump عطل.
 
 **`CRY-16`** مادة سرية مفكوكة لا تُكتب أبداً في سجل أو تقرير عطل أو ملف تشخيص أو جسم شبكة. تُسجَّل بيانات وصفية دورة الحياة والأخطاء فقط.
+
+**`CRY-18`** توقيع SSH agent يُحرِّر مفتاح SSH خاصاً لعملية التوقيع فقط، بعد الموافقة لكل طلب. يُستخدم المفتاح للتوقيع فقط ويُمسح من ذاكرة العمل فوراً بعد ذلك؛ ولا يغادر الخزنة أبداً كنص صريح. نطاقات المضيف الاختيارية في إدخال SSH تحدّد أي المضيفين قد يستلم ذلك المفتاح.
+
+**`CRY-19`** حيث يحتفظ ملحق Apple Autofill بنسخة محلية من سجلات تسجيل الدخول، تكون تلك النسخة مختومة تحت مفتاح مشتق لغرض محدد، ولا تحمل إلا الحقول اللازمة لعرض تسجيل دخول وملئه، وتُمسح عند قفل الخزنة أو إيقاف Autofill.
 
 الفجوات المتبقية — نص طريقة إدخال، مسارات لصق، مديرو حافظة، غياب عزل off-heap — في [open questions](open-questions.md#2-قيود-معروفة) لا في حاشية.
 
@@ -172,6 +180,8 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 - **لا حماية من نظام تشغيل مخترق** ولا من كود محقون أثناء تشفير. على المستوى E، لا حماية من هجوم دون اتصال على PIN.
 - **لا forward secrecy لمحتويات الخزنة.** مفتاح الخزنة طويل العمر بالتصميم؛ العمومية العابرة للجلسات للنقل فقط.
 - **لا تشفير قابل للإنكار ولا حجم مخفي.** خزنة واحدة وهي ما تقول.
+- **لا Autofill لرموز التحقق.** Password Autofill يملأ أسماء المستخدمين وكلمات المرور لتسجيل الدخول فقط؛ تبقى الرموز لمرة واحدة في المصادق المدمج.
+- **لا SSH agent على iOS أو Android.** تلك المنصات تخزّن إدخالات مفاتيح SSH لكنها لا تشغّل الوكيل؛ SSH agent يُشحن على macOS وWindows فقط.
 
 ---
 
@@ -183,5 +193,5 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), و
 [M4](milestones/m4-zero-trust-transfer.md)، مع
-[M7](milestones/m7-passkeys.md) لمجموعة توقيع passkey. اختيارات API لكل منصة وأسماء keystore وتخطيطات سلك وتكاليف دقيقة مُحجوبة تحت
+[M7](milestones/m7-passkeys.md) لمجموعة توقيع passkey، وميزات 2.3.4 و2.3.8 المشحونة (Password Autofill وأنواع إدخالات الخزنة وتوقيع SSH agent). اختيارات API لكل منصة وأسماء keystore وتخطيطات سلك وتكاليف دقيقة مُحجوبة تحت
 [نموذج الإفصاح](documentation-set.md#نموذج-الإفصاح).

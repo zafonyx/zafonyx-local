@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Depende de** | — |
 | **Desbloqueia** | M1, M2, M3 |
-| **Tema** | Um gerenciador de senhas local-first e multiplataforma com desbloqueio único da loja |
+| **Tema** | Um cofre local-first e multiplataforma com desbloqueio único da loja |
 
 ---
 
 ## 1. Objetivo
 
-Entregar um gerenciador de senhas utilizável no Windows, macOS, iOS, visionOS e Android, no qual o cofre é local, os segredos são criptografados em repouso e o desbloqueio pago é uma compra única na loja, em vez de uma assinatura ou de uma conta.
+Entregar um cofre local utilizável no Windows, macOS, iOS e Android, no qual o cofre é local, os segredos são criptografados em repouso e o desbloqueio pago é uma compra única na loja, em vez de uma assinatura ou de uma conta.
 
 O M0 é a base que os marcos de segurança posteriores endurecem. Vários de seus atalhos são a razão pela qual M1–M4 existem.
 
@@ -22,8 +22,8 @@ O M0 é a base que os marcos de segurança posteriores endurecem. Vários de seu
 
 O produto precisava de um shell funcional antes de poder justificar uma arquitetura de segurança:
 
-- Cinco plataformas com regras diferentes de entrada, empacotamento e loja.
-- Um cofre utilizável sem conta, com login social opcional.
+- Quatro plataformas com regras diferentes de entrada, empacotamento e loja.
+- Um cofre sem sistema de contas: instale e use diretamente, sem login nem perfil remoto.
 - Um desbloqueio pago que funciona offline e sobrevive à reinstalação sem um servidor de licenças.
 - Um modelo de dados simples o suficiente para entregar: categorias de entradas de login.
 
@@ -61,15 +61,15 @@ dentro de sua categoria, e seu comprimento é limitado.
 
 | Área | Comportamento |
 |------|-----------|
-| Cofre | Categorias, adicionar / editar / excluir, mover entre categorias, títulos únicos |
+| Cofre | Categorias, entradas de login, adicionar / editar / excluir, mover entre categorias, títulos únicos |
 | Gerador | Comprimento e conjuntos de caracteres ajustáveis, indicador de força, copiar |
 | Segurança | Pontuação mais lista de senhas fracas / reutilizadas / antigas, detalhamento da entrada |
 | Busca | Correspondência de múltiplos termos com frases entre aspas |
 | Backup | Exportação JSON e mesclagem por horário de atualização |
 | Bloqueio | Tela de bloqueio com PIN, biometria opcional, bloqueio automático, bloqueio manual |
-| Contas | E-mail, Google, Apple, modo convidado |
-| Configurações | Idioma, tema, comportamento da área de transferência, gerenciamento de dados |
-| Perfil | Informações da conta e de uso |
+| Sistema de contas | Nenhum: o cofre abre diretamente, sem login nem perfil remoto |
+| Configurações | Idioma, tema, configurações da área de transferência, gerenciamento de dados |
+| Perfil | Informações locais de uso e restauração de compra; sem login de conta |
 
 ### 3.5 Desbloqueio pago
 
@@ -87,10 +87,10 @@ dentro de sua categoria, e seu comprimento é limitado.
 ## 4. Decisões que sobreviveram ao M0
 
 1. **Cofre somente local.** Nenhum servidor armazena o cofre ou a chave.
-2. **Modelo categoria → entrada.** Ainda é o armazenamento de contas no M5; outros tipos de registro ganham seus próprios armazenamentos.
+2. **Modelo categoria → entrada.** Ainda é o armazenamento de entradas de login (contas); os tipos de entrada do cofre adicionados na 2.3.8 compartilham o armazenamento com seus próprios campos, e outros tipos de registro ganham seus próprios armazenamentos.
 3. **Criptografia autenticada por segredo.** Ainda é a primitiva em todos os marcos posteriores.
 4. **Desbloqueio único da loja.** Inalterado; apenas a máquina de estados do direito foi endurecida.
-5. **Uso sem conta.** O modo convidado continua sendo um caminho de primeira classe.
+5. **Sem sistema de contas.** O cofre abre diretamente, sem login, login social ou perfil remoto.
 6. **Título único por categoria.** Ainda é imposto pelo banco de dados criptografado no M3.
 7. **13 idiomas.** Todo recurso posterior adiciona strings a todos eles.
 
@@ -131,7 +131,7 @@ Todo marco posterior remove uma fraqueza concreta do M0 em vez de adicionar um r
 - [x] Um usuário pode criar categorias e entradas, editá-las e movê-las entre categorias.
 - [x] As senhas são texto cifrado em repouso e são descriptografadas apenas na revelação.
 - [x] O app bloqueia sob demanda e após o período de inatividade configurado.
-- [x] O cofre se comporta de forma idêntica nas cinco plataformas distribuídas, com o mesmo modelo de dados.
+- [x] O cofre se comporta de forma idêntica nas quatro plataformas distribuídas, com o mesmo modelo de dados.
 - [x] Uma compra na loja desbloqueia as superfícies pagas e pode ser restaurada.
 - [x] Nenhuma conta é necessária para o uso como convidado.
 - [x] Todas as strings visíveis ao usuário existem nos idiomas suportados.

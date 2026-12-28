@@ -16,7 +16,8 @@ verificación, no una descripción de las partes internas del producto.
 ## 1. Lo que muestra este manual, y lo que no
 
 La afirmación del producto es acotada y comprobable: no hay ningún servidor que almacene datos de la
-bóveda, no hay analítica de producto y no hay sincronización. Los informes de fallos son opcionales y
+bóveda, no hay analítica de producto y no hay sincronización en la nube. La sincronización en red local y la compartición unidireccional son solo
+dispositivo a dispositivo. Los informes de fallos son opcionales y
 se pueden desactivar en Ajustes.
 
 Este manual le permite observar el tráfico de red atribuido al proceso de la app y comparar lo que
@@ -253,7 +254,7 @@ canal de [SECURITY.md](SECURITY.md).
 
 Qué conjunto aplica depende de la compilación que ejecute.
 
-### 8.1 Compilación de tienda (cuenta)
+### 8.1 Compilación de tienda
 
 | Nombre de servidor (`sni`) | Propósito | Qué recibe |
 |---------------------|---------|------------------|
@@ -281,8 +282,8 @@ dispositivo. Una captura le muestra el host en cualquier caso.
 
 ### 8.3 Transferencia en red local (no es un servidor público)
 
-La sincronización en red local es entre pares, entre dos dispositivos de la misma red local
-(Ethernet o Wi-Fi). No contacta ningún servidor público, así que no aparece ningún nombre de servidor en
+La sincronización en red local y la compartición unidireccional son entre pares, entre dos dispositivos de la misma red local
+(Ethernet o Wi-Fi). No contactan ningún servidor público, así que no aparece ningún nombre de servidor en
 una captura de este tráfico: el par es una dirección de la subred local, no un `sni` público.
 
 El dispositivo receptor escucha solo mientras hay una ventana de emparejamiento de sincronización o compartición

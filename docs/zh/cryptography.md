@@ -26,9 +26,13 @@ wrapping key inside the platform security boundary (non-exportable)
         ▼
 wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
                               ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+                              │     passwords · authenticator secrets
+                              │     passkey private keys · SSH private keys
+                              │     API key secrets · key-pair private keys
+                              │     card secrets · crypto recovery material
+                              └── purpose-derived keys
+                                      ├── database key
+                                      └── local Autofill copy key (Apple)
 ```
 
 | 密钥 | 大小 | 存放位置 | 生命周期 | 保护对象 |
@@ -64,7 +68,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 加密关系型存储 | SQLCipher over SQLite，由数据库密钥加密 | 构建无法确认加密层则拒绝打开未加密存储 | — | `CRY-11` |
 | 随机性 | 操作系统 CSPRNG | 每个密钥、nonce、令牌、会话 PIN | — | `CRY-12` |
 
-**`CRY-04`** 每条机密记录在密保库密钥下单独认证加密，每次使用新的随机 nonce。同一密钥下绝不复用 nonce。
+**`CRY-04`** 每条机密记录——包括登录密码、验证器机密、通行密钥私钥、SSH 私钥、API 密钥机密及密钥对的私钥——在密保库密钥下单独认证加密，每次使用新的随机 nonce。同一密钥下绝不复用 nonce。
 
 **`CRY-05`** 备份口令经内存困难 KDF 拉伸，声明参数自容器读取并在 KDF 运行*前*边界检查，故 crafted 文件无法耗尽设备内存。
 
@@ -102,14 +106,14 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 | 平台 | 最佳可用层级 |
 |----------|---------------------|
-| Windows | 有则芯片支撑（A/B/C），否则操作系统密钥库（D），PIN 包裹为底（E） |
-| macOS、iOS、visionOS | 芯片支撑，设备凭据提示后释放（A/B） |
-| Android | 有则硬件支撑存储（A/B/C），模拟器与无硬件设备为 PIN 包裹（E） |
+| Windows | 有则采用 TPM 2.0 与 Windows Hello（A/B/C），否则操作系统密钥库（D），PIN 包裹为底（E） |
+| macOS、iOS | Secure Enclave，设备凭据提示后释放（A/B） |
+| Android | 有则 Android Keystore / StrongBox（A/B/C），模拟器与无硬件设备为 PIN 包裹（E） |
 | Linux（Planned） | 操作系统密钥库（D），PIN 包裹为底（E）；芯片层级 Planned |
 
 **`CRY-13`** 在使用 A、B 或 C 的各平台，以已登录用户身份运行的进程无法在无用户批准释放的情况下从磁盘获得密保库密钥。
 
-**`CRY-14`** 「hardware-sealed」声明仅适用于 Windows、macOS、iOS、visionOS、Android。Linux 一旦 Shipped，密保库密钥由操作系统安全存储保护，复制的应用数据文件夹对同一用户在该平台上并非无用。该限制在声明出现处重复。
+**`CRY-14`** 「hardware-sealed」声明仅适用于 Windows、macOS、iOS 与 Android。Linux 一旦 Shipped，密保库密钥由操作系统安全存储保护，复制的应用数据文件夹对同一用户在该平台上并非无用。该限制在声明出现处重复。
 
 完整层级行为、会话生命周期与 PIN 处理：[M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -120,6 +124,10 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 **`CRY-15`** 解密后的机密置于可擦除字节缓冲区，恰一所有者，不再显示时清除。密保库流程中机密不转换为不可变字符串类型，故不会留存至垃圾回收或进入崩溃转储。
 
 **`CRY-16`** 解密后的机密材料不写入日志、崩溃报告、诊断文件或网络正文。仅记录生命周期与错误元数据。
+
+**`CRY-18`** SSH 代理签名仅在逐请求批准后，为签名操作释放 SSH 私钥。该密钥仅用于签名，签名后立即从工作内存清除；它从不以明文离开密保库。SSH 条目上可选的主机目标限定哪些主机可接收该密钥。
+
+**`CRY-19`** 若 Apple 自动填充扩展保存登录记录的本地副本，该副本在用途派生密钥下密封，仅持有提供并填充登录所需的字段，并在密保库锁定或自动填充关闭时清除。
 
 本领域残余缺口——输入法文本、粘贴路径、剪贴板管理器、无堆外隔离——列于 [未决问题](open-questions.md#2-已知限制)，非脚注。
 
@@ -171,9 +179,11 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 - **不防护已泄露的操作系统**，亦不防护在密码操作期间注入进程的代码。层级 E 上，不防护对 PIN 的离线攻击。
 - **密保库内容无前向保密。** 密保库密钥按设计长期有效；每会话临时性仅适用于传输会话。
 - **无可否认加密、无隐藏卷。** 单一密保库，即其所言。
+- **无验证码自动填充。** 密码自动填充仅填充登录用户名与密码；一次性代码留在内置验证器。
+- **iOS 或 Android 上无 SSH 代理。** 这些平台存储 SSH 密钥条目但不运行代理；SSH 代理仅在 macOS 与 Windows 上提供。
 
 ---
 
 ## 8. Provenance
 
-摘自 2.0 至 2.4.1 Shipped 密码行为，见 [M0](milestones/m0-foundation.md#33-密码学与密钥存储)、[M1](milestones/m1-secret-safe-vault.md#32-仅字节级机密处理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，[M7](milestones/m7-passkeys.md) 为通行密钥签名套件。各平台 API 选择、密钥库项名、线缆布局、精确成本参数按 [披露模型](documentation-set.md#披露模型) 保留。
+摘自 2.0 至 2.4.1 Shipped 密码行为，见 [M0](milestones/m0-foundation.md#33-密码学与密钥存储)、[M1](milestones/m1-secret-safe-vault.md#32-仅字节级机密处理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，[M7](milestones/m7-passkeys.md) 为通行密钥签名套件，以及已发布的 2.3.4 与 2.3.8 功能（密码自动填充、密保库条目类型与 SSH 代理签名）。各平台 API 选择、密钥库项名、线缆布局、精确成本参数按 [披露模型](documentation-set.md#披露模型) 保留。

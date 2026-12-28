@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Afhankelijk van** | — |
 | **Ontsluit** | M1, M2, M3 |
-| **Thema** | Een local-first, platformonafhankelijke wachtwoordmanager met een eenmalige ontgrendeling van de opslag |
+| **Thema** | Een local-first, platformonafhankelijke kluis met een eenmalige ontgrendeling van de opslag |
 
 ---
 
 ## 1. Doel
 
-Lever een bruikbare wachtwoordmanager op Windows, macOS, iOS, visionOS en Android, waarbij de kluis lokaal is, geheimen versleuteld zijn in rust, en de betaalde ontgrendeling een eenmalige store-aankoop is in plaats van een abonnement of een account.
+Lever een bruikbare lokale kluis op Windows, macOS, iOS en Android, waarbij de kluis lokaal is, geheimen versleuteld zijn in rust, en de betaalde ontgrendeling een eenmalige store-aankoop is in plaats van een abonnement of een account.
 
 M0 is de basis die latere beveiligingsmijlpalen versterken. Verschillende van de shortcuts ervan zijn de reden dat M1–M4 bestaan.
 
@@ -22,8 +22,8 @@ M0 is de basis die latere beveiligingsmijlpalen versterken. Verschillende van de
 
 Het product had een werkend omhulsel nodig voordat het een beveiligingsarchitectuur kon rechtvaardigen:
 
-- Vijf platforms met verschillende invoer-, verpakkings- en storeregels.
-- Een kluis die bruikbaar is zonder account, met optionele sociale aanmelding.
+- Vier platforms met verschillende invoer-, verpakkings- en storeregels.
+- Een kluis zonder accountsysteem: direct installeren en gebruiken, zonder aanmelding of extern profiel.
 - Een betaalde ontgrendeling die offline werkt en een herinstallatie overleeft zonder licentieserver.
 - Een gegevensmodel dat eenvoudig genoeg is om te leveren: categorieën van login-items.
 
@@ -61,15 +61,15 @@ binnen de categorie, en de lengte ervan is begrensd.
 
 | Gebied | Gedrag |
 |------|-----------|
-| Kluis | Categorieën, toevoegen / bewerken / verwijderen, verplaatsen tussen categorieën, unieke titels |
+| Kluis | Categorieën, login-items, toevoegen / bewerken / verwijderen, verplaatsen tussen categorieën, unieke titels |
 | Generator | Instelbare lengte en tekensets, sterkte-indicator, kopiëren |
 | Beveiliging | Score plus lijst van zwakke / hergebruikte / oude wachtwoorden, doorklikken naar het item |
 | Zoeken | Meerterm-matching met aangehaalde zinnen |
 | Back-up | JSON-export en samenvoegen op wijzigingstijd |
 | Vergrendeling | PIN-vergrendelingsscherm, optionele biometrie, automatische vergrendeling, handmatige vergrendeling |
-| Accounts | E-mail, Google, Apple, gastmodus |
-| Instellingen | Taal, thema, klembordgedrag, gegevensbeheer |
-| Profiel | Account- en gebruiksgegevens |
+| Accountsysteem | Geen: de kluis opent rechtstreeks, zonder aanmelding of extern profiel |
+| Instellingen | Taal, thema, klembordinstellingen, gegevensbeheer |
+| Profiel | Lokale gebruiksgegevens en aankoopherstel; geen accountlogin |
 
 ### 3.5 Betaalde ontgrendeling
 
@@ -88,10 +88,10 @@ binnen de categorie, en de lengte ervan is begrensd.
 ## 4. Beslissingen die M0 overleefden
 
 1. **Alleen-lokale kluis.** Geen server slaat de kluis of de sleutel op.
-2. **Categorie → item-model.** Nog steeds de accountopslag in M5; andere recordtypen krijgen hun eigen opslag.
+2. **Categorie → item-model.** Nog steeds de login-itemopslag (accountopslag); kluisitemtypen die in 2.3.8 zijn toegevoegd delen de opslag met hun eigen velden, en andere recordtypen krijgen hun eigen opslag.
 3. **Authenticated encryption per geheim.** Nog steeds het primitief in elke latere mijlpaal.
 4. **Eenmalige store-ontgrendeling.** Ongewijzigd; alleen de toestandsmachine van het recht werd versterkt.
-5. **Accountvrij gebruik.** Gastmodus blijft een eersteklas pad.
+5. **Geen accountsysteem.** De kluis opent rechtstreeks, zonder aanmelding, sociale login of extern profiel.
 6. **Unieke titel per categorie.** Nog steeds afgedwongen door de versleutelde database in M3.
 7. **13 talen.** Elke latere functie voegt strings toe aan alle talen.
 

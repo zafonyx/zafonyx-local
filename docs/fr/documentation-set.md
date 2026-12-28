@@ -1,7 +1,9 @@
 # Zafonyx Local — jeu de documentation
 
-Documentation technique publique pour **Zafonyx Local**, gestionnaire de mots de passe et magasin de secrets local-first. Elle décrit l'architecture de sécurité atteinte, les garanties visées
-et les jalons restants.
+Documentation technique publique pour **Zafonyx Local**, un coffre local pour les données de sécurité. Identifiants,
+passkeys, clés SSH, clés API et paires de clés restent sur les appareils de l'utilisateur ; la synchronisation et le partage unidirectionnel
+passent par le réseau local, et l'export et l'import de sauvegarde déplacent un conteneur scellé. Ce jeu
+décrit l'architecture de sécurité atteinte, les garanties visées et les jalons restants.
 
 | | |
 |---|---|
@@ -89,7 +91,7 @@ version, sans jamais inclure de vrais contenus de coffre.
 |---|-----------|---------|--------|-------|
 | M0 | [Fondation et enveloppe produit](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Application multiplateforme, coffre local, déverrouillage boutique unique |
 | M1 | [Coffre sûr pour secrets](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Codes authentificateur, secrets effaçables, hygiène presse-papiers |
-| M2 | [Racine matérielle de confiance](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Clé de coffre enveloppée matériel, présence requise |
+| M2 | [Racine matérielle de confiance](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Clé de coffre enveloppée matériel, présence requise |
 | M3 | [Magasin de données chiffré](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Magasin relationnel chiffré avec migration vérifiée |
 | M4 | [Transfert zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Conteneur sauvegarde scellé, partage unidirectionnel, appariement post-quantique |
 | M5 | [Wallet : cartes bancaires](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Séparation Account / Wallet / Securities, records cartes |
@@ -115,7 +117,7 @@ Voir [open-questions.md](open-questions.md) pour les décisions de périmètre o
    il vit dans un tampon effaçable avec un seul propriétaire.
 3. **Pas de rétrogradation silencieuse.** Les barrières de version et de protocole refusent un pair ancien au lieu d'un chemin plus faible.
 4. **Les métadonnées sont des données.** Noms de catégories, titres et notes sont aussi confidentiels que les secrets.
-5. **Un type d'enregistrement par magasin.** Comptes, authentificateur, cartes, sauvegardes crypto et passkeys ne partagent ni liste ni schéma.
+5. **Les types d'enregistrement sont isolés.** Les types d'entrées du coffre (connexion, clé SSH, clé API, paire de clés publiques/privées) partagent le magasin d'entrées du coffre mais gardent leurs propres ensembles de champs ; les entrées d'authentificateur, passkeys, cartes et sauvegardes crypto ne partagent ni liste ni schéma avec eux.
 6. **Les revendications sont bornées.** Une garantie ici couvre données au repos et transport réseau. Elle ne survit pas à un SE compromis ni à un processus injecté en direct.
 
 ## Conventions
@@ -123,6 +125,7 @@ Voir [open-questions.md](open-questions.md) pour les décisions de périmètre o
 - « Vault key » : clé symétrique de 32 octets protégeant le contenu du coffre.
 - « Sealed » : chiffrement authentifié sous une clé que seule la partie visée peut dériver.
 - « Hardware-sealed » : clé de coffre enveloppée par une clé non exportable de puce ou trousseau OS, libération après présence utilisateur.
+- « Vault entry type » : connexion, clé SSH, clé API ou paire de clés publiques/privées. Chaque type n'affiche que les champs nécessaires ; seules les entrées de connexion sont proposées par Password Autofill et la recherche rapide.
 - Les numéros de version renvoient aux versions publiques de l'app.
 - Les identifiants de revendication (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) sont définis une fois et citables.
   La CI vérifie qu'aucun ne pend.

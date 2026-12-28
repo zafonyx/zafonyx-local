@@ -15,7 +15,12 @@ Este documento descreve como o produto foi projetado para tratar dados. Não é 
 
 ## 1. A posição estrutural
 
-**`DAT-01`** O produto não opera nenhum servidor que armazene dados de cofre, segredos ou dados de conta. Não há sincronização em nuvem, nenhuma chave do lado do servidor, nenhum escrow e nenhum backup remoto. A organização que fabrica o Zafonyx Local, portanto, não detém, processa nem tem acesso ao cofre de um cliente, e não pode produzi-lo sob solicitação — incluindo uma solicitação nossa a um cliente, ou de um cliente a nós.
+**`DAT-01`** O produto não opera nenhum servidor que armazene dados de cofre, segredos ou dados de conta.
+Não há sistema de contas, cofre em nuvem, sincronização em nuvem, nenhuma chave do lado do servidor, nenhum escrow, nenhuma
+recuperação pelo fornecedor e nenhum backup remoto. A sincronização em rede local e o compartilhamento unidirecional movem dados apenas
+entre os próprios dispositivos do usuário. A organização que fabrica o Zafonyx Local, portanto, não
+detém, processa nem tem acesso ao cofre de um cliente, e não pode produzi-lo sob solicitação —
+incluindo uma solicitação nossa a um cliente, ou de um cliente a nós.
 
 Um pequeno conjunto de endpoints de serviço existe para a build de máquina única — uma definição de atualização, uma API de pedidos e pagamentos e uma verificação de direito do dispositivo. Eles mantêm registros de pedido e de direito, nunca conteúdo do cofre. Estão listados por host em [data-monitor §8](data-monitor.md#8-os-nomes-de-servidor-esperados-allow-list) e na §3 abaixo.
 
@@ -33,8 +38,9 @@ Três consequências decorrem disso, e elas são a resposta para grande parte de
 
 | Dado | Armazenado no dispositivo | Criptografado | Pode sair do dispositivo |
 |------|------------------|-----------|----------------------|
-| Senhas, sementes de códigos de uso único, chaves privadas de passkey, segredos de cartão (planejados), material de recuperação criptográfica (planejado) | Sim | Sim, por registro | Apenas dentro de um contêiner selado que o usuário cria ou envia |
-| Nomes de categorias, títulos de entradas, notas | Sim | Metadados confidenciais, não criptografados individualmente em repouso | Apenas dentro de um contêiner selado |
+| Senhas, sementes de códigos de uso único, chaves privadas de passkey, chaves privadas SSH, segredos de chave de API, chaves privadas de pares de chaves, segredos de cartão (planejados), material de recuperação criptográfica (planejado) | Sim | Sim, por registro | Apenas dentro de um contêiner selado que o usuário cria ou envia |
+| Nomes de categorias, títulos de entradas, notas, nomes de usuário, alvos de host SSH, endpoints de API, chaves públicas | Sim | Metadados confidenciais, não criptografados individualmente em repouso | Apenas dentro de um contêiner selado |
+| Cópia local do preenchimento automático (plataformas Apple, usada pela extensão de Autofill do sistema) | Sim | Selada sob uma chave derivada por finalidade; limitada aos campos de login necessários para oferecer e preencher | Nunca; limpa quando o cofre é bloqueado ou o preenchimento automático é desativado |
 | Chave do cofre | Não — apenas em memória após presença | n/a | Nunca |
 | Registro de encapsulamento | Sim | Contém apenas a chave encapsulada | Nunca |
 | PIN do aplicativo | Nenhuma cópia legível | Selado por hardware quando disponível | Nunca |
@@ -46,7 +52,9 @@ Três consequências decorrem disso, e elas são a resposta para grande parte de
 
 **`DAT-03`** Nenhuma análise de produto é coletada. Não há SDK de análise de produto, nenhum rastreamento de comportamento e nenhum uso de identificador de publicidade.
 
-**`DAT-04`** O relatório de falhas é opcional, ativado por padrão e pode ser desativado nas Configurações. Ele exclui conteúdos do cofre, senhas, conteúdos da área de transferência, PINs, sementes e metadados. Sua carga útil é limitada ao necessário para reproduzir uma falha.
+**`DAT-04`** O relatório de falhas é opcional, ativado por padrão e pode ser desativado nas Configurações.
+Ele exclui conteúdos do cofre, senhas, chaves privadas, segredos de API, conteúdos da área de transferência, PINs,
+sementes e metadados. Sua carga útil é limitada ao necessário para reproduzir uma falha.
 
 ---
 
@@ -57,7 +65,7 @@ Existem sete caminhos: ações iniciadas pelo usuário (exportação de backup, 
 | Caminho | Gatilho | Conteúdo | Proteção |
 |------|---------|---------|------------|
 | Exportação de arquivo de backup | Ação do usuário | Contêiner selado inteiro | Selado sob uma chave derivada de frase secreta; nenhum metadado em texto claro; o usuário escolhe para onde vai |
-| Transferência em LAN ou compartilhamento unidirecional | Ação do usuário, por sessão | Categorias selecionadas e seus segredos | Sessão autenticada pós-quântica; entrega única; unidirecionalidade imposta pelo remetente |
+| Transferência em LAN ou compartilhamento unidirecional | Ação do usuário, por sessão | Categorias selecionadas e seus registros, incluindo seus segredos | Sessão autenticada pós-quântica; entrega única; unidirecionalidade imposta pelo remetente |
 | Compra na plataforma | Ação do usuário | Transação da loja, como para qualquer aplicativo pago | Tratada inteiramente pela loja da plataforma sob seus próprios termos |
 | Relatório de falhas | Ativado por padrão; o usuário pode desativar | Dados de pilha e ambiente, nenhum dado do cofre | O provedor é o único terceiro que recebe qualquer coisa |
 | Definição de atualização (build de máquina única) | Quando uma atualização é verificada, ou a tela de atualização é carregada | Uma consulta de versão; nenhum dado do cofre | Requisição HTTPS para `app.passwordsafevault.com`; a resposta apenas descreve a tela de atualização |
@@ -79,7 +87,10 @@ Existem sete caminhos: ações iniciadas pelo usuário (exportação de backup, 
 | Serviço de pedido e pagamento (build de máquina única) | Processa o pedido, recebe o pagamento e registra o direito | Metadados de pedido e direito, como em qualquer compra direta; nunca dados do cofre |
 | Endpoint de definição de atualização (build de máquina única) | Serve a definição da tela de atualização | A consulta de versão; nunca dados do cofre |
 
-**`DAT-07`** O cofre funciona plenamente em modo convidado, e nenhuma função do cofre depende de uma conta conectada.
+**`DAT-07`** Não há sistema de contas e não há login social. O cofre abre diretamente, e o Perfil é usado para informações
+locais de uso e Restaurar compras, não como login do Zafonyx Local. Onde uma compra usa uma conta da loja da plataforma, essa
+conta é entre o usuário e a loja da plataforma e é usada apenas para pagamento e restauração; nenhum provedor de identidade
+recebe dados do produto.
 
 **`DAT-08`** Nenhum outro terceiro está envolvido além das linhas acima. Não há fornecedor de análise, nenhuma rede de publicidade, nenhum corretor de dados e nenhum suboperador tratando conteúdo do cofre.
 
@@ -97,6 +108,7 @@ que nomeie qualquer outro servidor é inesperada e deve ser relatada por meio de
 |-----------|--------------|
 | Uso normal | Os dados permanecem no dispositivo até o usuário excluí-los |
 | Exclusão de uma entrada ou registro | Esse registro é removido do armazenamento |
+| Cópia do preenchimento automático | Em plataformas Apple, limpa quando o cofre é bloqueado ou o preenchimento automático é desativado; no Android, o preenchimento automático exige desbloqueio enquanto o cofre está bloqueado; removida com os dados do app |
 | Redefinição explícita | O usuário é solicitado a confirmar, então o cofre e seu registro de encapsulamento são removidos |
 | Desinstalação do aplicativo | Se os dados do aplicativo também são removidos depende da plataforma; trate como não garantido e redefina antes de desinstalar |
 | Relatórios de falhas | Retidos pelo provedor sob sua própria política; não recebemos dados do cofre para reter |
@@ -132,8 +144,9 @@ Como a organização não detém dados de cofre de clientes, o fluxo usual de ac
 ## 8. Proveniência
 
 Consolida os fatos de fluxo de dados publicados por marco — notadamente
-[M0 §3.4](milestones/m0-foundation.md#34-conjunto-de-recursos) para a superfície de conta opcional,
+[M0 §3.4](milestones/m0-foundation.md#34-conjunto-de-recursos) para a postura sem conta,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-higiene-da-área-de-transferência) para o tratamento da área de transferência,
-[M2](milestones/m2-hardware-root-of-trust.md) para o PIN,
-[M4](milestones/m4-zero-trust-transfer.md) para os dois caminhos de saída, e
-[M7](milestones/m7-passkeys.md) para chaves privadas de passkey — além do invariante local-first em [00-overview §3](milestones/00-overview.md#3-invariantes-transversais). Nenhum diagrama interno de fluxo de dados ou contrato de fornecedor é reproduzido.
+[M2](milestones/m2-hardware-root-of-trust.md) para o PIN e a custódia de chaves em hardware,
+[M4](milestones/m4-zero-trust-transfer.md) para os dois caminhos de saída,
+[M7](milestones/m7-passkeys.md) para chaves privadas de passkey, e os recursos entregues nas versões 2.3.4–2.3.8
+(preenchimento automático de senhas, tipos de entrada do cofre, agente SSH) — além do invariante local-first em [00-overview §3](milestones/00-overview.md#3-invariantes-transversais). Nenhum diagrama interno de fluxo de dados ou contrato de fornecedor é reproduzido.

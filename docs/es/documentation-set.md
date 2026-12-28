@@ -1,6 +1,9 @@
 # Zafonyx Local — conjunto de documentación
 
-Documentación técnica pública de **Zafonyx Local**, gestor de contraseñas y almacén de secretos local-first. Describe la arquitectura de seguridad alcanzada, las garantías previstas
+Documentación técnica pública de **Zafonyx Local**, una bóveda local para datos de seguridad. Inicios de sesión,
+claves de acceso, claves SSH, claves de API y pares de claves permanecen en los dispositivos del usuario; la sincronización y la compartición unidireccional
+funcionan por la red local, y la exportación e importación de copias de seguridad mueven un contenedor sellado. Este conjunto
+describe la arquitectura de seguridad alcanzada, las garantías previstas
 y los hitos que quedan.
 
 | | |
@@ -89,7 +92,7 @@ versión, sin incluir nunca contenido real de bóveda.
 |---|-----------|---------|--------|-------|
 | M0 | [Fundación y envoltorio del producto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multiplataforma, bóveda local, desbloqueo único de tienda |
 | M1 | [Bóveda segura para secretos](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Códigos autenticador, secretos borrables, higiene del portapapeles |
-| M2 | [Raíz de confianza de hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Clave de bóveda envuelta por hardware, presencia requerida |
+| M2 | [Raíz de confianza de hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Clave de bóveda envuelta por hardware, presencia requerida |
 | M3 | [Almacén de datos cifrado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Almacén relacional cifrado con migración verificada |
 | M4 | [Transferencia de confianza cero](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenedor de copia de seguridad sellado, intercambio unidireccional, emparejamiento post-cuántico |
 | M5 | [Cartera: tarjetas bancarias](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Separación Cuenta / Cartera / Valores, registros de tarjetas |
@@ -115,7 +118,9 @@ Véase [open-questions.md](open-questions.md) para decisiones de alcance abierta
    vive en un búfer borrable con un único propietario.
 3. **Sin degradación silenciosa.** Las barreras de versión y protocolo rechazan un par antiguo en lugar de una ruta más débil.
 4. **Los metadatos son datos.** Nombres de categoría, títulos y notas son tan confidenciales como los secretos.
-5. **Un tipo de registro por almacén.** Cuentas, autenticador, tarjetas, copias cripto y claves de acceso no comparten lista ni esquema.
+5. **Los tipos de registro están aislados.** Los tipos de entrada de la bóveda (inicio de sesión, clave SSH, clave de API, par de claves
+   pública/privada) comparten el almacén de entradas de la bóveda pero mantienen sus propios conjuntos de campos; los elementos de autenticador, las claves de acceso,
+   las tarjetas y las copias cripto no comparten lista ni esquema con ellos.
 6. **Las afirmaciones tienen límites.** Una garantía aquí cubre datos en reposo y transporte en red. No sobrevive a un SO comprometido ni a un proceso inyectado en vivo.
 
 ## Convenciones
@@ -123,6 +128,8 @@ Véase [open-questions.md](open-questions.md) para decisiones de alcance abierta
 - «Vault key»: clave simétrica de 32 bytes que protege el contenido de la bóveda.
 - «Sealed»: cifrado autenticado bajo una clave que solo la parte destinataria puede derivar.
 - «Hardware-sealed»: clave de bóveda envuelta por una clave no exportable de chip o llavero del SO, liberación tras presencia del usuario.
+- «Tipo de entrada de la bóveda»: inicio de sesión, clave SSH, clave de API o par de claves pública/privada. Cada tipo muestra
+  solo los campos que necesita; solo las entradas de inicio de sesión las ofrecen el Autollenado de contraseñas y la búsqueda rápida.
 - Los números de versión remiten a versiones públicas de la app.
 - Los identificadores de afirmación (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) se definen una vez y son citables.
   La CI comprueba que ninguno quede pendiente.

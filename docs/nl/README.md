@@ -1,8 +1,10 @@
 # Zafonyx Local — Openbare beveiligingsdocumentatie
 
-[Zafonyx Local](https://www.zafonyx.com) is een local-first wachtwoordmanager en geheimenkluis voor
-Windows, macOS, iOS, visionOS en Android. Deze repository bevat de openbare beveiligingsdocumentatie: wat het product beschermt, hoe het
-is ontworpen om dat te beschermen, en wat het niet claimt.
+[Zafonyx Local](https://www.zafonyx.com) is een lokale kluis voor beveiligingsgegevens op Windows, macOS,
+iOS/iPadOS en Android. Login-gegevens, passkeys, SSH-sleutels, API-sleutels en sleutelparen blijven op je apparaten.
+Deel ze tussen apparaten, exporteer een verzegelde back-up en importeer deze terug. Er is geen cloudkluis en
+geen cloudsynchronisatie. Deze repository bevat de openbare beveiligingsdocumentatie: wat het product beschermt,
+hoe het is ontworpen om dat te beschermen, en wat het niet claimt.
 
 | | |
 |---|---|
@@ -33,15 +35,22 @@ en [SECURITY.md](SECURITY.md) als je een kwetsbaarheid meldt.
 
 ## Wat het product is
 
-- **Local-first.** De kluis en de bijbehorende sleutel blijven op het apparaat. Er is geen server die
-  een van beide bevat, geen cloudsynchronisatie en geen account nodig om de kluis te gebruiken.
-- **Vijf platforms** vanuit één gedeelde gebruikersinterface: Windows, macOS, iOS, visionOS en Android. Linux is
-  gepland; web wordt niet ondersteund en is op de korte termijn niet gepland.
-- **Eenmalige aankoop.** Via de platformstores, of rechtstreeks voor de single-machine-build. Er is
-  geen abonnement.
+- **Local-first.** De kluis, de bijbehorende sleutel en de gegevens blijven op je apparaten. Er is geen server die
+  de kluis of de sleutel bevat, geen accountsysteem en geen cloudsynchronisatie. Lokale netwerksynchronisatie en
+  eenrichtingsdeling verplaatsen gegevens alleen tussen je eigen apparaten; een verzegelde back-up kan door de
+  gebruiker worden geëxporteerd en geïmporteerd.
+- **Vier platforms** vanuit één gedeelde gebruikersinterface: Windows, macOS, iOS/iPadOS en Android.
+  Linux is gepland; er is geen webkluis en die is op de korte termijn niet gepland.
+- **Gratis met limieten, één keer ontgrendeld.** Het gratis plan omvat elke functie met limieten voor items en
+  overdrachten; een eenmalige aankoop via de platformstores — of rechtstreeks voor de single-machine-build —
+  heft de limieten op. Er is geen abonnement.
 - **Uitgebracht** tot en met 2.4.1: door hardware omhulde kluissleutel die alleen vrijkomt na aanwezigheid van de gebruiker,
   versleutelde relationele opslag met geverifieerde migratie, verzegelde back-upcontainer, geauthenticeerde
-  post-kwantumoverdracht, ingebouwde authenticator, passkeys als platformauthenticator.
+  post-kwantum lokale synchronisatie en eenrichtingsdeling, ingebouwde authenticator, kluisitemtypen (login-items,
+  SSH-sleutels, API-sleutels en openbare/private sleutelparen), SSH-agent op macOS en Windows, Password
+  Autofill op Apple (Safari en systeemapps) en Android (Chrome getest), en passkeys als
+  platformauthenticator. Windows gebruikt vandaag in-app auto-type; webformulier-Autofill wacht op een
+  browserextensie die nog niet is uitgebracht.
 - **Gepland**: een Wallet-sectie voor bankkaarten en back-uprecords voor cryptovaluta (2.5.0). Gepland
   materiaal is ontwerp, geen uitgebracht gedrag, en wordt overal waar het voorkomt als zodanig aangeduid.
 
@@ -99,8 +108,10 @@ Reviewers moeten elke lezing die sterker is dan deze lijst buiten beschouwing la
 - **Geen bescherming tegen een gecompromitteerd besturingssysteem**, noch tegen code die tijdens een cryptografische bewerking in het
   draaiende proces wordt geïnjecteerd. Hardware-omhulling hardt offline kopieën
   en rustend geheugen; het is geen runtime-sandbox.
-- **Geen cloud, geen synchronisatie, geen herstel.** Er is geen server-side kluis, geen sleutelbewaring en geen manier
-  om een vergeten back-upwachtwoordzin te herstellen. Dit is een ontwerpeigenschap, geen ontbrekende functie.
+- **Geen cloudkluis, geen cloudsynchronisatie, geen herstel.** Er is geen server-side kluis, geen sleutelbewaring,
+  geen herstel door de leverancier en geen manier om een vergeten back-upwachtwoordzin te herstellen. Lokale
+  netwerksynchronisatie en delen zijn apparaat-naar-apparaat en vereisen een actie van de gebruiker. Dit is een
+  ontwerpeigenschap, geen ontbrekende functie.
 - **Geen server-side kluis, geen door de server afgedwongen licentie.** Geen server bevat kluisgegevens, een escrow-sleutel
   of een kopie van uw kluis. De platformstore — of, voor de single-machine-build, het entitlement-endpoint van de
   leverancier — wordt geraadpleegd om een aankoop te bevestigen; geen van beide ontvangt kluisgegevens.

@@ -19,7 +19,7 @@ l'appareil et n'est jamais stockée non enveloppée. [Cryptographie §1](cryptog
 
 **Wrap record** — Seule copie durable de la clé du coffre : clé enveloppée et niveau de garde qui l'a produite. Inutile sans clé d'enveloppe.
 
-**Hardware-sealed** — Enveloppée par une clé ne quittant pas la puce, libérée seulement après présence utilisateur. Windows, macOS, iOS, visionOS et Android seulement. Linux Planned ; web non supporté.
+**Hardware-sealed** — Enveloppée par une clé ne quittant pas la puce, libérée seulement après présence utilisateur. Windows, macOS, iOS et Android seulement. Linux Planned ; web non supporté.
 [Cryptographie §3](cryptography.md#3-niveaux-de-garde-de-clé)
 
 **Sealed** — Chiffrement authentifié sous une clé que seule la partie visée peut dériver. Pour secrets et conteneurs, pas pour décrire un appareil.
@@ -56,12 +56,20 @@ l'appareil et n'est jamais stockée non enveloppée. [Cryptographie §1](cryptog
 
 ## Enregistrements et stockage
 
-**Record type** — Classe d'élément stocké avec son magasin et sa clé de sauvegarde : comptes, authentificateur, passkeys, cartes (Planned), records crypto (Planned). Les types ne partagent jamais une liste.
+**Record type** — Classe d'élément stocké avec son magasin et sa clé de sauvegarde : entrées de connexion, authentificateur, passkeys, cartes (Planned), records crypto (Planned). Les types d'enregistrement ne partagent jamais une liste.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-et-architecture-de-linformation)
 
-**Passkey** — Credential WebAuthn stocké dans son propre ensemble d'enregistrements à l'intérieur du coffre chiffré. La clé privée est en ciphertext, libérée pour signature seulement après un geste de présence utilisateur ; un lien optionnel non secret le rattache à une entrée de compte. [M7](milestones/m7-passkeys.md)
+**Vault entry type** — L'un des types d'entrée stockés dans le coffre : connexion, clé SSH, clé API ou paire de clés publiques/privées. Chaque type a son propre ensemble de champs et sa propre limite de taille de secret ; seules les entrées de connexion sont proposées par Password Autofill et la recherche rapide. Un type inconnu provenant d'une build plus récente est préservé et jamais traité comme une connexion.
 
-**Account store** — Modèle catégorie → entrées pour les identifiants. Rien d'autre.
+**SSH agent** — Fonctionnalité optionnelle macOS et Windows qui signe les défis SSH avec les clés privées SSH stockées dans le coffre. Chaque requête demande une approbation ; des hôtes cibles optionnels limitent les serveurs qui reçoivent une clé ; la clé sert uniquement à signer et est effacée de la mémoire de travail ensuite. iOS et Android stockent les entrées de clés SSH mais n'exécutent pas l'agent.
+
+**Password Autofill** — Fonctionnalité de plateforme qui propose les identifiants et mots de passe de connexion enregistrés aux applications et navigateurs via le fournisseur Autofill système, sans le presse-papiers. Disponible sur Apple (Safari et applications utilisant l'Autofill système) et Android (Chrome testé et applications liées). Seules les entrées de connexion correspondant à un site, ou à une application Android liée, sont proposées ; l'Autofill de codes de vérification n'est pas inclus. Sous Windows, les entrées stockent le nom d'utilisateur et des hôtes nus pour une extension navigateur qui n'est pas encore livrée ; l'auto-saisie dans l'app est disponible à la place.
+
+**Autofill copy** — Sur plateformes Apple, copie locale scellée des champs de connexion que l'extension Autofill système lit après présence utilisateur. Effacée au verrouillage du coffre ou à la désactivation d'Autofill.
+
+**Passkey** — Credential WebAuthn stocké dans son propre ensemble d'enregistrements à l'intérieur du coffre chiffré. La clé privée est en ciphertext, libérée pour signature seulement après un geste de présence utilisateur ; un lien optionnel non secret le rattache à une entrée de connexion. [M7](milestones/m7-passkeys.md)
+
+**Account store** — Modèle catégorie → entrées pour les entrées de connexion. Ne détient rien d'autre et n'est pas un système de compte ; le produit n'a ni connexion ni compte distant.
 
 **Encrypted relational store** — Base chiffrée unique remplaçant le stockage document entier, permettant écritures par enregistrement et contraintes magasin.
 [M3](milestones/m3-encrypted-data-store.md)

@@ -32,6 +32,9 @@ Elke uitgebrachte beveiligingseigenschap wordt gecontroleerd door een test die f
 | Een privésleutel van een passkey is ciphertext in rust en komt alleen vrij om te ondertekenen na aanwezigheid van de gebruiker | Inspectie in rust en een negatieve test waarbij de aanwezigheidsprompt wordt geannuleerd | M7 |
 | Een assertion vereist een gebaar van gebruikersaanwezigheid; er is geen pad voor stilzwijgend ondertekenen | Assertiepoging zonder gebaar en met de kluis vergrendeld | M7 |
 | Passkeys doorlopen back-up en overdracht met herversleuteling; een oudere peer ontvangt alleen wachtwoorden en codes | Round-trip- en peercontroles over versies heen | M7 |
+| Kluisitemtypen houden hun velden en geheimen gescheiden; alleen login-items worden aangeboden door Autofill en snel zoeken | Round-trip- en negatieve zichtbaarheidscontroles per type | 2.3.8 |
+| SSH-privésleutels zijn ciphertext in rust en komen alleen vrij om te ondertekenen na goedkeuring per verzoek; een geweigerd, geannuleerd of vergrendeld verzoek ondertekent niets | Inspectie in rust, negatieve goedkeurings- en vergrendelingstests, en host-scope-tests | 2.3.8 |
+| Password Autofill biedt alleen overeenkomende login-items aan, vereist een ontgrendelde kluis en wist de Apple Autofill-kopie bij vergrendeling | Matchfixtures, negatieve vergrendelingspoorttests en inspectie van de kopie in rust | 2.3.4 |
 
 **`ASR-01`** Een beveiligingseigenschap wordt pas als uitgebracht beschouwd wanneer een test erop kan falen. Eigenschappen zonder uitvoerbare controle worden beschreven als ontworpen, niet als gegarandeerd.
 
@@ -44,7 +47,7 @@ Elke uitgebrachte beveiligingseigenschap wordt gecontroleerd door een test die f
 Op het niveau dat een reviewer nodig heeft, zonder een testplan te publiceren dat neerkomt op een kaart van de implementatie:
 
 - **Round-trip en inspectie in rust** voor elk versleuteld recordtype.
-- **Negatieve tests** voor elke poort: verkeerde referentie, geannuleerde prompt, gemanipuleerde invoer, gedowngradeerde peer, opnieuw afgespeeld bericht.
+- **Negatieve tests** voor elke poort: verkeerde referentie, geannuleerde prompt, gemanipuleerde invoer, gedowngradeerde peer, opnieuw afgespeeld bericht, geweigerd SSH-ondertekenverzoek en vergrendeld Autofill-verzoek.
 - **Foutinjectie** op de twee punten waar een fout gegevens kan verliezen: de wrap-upgrade en de store-migratie.
 - **Apparaatmatrix-testing** voor bewarings-tiers, op hardware en op emulators, inclusief het pad zonder chip.
 - **Gedragsvergelijking** waar de garantie over ononderscheidbaarheid gaat — een verkeerd token moet er voor de peer precies zo uitzien als een verkeerde PIN.
@@ -138,7 +141,8 @@ Claims dragen identificatoren zodat een reviewer ze kan citeren, en zodat deze r
 Opgebouwd uit de eigenschappenlijsten en risicosecties van
 [M0](milestones/m0-foundation.md#7-security-properties) tot en met
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), de passkey-eigenschappen in
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), de compatibiliteitsregels in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), de uitgebrachte 2.3.4–2.3.8-controles voor
+Password Autofill, kluisitemtypen en de SSH-agent, de compatibiliteitsregels in
 [openstaande vragen §3](open-questions.md#3-compatibiliteits--en-upgraderegels), en
 [SECURITY.md](SECURITY.md). Geen intern testplan, defecttracker of samenwerkingsrecord is
 gereproduceerd.

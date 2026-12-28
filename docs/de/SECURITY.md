@@ -46,6 +46,10 @@ Reproduzieren Sie gegen einen Tresor, den Sie zu Testzwecken angelegt haben. Wen
   Zurücksetzen oder Deinstallation auf der Festplatte bleibt.
 - Backup, Wiederherstellung, Einweg-Freigabe und LAN-Transfer, einschließlich Protokoll-Downgrade und Replay.
 - Geheimnishandhabung in der laufenden App: Puffer, Zwischenablage, Logs, Absturzberichte, Bildschirmaufnahme.
+- Tresoreintragstypen und der SSH-Agent: Feldisolierung, Speicherung privater Schlüssel, Host-Begrenzung,
+  Freigabe pro Anfrage und Löschen aus dem Arbeitsspeicher.
+- Password Autofill: Seiten- und App-Abgleich, die versiegelte Apple-Autofill-Kopie und das
+  Sperr-Gate-Verhalten.
 - Der Passkey-Plattform-Authenticator-Pfad: Credential-Speicherung, Erstellung, Assertion und das
   User-Presence-Gate.
 - Alles, was einem Prozess unter demselben Benutzer Tresorinhalte ohne Nutzerpräsenz ermöglicht, auf einer Plattform, auf der die hardware-gestützte Stufe beansprucht wird.
@@ -60,8 +64,9 @@ Reproduzieren Sie gegen einen Tresor, den Sie zu Testzwecken angelegt haben. Wen
   auswirkung. Das ist ein akzeptiertes Risiko — siehe [offene Fragen](open-questions.md).
 - Schwachstellen in Drittanbieter-Bibliotheken oder Plattform-SDKs. Melden Sie diese upstream; sagen Sie uns nur
   Bescheid, wenn unsere Nutzung der Bibliothek eine separate Auswirkung erzeugt.
-- Fehlende Features, einschließlich fehlendem Cloud-Sync, Kontowiederherstellung oder serverseitiger
-  Lizenzdurchsetzung. Das ist beabsichtigt.
+- Fehlende Features, einschließlich fehlendem Cloud-Sync, Anbieter-Kontowiederherstellung, Web-Formular-
+  Autofill unter Windows oder serverseitiger Lizenzdurchsetzung. Das ist beabsichtigt oder dokumentierte
+  Lücken, keine Defekte.
 - Befunde, die Modifikation des App-Bundles, erneutes Signieren oder Deaktivieren von OS-Schutzmechanismen erfordern.
 
 ---

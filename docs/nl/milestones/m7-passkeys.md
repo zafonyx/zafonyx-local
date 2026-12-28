@@ -26,7 +26,7 @@ en logt niet in bij een site.
 ## 2. Probleem
 
 Vóór 2.4.0 sloeg de kluis wachtwoorden, authenticatorcodes en itemtypen op, maar geen
-WebAuthn-referenties. Naarmate diensten overstappen op passkeys, wordt een wachtwoordmanager die er
+WebAuthn-referenties. Naarmate diensten overstappen op passkeys, wordt een kluis die er
 geen kan bewaren een gedeeltelijk overzicht van de accounts van een gebruiker.
 
 Een passkey is geen wachtwoord of authenticator-seed:
@@ -83,7 +83,7 @@ Sleutelregels:
 | iOS / iPadOS | Systeem-credential-provider op iOS/iPadOS 17 of later, ingeschakeld in Instellingen → Algemeen → Automatisch invullen en wachtwoorden. Browsers gebruiken het systeemsheet, zodat Zafonyx Local daar kan worden gekozen. Face ID, Touch ID of de apparaatcode ontgrendelt een verzoek |
 | Android | Credential-provider op Android 14 of later; Zafonyx Local kan worden gekozen als credential-provider voor apps en Chrome. Oudere Android-versies slaan passkeys op en synchroniseren ze zonder als provider te fungeren |
 
-Er wordt geen platform-authenticatorintegratie geclaimd voor Linux (gepland) of visionOS. Op Linux
+Er wordt geen platform-authenticatorintegratie geclaimd voor Linux (gepland). Op Linux
 worden passkeys alleen opgeslagen en gesynchroniseerd.
 
 **Standaardisatiewerk:** WebAuthn Level 2 of later, COSE-sleutelcodering, CBOR en ES256 over
@@ -190,7 +190,7 @@ een lokale WebAuthn-daemon.
 | Risico | Status |
 |------|--------|
 | OS-authenticator-API's verschillen per platform en vereisen providerregistratie | Per platform uitgebracht; de interface naar de app blijft smal |
-| Geen platform-authenticatorintegratie op Linux (gepland) of visionOS | Bekende kloof; op geen van beide wordt platform-authenticatorintegratie geclaimd, en Linux slaat passkeys alleen op en synchroniseert ze |
+| Geen platform-authenticatorintegratie op Linux (gepland) | Bekende kloof; daar wordt platform-authenticatorintegratie niet geclaimd, en Linux slaat passkeys alleen op en synchroniseert ze |
 | Attestation is `none` | Geaccepteerd; een relying party die attestation vereist, wordt niet ondersteund |
 | Passkeys zijn waardevol en moeilijk te back-uppen | Vanaf dag één opgenomen in de verzegelde back-up en overdracht |
 | Ondertekenen vereist een ontgrendelde kluis | Aanwezigheidspoort vóór ondertekenen; de kluissleutel wordt nooit in een langlevende buffer met platte tekst gehouden |

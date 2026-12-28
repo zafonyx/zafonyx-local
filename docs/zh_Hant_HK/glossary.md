@@ -18,7 +18,7 @@
 
 **Wrap record** — 密保庫密鑰的唯一持久副本：包裹後的密鑰，以及產生它的托管層級。沒有包裹密鑰則無用。
 
-**Hardware-sealed** — 由無法離開安全晶片的密鑰包裹，僅在用戶在場後釋放。僅適用 Windows、macOS、iOS、visionOS 與 Android。Linux 為 Planned；不支援網頁。
+**Hardware-sealed** — 由無法離開安全晶片的密鑰包裹，僅在用戶在場後釋放。僅適用 Windows、macOS、iOS 與 Android。Linux 為 Planned；不支援網頁。
 [Cryptography §3](cryptography.md#3-密鑰托管層級)
 
 **Sealed** — 在僅預期方可衍生之密鑰下的經驗證加密。用於秘密與容器，非描述裝置。
@@ -55,12 +55,20 @@
 
 ## 記錄與儲存
 
-**Record type** — 具自有儲存與備份金鑰的儲存項目類別：帳戶、驗證器項目、通行密鑰、銀行卡（Planned）、加密貨幣記錄（Planned）。類型不共用清單。
+**Record type** — 具自有儲存與備份金鑰的儲存項目類別：登入項目、驗證器項目、通行密鑰、銀行卡（Planned）、加密貨幣記錄（Planned）。記錄類型不共用清單。
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-導覽與資訊架構)
 
-**Passkey** — 存於加密密保庫內自有記錄集的 WebAuthn 憑據。私鑰為密文，僅在用戶在場手勢後為簽署而釋放；可選非保密連結將其附加至帳戶項目。[M7](milestones/m7-passkeys.md)
+**Vault entry type** — 密保庫項目類型之一：登入、SSH 金鑰、API 金鑰或公／私鑰對。每種類型有其欄位集與秘密大小上限；只有登入項目會由密碼自動填寫與快速搜尋提供。來自較新版本的未知類型會被保留，永不視為登入。
 
-**Account store** — 原本「類別對項目」模型，僅存放登入。不含其他類型。
+**SSH agent** — macOS 與 Windows 上的可選功能，以存於密保庫的 SSH 私鑰為 SSH 挑戰簽署。每次請求均要求批准；可選主機目標限制哪些伺服器接收密鑰；密鑰僅用於簽署，之後自工作記憶體清除。iOS 與 Android 儲存 SSH 金鑰項目但不執行代理程式。
+
+**Password Autofill** — 平台功能，透過系統自動填寫提供者向應用程式與瀏覽器提供已儲存的登入用戶名與密碼，無需剪貼簿。在 Apple（Safari 及使用系統自動填寫的應用程式）與 Android（Chrome 已測試及綁定的應用程式）可用。只有網站相符或綁定 Android 應用程式的登入項目會提供；不包括驗證碼自動填寫。在 Windows 上，項目為一個尚未發佈的瀏覽器擴充儲存用戶名與裸主機名稱；目前改用應用程式內自動輸入。
+
+**Autofill copy** — 在 Apple 平台上，系統自動填寫擴充在用戶在場後讀取的密封裝置上登入欄位副本。密保庫鎖定或自動填寫關閉時清除。
+
+**Passkey** — 存於加密密保庫內自有記錄集的 WebAuthn 憑據。私鑰為密文，僅在用戶在場手勢後為簽署而釋放；可選非保密連結將其附加至登入項目。[M7](milestones/m7-passkeys.md)
+
+**Account store** — 原本「類別對項目」模型，僅存放登入項目。不含其他類型，亦不是帳戶系統；產品沒有登入或遠端帳戶。
 
 **Encrypted relational store** — 取代整份文件儲存的單一加密資料庫，支援逐筆寫入與儲存層強制約束。
 [M3](milestones/m3-encrypted-data-store.md)

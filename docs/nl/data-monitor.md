@@ -16,8 +16,7 @@ beschrijving van de interne werking van het product.
 ## 1. Wat deze handleiding toont, en wat niet
 
 De claim van het product is smal en testbaar: er is geen server die kluisgegevens opslaat, geen
-productanalytics en geen synchronisatie. Crashrapportage is optioneel en kan worden uitgeschakeld
-in Instellingen.
+productanalytics en geen cloudsynchronisatie. Lokale netwerksynchronisatie en eenmalig delen zijn alleen apparaat-naar-apparaat. Crashrapportage is optioneel en kan worden uitgeschakeld in Instellingen.
 
 Deze handleiding laat je het netwerkverkeer bekijken dat aan het app-proces wordt toegeschreven en
 dat vergelijken met die claim, op macOS of op Windows.
@@ -257,7 +256,7 @@ het kanaal in [SECURITY.md](SECURITY.md).
 
 Welke set van toepassing is, hangt af van de build die je draait.
 
-### 8.1 Store-build (account)
+### 8.1 Store-build
 
 | Servernaam (`sni`) | Doel | Wat het ontvangt |
 |---------------------|---------|------------------|
@@ -284,8 +283,8 @@ achter. Een capture toont je de host hoe dan ook.
 
 ### 8.3 Lokaal netwerktransport (geen openbare server)
 
-Lokale netwerksynchronisatie is peer-to-peer tussen twee apparaten op hetzelfde lokale netwerk
-(Ethernet of Wi-Fi). Het benadert geen enkele openbare server, dus er verschijnt geen servernaam in
+Lokale netwerksynchronisatie en eenmalig delen zijn peer-to-peer tussen twee apparaten op hetzelfde lokale
+netwerk (Ethernet of Wi-Fi). Ze benaderen geen enkele openbare server, dus er verschijnt geen servernaam in
 een capture voor dit verkeer — de peer is een adres op het lokale subnet, geen openbare `sni`.
 
 Het ontvangende apparaat luistert alleen terwijl een koppelings- of delingsvenster voor

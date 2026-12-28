@@ -17,13 +17,15 @@ Zusammenfassung für Reviews, kein Ersatz für Ihre eigene Bewertung. Bei Widers
 
 | Asset | Bedeutung | Ort |
 |-------|------------|----------|
-| Tresorgeheimnisse | Passwörter, TOTP-Seeds, Kartengeheimnisse, Krypto-Recovery-Material | Chiffretext auf Festplatte; Klartext nur in löschbarem Puffer bei Offenlegung |
-| Tresor-Metadaten | Kategorien, Titel, Notizen, Konten | Vertraulich; in Backup versiegelt |
+| Tresorgeheimnisse | Login-Passwörter, Authenticator-Seeds, SSH-Private-Keys, API-Key-Geheimnisse, Private Keys von Schlüsselpaaren, Passkey-Private-Keys, Kartengeheimnisse (Planned), Krypto-Recovery-Material (Planned) | Chiffretext auf Festplatte; Klartext nur in löschbarem Puffer bei Offenlegung |
+| Tresor-Metadaten | Kategorien, Titel, Notizen, Benutzernamen, Host-Ziele, API-Endpunkte, öffentliche Schlüssel, Zähler | Vertraulich; in Backup versiegelt |
 | Tresorschlüssel | 32 Bytes, öffnet alles | Nie im Ruhezustand unverpackt; Freigabe nach Präsenz |
 | Geräte-Credential | Entsperrt App; kann PIN-Kopie versiegeln | Nie übertragen, nie Transfer-Credential |
 | Backup-Passphrase | Einziger Schlüssel zu Off-Device-Container | Nur Nutzer; kein Escrow |
 | Pairing-Token | Transfer-Session-Entropie | Lokal angezeigt, nie übertragen |
 | Passkey-Private-Keys | Auth gegen vertrauenswürdige Parteien | Im Ruhezustand als Chiffretext; Klartext nur beim Signieren |
+| SSH-Agent-Freigaben | Gemerkte Freigaben für eine Prozesslebensdauer | Nur im Speicher; verworfen, wenn der Tresor gesperrt oder der Agent ausgeschaltet wird |
+| Lokale Autofill-Kopie (Apple) | Login-Felder, die die System-Autofill-Erweiterung anbieten darf | Versiegelt unter zweckabgeleitetem Schlüssel auf dem Gerät; gelöscht, wenn der Tresor gesperrt oder Autofill ausgeschaltet wird |
 | Berechtigungsstatus | Entsperrte kostenpflichtige Flächen | Plattform-Store oder für den Single-Machine-Build der Zahlungsdienst des Anbieters; niemals Tresordaten |
 
 **`THR-01`** Vertraulichkeit eines Geheimnisses umfasst seine Metadaten. Ein Kategoriename oder Titel ist so vertraulich wie das Nachbarpasswort.
@@ -74,8 +76,10 @@ Zusammenfassung für Reviews, kein Ersatz für Ihre eigene Bewertung. Bei Widers
 | **`THR-08`** | Peer erzwingt schwachen Austausch | Altes Protokoll, Replay | Ja | Versions-Gate; kein Fallback |
 | **`THR-09`** | Nutzer-Prozess während Krypto-Operation | Injektion, Hooking | **Nein** | Restrisiko; §5 |
 | **`THR-10`** | Über-die-Schulter-Schauen | Screenshot/Foto | Teilweise | Maskierung, bedarfsweises Einblenden, Aufnahme-Blockierung wo OS erlaubt |
-| **`THR-11`** | Clipboard-Beobachter | Manager, OS-Historie | Teilweise | Einmal-Kopie, Auto-Clear, Historie-Purge |
+| **`THR-11`** | Clipboard-Beobachter | Manager, OS-Historie | Teilweise | Einzelner Kopierpfad, begrenztes Löschen pro Typ, Löschen bei Rückkehr zur App, Clipboard-Aus-Schalter; Plattform-Historie bereinigt wo erlaubt, und Armed Delivery unter Windows tippt das Geheimnis, ohne das Clipboard zu beschreiben |
 | **`THR-12`** | Kompromittiertes OS/Hypervisor | Speicher- und I/O-Kontrolle | **Nein** | Außerhalb des App-Umfangs |
+| **`THR-14`** | Lokaler Prozess fordert eine SSH-Signatur an | Läuft als angemeldeter Nutzer; bittet den SSH-Agent zu signieren | Ja, abhängig vom Tresorzustand | Tresor muss entsperrt sein; jede Anfrage verlangt eine Freigabe in der App und bestätigt die Identität mit OS-/Geräteauthentifizierung wo verfügbar; gemerkte Freigabe nur im Speicher bis zur Sperre; optionale Hosts am Eintrag begrenzen, welche Server den Schlüssel erhalten; Schlüssel wird nur zum Signieren verwendet und danach gelöscht |
+| **`THR-15`** | Bösartige App oder Website fordert Password Autofill an | Präsentiert dem System-Autofill-Provider eine Website- oder App-Identität | Teilweise | Nur Login-Einträge mit passender Website oder gebundener App werden angeboten; der System-Provider liefert das Ausfüllen; Nutzerpräsenz ist erforderlich; kein Clipboard; Sperren des Tresors stoppt Fills; gespoofte Web-Domains werden nicht über die Browser-Allowlist hinaus vertraut, und mehrteilige Public Suffixes matchen nur exakt |
 
 ---
 
@@ -103,6 +107,7 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 | Keine Chip-Stufe auf Linux (Planned) | Linux | Bekannte Lücke; Hardware-Behauptung begrenzt |
 | Backup-Passphrase-Entropie = Nutzerverantwortung | Dateien | Nur Mindestlänge |
 | Verlorene Passphrase nicht wiederherstellbar | Backups | By design: kein Escrow, kein Wiederherstellungsdienst, keine Hintertür |
+| Verlust eines hardware-gebundenen Schlüssels (Windows Hello entfernt, TPM geleert oder Profil verschoben) kann den Tresor auf diesem PC unöffnbar machen | Hardware-gebundene Plattformen | Aus exportiertem Backup wiederherstellen oder von einem anderen Gerät synchronisieren; keine Anbieter-Wiederherstellung |
 | LAN-Host blockiert Pairing-Fenster | LAN | Verfügbarkeits-Belästigung; keine Vertraulichkeit |
 | Klartext-Metadaten auf Gerät | Lokaler Speicher | Wie Titel-Modell; Geheimnisse verschlüsselt |
 | Kompromittiertes OS schlägt alles oben | Alle | Keine App-Kontrolle überlebt |
@@ -120,8 +125,10 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 | M2 | Schlüsseldatei-Diebstahl und Malware ohne Präsenz (`THR-02`, `THR-03`) |
 | M3 | Ganzdokument-Korruption und Teilwrites; transaktionale Integrität |
 | M4 | Backup- und Transfer-Vertraulichkeit, Downgrade, Replay (`THR-05`–`THR-08`) |
+| 2.3.4 (Shipped) | Password Autofill: Lebenszyklus der lokalen Kopie, Sperr-Gate, Seiten- und App-Abgleich |
+| 2.3.8 (Shipped) | Feldisolierung der Tresoreintragstypen; Speicherung von SSH-Private-Keys und Freigabe pro Signieranfrage (`THR-14`) |
+| M7 (2.4.0) | Passkey-Speicherung, verschlüsselte private Schlüssel, präsenzgesteuerte Assertion |
 | M5–M6 (Planned) | Wallet-Datensatz-Isolation; Bankkarten- und Krypto-Recovery-Geheimnisse |
-| M7 | Passkey-Speicherung, verschlüsselte private Schlüssel, präsenzgesteuerte Assertion |
 
 ---
 
@@ -129,7 +136,7 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 
 - Eine Behauptung benennt die Eigenschaft, nicht den Mechanismus. Mechanismus zur Entscheidung → schriftliche Vereinbarung — [Zusicherung](assurance.md#6-nachweise-unter-nda).
 - Nicht genannte Plattform → Behauptung deckt sie nicht.
-- „Hardware-versiegelt“ = Umfang fünf Plattformen in [Kryptographie §3](cryptography.md#3-schlüssel-verwahrungsstufen).
+- „Hardware-versiegelt“ = Umfang vier Plattformen in [Kryptographie §3](cryptography.md#3-schlüssel-verwahrungsstufen).
 - Dokumentation wirkt stärker als dieser Abschnitt → melden, nicht maximale Lesart annehmen.
 
 ---

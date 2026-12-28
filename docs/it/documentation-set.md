@@ -1,7 +1,10 @@
 # Zafonyx Local — insieme di documentazione
 
-Documentazione tecnica pubblica per **Zafonyx Local**, password manager e secret store local-first.
-Descrive l’architettura di sicurezza raggiunta, le garanzie mirate e le milestone ancora aperte.
+Documentazione tecnica pubblica per **Zafonyx Local**, un vault locale per dati di sicurezza. Login,
+passkey, chiavi SSH, chiavi API e coppie di chiavi restano sui dispositivi dell’utente; la
+sincronizzazione e la condivisione unidirezionale avvengono sulla rete locale, e l’esportazione e
+l’importazione del backup spostano un contenitore sigillato. Descrive l’architettura di sicurezza
+raggiunta, le garanzie mirate e le milestone ancora aperte.
 
 | | |
 |---|---|
@@ -97,7 +100,7 @@ includete mai contenuti reali del vault.
 |---|-----------|---------|--------|-------|
 | M0 | [Fondamenta e guscio del prodotto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multipiattaforma, vault locale, sblocco store una tantum |
 | M1 | [Vault sicuro per i segreti](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Codici authenticator, segreti cancellabili, igiene clipboard |
-| M2 | [Radice di fiducia hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped su cinque piattaforme | Chiave vault hardware-wrapped, rilasciata solo con presenza utente |
+| M2 | [Radice di fiducia hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped su quattro piattaforme | Chiave vault hardware-wrapped, rilasciata solo con presenza utente |
 | M3 | [Archivio dati cifrato](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Store relazionale cifrato con migrazione verificata |
 | M4 | [Trasferimento zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenitore backup sigillato, condivisione unidirezionale, pairing post-quantum |
 | M5 | [Wallet: carte bancarie](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Divisione Account / Wallet / Securities, record carte |
@@ -124,8 +127,10 @@ Leggere [open-questions.md](open-questions.md) per decisioni di ambito aperte e 
 3. **Nessun downgrade silenzioso.** I gate di versione e protocollo rifiutano un peer vecchio anziché
    ricadere su un percorso più debole.
 4. **I metadata sono dati.** Nomi categoria, titoli voci e note sono riservati quanto i segreti accanto.
-5. **Un tipo di record per store.** Account, item authenticator, carte, backup crypto e passkey non
-   condividono lista né schema.
+5. **I tipi di record sono isolati.** I tipi di voce del vault (login, chiave SSH, chiave API,
+   coppia di chiavi pubblico/private) condividono lo store delle voci del vault ma mantengono i
+   propri insiemi di campi; item authenticator, passkey, carte e backup crypto non condividono con
+   loro lista né schema.
 6. **Le affermazioni sono scoping.** Una garanzia qui copre dati a riposo e trasporto di rete. Non
    afferma di sopravvivere a un OS compromesso o a un processo live iniettato.
 
@@ -135,6 +140,9 @@ Leggere [open-questions.md](open-questions.md) per decisioni di ambito aperte e 
 - «Sealed» indica cifratura autenticata sotto una chiave che solo la parte prevista può derivare.
 - «Hardware-sealed» indica che la chiave del vault è wrappata da una chiave non esportabile da chip o
   keystore OS, e il rilascio richiede presenza utente.
+- «Tipo di voce del vault» indica login, chiave SSH, chiave API o coppia di chiavi pubblico/private.
+  Ogni tipo mostra solo i campi di cui ha bisogno; solo le voci login sono offerte da Password
+  Autofill e Quick Search.
 - I numeri di release si riferiscono alle versioni pubbliche dell’app.
 - Gli identificatori di affermazione (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) sono definiti una volta e
   citabili. La CI verifica che nessuno resti dangling.

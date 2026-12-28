@@ -36,10 +36,10 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 
 | Pregunta | Respuesta |
 |----------|--------|
-| ¿Qué plataformas? | Windows, macOS, iOS, visionOS y Android, desde una interfaz compartida. Linux está planned; la web no es compatible |
-| ¿Existe un agente, una extensión del navegador o un servicio en segundo plano? | No. La app es el cliente; no hay ningún componente de servidor que usted opere ni extensión requerida |
+| ¿Qué plataformas? | Windows, macOS, iOS/iPadOS y Android, desde una interfaz compartida. Linux está planned; no hay bóveda web, y no está planned a corto plazo |
+| ¿Existe un agente, una extensión del navegador o un servicio en segundo plano? | Sin componente de servidor que usted opere y sin extensión del navegador requerida. En macOS y Windows la app incluye un agente SSH que firma a través de la bóveda tras aprobación por solicitud. El Autollenado de contraseñas usa el proveedor del SO en Apple y Android; en Windows, los campos de entrada están preparados para una extensión del navegador que aún no se ha enviado, y la autoescritura integrada en la app está disponible hoy |
 | ¿Cómo se despliega en una empresa? | Instalación por dispositivo a través de la distribución normal de apps de la plataforma. No existe una compilación específica de MDM; se aplica la gestión de plataforma estándar |
-| ¿Requiere una cuenta? | No. El uso como invitado es una ruta de primera clase — `DAT-07` |
+| ¿Requiere una cuenta? | No. No hay sistema de cuentas; la bóveda se abre directamente y Perfil es información de uso local más Restaurar compras — `DAT-07` |
 | ¿Funciona sin conexión? | Completamente, incluido el desbloqueo de pago una vez verificada la titularidad — por la tienda de plataforma o, para la compilación de máquina única, por una comprobación previa contra el endpoint de titularidad del vendedor |
 | ¿Existe una consola de administración? | No, y no hay ninguna prevista. No existe un lugar central donde existan datos de bóveda o listas de usuarios |
 | ¿Cómo se entregan las actualizaciones? | A través de las tiendas de la plataforma, que las firman — `ASR-05`. La compilación de máquina única lee además una definición de actualización del endpoint de actualizaciones del vendedor |
@@ -51,7 +51,7 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 
 | Pregunta | Respuesta |
 |----------|--------|
-| ¿Qué protege los secretos en reposo? | AES-256-GCM, por secreto, nonce nuevo cada vez — `CRY-04` |
+| ¿Qué protege los secretos en reposo? | AES-256-GCM, por secreto, nonce nuevo cada vez — incluidas las claves privadas SSH, los secretos de claves de API y las claves privadas de pares de claves — `CRY-04` |
 | ¿Dónde vive la clave de bóveda? | Nunca en reposo desenvuelta; envuelta por una clave no exportable en el chip de seguridad del dispositivo o el llavero del SO — `CRY-01`, `CRY-13` |
 | ¿Se libera la clave sin que intervenga el usuario? | No, en niveles respaldados por chip. Se requiere presencia una vez por inicio de la app — `CRY-13` |
 | ¿Es post-cuántico? | El handshake de transferencia usa ML-KEM-768, efímero por sesión — `CRY-06`. El cifrado simétrico de la bóveda no se ve afectado por esa clase de ataque |
@@ -70,6 +70,7 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 | ¿Está disponible SSO o SAML? | No. No operamos ningún servicio de identidad, y no hay ninguna identidad central que afirmar |
 | ¿Está disponible MFA? | La bóveda no tiene un inicio de sesión remoto basado en contraseña que proteger. La puerta de presencia es el control; los códigos basados en tiempo existen para las cuentas del usuario, no para nuestro producto |
 | ¿Cómo se maneja la separación de privilegios? | La app se ejecuta como el usuario; la separación es entre el usuario y el límite del chip de seguridad, no entre roles de la app — [threat model §2](threat-model.md#2-límites-de-confianza) |
+| ¿Cómo se usan las claves SSH? | Se almacenan como entradas de clave SSH de la bóveda. En macOS y Windows, el agente SSH opcional firma con ellas tras aprobación por solicitud y borra la clave de la memoria de trabajo; los hosts de una entrada limitan qué servidores reciben esa clave. iOS y Android almacenan entradas de clave SSH pero no ejecutan el agente |
 | ¿Qué sucede tras repetidos intentos fallidos de PIN? | Un número acotado de fallos activa un tiempo de reutilización y un nivel respaldado por chip alcanza además el límite de reintentos de hardware. Los umbrales exactos se retienen: consulte el [modelo de divulgación](documentation-set.md#modelo-de-divulgación) |
 
 ---
@@ -120,10 +121,10 @@ declaración de cumplimiento con la que no hayamos sido evaluados.
 
 | Pregunta | Respuesta |
 |----------|--------|
-| Modelo de licencia | Compra única: a través de las tiendas de plataforma o directamente para la compilación de máquina única. Restaurada tras reinstalar. Sin suscripción |
+| Modelo de licencia | Plan gratuito con límites de elementos y transferencias; una compra única a través de las tiendas de plataforma o directamente para la compilación de máquina única desbloquea recuentos y transferencias ilimitados y se restaura tras reinstalar. Sin suscripción |
 | ¿Se aplica la licencia del lado del servidor? | No. La titularidad se verifica con la tienda de plataforma o, para la compilación de máquina única, contra el endpoint de titularidad del vendedor; la bóveda en sí nunca depende de que esa comprobación tenga éxito |
 | ¿Cuál es el canal de soporte? | El rastreador de issues público de este repositorio para preguntas sobre documentación; el canal privado en [SECURITY.md](SECURITY.md) para vulnerabilidades |
-| ¿Cuál es la hoja de ruta? | 2.4.0 claves de acceso (shipped); 2.5.0 tarjetas bancarias de cartera y registros de respaldo de criptomonedas (planned) — véase [milestones](milestones/00-overview.md) |
+| ¿Cuál es la hoja de ruta? | 2.3.4 Autollenado de contraseñas, 2.3.8 tipos de entrada de la bóveda y agente SSH, y 2.4.0 claves de acceso (todas shipped); 2.5.0 tarjetas bancarias de cartera y registros de respaldo de criptomonedas (planned) — véase [milestones](milestones/00-overview.md) |
 | ¿Qué pasa si el vendedor desaparece? | La bóveda es local y el formato está documentado a nivel de diseño; los contenedores de respaldo son autónomos. La legibilidad a largo plazo depende de que el formato del texto cifrado permanezca estable y, para un desbloqueo de pago, de la disponibilidad de la tienda o de una titularidad ya verificada — `CRY-02` |
 
 ---

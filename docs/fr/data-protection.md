@@ -18,8 +18,10 @@ l'absence de certification est dite clairement — voir [assurance](assurance.md
 ## 1. Position structurelle
 
 **`DAT-01`** Le produit n'exploite aucun serveur stockant coffre, secrets ou données de compte.
-Pas de sync cloud, pas de clé serveur, pas d'escrow ni sauvegarde distante. L'organisation
-derrière Zafonyx Local ne détient, ne traite ni n'accède au coffre client,
+Pas de système de compte, pas de coffre cloud, pas de synchronisation cloud, pas de clé serveur, pas d'escrow,
+pas de récupération par le vendeur ni de sauvegarde distante. La synchronisation sur réseau local et le partage
+unidirectionnel ne déplacent des données qu'entre les appareils de l'utilisateur. L'organisation
+derrière Zafonyx Local ne détient, ne traite ni n'accède donc au coffre client,
 et ne peut pas le produire sur demande — y compris de nous vers un client ou inversement.
 
 Un petit ensemble de points de terminaison de service existe pour la build monoposte — une définition
@@ -44,8 +46,9 @@ Trois conséquences, réponse à une large part des questionnaires fournisseur :
 
 | Données | Sur appareil | Chiffré | Peut quitter l'appareil |
 |------|------------------|-----------|----------------------|
-| Mots de passe, seeds TOTP, clés privées passkey, secrets cartes (Planned), matériel récupération crypto (Planned) | Oui | Oui, par enregistrement | Seulement dans conteneur scellé créé ou envoyé par l'utilisateur |
-| Catégories, titres, notes | Oui | Métadonnées confidentielles, pas chiffrement individuel au repos | Seulement dans conteneur scellé |
+| Mots de passe, seeds TOTP, clés privées passkey, clés privées SSH, secrets de clés API, clés privées des paires de clés, secrets cartes (Planned), matériel récupération crypto (Planned) | Oui | Oui, par enregistrement | Seulement dans conteneur scellé créé ou envoyé par l'utilisateur |
+| Catégories, titres, notes, noms d'utilisateur, hôtes cibles SSH, points de terminaison API, clés publiques | Oui | Métadonnées confidentielles, pas chiffrement individuel au repos | Seulement dans conteneur scellé |
+| Copie Autofill locale (plateformes Apple, utilisée par l'extension Autofill système) | Oui | Scellée sous clé dérivée par usage ; limitée aux champs de connexion nécessaires pour proposer et remplir | Jamais ; effacée au verrouillage du coffre ou à la désactivation d'Autofill |
 | Clé de coffre | Non — mémoire après présence | n/a | Jamais |
 | Enregistrement d'enveloppe | Oui | Contient seulement la clé enveloppée | Jamais |
 | PIN application | Pas de copie lisible | Scellé matériel si disponible | Jamais |
@@ -58,7 +61,7 @@ Trois conséquences, réponse à une large part des questionnaires fournisseur :
 **`DAT-03`** Aucune analytique produit. Pas de SDK analytique, pas de suivi comportement, pas d'identifiant publicitaire.
 
 **`DAT-04`** Rapports de plantage optionnels, activés par défaut, désactivables dans Réglages.
-Excluent coffre, mots de passe, presse-papiers, PIN, seeds et métadonnées. Charge utile limitée à la reproduction d'un plantage.
+Excluent coffre, mots de passe, clés privées, secrets API, presse-papiers, PIN, seeds et métadonnées. Charge utile limitée à la reproduction d'un plantage.
 
 ---
 
@@ -72,7 +75,7 @@ et de paiement, et une vérification d'habilitation d'appareil. Rien d'autre ne 
 | Chemin | Déclencheur | Contenu | Protection |
 |------|---------|---------|------------|
 | Export fichier sauvegarde | Action utilisateur | Conteneur scellé entier | Scellé sous clé dérivée phrase ; pas de métadonnées en clair |
-| Transfert LAN ou partage unidirectionnel | Action utilisateur, par session | Catégories et secrets sélectionnés | Session post-quantique authentifiée ; livraison unique ; unidirectionnel côté émetteur |
+| Transfert LAN ou partage unidirectionnel | Action utilisateur, par session | Catégories et leurs enregistrements sélectionnés, y compris leurs secrets | Session post-quantique authentifiée ; livraison unique ; unidirectionnel côté émetteur |
 | Achat plateforme | Action utilisateur | Transaction boutique | Entièrement sous conditions de la boutique |
 | Rapport plantage | Défaut on ; opt-out | Pile et environnement, pas coffre | Seul tiers recevant quoi que ce soit |
 | Définition de mise à jour (build monoposte) | Lorsqu'une mise à jour est vérifiée, ou que l'écran de mise à jour est chargé | Une requête de version ; aucune donnée de coffre | Requête HTTPS vers `app.passwordsafevault.com` ; la réponse décrit seulement l'écran de mise à jour |
@@ -94,7 +97,11 @@ et de paiement, et une vérification d'habilitation d'appareil. Rien d'autre ne 
 | Service de commande et de paiement (build monoposte) | Traite la commande, encaisse le paiement et enregistre l'habilitation | Métadonnées de commande et d'habilitation, comme pour tout achat direct ; jamais de données de coffre |
 | Point de terminaison de définition de mise à jour (build monoposte) | Sert la définition de l'écran de mise à jour | La requête de version ; jamais de données de coffre |
 
-**`DAT-07`** Coffre pleinement utilisable en invité ; aucune fonction coffre ne dépend d'un compte connecté.
+**`DAT-07`** Il n'y a pas de système de compte ni de connexion sociale. Le coffre s'ouvre directement, et
+Profil sert aux informations d'usage locales et à Restaurer les achats, pas de connexion à Zafonyx Local.
+Lorsqu'un achat utilise un compte de boutique de plateforme, ce compte est entre l'utilisateur et la boutique
+de plateforme et sert uniquement au paiement et à la restauration ; aucun fournisseur d'identité ne reçoit de
+données du produit.
 
 **`DAT-08`** Aucun autre tiers au-delà des lignes ci-dessus. Pas de fournisseur d'analytique, de réseau publicitaire, de courtier de données, ni de sous-traitant traitant le contenu du coffre.
 
@@ -112,6 +119,7 @@ de l'application qui nomme tout autre serveur est inattendue et doit être signa
 |-----------|--------------|
 | Usage normal | Données sur appareil jusqu'à suppression par l'utilisateur |
 | Suppression entrée | Retrait du magasin |
+| Copie Password Autofill | Sur plateformes Apple, effacée au verrouillage du coffre ou à la désactivation d'Autofill ; sur Android, Autofill exige le déverrouillage pendant que le coffre est verrouillé ; supprimée avec les données de l'app |
 | Réinitialisation explicite | Confirmation puis suppression coffre et enveloppe |
 | Désinstallation | Nettoyage app-data selon plateforme ; pas garanti — réinitialiser avant |
 | Rapports plantage | Rétention selon politique fournisseur ; nous ne recevons pas de coffre |
@@ -150,8 +158,9 @@ du fournisseur de plantages.
 
 ## 8. Provenance
 
-Consolide les faits de flux publiés par jalon — [M0 §3.4](milestones/m0-foundation.md#34-jeu-de-fonctionnalités) surface compte optionnelle,
+Consolide les faits de flux publiés par jalon — notamment [M0 §3.4](milestones/m0-foundation.md#34-jeu-de-fonctionnalités) pour la position sans compte,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-hygiène-du-presse-papiers) presse-papiers,
-[M2](milestones/m2-hardware-root-of-trust.md) pour le PIN,
-[M4](milestones/m4-zero-trust-transfer.md) pour les deux chemins de sortie, et
-[M7](milestones/m7-passkeys.md) pour les clés privées passkey — plus l'invariant local-first dans [00-overview §3](milestones/00-overview.md#3-invariants-transversaux). Aucun schéma de flux interne ni contrat fournisseur reproduit.
+[M2](milestones/m2-hardware-root-of-trust.md) pour le PIN et la garde matérielle de la clé,
+[M4](milestones/m4-zero-trust-transfer.md) pour les deux chemins de sortie,
+[M7](milestones/m7-passkeys.md) pour les clés privées passkey, et les fonctionnalités Shipped 2.3.4–2.3.8
+(Password Autofill, types d'entrées du coffre, agent SSH) — plus l'invariant local-first dans [00-overview §3](milestones/00-overview.md#3-invariants-transversaux). Aucun schéma de flux interne ni contrat fournisseur reproduit.

@@ -49,6 +49,10 @@ valor desechable.
 - Copia de seguridad, restauración, intercambio unidireccional y transferencia LAN, incluida degradación de
   protocolo y rejugado.
 - Manejo de secretos en la app en ejecución: búferes, portapapeles, registros, informes de fallo, captura de pantalla.
+- Tipos de entrada de la bóveda y el agente SSH: aislamiento de campos, almacenamiento de claves privadas, alcance por host,
+  aprobación por solicitud y borrado de la memoria de trabajo.
+- Autollenado de contraseñas: coincidencia de sitios y apps, la copia sellada de Autollenado de Apple y el comportamiento
+  de la puerta de bloqueo.
 - La ruta del autenticador de plataforma de claves de acceso: almacenamiento de credenciales, creación,
   aserción y la puerta de presencia del usuario.
 - Cualquier cosa que permita a un proceso del mismo usuario obtener contenido de bóveda sin
@@ -64,8 +68,9 @@ valor desechable.
   confidencialidad. Riesgo aceptado — véase [preguntas abiertas](open-questions.md).
 - Vulnerabilidades en bibliotecas de terceros o SDK de plataforma. Infórmenlas upstream;
   indíquenoslo solo si nuestro uso de la biblioteca crea un impacto distinto.
-- Funciones ausentes, incluida la ausencia de sync en la nube, recuperación de cuenta o
-  aplicación de licencia en servidor. Son elecciones deliberadas.
+- Funciones ausentes, incluida la ausencia de sincronización en la nube, recuperación de cuenta por el vendedor,
+  Autollenado de formularios web en Windows o aplicación de licencia en servidor. Son elecciones deliberadas o
+  lagunas documentadas, no defectos.
 - Hallazgos que exigen modificar el paquete de la app, volver a firmarlo o
   desactivar protecciones del SO.
 

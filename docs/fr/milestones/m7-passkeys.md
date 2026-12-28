@@ -25,7 +25,7 @@ synchronise quand même les passkeys ; elle ne crée ni ne signe pour un site.
 ## 2. Problème
 
 Avant la 2.4.0, le coffre stockait mots de passe, codes d'authentificateur et types d'entrées, mais pas les credentials WebAuthn.
-À mesure que les services passent aux passkeys, un gestionnaire de mots de passe qui ne peut pas en détenir devient une trace partielle des comptes d'un utilisateur.
+À mesure que les services passent aux passkeys, un coffre qui ne peut pas en détenir devient une trace partielle des comptes d'un utilisateur.
 
 Une passkey n'est ni un mot de passe ni une seed d'authentificateur :
 
@@ -81,7 +81,7 @@ Règles clés :
 | iOS / iPadOS | Fournisseur de credentials système sur iOS/iPadOS 17 ou ultérieur, activé dans Réglages → Général → Remplissage automatique et mots de passe. Les navigateurs utilisent la feuille système, où Zafonyx Local peut être choisi. Face ID, Touch ID ou le code d'accès de l'appareil déverrouille une requête |
 | Android | Fournisseur de credentials sur Android 14 ou ultérieur ; Zafonyx Local peut être choisi comme fournisseur de credentials pour les applications et Chrome. Les versions Android plus anciennes stockent et synchronisent les passkeys sans agir comme fournisseur |
 
-Aucune intégration d'authentificateur de plateforme n'est revendiquée pour Linux (Planned) ni visionOS. Sous Linux,
+Aucune intégration d'authentificateur de plateforme n'est revendiquée pour Linux (Planned). Sous Linux,
 les passkeys sont seulement stockées et synchronisées.
 
 **Travail normatif :** WebAuthn Level 2 ou ultérieur, encodage de clés COSE, CBOR, et ES256 sur clés P-256,
@@ -186,7 +186,7 @@ service cloud de synchronisation passkey séparé, et un daemon WebAuthn local.
 | Risque | Statut |
 |------|--------|
 | Les API d'authentificateur OS diffèrent par plateforme et exigent l'enregistrement d'un fournisseur | Shipped par plateforme ; l'interface côté app reste étroite |
-| Pas d'intégration d'authentificateur de plateforme sous Linux (Planned) ni visionOS | Lacune connue ; l'intégration d'authentificateur de plateforme n'est revendiquée sur ni l'un ni l'autre, et Linux stocke et synchronise seulement les passkeys |
+| Pas d'intégration d'authentificateur de plateforme sous Linux (Planned) | Lacune connue ; l'intégration d'authentificateur de plateforme n'y est pas revendiquée, et Linux stocke et synchronise seulement les passkeys |
 | L'attestation est `none` | Accepté ; une partie de confiance qui exige une attestation n'est pas prise en charge |
 | Les passkeys ont une grande valeur et sont difficiles à sauvegarder | Inclues dans la sauvegarde scellée et le transfert dès le départ |
 | La signature exige un coffre déverrouillé | Barrière de présence avant signature ; la clé du coffre n'est jamais gardée dans un tampon clair de longue durée |

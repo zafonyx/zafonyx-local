@@ -30,9 +30,13 @@ chave de wrapping dentro do limite de segurança da plataforma (não exportável
         ▼
 chave de cofre embrulhada  ──►  chave de cofre (32 bytes, apenas em memória, apenas após presença)
                               ├── criptografia autenticada por segredo
-                              │     senhas · segredos de autenticador · segredos de cartão
-                              │     material de recuperação criptográfica · chaves privadas de passkey
-                              └── chaves derivadas por propósito ──► chave do banco de dados
+                              │     senhas · segredos de autenticador
+                              │     chaves privadas de passkey · chaves privadas SSH
+                              │     segredos de chave de API · chaves privadas de par de chaves
+                              │     segredos de cartão · material de recuperação criptográfica
+                              └── chaves derivadas por propósito
+                                      ├── chave do banco de dados
+                                      └── chave da cópia local do preenchimento automático (Apple)
 ```
 
 | Chave | Tamanho | Onde repousa | Tempo de vida | Protege |
@@ -73,8 +77,10 @@ propósito, então a exposição de uma chave derivada não expõe a chave de co
 | Armazenamento relacional criptografado | SQLCipher sobre SQLite, com chave da chave do banco de dados | A build se recusa a abrir um armazenamento não criptografado | — | `CRY-11` |
 | Aleatoriedade | CSPRNG do SO | Toda chave, nonce, token e PIN de sessão | — | `CRY-12` |
 
-**`CRY-04`** Todo registro de segredo é individualmente criptografado e autenticado sob a chave de cofre com um
-nonce aleatório novo. Um nonce nunca é reutilizado sob a mesma chave.
+**`CRY-04`** Todo registro de segredo — incluindo senhas de login, segredos de autenticador, chaves privadas de
+passkey, chaves privadas SSH, segredos de chave de API e as chaves privadas de pares de chaves — é
+individualmente criptografado e autenticado sob a chave de cofre com um nonce aleatório novo. Um nonce é
+nunca reutilizado sob a mesma chave.
 
 **`CRY-05`** Uma passphrase de backup é alongada com uma KDF memory-hard cujos parâmetros declarados são
 lidos do contêiner e verificados quanto a limites *antes* de a KDF executar, então um arquivo forjado não pode
@@ -128,15 +134,15 @@ um chip de segurança mas não consegue completar a operação é tratado como n
 
 | Plataforma | Melhor nível disponível |
 |------------|--------------------------|
-| Windows | Com suporte de chip onde presente (A/B/C), keystore do SO caso contrário (D), wrap por PIN como piso (E) |
-| macOS, iOS, visionOS | Com suporte de chip, liberado após um prompt de credencial do dispositivo (A/B) |
-| Android | Armazenamento com suporte de hardware onde presente (A/B/C), wrap por PIN em emuladores e dispositivos sem ele (E) |
+| Windows | TPM 2.0 com Windows Hello onde presente (A/B/C), keystore do SO caso contrário (D), wrap por PIN como piso (E) |
+| macOS, iOS | Secure Enclave, liberado após um prompt de credencial do dispositivo (A/B) |
+| Android | Android Keystore / StrongBox onde presente (A/B/C), wrap por PIN em emuladores e dispositivos sem ele (E) |
 | Linux (Planned) | Keystore do SO (D) com wrap por PIN como piso (E); um nível com suporte de chip está Planned |
 
 **`CRY-13`** Em toda plataforma onde o nível A, B ou C está em uso, um processo executando como o usuário
 logado não consegue obter a chave de cofre do disco sem que o usuário aprove uma liberação.
 
-**`CRY-14`** A afirmação "hardware-sealed" aplica-se apenas a Windows, macOS, iOS, visionOS e Android. No
+**`CRY-14`** A afirmação "hardware-sealed" aplica-se apenas a Windows, macOS, iOS e Android. No
 Linux, quando for Shipped, a chave de cofre é protegida pelo armazenamento seguro do SO, e uma pasta de dados do aplicativo
 copiada não é inútil para o mesmo usuário ali. Este limite é repetido onde quer que a afirmação apareça.
 
@@ -152,6 +158,15 @@ dentro do fluxo do cofre, então não pode sobreviver até a coleta de lixo ou e
 
 **`CRY-16`** Material de segredo descriptografado nunca é gravado em um log, um relatório de falha, um arquivo de diagnóstico
 ou um corpo de rede. Apenas metadados de ciclo de vida e de erro são registrados.
+
+**`CRY-18`** A assinatura pelo agente SSH libera uma chave privada SSH apenas para a operação de assinatura, após
+aprovação por solicitação. A chave é usada apenas para assinar e é limpa da memória de trabalho
+imediatamente depois; ela nunca sai do cofre como texto claro. Alvos de host opcionais na entrada SSH
+limitam quais hosts podem receber essa chave.
+
+**`CRY-19`** Onde a extensão Autofill da Apple mantém uma cópia local de registros de login, essa cópia é
+selada sob uma chave derivada por finalidade, contém apenas os campos necessários para oferecer e preencher um login, e
+é limpa quando o cofre é bloqueado ou o preenchimento automático é desativado.
 
 Lacunas residuais nesta área — texto de método de entrada, caminhos de colagem, gerenciadores de área de transferência e a ausência
 de isolamento fora do heap — estão listadas em [questões abertas](open-questions.md#2-limitações-conhecidas)
@@ -216,6 +231,10 @@ validado, certificado ou aprovado sob esse padrão. Veja [garantia](assurance.md
 - **Nenhum sigilo direto (forward secrecy) para o conteúdo do cofre.** A chave de cofre é de longa duração por design; a efemeridade
   por sessão aplica-se apenas a sessões de transferência.
 - **Nenhuma criptografia negável e nenhum volume oculto.** Há um cofre e ele é o que diz ser.
+- **Nenhum preenchimento automático de códigos de verificação.** O preenchimento automático de senhas preenche apenas
+  nomes de usuário e senhas de login; códigos de uso único permanecem no autenticador integrado.
+- **Nenhum agente SSH no iOS ou Android.** Essas plataformas armazenam entradas de chave SSH mas não executam o
+  agente; o agente SSH é distribuído apenas no macOS e no Windows.
 
 ---
 
@@ -227,6 +246,7 @@ Derivado do comportamento criptográfico Shipped de 2.0 até 2.4.1 conforme desc
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md) e
 [M4](milestones/m4-zero-trust-transfer.md), com
-[M7](milestones/m7-passkeys.md) para a suíte de assinatura de passkey. Escolhas de API por
+[M7](milestones/m7-passkeys.md) para a suíte de assinatura de passkey, e os recursos entregues nas versões 2.3.4 e
+2.3.8 (preenchimento automático de senhas, tipos de entrada do cofre e assinatura pelo agente SSH). Escolhas de API por
 plataforma, nomes de itens do keystore, layouts de rede e parâmetros exatos de custo são omitidos sob o
 [modelo de divulgação](documentation-set.md#modelo-de-divulgação).

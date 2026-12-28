@@ -36,10 +36,10 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 
 | Domanda | Risposta |
 |----------|--------|
-| Quali piattaforme? | Windows, macOS, iOS, visionOS e Android, da un’interfaccia condivisa. Linux è planned; il web non è supportato |
-| Esiste agent, estensione browser o servizio in background? | No. L’app è il client; non c’è un componente server che gestite voi, né un’estensione obbligatoria |
+| Quali piattaforme? | Windows, macOS, iOS/iPadOS e Android, da un’interfaccia condivisa. Linux è planned; non esiste un vault web e nessuno è previsto nel breve periodo |
+| Esiste agent, estensione browser o servizio in background? | Nessun componente server che gestite voi e nessuna estensione browser obbligatoria. Su macOS e Windows l’app include un SSH agent che firma tramite il vault dopo approvazione per richiesta. Password Autofill usa il provider del sistema operativo su Apple e Android; su Windows, i campi della voce sono predisposti per un’estensione browser non ancora distribuita, e oggi è disponibile l’auto-type integrato nell’app |
 | Come si distribuisce in enterprise? | Installazione per dispositivo tramite la distribuzione app normale della piattaforma. Nessuna build MDM dedicata; vale la gestione standard della piattaforma |
-| Richiede un account? | No. L’uso guest è un percorso di prima classe — `DAT-07` |
+| Richiede un account? | No. Non c’è sistema di account; il vault si apre direttamente, e Profile contiene informazioni di utilizzo locali più Ripristina acquisti — `DAT-07` |
 | Funziona offline? | Sì, incluso lo sblocco a pagamento una volta verificato l’entitlement — dallo store di piattaforma, oppure per la build single-machine da un controllo precedente sull’endpoint di entitlement del vendor |
 | C’è una console admin? | No, e non è prevista. Non esiste un punto centrale con dati del vault o elenchi utenti |
 | Come arrivano gli aggiornamenti? | Tramite gli store di piattaforma, che li firmano — `ASR-05`. La build single-machine legge inoltre una definizione di aggiornamento dall’endpoint di aggiornamento del vendor |
@@ -51,7 +51,7 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 
 | Domanda | Risposta |
 |----------|--------|
-| Cosa protegge i segreti a riposo? | AES-256-GCM, per segreto, nonce nuovo ogni volta — `CRY-04` |
+| Cosa protegge i segreti a riposo? | AES-256-GCM, per segreto, nonce nuovo ogni volta — incluse chiavi private SSH, segreti delle chiavi API e chiavi private delle coppie di chiavi — `CRY-04` |
 | Dove vive la vault key? | Mai a riposo non avvolta; avvolta da una chiave non esportabile nel security chip del dispositivo o nel keystore del SO — `CRY-01`, `CRY-13` |
 | La chiave esce senza azione utente? | No, sui livelli chip-backed. La presenza è richiesta una volta per avvio app — `CRY-13` |
 | È post-quantum? | L’handshake di trasferimento usa ML-KEM-768, effimero per sessione — `CRY-06`. Il cifrario simmetrico del vault non è coinvolto in quella classe di attacco |
@@ -70,6 +70,7 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 | SSO o SAML disponibili? | No. Non gestiamo alcun servizio di identità e non esiste un’identità centrale da asserire |
 | MFA disponibile? | Il vault non ha login remoto basato su password da proteggere. Il gate di presenza è il controllo; i codici temporali servono agli account dell’utente, non al nostro prodotto |
 | Come è gestita la separazione dei privilegi? | L’app gira come l’utente; la separazione è tra utente e confine del security chip, non tra ruoli app — [threat model §2](threat-model.md#2-confini-di-fiducia) |
+| Come si usano le chiavi SSH? | Archiviate come voci del vault di tipo chiave SSH. Su macOS e Windows, l’SSH agent facoltativo firma con esse dopo approvazione per richiesta e cancella la chiave dalla memoria di lavoro; gli host indicati su una voce limitano quali server ricevono quella chiave. iOS e Android archiviano voci di chiavi SSH ma non eseguono l’agent |
 | Cosa succede dopo tentativi PIN falliti ripetuti? | Un numero limitato di fallimenti attiva un cooldown; un livello chip-backed rispetta anche il limite hardware di retry. Le soglie esatte sono trattenute — vedi il [modello di disclosure](documentation-set.md#modello-di-disclosure) |
 
 ---
@@ -120,10 +121,10 @@ senza assessment.
 
 | Domanda | Risposta |
 |----------|--------|
-| Modello di licenza | Acquisto una tantum: tramite gli store di piattaforma, oppure direttamente per la build single-machine. Ripristinabile dopo reinstall. Nessun abbonamento |
+| Modello di licenza | Piano gratuito con limiti su voci e trasferimenti; un acquisto una tantum tramite gli store di piattaforma, oppure direttamente per la build single-machine, sblocca conteggi e trasferimenti illimitati ed è ripristinabile dopo reinstall. Nessun abbonamento |
 | La licenza è imposta lato server? | No. L’entitlement è verificato con lo store di piattaforma, oppure per la build single-machine con l’endpoint di entitlement del vendor; il vault stesso non dipende mai dalla riuscita di quel controllo |
 | Canale di supporto | Issue tracker pubblico di questo repository per domande sulla documentazione; canale privato in [SECURITY.md](SECURITY.md) per vulnerabilità |
-| Roadmap | 2.4.0 passkey (Shipped); 2.5.0 carte bancarie wallet e record backup criptovalute (Planned) — vedi [milestones](milestones/00-overview.md) |
+| Roadmap | 2.3.4 Password Autofill, 2.3.8 tipi di voce del vault e SSH agent, e 2.4.0 passkey (tutti Shipped); 2.5.0 carte bancarie wallet e record backup criptovalute (Planned) — vedi [milestones](milestones/00-overview.md) |
 | Se il vendor scompare | Il vault è locale e il formato è documentato a livello design; i contenitori backup sono autocontenuti. La leggibilità a lungo termine dipende dalla stabilità del formato ciphertext e, per uno sblocco a pagamento, dalla disponibilità dello store o da un entitlement già verificato — `CRY-02` |
 
 ---

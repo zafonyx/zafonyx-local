@@ -114,6 +114,9 @@ Effecten en generator in plaats van een eigen plek in de onderbalk te krijgen.
 - Een ondersteuningskanaal in de app.
 - **2.2.6 — productnaamswijziging.** De naam voor de gebruiker is gewijzigd. De pakketidentiteit bleef behouden zodat
   updates kluisgegevens en aankopen behouden.
+- **2.3.3 — klembordbesturing.** Voorbereide levering beschermt automatisch kopiëren op Windows zonder het
+  klembord te schrijven; de klembordlevensduur is per kopieersoort begrensd, en een klembord-uit-schakelaar
+  stopt met kopiëren; snel zoeken leert welke itemtypen en identificaties moeten worden verborgen.
 
 ---
 

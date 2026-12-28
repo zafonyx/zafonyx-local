@@ -35,6 +35,9 @@ Le proprietà sono elencate per milestone; questa tabella indica come vengono ve
 | Una chiave privata passkey è ciphertext a riposo e viene rilasciata per la firma solo dopo presenza utente | Ispezione a riposo e test negativo che annulla il prompt di presenza | M7 |
 | Un’assertion richiede un gesto di presenza utente; non esiste un percorso di firma silenziosa | Tentativo di assertion senza gesto e con il vault bloccato | M7 |
 | Le passkey fanno round-trip attraverso backup e trasferimento, ri-cifrate; un peer più vecchio riceve solo password e codici | Controlli round-trip e cross-version tra peer | M7 |
+| I tipi di voce del vault mantengono separati campi e segreti; solo le voci login sono offerte da Autofill e Quick Search | Round-trip per tipo e controlli negativi di visibilità | 2.3.8 |
+| Le chiavi private SSH sono ciphertext a riposo e vengono rilasciate per firmare solo dopo approvazione per richiesta; una richiesta rifiutata, annullata o bloccata non firma nulla | Ispezione a riposo, test negativi di approvazione e blocco, e test di ambito degli host | 2.3.8 |
+| Password Autofill offre solo voci login corrispondenti, richiede un vault sbloccato e cancella la copia di Autofill Apple al blocco | Fixture corrispondenti, test negativi del gate di blocco e ispezione a riposo della copia | 2.3.4 |
 
 **`ASR-01`** Una proprietà di sicurezza è trattata come Shipped solo quando un test può fallire su di essa.
 Proprietà senza controllo eseguibile sono descritte come progettate, non come garantite.
@@ -51,7 +54,7 @@ dell’implementazione:
 
 - **Round-trip e ispezione a riposo** per ogni tipo di record cifrato.
 - **Test negativi** per ogni gate: credenziale errata, prompt annullato, input manomesso,
-  peer degradato, messaggio ripetuto.
+  peer degradato, messaggio ripetuto, richiesta di firma SSH rifiutata e richiesta Autofill con vault bloccato.
 - **Iniezione di guasti** nei due punti in cui un fallimento potrebbe perdere dati: upgrade del wrap e
   migrazione dello store.
 - **Matrice dispositivi** per i tier di custodia, su hardware ed emulatori, incluso il percorso senza chip.
@@ -169,6 +172,7 @@ strumento automatizzato come co-autore.
 Costruito dalle liste di proprietà e dalle sezioni rischio di
 [M0](milestones/m0-foundation.md#7-security-properties) fino a
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), le proprietà passkey in
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), le regole di compatibilità in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), i controlli Shipped 2.3.4–2.3.8 per
+Password Autofill, i tipi di voce del vault e l’SSH agent, le regole di compatibilità in
 [open questions §3](open-questions.md#3-regole-di-compatibilità-e-aggiornamento) e
 [SECURITY.md](SECURITY.md). Nessun piano di test interno, tracker difetti o registro di impegno è riprodotto.

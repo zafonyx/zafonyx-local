@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 2.2.7 |
-| **Status** | Shipped sur Windows, macOS, iOS, visionOS et Android ; Linux est Planned ; le web n'est pas supporté |
+| **Status** | Shipped sur Windows, macOS, iOS et Android ; Linux est Planned ; le web n'est pas supporté |
 | **Dépend de** | M0, M1 |
 | **Débloque** | M4 (dérivation de clé base de données), M7 (présence plateforme) |
 | **Thème** | La clé du coffre est inutilisable par un processus du même utilisateur sans présence |
@@ -68,7 +68,7 @@ Plutôt qu'une implémentation par plateforme, le produit vise un **niveau de ca
 | Plateforme | Garde disponible |
 |----------|-------------------|
 | Windows | Puce si présente, avec ou sans geste OS ; trousseau sinon ; enveloppe PIN en plancher |
-| macOS, iOS, visionOS | Puce, libérée après identification appareil |
+| macOS, iOS | Puce, libérée après identification appareil |
 | Android | Stockage matériel si présent ; enveloppe PIN sur émulateurs ou sans matériel |
 | Linux (Planned) | Trousseau OS avec enveloppe PIN. Niveau puce Planned |
 
@@ -91,7 +91,7 @@ L'enregistrement ne contient jamais la clé en clair ni le PIN lisible. Pas de c
 - **Nouveau processus, nouvelle invite.**
 - **Pas de rétrogradation silencieuse.** Annuler laisse le coffre verrouillé ; pas de repli vers un niveau plus faible sur la même tentative.
 
-Une fois libérée, la clé ne reste pas en clair durable dans le runtime. Sur Windows, macOS, iOS, visionOS et Android elle vit dans une session native protégée ; un dump ne contient pas la clé lisible. Sur Linux, en mémoire processus jusqu'à backend natif.
+Une fois libérée, la clé ne reste pas en clair durable dans le runtime. Sur Windows, macOS, iOS et Android elle vit dans une session native protégée ; un dump ne contient pas la clé lisible. Sur Linux, en mémoire processus jusqu'à backend natif.
 
 ### 3.5 Règles PIN
 
@@ -172,7 +172,7 @@ Structure interne par plateforme non publiée.
 |------------|--------|
 | Processus déjà compromis pendant une opération | **Accepté hors périmètre** |
 | Niveau PIN seul attaquable hors ligne | Accepté sans matériel ; écran de configuration |
-| Pas de niveau puce sur Linux (Planned) | Lacune connue ; revendication matérielle bornée |
+| Pas de niveau puce sur Linux (Planned) | Lacune connue ; la revendication « hardware-sealed » s'applique à Windows, macOS, iOS et Android seulement |
 | Présence retirée après inscription | Repli vers ce que l'appareil supporte maintenant |
 | PIN oublié sans geste OS ni copie scellée | Non récupérable ; message explicite |
 | SE compromis | Hors périmètre |

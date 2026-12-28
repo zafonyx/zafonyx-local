@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.2.7 |
-| **Status** | Shipped su Windows, macOS, iOS, visionOS e Android; Linux è Planned e il web non è supportato |
+| **Status** | Shipped su Windows, macOS, iOS e Android; Linux è Planned e il web non è supportato |
 | **Dipende da** | M0, M1 |
 | **Sblocca** | M4 (derivazione della database key), M7 (presenza di piattaforma) |
 | **Tema** | La vault key è inutilizzabile a un processo dello stesso utente senza presenza dell’utente |
@@ -68,7 +68,7 @@ Invece di un’implementazione per piattaforma, il prodotto punta a un capabilit
 | Piattaforma | Custodia disponibile |
 |-------------|----------------------|
 | Windows | Chip di sicurezza dove presente, con o senza gesto SO; altrimenti keystore SO; wrap PIN applicazione come livello minimo |
-| macOS, iOS, visionOS | Chip di sicurezza, rilasciato dopo prompt credenziale dispositivo |
+| macOS, iOS | Chip di sicurezza, rilasciato dopo prompt credenziale dispositivo |
 | Android | Key storage hardware-backed dove presente; wrap PIN applicazione su emulatori e dispositivi senza |
 | Linux (planned) | Keystore SO, con wrap PIN applicazione come livello minimo. Un tier con chip è Planned |
 
@@ -91,7 +91,7 @@ Il record non contiene mai la vault key non avvolta e mai il PIN in forma leggib
 - **Nuovo processo, nuovo prompt.** Un processo fresco richiede sempre presenza.
 - **Nessun downgrade silenzioso.** Annullare il prompt lascia il vault bloccato. L’app non ricade su un tier più debole nello stesso tentativo.
 
-Una volta rilasciata, la chiave non riposa nel runtime applicazione come buffer plaintext di lunga durata. Su Windows, macOS, iOS, visionOS e Android è tenuta in una sessione nativa protetta e usata per operazione; un crash dump non contiene una vault key leggibile. Su Linux, una volta Shipped, resta in memoria di processo finché non esiste un backend nativo.
+Una volta rilasciata, la chiave non riposa nel runtime applicazione come buffer plaintext di lunga durata. Su Windows, macOS, iOS e Android è tenuta in una sessione nativa protetta e usata per operazione; un crash dump non contiene una vault key leggibile. Su Linux, una volta Shipped, resta in memoria di processo finché non esiste un backend nativo.
 
 ### 3.5 Regole PIN
 
@@ -174,7 +174,7 @@ Queste sono le garanzie che M2 deve fornire, enunciate in modo verificabile dall
 |---------------|-------|
 | Un processo live già compromesso potrebbe interferire durante un’operazione | **Accettato e fuori ambito.** Il wrapping hardware indurisce copie offline e memoria a riposo; non sconfigge injection di codice |
 | Il tier solo PIN è attaccabile offline | Accettato dove non esiste hardware di sicurezza; la schermata di setup lo dice e raccomanda un gesto SO |
-| Nessun tier chip-backed su Linux (planned) | Lacuna nota per la piattaforma prevista; l’affermazione «hardware-sealed» si applica solo a Windows, macOS, iOS, visionOS e Android |
+| Nessun tier chip-backed su Linux (planned) | Lacuna nota per la piattaforma prevista; l’affermazione «hardware-sealed» si applica solo a Windows, macOS, iOS e Android |
 | Presenza rimossa dopo enrollment (gesto o chip non disponibile) | L’app ricade su ciò che il dispositivo supporta ora e lo comunica |
 | PIN dimenticato senza gesto SO e senza copia sigillata | Non recuperabile; l’app lo dichiara invece di offrire un percorso irraggiungibile |
 | Sistema operativo compromesso | Fuori ambito; nessun controllo a livello applicazione sopravvive |

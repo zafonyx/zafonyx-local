@@ -18,13 +18,15 @@ Résumé pour revue, pas substitut à votre propre évaluation. Si ce document e
 
 | Actif | Importance | Emplacement |
 |-------|----------------|----------------|
-| Secrets du coffre | Mots de passe, seeds TOTP, secrets cartes, matériel de récupération crypto | Ciphertext sur disque ; clair seulement dans tampon effaçable à la révélation |
-| Métadonnées coffre | Catégories, titres, notes, comptes | Confidentielles ; scellées dans sauvegarde |
+| Secrets du coffre | Mots de passe de connexion, seeds d'authentificateur, clés privées SSH, secrets de clés API, clés privées des paires de clés, clés privées passkey, secrets cartes (Planned), matériel de récupération crypto (Planned) | Ciphertext sur disque ; clair seulement dans tampon effaçable à la révélation |
+| Métadonnées coffre | Catégories, titres, notes, noms d'utilisateur, hôtes cibles, points de terminaison API, clés publiques, comptes | Confidentielles ; scellées dans sauvegarde |
 | Clé de coffre | 32 octets ouvrant tout | Jamais au repos en clair ; libérée après présence |
 | Identifiant appareil | Déverrouille l'app ; peut sceller une copie PIN | Jamais transmis, jamais identifiant de transfert |
 | Phrase secrète sauvegarde | Seule clé d'un conteneur hors appareil | Connue seulement par l'utilisateur ; pas d'escrow |
 | Jeton d'appariement | Entropie de session de transfert | Affiché localement, jamais transmis |
 | Clés privées passkey | Authentification auprès des parties de confiance | Ciphertext au repos ; clair seulement à la signature |
+| Autorisations de l'agent SSH | Approbations mémorisées pour la durée d'un processus | Mémoire seulement ; supprimées au verrouillage du coffre ou à la désactivation de l'agent |
+| Copie Autofill locale (Apple) | Champs de connexion que l'extension Autofill système peut proposer | Scellée sous clé dérivée par usage sur l'appareil ; effacée au verrouillage du coffre ou à la désactivation d'Autofill |
 | État d'habilitation | Surfaces payantes déverrouillées | Boutique plateforme, ou pour la build monoposte le service de paiement du vendeur ; jamais de données de coffre |
 
 **`THR-01`** La confidentialité d'un secret couvre ses métadonnées. Un nom de catégorie ou un titre est aussi confidentiel que le mot de passe voisin.
@@ -75,8 +77,10 @@ Résumé pour revue, pas substitut à votre propre évaluation. Si ce document e
 | **`THR-08`** | Pair imposant échange faible | Vieux protocole, rejeu | Oui | Barrière version ; pas de repli |
 | **`THR-09`** | Processus même utilisateur pendant crypto | Injection, hook | **Non** | Risque résiduel ; §5 |
 | **`THR-10`** | Regard par-dessus l'épaule | Photo écran | Partiel | Masquage, révélation à la demande, bloc capture où le SE le permet |
-| **`THR-11`** | Observateur presse-papiers | Gestionnaires, historique OS | Partiel | Copie unique, auto-effacement, purge historique |
+| **`THR-11`** | Observateur presse-papiers | Gestionnaires, historique OS | Partiel | Copie unique, effacement borné par type, effacement au retour dans l'app, interrupteur de désactivation du presse-papiers ; purge de l'historique plateforme où permis, et sur Windows les types à livraison armée saisissent le secret sans écrire le presse-papiers |
 | **`THR-12`** | SE ou hyperviseur compromis | Contrôle mémoire et E/S | **Non** | Hors périmètre applicatif |
+| **`THR-14`** | Processus local demandant une signature SSH | S'exécute sous l'utilisateur connecté ; demande à l'agent SSH de signer | Oui, selon l'état du coffre | Le coffre doit être déverrouillé ; chaque requête demande une approbation dans l'app et confirme l'identité avec l'authentification OS/appareil lorsqu'elle est disponible ; l'approbation mémorisée est en mémoire seulement jusqu'au verrouillage ; des hôtes optionnels sur l'entrée limitent les serveurs qui reçoivent la clé ; la clé sert uniquement à signer et est effacée ensuite |
+| **`THR-15`** | Application ou site malveillant demandant Password Autofill | Présente une identité de site ou d'application au fournisseur Autofill système | Partiellement | Seules les entrées de connexion avec un site correspondant ou une application liée sont proposées ; le fournisseur système effectue le remplissage ; la présence utilisateur est requise ; pas de presse-papiers ; verrouiller le coffre arrête les remplissages ; les domaines web usurpés ne sont pas approuvés au-delà de la liste autorisée du navigateur, et les suffixes publics multilabels ne correspondent qu'à l'identique |
 
 ---
 
@@ -104,6 +108,7 @@ Accepté, documenté, non traité comme défaut.
 | Pas de niveau puce sur Linux (Planned) | Linux | Lacune connue ; revendication matérielle bornée |
 | Entropie phrase sauvegarde = responsabilité utilisateur | Fichiers | Longueur minimale seulement |
 | Phrase perdue irrécupérable | Sauvegardes | Par conception : pas d'escrow, pas de service de récupération, pas de porte dérobée |
+| Perdre une clé liée au matériel (Windows Hello retiré, TPM effacé ou profil déplacé) peut rendre le coffre inouvrable sur ce PC | Plateformes liées au matériel | Restaurer depuis une sauvegarde exportée ou synchroniser depuis un autre appareil ; pas de récupération par le vendeur |
 | Hôte réseau local occupe fenêtre d'appariement | LAN | Gêne disponibilité ; pas de confidentialité |
 | Métadonnées en clair sur appareil | Stockage local | Même modèle que titres ; secrets chiffrés |
 | SE compromis vainc tout ci-dessus | Toutes | Aucun contrôle applicatif ne survit |
@@ -121,8 +126,10 @@ Accepté, documenté, non traité comme défaut.
 | M2 | Vol fichier clé et malware sans présence (`THR-02`, `THR-03`) |
 | M3 | Corruption document entier et écritures partielles ; intégrité transactionnelle |
 | M4 | Confidentialité sauvegarde et transfert, rétrogradation, rejeu (`THR-05`–`THR-08`) |
-| M5–M6 (Planned) | Isolement des enregistrements Wallet ; secrets cartes bancaires et récupération crypto |
-| M7 | Stockage passkeys, clés privées chiffrées, assertion avec présence requise |
+| 2.3.4 (shipped) | Password Autofill : cycle de vie de la copie locale, barrière de verrouillage, correspondance site et application |
+| 2.3.8 (shipped) | Isolement des champs par type d'entrée du coffre ; stockage des clés privées SSH et approbation de signature par requête (`THR-14`) |
+| M7 (2.4.0) | Stockage passkeys, clés privées chiffrées, assertion avec présence requise |
+| M5–M6 (planned) | Isolement des enregistrements Wallet ; secrets cartes bancaires et récupération crypto |
 
 ---
 
@@ -130,7 +137,7 @@ Accepté, documenté, non traité comme défaut.
 
 - Une revendication nomme la propriété, pas le mécanisme. Le mécanisme pour décider → accord écrit — [assurance](assurance.md#6-preuves-sous-nda).
 - Plateforme non nommée → revendication ne la couvre pas.
-- « Hardware-sealed » = périmètre cinq plateformes dans [cryptographie §3](cryptography.md#3-niveaux-de-garde-de-clé).
+- « Hardware-sealed » = périmètre quatre plateformes dans [cryptographie §3](cryptography.md#3-niveaux-de-garde-de-clé).
 - Documentation paraissant plus forte que cette section → signaler, ne pas supposer la lecture maximale.
 
 ---

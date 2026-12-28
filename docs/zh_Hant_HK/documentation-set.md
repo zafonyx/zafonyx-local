@@ -1,6 +1,6 @@
 # Zafonyx Local — 文件集
 
-**Zafonyx Local**（本機優先密碼管理器與秘密儲存）的公開技術文件。描述產品已達成的安全架構、目標提供的保證，以及尚餘里程碑。
+**Zafonyx Local**（安全資料的本機密保庫）的公開技術文件。登入資料、通行密鑰、SSH 金鑰、API 金鑰與金鑰對留在用戶的裝置上；同步與單向共用在本機網絡上運行，備份匯出與匯入傳送密封容器。本文件集描述產品已達成的安全架構、目標提供的保證，以及尚餘里程碑。
 
 | | |
 |---|---|
@@ -81,7 +81,7 @@
 |---|-----------|---------|--------|-------|
 | M0 | [Foundation and product shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | 跨平台應用程式、本機密保庫、一次性商店解鎖 |
 | M1 | [Secret-safe vault](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | 驗證器碼、可清除秘密、剪貼簿衛生 |
-| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 須在場、硬件包裹的密保庫密鑰 |
+| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | 須在場、硬件包裹的密保庫密鑰 |
 | M3 | [Encrypted data store](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 經驗證遷移的加密關聯式儲存 |
 | M4 | [Zero-trust transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 密封備份容器、單向共用、後量子配對 |
 | M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | 帳戶／錢包／證券分離、銀行卡記錄 |
@@ -104,7 +104,7 @@
 2. **秘密是位元組，非文字。** 解密後的秘密不以不可變字串類型持有；存於恰有一個擁有者的可清除緩衝區。
 3. **無靜默降級。** 版本與協議閘門拒絕舊對等方，而非退回較弱路徑。
 4. **元資料即資料。** 類別名、項目標題與備註與旁邊的秘密同等保密。
-5. **每種記錄類型一個儲存。** 帳戶、驗證器項目、銀行卡、加密貨幣備份與通行密鑰不共用清單或結構描述。
+5. **記錄類型互相隔離。** 密保庫項目類型（登入、SSH 金鑰、API 金鑰、公／私鑰對）共用密保庫項目儲存，但各自保有欄位集；驗證器項目、通行密鑰、銀行卡與加密貨幣備份不與它們共用清單或結構描述。
 6. **聲明有範圍。** 此處保證涵蓋靜態資料與網絡傳輸。不聲稱在已洩漏作業系統或即時注入程序下仍可存活。
 
 ## 慣例
@@ -112,5 +112,6 @@
 - 「Vault key」指保護密保庫內容的 32 位元組對稱密鑰。
 - 「Sealed」指在僅預期方可衍生之密鑰下的經驗證加密。
 - 「Hardware-sealed」指密保庫密鑰由無法自安全晶片或作業系統金鑰庫匯出的密鑰包裹，且釋放須用戶在場。
+- 「Vault entry type」指登入、SSH 金鑰、API 金鑰或公／私鑰對。每種類型只顯示其所需欄位；只有登入項目會由密碼自動填寫與快速搜尋提供。
 - 版本號指公開應用程式版本。
 - 聲明識別碼（`CRY-nn`、`THR-nn`、`DAT-nn`、`ASR-nn`）定義一次、可引用。CI 驗證無懸空引用。

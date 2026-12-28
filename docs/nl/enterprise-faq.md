@@ -38,10 +38,10 @@ een leemte.
 
 | Vraag | Antwoord |
 |----------|--------|
-| Welke platforms? | Windows, macOS, iOS, visionOS en Android, vanuit één gedeelde interface. Linux is gepland; web wordt niet ondersteund |
-| Is er een agent, een browserextensie of een achtergronddienst? | Nee. De app is de client; er is geen servercomponent die u exploiteert, en geen vereiste extensie |
+| Welke platforms? | Windows, macOS, iOS/iPadOS en Android, vanuit één gedeelde interface. Linux is gepland; er is geen webkluis en die is op de korte termijn niet gepland |
+| Is er een agent, een browserextensie of een achtergronddienst? | Geen servercomponent die u exploiteert en geen vereiste browserextensie. Op macOS en Windows bevat de app een SSH-agent die via de kluis ondertekent na goedkeuring per verzoek. Password Autofill gebruikt de OS-provider op Apple en Android; op Windows worden itemvelden voorbereid voor een browserextensie die nog niet is uitgebracht, en in-app auto-type is vandaag beschikbaar |
 | Hoe wordt het in een onderneming geïmplementeerd? | Installatie per apparaat via de normale app-distributie van het platform. Er is geen MDM-specifieke build; standaard platformbeheer is van toepassing |
-| Is er een account nodig? | Nee. Gastgebruik is een volwaardig pad — `DAT-07` |
+| Is er een account nodig? | Nee. Er is geen accountsysteem; de kluis opent rechtstreeks, en Profiel bevat lokale gebruiksgegevens plus Aankopen herstellen — `DAT-07` |
 | Werkt het offline? | Volledig, inclusief de betaalde ontgrendeling zodra het recht is geverifieerd — door de platformstore, of voor de single-machine-build door een eerdere controle tegen het entitlement-endpoint van de leverancier |
 | Is er een beheerconsole? | Nee, en die is ook niet gepland. Er is geen centrale plek waar kluisgegevens of gebruikerslijsten bestaan |
 | Hoe worden updates geleverd? | Via de platformstores, die ze ondertekenen — `ASR-05`. De single-machine-build leest daarnaast een updatedefinitie van het update-endpoint van de leverancier |
@@ -53,7 +53,7 @@ een leemte.
 
 | Vraag | Antwoord |
 |----------|--------|
-| Wat beschermt geheimen in rust? | AES-256-GCM, per geheim, telkens een nieuwe nonce — `CRY-04` |
+| Wat beschermt geheimen in rust? | AES-256-GCM, per geheim, telkens een nieuwe nonce — inclusief SSH-privésleutels, geheimen van API-sleutels en privésleutels van sleutelparen — `CRY-04` |
 | Waar leeft de kluissleutel? | Nooit onverpakt in rust; verpakt door een niet-exporteerbare sleutel in de beveiligingschip van het apparaat of de OS-keystore — `CRY-01`, `CRY-13` |
 | Wordt de sleutel zonder gebruikersactie vrijgegeven? | Nee, op chip-ondersteunde niveaus. Aanwezigheid is één keer per app-start vereist — `CRY-13` |
 | Is het post-quantum? | De overdrachtshandshake gebruikt ML-KEM-768, efemeer per sessie — `CRY-06`. Het symmetrische kluiscijfer wordt niet beïnvloed door dat type aanval |
@@ -72,6 +72,7 @@ een leemte.
 | Is SSO of SAML beschikbaar? | Nee. Wij exploiteren geen identiteitsdienst en er is geen centrale identiteit om te bevestigen |
 | Is MFA beschikbaar? | De kluis heeft geen op wachtwoorden gebaseerde externe login om te beschermen. De aanwezigheidspoort is de controle; op tijd gebaseerde codes bestaan voor de eigen accounts van de gebruiker, niet voor ons product |
 | Hoe wordt privilegescheiding geregeld? | De app draait als de gebruiker; de scheiding ligt tussen de gebruiker en de grens van de beveiligingschip, niet tussen app-rollen — [dreigingsmodel §2](threat-model.md#2-vertrouwensgrenzen) |
+| Hoe worden SSH-sleutels gebruikt? | Opgeslagen als SSH-sleutelitems in de kluis. Op macOS en Windows ondertekent de optionele SSH-agent ermee na goedkeuring per verzoek en wist hij de sleutel uit het werkgeheugen; hosts op een item beperken welke servers die sleutel ontvangen. iOS en Android slaan SSH-sleutelitems op maar draaien de agent niet |
 | Wat gebeurt er na herhaalde mislukte PIN-pogingen? | Een begrensd aantal mislukkingen activeert een afkoelperiode, en een chip-ondersteund niveau raakt ook de hardwarematige herhaalpogingslimiet. Exacte drempels worden niet vrijgegeven — zie het [openbaarmakingsmodel](documentation-set.md#openbaarmakingsmodel) |
 
 ---
@@ -124,10 +125,10 @@ te targeten, en elke compliance-verklaring waartegen wij niet zijn beoordeeld.
 
 | Vraag | Antwoord |
 |----------|--------|
-| Licentiemodel | Eenmalige aankoop: via de platformstores, of rechtstreeks voor de single-machine-build. Hersteld bij herinstallatie. Geen abonnement |
+| Licentiemodel | Gratis plan met limieten voor items en overdrachten; een eenmalige aankoop via de platformstores, of rechtstreeks voor de single-machine-build, heft de limieten voor aantallen en overdrachten op en wordt hersteld bij herinstallatie. Geen abonnement |
 | Wordt de licentie server-side afgedwongen? | Nee. Het recht wordt geverifieerd met de platformstore, of voor de single-machine-build tegen het entitlement-endpoint van de leverancier; de kluis zelf is nooit afhankelijk van het slagen van die controle |
 | Wat is het supportkanaal? | De publieke issuetracker van deze repository voor documentatievragen; het privékanaal in [SECURITY.md](SECURITY.md) voor kwetsbaarheden |
-| Wat is de roadmap? | 2.4.0 passkeys (uitgebracht); 2.5.0 bankkaarten in Wallet en back-uprecords voor cryptovaluta (gepland) — zie [mijlpalen](milestones/00-overview.md) |
+| Wat is de roadmap? | 2.3.4 Password Autofill, 2.3.8 kluisitemtypen en SSH-agent, en 2.4.0 passkeys (allemaal uitgebracht); 2.5.0 bankkaarten in Wallet en back-uprecords voor cryptovaluta (gepland) — zie [mijlpalen](milestones/00-overview.md) |
 | Wat gebeurt er als de leverancier verdwijnt? | De kluis is lokaal en het formaat is op ontwerpniveau gedocumenteerd; back-upcontainers zijn zelfstandig. Leesbaarheid op lange termijn hangt af van het stabiel blijven van het ciphertext-formaat, en voor een betaalde ontgrendeling van de beschikbaarheid van de store of van een al geverifieerd recht — `CRY-02` |
 
 ---

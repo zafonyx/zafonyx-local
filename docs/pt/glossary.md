@@ -23,7 +23,7 @@ cofre, de modo que a chave do cofre não precise repousar em forma legível.
 nível de custódia a produziu. Inútil sem a chave de embrulho.
 
 **Hardware-sealed** — Embrulhada por uma chave que não pode sair de um chip de segurança, liberada
-apenas após a presença do usuário. Aplica-se somente a Windows, macOS, iOS, visionOS e Android. Linux está
+apenas após a presença do usuário. Aplica-se somente a Windows, macOS, iOS e Android. Linux está
 planejado; web não é suportado. [Cryptography §3](cryptography.md#3-níveis-de-custódia-de-chaves)
 
 **Sealed** — Criptografado com autenticação sob uma chave que apenas a parte pretendida pode
@@ -81,16 +81,36 @@ operacional, distinta do PIN do aplicativo.
 ## Registros e armazenamento
 
 **Tipo de registro** — Uma classe de item armazenado com seu próprio armazenamento e sua própria
-chave de backup: contas, itens de autenticador, passkeys, cartões bancários (planejados), registros de cripto
-(planejados). Os tipos nunca compartilham uma lista.
+chave de backup: entradas de login, itens de autenticador, passkeys, cartões bancários (planejados), registros de cripto
+(planejados). Os tipos de registro nunca compartilham uma lista.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navegação-e-arquitetura-da-informação)
+
+**Tipo de entrada do cofre** — Um dos tipos de entrada armazenados no cofre: login, chave SSH, chave de API ou
+par de chaves públicas/privadas. Cada tipo tem seu próprio conjunto de campos e limite de tamanho de segredo; apenas entradas de login
+são oferecidas pelo preenchimento automático de senhas e pela busca rápida. Um tipo desconhecido de uma build mais nova é preservado
+e nunca tratado como login.
+
+**Agente SSH** — O recurso opcional do macOS e do Windows que assina desafios SSH com chaves privadas SSH
+armazenadas no cofre. Cada solicitação pede aprovação; alvos de host opcionais limitam quais servidores
+recebem uma chave; a chave é usada apenas para assinar e limpa da memória de trabalho depois. O iOS e o
+Android armazenam entradas de chave SSH mas não executam o agente.
+
+**Preenchimento automático de senhas** — O recurso da plataforma que oferece nomes de usuário e senhas de login salvos a
+apps e navegadores através do provedor de preenchimento automático do sistema, sem a área de transferência. Disponível na Apple
+(Safari e apps que usam o preenchimento automático do sistema) e no Android (Chrome testado e apps vinculados). Apenas entradas de login
+com um site correspondente, ou um app Android vinculado, são oferecidas; o preenchimento automático de códigos de verificação não está incluído. No
+Windows, as entradas armazenam o nome de usuário e hosts simples para uma extensão de navegador que ainda não foi lançada; a digitação automática
+dentro do app está disponível em vez disso.
+
+**Cópia do Autofill** — Em plataformas Apple, a cópia selada no dispositivo dos campos de login que a extensão de
+Autofill do sistema lê após presença do usuário. Limpa quando o cofre é bloqueado ou o preenchimento automático é desativado.
 
 **Passkey** — Uma credencial WebAuthn armazenada em seu próprio conjunto de registros dentro do cofre
 criptografado. A chave privada é texto cifrado, liberada apenas para assinatura após um gesto de presença do
-usuário; um vínculo opcional não secreto a associa a uma entrada de conta. [M7](milestones/m7-passkeys.md)
+usuário; um vínculo opcional não secreto a associa a uma entrada de login. [M7](milestones/m7-passkeys.md)
 
-**Armazenamento de contas** — O modelo original de categoria-para-entradas que mantém logins. Não
-mantém mais nada.
+**Armazenamento de contas** — O modelo original de categoria-para-entradas que mantém entradas de login. Não
+mantém mais nada e não é um sistema de contas; o produto não tem login nem conta remota.
 
 **Armazenamento relacional criptografado** — O único banco de dados criptografado que substituiu o
 armazenamento de documento inteiro, permitindo gravações por registro e restrições impostas pelo

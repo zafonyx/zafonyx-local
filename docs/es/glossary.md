@@ -22,7 +22,7 @@ exportar. Cifra (envuelve) la clave de bóveda para que no tenga que existir en 
 la produjo. Inútil sin la clave de envoltura.
 
 **Sellado por hardware**: envuelto por una clave que no puede salir de un chip de seguridad y que se libera solo tras la
-presencia del usuario. Se aplica únicamente a Windows, macOS, iOS, visionOS y Android. Linux está planned; la web no es compatible.
+presencia del usuario. Se aplica únicamente a Windows, macOS, iOS y Android. Linux está planned; la web no es compatible.
 [Criptografía §3](cryptography.md#3-niveles-de-custodia-de-clave)
 
 **Sellado**: autenticado y cifrado con una clave que solo la parte prevista puede obtener. Se usa para
@@ -74,15 +74,36 @@ del PIN de aplicación.
 
 ## Registros y almacenamiento
 
-**Tipo de registro**: una clase de elemento almacenado con su propio almacén y su propia clave de respaldo: cuentas,
-elementos de autenticador, claves de acceso, tarjetas bancarias (planned), registros cripto (planned). Los tipos nunca comparten una lista.
+**Tipo de registro**: una clase de elemento almacenado con su propio almacén y su propia clave de respaldo: entradas de inicio de sesión,
+elementos de autenticador, claves de acceso, tarjetas bancarias (planned), registros cripto (planned). Los tipos de registro nunca comparten una lista.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navegación-y-arquitectura-de-la-información)
+
+**Tipo de entrada de la bóveda**: uno de los tipos de entrada almacenados en la bóveda: inicio de sesión, clave SSH, clave de API o
+par de claves pública/privada. Cada tipo tiene su propio conjunto de campos y límite de tamaño de secreto; solo las entradas de inicio de sesión
+las ofrecen el Autollenado de contraseñas y la búsqueda rápida. Un tipo desconocido de una build más reciente se conserva
+y nunca se trata como un inicio de sesión.
+
+**Agente SSH**: la función opcional de macOS y Windows que firma desafíos SSH con claves privadas SSH
+almacenadas en la bóveda. Cada solicitud pide aprobación; los hosts opcionales limitan qué servidores
+reciben una clave; la clave se usa solo para firmar y se borra de la memoria de trabajo después. iOS y
+Android almacenan entradas de clave SSH pero no ejecutan el agente.
+
+**Autollenado de contraseñas**: la función de la plataforma que ofrece nombres de usuario y contraseñas de inicio de sesión guardados a
+apps y navegadores a través del proveedor de Autollenado del sistema, sin el portapapeles. Disponible en Apple
+(Safari y apps que usan el Autollenado del sistema) y Android (Chrome probado y apps vinculadas). Solo se ofrecen
+entradas de inicio de sesión con un sitio coincidente o una app Android vinculada; el Autollenado de códigos de verificación
+no se incluye. En Windows, las entradas almacenan el nombre de usuario y hosts sin esquema para una extensión del navegador que
+aún no se ha enviado; en su lugar está disponible la autoescritura integrada en la app.
+
+**Copia de Autollenado**: en plataformas Apple, la copia sellada en el dispositivo de los campos de inicio de sesión que la extensión de
+Autollenado del sistema lee tras la presencia del usuario. Se borra cuando la bóveda se bloquea o el Autollenado se desactiva.
 
 **Clave de acceso**: una credencial WebAuthn almacenada en su propio conjunto de registros dentro de la bóveda cifrada. La
 clave privada es texto cifrado, liberada solo para firmar tras un gesto de presencia del usuario; un enlace opcional
-no secreto la adjunta a una entrada de cuenta. [M7](milestones/m7-passkeys.md)
+no secreto la adjunta a una entrada de inicio de sesión. [M7](milestones/m7-passkeys.md)
 
-**Tienda de cuentas**: el modelo original de categoría a entradas que contiene inicios de sesión. No contiene nada más.
+**Tienda de cuentas**: el modelo original de categoría a entradas que contiene entradas de inicio de sesión. No contiene nada
+más y no es un sistema de cuentas; el producto no tiene inicio de sesión ni cuenta remota.
 
 **Almacén relacional cifrado**: la única base de datos cifrada que reemplazó al almacenamiento de documento completo,
 permitiendo escrituras por registro y restricciones impuestas por el almacén.

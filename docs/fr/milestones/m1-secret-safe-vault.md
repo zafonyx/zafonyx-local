@@ -57,6 +57,9 @@ Navigation : destination bureau ; mobile depuis Securities et générateur.
 ### 3.5 Travail qualité version
 
 - Auto-démarrage ; support intégré ; **2.2.6** renommage produit, identité package préservée.
+- **2.3.3 — contrôles du presse-papiers.** La livraison armée protège la copie automatique sous Windows sans
+  écrire le presse-papiers ; les durées de vie du presse-papiers sont bornées par type de copie, et un interrupteur
+  de désactivation du presse-papiers arrête la copie ; la recherche rapide apprend quels types d'entrées et identifiants masquer.
 
 ---
 

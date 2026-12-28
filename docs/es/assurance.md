@@ -34,6 +34,9 @@ Las propiedades se listan por hito; esta tabla indica cómo se comprueban.
 | Una clave privada de clave de acceso es texto cifrado en reposo y se libera solo para firmar tras la presencia del usuario | Inspección en reposo y una prueba negativa cancelando el aviso de presencia | M7 |
 | Una aserción requiere un gesto de presencia del usuario; no existe una ruta de firma silenciosa | Intento de aserción sin gesto y con la bóveda bloqueada | M7 |
 | Las claves de acceso recorren la copia de seguridad y la transferencia ida y vuelta, recifradas; un par anterior recibe solo contraseñas y códigos | Pruebas de ida y vuelta y con pares de versión cruzada | M7 |
+| Los tipos de entrada de la bóveda mantienen sus campos y secretos separados; el Autollenado y la búsqueda rápida solo ofrecen entradas de inicio de sesión | Pruebas de ida y vuelta por tipo y de visibilidad negativa | 2.3.8 |
+| Las claves privadas SSH son texto cifrado en reposo y se liberan solo para firmar tras aprobación por solicitud; una solicitud rechazada, cancelada o bloqueada no firma nada | Inspección en reposo, pruebas negativas de aprobación y bloqueo, y pruebas de alcance por host | 2.3.8 |
+| El Autollenado de contraseñas ofrece solo entradas de inicio de sesión coincidentes, requiere una bóveda desbloqueada y borra la copia de Autollenado de Apple al bloquear | Fixtures de coincidencia, pruebas negativas de la puerta de bloqueo e inspección en reposo de la copia | 2.3.4 |
 
 **`ASR-01`** Una propiedad de seguridad solo es Shipped si una prueba puede fallar sobre ella. Sin prueba ejecutable, está **diseñada**, no garantizada.
 
@@ -46,7 +49,8 @@ Las propiedades se listan por hito; esta tabla indica cómo se comprueban.
 Al nivel útil para un revisor, sin publicar un plan de pruebas que cartografiaría la implementación:
 
 - **Ida y vuelta e inspección en reposo** para cada tipo de registro cifrado.
-- **Pruebas negativas** para cada barrera: credencial incorrecta, aviso cancelado, entrada alterada, par degradado, mensaje rejugado.
+- **Pruebas negativas** para cada barrera: credencial incorrecta, aviso cancelado, entrada alterada,
+  par degradado, mensaje rejugado, solicitud de firma SSH rechazada y solicitud de Autollenado con la bóveda bloqueada.
 - **Inyección de fallos** en los dos puntos que pueden perder datos: actualización del envoltorio y migración del almacén.
 - **Matriz de dispositivos** para niveles de custodia, hardware y emuladores, incluido sin chip.
 - **Comparación conductual** para indistinguibilidad — un token malo debe parecer un PIN malo ante el par.
@@ -141,6 +145,7 @@ Las afirmaciones llevan identificadores para citación y verificación automáti
 Construido a partir de las listas de propiedades y secciones de riesgo de
 [M0](milestones/m0-foundation.md#7-security-properties) a
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), las propiedades de claves de acceso en
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), las reglas de compatibilidad en
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), las comprobaciones shipped de 2.3.4–2.3.8 para
+Autollenado de contraseñas, tipos de entrada de la bóveda y el agente SSH, las reglas de compatibilidad en
 [preguntas abiertas §3](open-questions.md#3-reglas-de-compatibilidad-y-actualización), y
 [SECURITY.md](SECURITY.md). Ningún plan de pruebas interno, seguimiento de defectos ni expediente de compromiso se reproduce aquí.

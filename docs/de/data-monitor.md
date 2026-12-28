@@ -16,7 +16,8 @@ Produktinterna.
 ## 1. Was dieses Handbuch zeigt und was nicht
 
 Die Behauptung des Produkts ist eng und testbar: Es gibt keinen Server, der Tresordaten speichert, keine
-Produkt-Analytics und keinen Sync. Crash-Reporting ist optional und kann in den Einstellungen abgeschaltet werden.
+Produkt-Analytics und keinen Cloud-Sync. Lokaler Netzwerk-Sync und Einweg-Freigabe erfolgen nur Gerät-zu-Gerät.
+Crash-Reporting ist optional und kann in den Einstellungen abgeschaltet werden.
 
 Dieses Handbuch ermöglicht Ihnen, den Netzwerkverkehr zu beobachten, der dem App-Prozess zugeordnet wird, und das
 Beobachtete mit dieser Behauptung zu vergleichen — unter macOS oder unter Windows.
@@ -252,7 +253,7 @@ anderen Servernamen, der dem App-Prozess zugeordnet ist, ist unerwartet und soll
 
 Welche Menge gilt, hängt davon ab, welchen Build Sie ausführen.
 
-### 8.1 Store-Build (Konto-Build)
+### 8.1 Store-Build
 
 | Servername (`sni`) | Zweck | Was er erhält |
 |---------------------|---------|------------------|
@@ -279,8 +280,8 @@ Aufnahme zeigt Ihnen den Host so oder so.
 
 ### 8.3 Lokaler Netzwerktransfer (kein öffentlicher Server)
 
-Lokaler Netzwerk-Sync ist Peer-to-Peer zwischen zwei Geräten im selben lokalen Netzwerk
-(Ethernet oder Wi-Fi). Er kontaktiert keinen öffentlichen Server, daher erscheint in einer Aufnahme für diesen
+Lokaler Netzwerk-Sync und Einweg-Freigabe sind Peer-to-Peer zwischen zwei Geräten im selben lokalen Netzwerk
+(Ethernet oder Wi-Fi). Sie kontaktieren keinen öffentlichen Server, daher erscheint in einer Aufnahme für diesen
 Verkehr kein Servername — der Peer ist eine Adresse im lokalen Subnetz, kein öffentliches `sni`.
 
 Das empfangende Gerät lauscht nur, während ein Sync- oder Freigabe-Pairing-Fenster offen ist, und nur auf der

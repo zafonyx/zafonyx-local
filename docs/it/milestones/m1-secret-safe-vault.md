@@ -115,6 +115,9 @@ mentre il prodotto è desktop-heavy. Rischio residuo accettato: il buffer è can
 - Canale supporto in-app.
 - **2.2.6 — rinomina del prodotto.** Il nome rivolto all’utente è cambiato. L’identità pacchetto è preservata così
   gli update mantengono dati vault e acquisti.
+- **2.3.3 — controlli clipboard.** La consegna armata protegge la copia automatica su Windows senza
+  scrivere nella clipboard; le durate della clipboard sono limitate per tipo di copia e un interruttore
+  clipboard-off ferma la copia; quick search impara quali tipi di voce e identificatori nascondere.
 
 ---
 

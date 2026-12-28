@@ -1,7 +1,10 @@
 # Zafonyx Local — Öffentliche Sicherheitsdokumentation
 
-[Zafonyx Local](https://www.zafonyx.com) ist ein lokal ausgerichteter Passwortmanager und Geheimnisspeicher für
-Windows, macOS, iOS, visionOS und Android. Dieses Repository ist die öffentliche Sicherheitsdokumentation des Produkts: was das Produkt schützt, wie es dafür ausgelegt ist, und was es nicht behauptet.
+[Zafonyx Local](https://www.zafonyx.com) ist ein lokaler Tresor für Sicherheitsdaten unter Windows, macOS,
+iOS/iPadOS und Android. Logins, Passkeys, SSH-Schlüssel, API-Schlüssel und Schlüsselpaare bleiben auf Ihren Geräten.
+Teilen Sie sie zwischen Geräten, exportieren Sie ein versiegeltes Backup und importieren Sie es zurück. Es gibt keinen Cloud-Tresor und
+keinen Cloud-Sync. Dieses Repository ist die öffentliche Sicherheitsdokumentation des Produkts: was das Produkt schützt,
+wie es dafür ausgelegt ist, und was es nicht behauptet.
 
 | | |
 |---|---|
@@ -32,14 +35,22 @@ abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
 
 ## Was das Produkt ist
 
-- **Lokal zuerst.** Tresor und Schlüssel bleiben auf dem Gerät. Es gibt keinen Server, der
-  beides hält, keinen Cloud-Sync und kein Konto, das für die Tresornutzung nötig ist.
-- **Fünf Plattformen** mit einer gemeinsamen Benutzeroberfläche: Windows, macOS, iOS, visionOS und Android. Linux ist
-  Planned; Web wird nicht unterstützt und ist kurzfristig nicht Planned.
-- **Einmalkauf.** Über die Plattform-Stores oder direkt für den Single-Machine-Build. Es gibt kein Abonnement.
+- **Lokal zuerst.** Tresor, Schlüssel und Daten bleiben auf Ihren Geräten. Es gibt keinen Server, der
+  den Tresor oder seinen Schlüssel hält, kein Kontosystem und keinen Cloud-Sync. Lokaler Netzwerk-Sync und
+  Einweg-Freigabe bewegen Daten nur zwischen Ihren eigenen Geräten; ein versiegeltes Backup kann vom Nutzer exportiert und
+  importiert werden.
+- **Vier Plattformen** mit einer gemeinsamen Benutzeroberfläche: Windows, macOS, iOS/iPadOS und Android.
+  Linux ist Planned; es gibt keinen Web-Tresor, und keiner ist kurzfristig geplant.
+- **Kostenlos mit Grenzen, einmalig freigeschaltet.** Der kostenlose Plan enthält jede Funktion mit Eintrags- und
+  Übertragungsgrenzen; ein Einmalkauf über die Plattform-Stores — oder direkt für den Single-Machine-Build —
+  hebt die Grenzen auf. Es gibt kein Abonnement.
 - **Shipped** bis 2.4.1: hardware-umschlossener Tresorschlüssel, der erst nach Anwesenheit des Nutzers freigegeben wird,
-  verschlüsselter relationaler Speicher mit verifizierter Migration, versiegelter Backup-Container, authentifizierte
-  post-quantenfähige Übertragung, integrierter Authenticator, Passkeys als Plattform-Authenticator.
+  verschlüsselter relationaler Speicher mit verifizierter Migration, versiegelter Backup-Container, authentifizierter
+  post-quantenfähiger lokaler Sync und Einweg-Freigabe, integrierter Authenticator, Tresoreintragstypen (Logins,
+  SSH-Schlüssel, API-Schlüssel und öffentliche/private Schlüsselpaare), SSH-Agent unter macOS und Windows, Password
+  Autofill unter Apple (Safari und System-Apps) und Android (Chrome getestet), und Passkeys als
+  Plattform-Authenticator. Windows nutzt derzeit Auto-Type in der App; Web-Formular-Autofill wartet auf eine
+  Browser-Erweiterung, die noch nicht ausgeliefert ist.
 - **Planned**: ein Wallet-Bereich für Bankkarten und Kryptowährungs-Backup-Datensätze (2.5.0). Geplantes Material ist Design, kein ausgeliefertes
   Verhalten, und ist überall entsprechend gekennzeichnet.
 
@@ -97,8 +108,9 @@ Prüfer sollten jede Lesart stärker als diese Liste verwerfen:
 - **Kein Schutz gegen ein kompromittiertes Betriebssystem**, noch gegen Code, der während einer
   kryptographischen Operation in den laufenden Prozess injiziert wird. Hardware-Umschließung härter Offline-Kopien
   und ruhenden Speicher; sie ist kein Laufzeit-Sandbox.
-- **Keine Cloud, kein Sync, keine Wiederherstellung.** Es gibt keinen serverseitigen Tresor, kein Schlüssel-Escrow und keinen Weg,
-  eine vergessene Backup-Passphrase wiederherzustellen. Das ist eine Design-Eigenschaft, kein fehlendes Feature.
+- **Kein Cloud-Tresor, kein Cloud-Sync, keine Wiederherstellung.** Es gibt keinen serverseitigen Tresor, kein Schlüssel-Escrow,
+  keine Anbieter-Wiederherstellung und keinen Weg, eine vergessene Backup-Passphrase wiederherzustellen. Lokaler Netzwerk-Sync und
+  Freigabe erfolgen Gerät-zu-Gerät und erfordern Nutzeraktion. Das ist eine Design-Eigenschaft, kein fehlendes Feature.
 - **Kein serverseitig gehaltener Tresor, keine serverseitig erzwungene Lizenz.** Kein Server hält Tresordaten, einen Escrow-Schlüssel
   oder eine Kopie Ihres Tresors. Der Plattform-Store — oder für den Single-Machine-Build der Berechtigungs-Endpunkt des
   Anbieters — wird zur Kaufbestätigung konsultiert; keiner von beiden erhält Tresordaten.

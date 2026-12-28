@@ -33,6 +33,9 @@ Eigenschaften sind nach Meilenstein gelistet; diese Tabelle zeigt, wie sie gehal
 | Ein Passkey-Private-Key ist im Ruhezustand Chiffretext und wird erst nach Nutzerpräsenz zum Signieren freigegeben | Ruhezustands-Inspektion und ein Negativtest, der die Präsenzaufforderung abbricht | M7 |
 | Eine Assertion erfordert eine Nutzerpräsenz-Geste; es gibt keinen stillen Signierpfad | Assertionsversuch ohne Geste und bei gesperrtem Tresor | M7 |
 | Passkeys machen einen Round-Trip durch Backup und Transfer, neu verschlüsselt; ein älterer Peer erhält nur Passwörter und Codes | Round-Trip- und versionsübergreifende Peer-Prüfungen | M7 |
+| Tresoreintragstypen halten ihre Felder und Geheimnisse getrennt; nur Login-Einträge werden von Autofill und Quick Search angeboten | Round-Trip- und Negativsichtbarkeitsprüfungen pro Typ | 2.3.8 |
+| SSH-Private-Keys sind im Ruhezustand Chiffretext und werden erst nach Freigabe pro Anfrage zum Signieren freigegeben; eine abgelehnte, abgebrochene oder gesperrte Anfrage signiert nichts | Ruhezustands-Inspektion, negative Freigabe- und Sperrtests und Host-Scope-Tests | 2.3.8 |
+| Password Autofill bietet nur passende Login-Einträge an, erfordert einen entsperrten Tresor und löscht die Apple-Autofill-Kopie beim Sperren | Passende Fixtures, negative Lock-Gate-Tests und Ruhezustands-Kopie-Inspektion | 2.3.4 |
 
 **`ASR-01`** Eine Sicherheitseigenschaft ist nur Shipped, wenn ein Test daran scheitern kann. Ohne ausführbaren Test ist sie **entworfen**, nicht garantiert.
 
@@ -45,7 +48,7 @@ Eigenschaften sind nach Meilenstein gelistet; diese Tabelle zeigt, wie sie gehal
 Auf für Reviewer nützlicher Ebene, ohne Testplan zu veröffentlichen, der die Implementierung kartiert:
 
 - **Round-Trip- und Ruhezustands-Inspektion** für jeden verschlüsselten Datensatztyp.
-- **Negativtests** für jedes Gate: falscher Credential, abgebrochene Eingabe, veränderte Einträge, downgraded Peer, replayed Message.
+- **Negativtests** für jedes Gate: falscher Credential, abgebrochene Eingabe, veränderte Einträge, downgraded Peer, replayed Message, abgelehnte SSH-Signieranfrage und Autofill-Anfrage bei gesperrtem Tresor.
 - **Fehlerinjektion** an zwei Datenverlust-Punkten: Wrap-Upgrade und Store-Migration.
 - **Gerätematrix** für Verwahrungsstufen, Hardware und Emulatoren, inkl. ohne Chip.
 - **Verhaltensvergleich** für Untrennbarkeit — falscher Token soll wie falsche PIN für den Peer wirken.
@@ -141,6 +144,7 @@ Behauptungen tragen IDs zur Zitation und Automatisierung:
 Aus Eigenschaften-Listen und Risikoabschnitten von
 [M0](milestones/m0-foundation.md#7-security-properties) bis
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), den Passkey-Eigenschaften in
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), den Kompatibilitätsregeln in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), den ausgelieferten 2.3.4–2.3.8-Prüfungen für
+Password Autofill, Tresoreintragstypen und den SSH-Agent, den Kompatibilitätsregeln in
 [offene Fragen §3](open-questions.md#3-kompatibilität-und-upgrade-regeln), und
 [SECURITY.md](SECURITY.md). Keine internen Testpläne, Defektverfolgung oder Engagement-Dossiers reproduziert.

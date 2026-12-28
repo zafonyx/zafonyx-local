@@ -29,9 +29,13 @@ clave de envoltura dentro del límite de seguridad de la plataforma (no exportab
         ▼
 clave de bóveda envuelta  ──►  clave de bóveda (32 bytes, solo en memoria, solo tras presencia)
                               ├── cifrado autenticado por secreto
-                              │     contraseñas · secretos de autenticador · secretos de tarjeta
-                              │     material de recuperación cripto · claves privadas de claves de acceso
-                              └── claves derivadas por propósito ──► clave de base de datos
+                              │     contraseñas · secretos de autenticador
+                              │     claves privadas de claves de acceso · claves privadas SSH
+                              │     secretos de claves de API · claves privadas de pares de claves
+                              │     secretos de tarjeta · material de recuperación cripto
+                              └── claves derivadas por propósito
+                                      ├── clave de base de datos
+                                      └── clave de la copia local de Autollenado (Apple)
 ```
 
 | Clave | Tamaño | Dónde descansa | Vida útil | Protege |
@@ -72,8 +76,10 @@ propósito únicamente, de modo que la exposición de una clave derivada no expo
 | Almacén relacional cifrado | SQLCipher sobre SQLite, cifrado con la clave de base de datos | La build se niega a abrir un almacén no cifrado | — | `CRY-11` |
 | Aleatoriedad | CSPRNG del SO | Cada clave, nonce, token y PIN de sesión | — | `CRY-12` |
 
-**`CRY-04`** Cada registro secreto se autentica individualmente y se cifra bajo la clave de bóveda con un
-nonce aleatorio nuevo. Un nonce nunca se reutiliza bajo la misma clave.
+**`CRY-04`** Cada registro secreto — incluidas las contraseñas de inicio de sesión, los secretos de autenticador,
+las claves privadas de claves de acceso, las claves privadas SSH, los secretos de claves de API y las claves privadas
+de los pares de claves — se autentica individualmente y se cifra bajo la clave de bóveda con un nonce aleatorio
+nuevo. Un nonce nunca se reutiliza bajo la misma clave.
 
 **`CRY-05`** Una frase de contraseña de respaldo se estira con un KDF con memoria dura cuyos parámetros declarados se
 leen del contenedor y se verifican en sus límites *antes* de ejecutar el KDF, de modo que un archivo manipulado no puede
@@ -126,15 +132,15 @@ un chip de seguridad pero no puede completar la operación se considera como si 
 
 | Plataforma | Mejor nivel disponible |
 |----------|---------------------|
-| Windows | Respaldado por chip cuando está presente (A/B/C), llavero del SO en caso contrario (D), ajuste de PIN como base (E) |
-| macOS, iOS, visionOS | Respaldado por chip, liberado tras una solicitud de credencial del dispositivo (A/B) |
-| Android | Almacenamiento respaldado por hardware cuando está presente (A/B/C), ajuste de PIN en emuladores y dispositivos sin él (E) |
+| Windows | TPM 2.0 con Windows Hello donde esté presente (A/B/C), llavero del SO en caso contrario (D), ajuste de PIN como base (E) |
+| macOS, iOS | Secure Enclave, liberado tras una solicitud de credencial del dispositivo (A/B) |
+| Android | Android Keystore / StrongBox donde esté presente (A/B/C), ajuste de PIN en emuladores y dispositivos sin él (E) |
 | Linux (planned) | Llavero del SO (D) con ajuste de PIN como base (E); está planned un nivel respaldado por chip |
 
 **`CRY-13`** En cada plataforma donde se usan los niveles A, B o C, un proceso que se ejecuta como el usuario que inició
 sesión no puede obtener la clave de bóveda del disco sin que apruebe una liberación.
 
-**`CRY-14`** La afirmación «sellado por hardware» se aplica únicamente a Windows, macOS, iOS, visionOS y Android. En
+**`CRY-14`** La afirmación «sellado por hardware» se aplica únicamente a Windows, macOS, iOS y Android. En
 Linux, una vez que se envíe, la clave de bóveda está protegida por el almacenamiento seguro del SO y la carpeta de datos
 de la app copiada no es inútil para el mismo usuario allí. Este límite se repite allí donde aparece la afirmación.
 
@@ -150,6 +156,15 @@ dentro del flujo de la bóveda, de modo que no puede sobrevivir hasta la recolec
 
 **`CRY-16`** El material secreto descifrado nunca se escribe en un registro, informe de fallo, archivo
 de diagnóstico ni cuerpo de red. Solo se registran los metadatos del ciclo de vida y los errores.
+
+**`CRY-18`** La firma del agente SSH libera una clave privada SSH solo para la operación de firma, tras
+aprobación por solicitud. La clave se usa solo para firmar y se borra de la memoria de trabajo
+inmediatamente después; nunca sale de la bóveda como texto plano. Los hosts opcionales de la entrada SSH
+limitan qué hosts pueden recibir esa clave.
+
+**`CRY-19`** Cuando la extensión de Autollenado de Apple conserva una copia local de registros de inicio de sesión, esa copia está
+sellada bajo una clave derivada por propósito, contiene solo los campos necesarios para ofrecer y rellenar un inicio de sesión y
+se borra cuando la bóveda se bloquea o el Autollenado se desactiva.
 
 Las lagunas residuales en esta área —texto del método de entrada, rutas de pegado, gestores del portapapeles y la ausencia
 de aislamiento fuera del heap— se enumeran en [preguntas abiertas](open-questions.md#2-limitaciones-conocidas)
@@ -214,6 +229,10 @@ validado, certificado ni aprobado bajo esa norma. Consulte [assurance](assurance
 - **Sin secreto directo para el contenido de la bóveda.** La clave de bóveda es de larga duración por diseño; lo efímero
   por sesión se aplica únicamente a las sesiones de transferencia.
 - **Sin cifrado negable ni volumen oculto.** Hay una bóveda y es lo que dice.
+- **Sin Autollenado de códigos de verificación.** El Autollenado de contraseñas rellena solo nombres de usuario y contraseñas de inicio de sesión;
+  los códigos de un solo uso permanecen en el autenticador integrado.
+- **Sin agente SSH en iOS ni Android.** Esas plataformas almacenan entradas de clave SSH pero no ejecutan el
+  agente; el agente SSH se envía solo en macOS y Windows.
 
 ---
 
@@ -225,6 +244,7 @@ Derivado del comportamiento criptográfico shipped de 2.0 a 2.4.1 tal como se de
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), y
 [M4](milestones/m4-zero-trust-transfer.md), con
-[M7](milestones/m7-passkeys.md) para la suite de firmas de claves de acceso. Las opciones
+[M7](milestones/m7-passkeys.md) para la suite de firmas de claves de acceso, y las funciones shipped de 2.3.4 y
+2.3.8 (Autollenado de contraseñas, tipos de entrada de la bóveda y firma del agente SSH). Las opciones
 de API por plataforma, los nombres de los elementos del llavero, las disposiciones de cable y los parámetros de coste exactos se retienen según el
 [modelo de divulgación](documentation-set.md#modelo-de-divulgación).

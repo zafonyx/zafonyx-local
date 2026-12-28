@@ -1,8 +1,10 @@
 # Zafonyx Local — conjunto de documentação
 
-Documentação técnica pública do **Zafonyx Local**, um gerenciador de senhas e cofre de segredos
-local-first. Ela descreve a arquitetura de segurança que o produto alcançou, as garantias que ele
-pretende oferecer e os marcos que ainda restam.
+Documentação técnica pública do **Zafonyx Local**, um cofre local para dados de segurança. Logins,
+passkeys, chaves SSH, chaves de API e pares de chaves permanecem nos dispositivos do usuário; a sincronização e o compartilhamento unidirecional
+rodam pela rede local, e a exportação e importação de backup movem um contêiner selado. Este conjunto
+descreve a arquitetura de segurança que o produto alcançou, as garantias que ele pretende oferecer
+e os marcos que ainda restam.
 
 | | |
 |---|---|
@@ -98,7 +100,7 @@ versão afetadas, e nunca inclua conteúdos reais do cofre.
 |---|-----------|---------|--------|-------|
 | M0 | [Fundação e shell do produto](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | App multiplataforma, cofre local, desbloqueio único do armazenamento |
 | M1 | [Cofre seguro para segredos](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Códigos autenticadores, segredos apagáveis, higiene da área de transferência |
-| M2 | [Raiz de confiança em hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped em cinco plataformas | Chave do cofre embrulhada em hardware, condicionada à presença |
+| M2 | [Raiz de confiança em hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped em quatro plataformas | Chave do cofre embrulhada em hardware, condicionada à presença |
 | M3 | [Armazenamento de dados criptografado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Armazenamento relacional criptografado com migração verificada |
 | M4 | [Transferência zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contêiner de backup selado, compartilhamento unidirecional, pareamento pós-quântico |
 | M5 | [Carteira: cartões bancários](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Divisão Conta / Carteira / Títulos, registros de cartões |
@@ -126,8 +128,9 @@ Leia [open-questions.md](open-questions.md) para decisões de escopo em aberto e
    a um caminho mais fraco.
 4. **Metadados são dados.** Nomes de categorias, títulos de entradas e notas são tão confidenciais quanto os
    segredos ao lado deles.
-5. **Um tipo de registro por armazenamento.** Contas, itens autenticadores, cartões, backups de cripto e
-   passkeys não compartilham uma lista ou um esquema.
+5. **Os tipos de registro são isolados.** Os tipos de entrada do cofre (login, chave SSH, chave de API, par de chaves
+   públicas/privadas) compartilham o armazenamento de entradas do cofre mas mantêm seus próprios conjuntos de campos; itens de
+   autenticador, passkeys, cartões e backups de cripto não compartilham uma lista ou um esquema com eles.
 6. **Alegações têm escopo.** Uma garantia aqui cobre dados em repouso e transporte de rede. Ela não
    alega sobreviver a um sistema operacional comprometido ou a um processo injetado em execução.
 
@@ -137,6 +140,8 @@ Leia [open-questions.md](open-questions.md) para decisões de escopo em aberto e
 - "Selado" significa criptografia autenticada sob uma chave que apenas a parte pretendida pode derivar.
 - "Selado em hardware" significa que a chave do cofre é embrulhada por uma chave que não pode ser exportada de um
   chip de segurança ou keystore do SO, e liberá-la exige presença do usuário.
+- "Tipo de entrada do cofre" significa login, chave SSH, chave de API ou par de chaves públicas/privadas. Cada tipo mostra
+  apenas os campos de que precisa; apenas entradas de login são oferecidas pelo preenchimento automático de senhas e pela busca rápida.
 - Números de versão referem-se às versões públicas do app.
 - Identificadores de alegação (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) são definidos uma vez e são citáveis.
   A CI verifica que nenhum fica pendente.

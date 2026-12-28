@@ -29,9 +29,13 @@ chiave di wrapping dentro il confine di sicurezza della piattaforma (non esporta
         ▼
 vault key avvolta  ──►  vault key (32 byte, solo in memoria, solo dopo presenza)
                               ├── cifratura autenticata per segreto
-                              │     password · segreti authenticator · segreti carte
-                              │     materiale di recupero crypto · chiavi private passkey
-                              └── chiavi derivate per scopo ──► chiave database
+                              │     password · segreti authenticator
+                              │     chiavi private passkey · chiavi private SSH
+                              │     segreti chiave API · chiavi private coppie di chiavi
+                              │     segreti carte · materiale di recupero crypto
+                              └── chiavi derivate per scopo
+                                      ├── chiave database
+                                      └── chiave copia locale Autofill (Apple)
 ```
 
 | Chiave | Dimensione | Dove riposa | Durata | Protegge |
@@ -71,8 +75,10 @@ l’esposizione di una chiave derivata non espone la vault key. Vedere
 | Store relazionale cifrato | SQLCipher su SQLite, con chiave database | La build rifiuta di aprire uno store non cifrato | — | `CRY-11` |
 | Casualità | CSPRNG del SO | Ogni chiave, nonce, token e PIN di sessione | — | `CRY-12` |
 
-**`CRY-04`** Ogni record segreto è cifrato autenticato singolarmente sotto la vault key con nonce
-random fresco. Un nonce non è mai riusato sotto la stessa chiave.
+**`CRY-04`** Ogni record segreto — incluse le password di login, i segreti dell’authenticator, le
+chiavi private passkey, le chiavi private SSH, i segreti delle chiavi API e le chiavi private delle
+coppie di chiavi — è cifrato autenticato singolarmente sotto la vault key con nonce random fresco. Un
+nonce non è mai riusato sotto la stessa chiave.
 
 **`CRY-05`** Una passphrase di backup è allungata con un KDF memory-hard i cui parametri dichiarati sono
 letti dal contenitore e verificati nei limiti *prima* che il KDF giri, così un file craftato non può
@@ -126,15 +132,15 @@ completa l’operazione è trattato come senza chip.
 
 | Piattaforma | Miglior tier disponibile |
 |----------|---------------------|
-| Windows | Chip-backed dove presente (A/B/C), altrimenti keystore SO (D), wrap PIN applicazione come livello minimo (E) |
-| macOS, iOS, visionOS | Chip-backed, rilasciato dopo prompt credenziale dispositivo (A/B) |
-| Android | Key storage hardware-backed dove presente (A/B/C), wrap PIN applicazione su emulatori e dispositivi senza (E) |
+| Windows | TPM 2.0 con Windows Hello dove presente (A/B/C), altrimenti keystore SO (D), wrap PIN applicazione come livello minimo (E) |
+| macOS, iOS | Secure Enclave, rilasciato dopo prompt credenziale dispositivo (A/B) |
+| Android | Android Keystore / StrongBox dove presente (A/B/C), wrap PIN applicazione su emulatori e dispositivi senza (E) |
 | Linux (planned) | Keystore SO (D) con wrap PIN applicazione come livello minimo (E); un tier con chip è Planned |
 
 **`CRY-13`** Su ogni piattaforma dove è in uso il tier A, B o C, un processo che gira come utente loggato
 non può ottenere la vault key da disco senza che l’utente approvi un rilascio.
 
-**`CRY-14`** L’affermazione «hardware-sealed» vale solo per Windows, macOS, iOS, visionOS e Android. Su Linux, una
+**`CRY-14`** L’affermazione «hardware-sealed» vale solo per Windows, macOS, iOS e Android. Su Linux, una
 volta rilasciato, la vault key è protetta da secure storage OS, e una cartella app-data copiata non è
 inutile allo stesso utente. Questo limite è ripetuto ovunque compaia l’affermazione.
 
@@ -150,6 +156,15 @@ vault, così non sopravvive al garbage collection né in un crash dump.
 
 **`CRY-16`** Il materiale segreto decifrato non è mai scritto in log, crash report, file diagnostico o
 corpo di rete. Solo metadata di ciclo di vita ed errore sono loggati.
+
+**`CRY-18`** La firma tramite SSH agent rilascia una chiave privata SSH solo per l’operazione di firma,
+dopo approvazione per richiesta. La chiave è usata solo per firmare e viene cancellata dalla memoria di
+lavoro immediatamente dopo; non lascia mai il vault in plaintext. Target di host facoltativi sulla voce
+SSH limitano quali host possono ricevere quella chiave.
+
+**`CRY-19`** Dove l’estensione Autofill di Apple conserva una copia locale dei record di login, quella
+copia è sigillata sotto una chiave derivata per scopo, contiene solo i campi necessari per offrire e
+compilare un login, e viene cancellata quando il vault si blocca o Autofill viene disattivato.
 
 Le lacune residue — testo input method, percorsi incolla, clipboard manager, assenza di isolamento
 off-heap — sono elencate in [open questions](open-questions.md#2-limitazioni-note) anziché in nota a
@@ -211,6 +226,10 @@ validato, certificato o approvato sotto quello standard. Vedere [assurance](assu
 - **Nessuna forward secrecy per i contenuti del vault.** La vault key è long-lived per design;
   l’effimero per sessione vale solo alle sessioni di trasferimento.
 - **Nessuna cifratura negabile né volume nascosto.** C’è un vault e è ciò che dice di essere.
+- **Nessun Autofill di codici di verifica.** Password Autofill compila solo username e password di login;
+  i codici monouso restano nell’authenticator integrato.
+- **Nessun SSH agent su iOS o Android.** Quelle piattaforme archiviano voci di chiavi SSH ma non
+  eseguono l’agent; l’SSH agent è distribuito solo su macOS e Windows.
 
 ---
 
@@ -222,6 +241,7 @@ Derivato dal comportamento crittografico Shipped da 2.0 alla 2.4.1 come descritt
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), e
 [M4](milestones/m4-zero-trust-transfer.md), con
-[M7](milestones/m7-passkeys.md) per la suite di firma passkey. Scelte API per
+[M7](milestones/m7-passkeys.md) per la suite di firma passkey, e le funzionalità Shipped 2.3.4 e 2.3.8
+(Password Autofill, tipi di voce del vault e firma con SSH agent). Scelte API per
 piattaforma, nomi keystore, layout wire e parametri di costo esatti sono trattenuti sotto il
 [disclosure model](documentation-set.md#modello-di-disclosure).

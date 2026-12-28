@@ -26,9 +26,13 @@ wrapping key inside the platform security boundary (non-exportable)
         ▼
 wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
                               ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+                              │     passwords · authenticator secrets
+                              │     passkey private keys · SSH private keys
+                              │     API key secrets · key-pair private keys
+                              │     card secrets · crypto recovery material
+                              └── purpose-derived keys
+                                      ├── database key
+                                      └── local Autofill copy key (Apple)
 ```
 
 | 密鑰 | 大小 | 存放處 | 生命週期 | 保護對象 |
@@ -65,7 +69,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 加密關聯式儲存 | 以資料庫密鑰加密的 SQLCipher over SQLite | 建置拒絕開啟未加密儲存 | — | `CRY-11` |
 | 隨機性 | OS CSPRNG | 每個密鑰、nonce、令牌、工作階段 PIN | — | `CRY-12` |
 
-**`CRY-04`** 每條秘密記錄在密保庫密鑰下以新隨機 nonce 單獨經驗證加密。同一密鑰下 nonce 永不重用。
+**`CRY-04`** 每條秘密記錄——包括登入密碼、驗證器秘密、通行密鑰私鑰、SSH 私鑰、API 金鑰秘密與金鑰對的私鑰——在密保庫密鑰下以新隨機 nonce 單獨經驗證加密。同一密鑰下 nonce 永不重用。
 
 **`CRY-05`** 備份密碼以記憶體密集型 KDF 拉伸；宣告參數自容器讀取並在 KDF 運行前邊界檢查， crafted 檔案無法耗盡裝置記憶體。
 
@@ -103,14 +107,14 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 | 平台 | 最佳可用層級 |
 |----------|---------------------|
-| Windows | 有晶片時晶片支撐（A/B/C），否則 OS 金鑰庫（D），PIN 包裹為底線（E） |
-| macOS, iOS, visionOS | 晶片支撐，裝置憑證提示後釋放（A/B） |
-| Android | 有硬件支撐儲存時（A/B/C），模擬器與無晶片裝置上 PIN 包裹（E） |
+| Windows | 有則用 TPM 2.0 與 Windows Hello（A/B/C），否則 OS 金鑰庫（D），PIN 包裹為底線（E） |
+| macOS, iOS | Secure Enclave，裝置憑證提示後釋放（A/B） |
+| Android | 有則用 Android Keystore／StrongBox（A/B/C），模擬器與無晶片裝置上 PIN 包裹（E） |
 | Linux（Planned） | OS 金鑰庫（D）與 PIN 包裹底線（E）；晶片層級為 Planned |
 
 **`CRY-13`** 在使用層級 A、B 或 C 的各平台，以登入用戶執行的程序無法在用戶批准釋放前從磁碟取得密保庫密鑰。
 
-**`CRY-14`** 「hardware-sealed」聲明僅適用 Windows、macOS、iOS、visionOS、Android。Linux 發佈後，密保庫密鑰由 OS 安全儲存保護，複製的應用程式資料夾對同一用戶在該處並非不可用。此限制凡聲稱出現處均重複。
+**`CRY-14`** 「hardware-sealed」聲明僅適用 Windows、macOS、iOS、Android。Linux 發佈後，密保庫密鑰由 OS 安全儲存保護，複製的應用程式資料夾對同一用戶在該處並非不可用。此限制凡聲稱出現處均重複。
 
 完整層級行為、工作階段生命週期與 PIN 處理：[M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -121,6 +125,10 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 **`CRY-15`** 解密後的秘密存於恰有一個擁有者的可清除位元組緩衝區，不再顯示時清除。密保庫流程內永不轉為不可變字串類型，故不會留存至垃圾回收或進入崩潰傾印。
 
 **`CRY-16`** 解密秘密材料不寫入日誌、崩潰回報、診斷檔或網絡本體。僅記錄生命週期與錯誤元資料。
+
+**`CRY-18`** SSH 代理程式簽署僅在逐次請求批准後，為簽署操作釋放 SSH 私鑰。該密鑰僅用於簽署，並在操作後立即自工作記憶體清除；永不以明文離開密保庫。SSH 項目上的可選主機目標限制哪些主機可接收該密鑰。
+
+**`CRY-19`** Apple 自動填寫擴充保留登入記錄本機副本之處，該副本在用途衍生密鑰下密封，僅持有提供與填寫登入所需的欄位，並在密保庫鎖定或自動填寫關閉時清除。
 
 此領域殘餘缺口——輸入法文字、貼上路徑、剪貼簿管理器、無堆外隔離——列於 [open questions](open-questions.md#2-已知限制)，非腳註。
 
@@ -172,6 +180,8 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 - **不防禦已洩漏作業系統**，亦不防禦加密操作期間注入程序的程式碼。層級 E 上不防禦對 PIN 的離線攻擊。
 - **密保庫內容無前向保密。** 密保庫密鑰設計為長期；每工作階段臨時性僅適用傳輸工作階段。
 - **無可否認加密、無隱藏卷。** 僅一個密保庫，如其所示。
+- **無驗證碼自動填寫。** 密碼自動填寫只填寫登入用戶名與密碼；一次性碼留在內建驗證器。
+- **iOS 或 Android 上無 SSH 代理程式。** 那些平台儲存 SSH 金鑰項目但不執行代理程式；SSH 代理程式僅於 macOS 與 Windows 發佈。
 
 ---
 
@@ -183,5 +193,5 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 [M2](milestones/m2-hardware-root-of-trust.md)、
 [M3](milestones/m3-encrypted-data-store.md) 及
 [M4](milestones/m4-zero-trust-transfer.md)，以及
-[M7](milestones/m7-passkeys.md) 的通行密鑰簽名套件。各平台 API 選擇、金鑰庫項目名、線路版面與精確成本參數依
+[M7](milestones/m7-passkeys.md) 的通行密鑰簽名套件，以及已發佈的 2.3.4 與 2.3.8 功能（密碼自動填寫、密保庫項目類型與 SSH 代理程式簽署）。各平台 API 選擇、金鑰庫項目名、線路版面與精確成本參數依
 [披露模型](documentation-set.md#披露模型) 保留。

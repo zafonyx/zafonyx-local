@@ -20,7 +20,7 @@ Shipped nella 2.4.0. Su una piattaforma con un provider di sistema, il sistema o
 
 ## 2. Problema
 
-Prima della 2.4.0 il vault memorizzava password, codici authenticator e tipi di voce ma non credenziali WebAuthn. Man mano che i servizi passano alle passkey, un password manager che non ne tiene una diventa registro parziale degli account utente.
+Prima della 2.4.0 il vault memorizzava password, codici authenticator e tipi di voce ma non credenziali WebAuthn. Man mano che i servizi passano alle passkey, un vault che non ne tiene una diventa registro parziale degli account utente.
 
 Una passkey non è password né seed authenticator:
 
@@ -76,7 +76,7 @@ Regole chiave:
 | iOS / iPadOS | System credential provider su iOS/iPadOS 17 o successivo, abilitato in Impostazioni → Generali → Compilazione automatica e password. I browser usano il foglio di sistema, quindi Zafonyx Local può essere scelto lì. Face ID, Touch ID o il codice del dispositivo sblocca una richiesta |
 | Android | Credential provider su Android 14 o successivo; Zafonyx Local può essere scelto come credential provider per app e Chrome. Le versioni Android più vecchie memorizzano e sincronizzano le passkey senza agire da provider |
 
-Nessuna integrazione platform-authenticator è rivendicata per Linux (planned) o visionOS. Su Linux,
+Nessuna integrazione platform-authenticator è rivendicata per Linux (planned). Su Linux,
 le passkey sono solo memorizzate e sincronizzate.
 
 **Lavoro sugli standard:** WebAuthn Level 2 o successivo, encoding chiave COSE, CBOR ed ES256 su chiavi P-256,
@@ -182,7 +182,7 @@ cloud sync passkey separato e un daemon WebAuthn locale.
 | Rischio | Stato |
 |---------|--------|
 | Le API OS authenticator differiscono per piattaforma e richiedono registrazione del provider | Shipped per piattaforma; l’interfaccia verso l’app resta stretta |
-| Nessuna integrazione platform-authenticator su Linux (planned) o visionOS | Lacuna nota; l’integrazione platform-authenticator non è rivendicata su nessuno dei due, e Linux memorizza e sincronizza solo passkey |
+| Nessuna integrazione platform-authenticator su Linux (planned) | Lacuna nota; l’integrazione platform-authenticator non è rivendicata lì, e Linux memorizza e sincronizza solo passkey |
 | L’attestation è `none` | Accettato; una relying party che richiede attestation non è supportata |
 | Le passkey sono alto valore e difficili da backupare | Incluse nel backup sigillato e trasferimento dal giorno uno |
 | La firma richiede vault sbloccato | Gate di presenza prima della firma; la vault key non è mai tenuta in un buffer plaintext di lunga durata |

@@ -6,14 +6,14 @@
 | **Status** | Shipped |
 | **Dipende da** | — |
 | **Sblocca** | M1, M2, M3 |
-| **Tema** | Password manager local-first multipiattaforma con sblocco store una tantum |
+| **Tema** | Vault locale local-first multipiattaforma con sblocco store una tantum |
 
 ---
 
 ## 1. Obiettivo
 
-Rilasciare un password manager utilizzabile su Windows, macOS, iOS, visionOS e Android con vault locale, segreti
-cifrati a riposo e sblocco a pagamento come acquisto store una tantum anziché abbonamento o account.
+Rilasciare un vault locale utilizzabile su Windows, macOS, iOS e Android, dove il vault è locale, i segreti
+sono cifrati a riposo e lo sblocco a pagamento è un acquisto store una tantum anziché un abbonamento o un account.
 
 M0 è la baseline che le milestone di sicurezza successive induriscono. Diversi suoi compromessi sono il
 motivo per cui esistono M1–M4.
@@ -24,8 +24,8 @@ motivo per cui esistono M1–M4.
 
 Il prodotto serviva un guscio funzionante prima di giustificare un’architettura di sicurezza:
 
-- Cinque piattaforme con regole diverse per input, packaging e store.
-- Vault utilizzabile senza account, con social sign-in opzionale.
+- Quattro piattaforme con regole diverse per input, packaging e store.
+- Un vault senza sistema di account: installabile e utilizzabile direttamente, senza sign-in né profilo remoto.
 - Sblocco a pagamento che funziona offline e sopravvive alla reinstall senza server di licenza.
 - Modello dati abbastanza semplice da spedire: categorie di voci login.
 
@@ -63,15 +63,15 @@ ciphertext; titolo e nota sono metadata riservati. Un titolo è univoco nella ca
 
 | Area | Comportamento |
 |------|---------------|
-| Vault | Categorie, aggiungi / modifica / elimina, spostamento tra categorie, titoli univoci |
+| Vault | Categorie, voci login, aggiungi / modifica / elimina, spostamento tra categorie, titoli univoci |
 | Generator | Lunghezza e set caratteri regolabili, indicatore forza, copia |
 | Security | Punteggio più lista password deboli / riusate / vecchie, approfondimento nella voce |
 | Search | Corrispondenza multi-termine con frasi tra virgolette |
 | Backup | Export JSON e merge per ora di aggiornamento |
 | Lock | Schermata di blocco con PIN, biometria opzionale, blocco automatico, blocco manuale |
-| Accounts | Email, Google, Apple, modalità ospite |
-| Settings | Lingua, tema, comportamento clipboard, gestione dati |
-| Profile | Informazioni account e utilizzo |
+| Account system | Nessuno: il vault si apre direttamente, senza sign-in né profilo remoto |
+| Settings | Lingua, tema, impostazioni clipboard, gestione dati |
+| Profile | Informazioni di utilizzo locali e ripristino degli acquisti; nessun login account |
 
 ### 3.5 Sblocco a pagamento
 
@@ -90,10 +90,10 @@ ciphertext; titolo e nota sono metadata riservati. Un titolo è univoco nella ca
 ## 4. Decisioni sopravvissute a M0
 
 1. **Vault solo locale.** Nessun server memorizza vault o chiave.
-2. **Modello categoria → voce.** Resta l’account store in M5; altri tipi di record hanno store propri.
+2. **Modello categoria → voce.** Resta lo store delle voci di login (account); i tipi di voce del vault aggiunti nella 2.3.8 condividono lo store con campi propri, e altri tipi di record hanno store propri.
 3. **Cifratura autenticata per segreto.** Resta la primitiva in ogni milestone successiva.
 4. **Sblocco store una tantum.** Invariato; indurito solo lo state machine dell’entitlement.
-5. **Uso senza account.** La modalità ospite resta percorso di primo livello.
+5. **Nessun sistema di account.** Il vault si apre direttamente, senza sign-in, social login né profilo remoto.
 6. **Titolo univoco per categoria.** Ancora imposto dal database cifrato in M3.
 7. **13 lingue.** Ogni feature successiva aggiunge stringhe in tutte.
 
@@ -134,7 +134,7 @@ Ogni milestone successiva rimuove una debolezza concreta di M0 anziché aggiunge
 - [x] L’utente può creare categorie e voci, modificarle e spostarle tra categorie.
 - [x] Le password sono ciphertext a riposo e si decifrano solo alla rivelazione.
 - [x] L’app si blocca su richiesta e dopo il periodo di inattività configurato.
-- [x] Il vault si comporta allo stesso modo sulle cinque piattaforme Shipped con lo stesso modello dati.
+- [x] Il vault si comporta allo stesso modo sulle quattro piattaforme Shipped con lo stesso modello dati.
 - [x] Un acquisto store sblocca le superfici a pagamento e può essere ripristinato.
 - [x] Nessun account è richiesto per l’uso guest.
 - [x] Tutte le stringhe visibili esistono nelle lingue supportate.

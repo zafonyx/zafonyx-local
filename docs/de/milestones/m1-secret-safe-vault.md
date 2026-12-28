@@ -57,6 +57,9 @@ Navigation: Desktop-Ziel; mobil von Securities und Generator.
 ### 3.5 Release-Qualitätsarbeit
 
 - Auto-Start; integrierter Support; **2.2.6** Produktumbenennung, Package-Identität erhalten.
+- **2.3.3 — Clipboard-Steuerung.** Armed Delivery schützt das automatische Kopieren unter Windows, ohne
+  das Clipboard zu beschreiben; Clipboard-Lebensdauern sind pro Kopierart begrenzt, und ein Clipboard-Aus-Schalter
+  stoppt das Kopieren; die Schnellsuche lernt, welche Eintragstypen und Kennungen auszublenden sind.
 
 ---
 

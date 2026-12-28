@@ -26,9 +26,13 @@ Wrap-Schlüssel in Plattform-Sicherheitsgrenze (nicht exportierbar)
         ▼
 gewrappter Tresorschlüssel  ──►  Tresorschlüssel (32 Byte, nur Speicher, nach Präsenz)
                               ├── authentifizierte Verschlüsselung pro Geheimnis
-                              │     Passwörter · Authenticator-Geheimnisse · Kartengeheimnisse
-                              │     Krypto-Recovery-Material · Passkey-Private-Keys
-                              └── zweckabgeleitete Schlüssel ──► Datenbankschlüssel
+                              │     Passwörter · Authenticator-Geheimnisse
+                              │     Passkey-Private-Keys · SSH-Private-Keys
+                              │     API-Key-Geheimnisse · Private Keys von Schlüsselpaaren
+                              │     Kartengeheimnisse · Krypto-Recovery-Material
+                              └── zweckabgeleitete Schlüssel
+                                      ├── Datenbankschlüssel
+                                      └── Schlüssel für lokale Autofill-Kopie (Apple)
 ```
 
 | Schlüssel | Größe | Ruheort | Lebensdauer | Schützt |
@@ -64,7 +68,7 @@ gewrappter Tresorschlüssel  ──►  Tresorschlüssel (32 Byte, nur Speicher,
 | Verschlüsselter relationaler Store | SQLCipher auf SQLite, Datenbankschlüssel | Weigert unverschlüsselten Store | — | `CRY-11` |
 | Zufall | OS CSPRNG | Jeder Schlüssel, jede Nonce, jedes Token, jede Session-PIN | — | `CRY-12` |
 
-**`CRY-04`** Jedes Geheimnis authentifiziert unter Tresorschlüssel mit frischer Zufalls-Nonce. Nie Nonce-Wiederverwendung unter demselben Schlüssel.
+**`CRY-04`** Jeder Geheimnis-Datensatz — einschließlich Login-Passwörter, Authenticator-Geheimnisse, Passkey-Private-Keys, SSH-Private-Keys, API-Key-Geheimnisse und die privaten Schlüssel von Schlüsselpaaren — ist einzeln authentifiziert unter dem Tresorschlüssel mit einer frischen Zufalls-Nonce verschlüsselt. Nie Nonce-Wiederverwendung unter demselben Schlüssel.
 
 **`CRY-05`** Backup-Passphrase memory-hard KDF; Parameter aus Container gelesen und *vor* dem KDF begrenzt, damit eine gefälschte Datei den Speicher nicht erschöpft.
 
@@ -102,14 +106,14 @@ Das Produkt zielt auf eine **Fähigkeitsstufe** und nutzt die höchste, die das 
 
 | Plattform | Beste Stufe |
 |----------|-----------|
-| Windows | Chip wenn vorhanden (A/B/C), sonst Keystore (D), PIN-Wrap-Untergrenze (E) |
-| macOS, iOS, visionOS | Chip nach Geräteidentifikation (A/B) |
-| Android | Hardware-Speicher wenn vorhanden (A/B/C), PIN-Wrap auf Emulatoren/ohne HW (E) |
+| Windows | TPM 2.0 mit Windows Hello wenn vorhanden (A/B/C), sonst Keystore (D), PIN-Wrap-Untergrenze (E) |
+| macOS, iOS | Secure Enclave, Freigabe nach Geräte-Credential-Abfrage (A/B) |
+| Android | Android Keystore / StrongBox wenn vorhanden (A/B/C), PIN-Wrap auf Emulatoren/ohne HW (E) |
 | Linux (Planned) | OS-Keystore (D), PIN-Wrap (E); Chip-Stufe Planned |
 
 **`CRY-13`** Auf einer Plattform mit A, B oder C kann kein Nutzer-Prozess den Disk-Schlüssel ohne Nutzer-Genehmigung erhalten.
 
-**`CRY-14`** „Hardware-versiegelt“ = nur Windows, macOS, iOS, visionOS, Android. Auf ausgeliefertem Linux Schlüssel durch OS Secure Storage; App-Daten-Kopie für denselben Nutzer nicht nutzlos. Grenze überall wiederholt.
+**`CRY-14`** „Hardware-versiegelt“ = nur Windows, macOS, iOS und Android. Auf ausgeliefertem Linux Schlüssel durch OS Secure Storage; App-Daten-Kopie für denselben Nutzer nicht nutzlos. Grenze überall wiederholt.
 
 Stufen- und PIN-Detail: [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -120,6 +124,10 @@ Stufen- und PIN-Detail: [M2](milestones/m2-hardware-root-of-trust.md).
 **`CRY-15`** Entschlüsseltes Geheimnis in löschbarem Byte-Puffer, ein Owner, gelöscht außerhalb Anzeige. Nie unveränderlicher String im Tresorfluss.
 
 **`CRY-16`** Entschlüsseltes Geheimmaterial nie in Log, Crash, Diagnostik oder Netzwerk-Body. Nur Lebenszyklus-Metadaten und Fehler.
+
+**`CRY-18`** Der SSH-Agent gibt einen SSH-Private-Key nur für die Signieroperation frei, nach Freigabe pro Anfrage. Der Schlüssel wird nur zum Signieren verwendet und unmittelbar danach aus dem Arbeitsspeicher gelöscht; er verlässt den Tresor nie als Klartext. Optionale Host-Ziele am SSH-Eintrag begrenzen, welche Hosts diesen Schlüssel erhalten dürfen.
+
+**`CRY-19`** Wo die Apple-Autofill-Erweiterung eine lokale Kopie von Login-Datensätzen hält, ist diese Kopie unter einem zweckabgeleiteten Schlüssel versiegelt, enthält nur die Felder, die zum Anbieten und Ausfüllen eines Logins nötig sind, und wird gelöscht, wenn der Tresor gesperrt oder Autofill ausgeschaltet wird.
 
 Restlücken — IME, Paste, Clipboard, keine Off-Heap-Isolation — in [offene Fragen](open-questions.md#2-bekannte-grenzen).
 
@@ -171,6 +179,8 @@ Eine Norm zu nennen beschreibt die Konstruktion; **nicht** Validierung, Zertifiz
 - **Kein Schutz bei kompromittiertem OS** oder Injektion während einer Krypto-Operation. Stufe E: keine Offline-Härtung der PIN.
 - **Keine Forward Secrecy für Tresorinhalt.** Lang lebender Tresorschlüssel; Ephemer nur Transfer-Sessions.
 - **Keine verleugnungsfähige Verschlüsselung oder versteckte Volumes.** Ein Tresor, wie angekündigt.
+- **Kein Verifikationscode-Autofill.** Password Autofill füllt nur Login-Benutzernamen und Passwörter; Einmalcodes bleiben im integrierten Authenticator.
+- **Kein SSH-Agent unter iOS oder Android.** Diese Plattformen speichern SSH-Schlüsseleinträge, führen den Agenten aber nicht aus; der SSH-Agent wird nur unter macOS und Windows ausgeliefert.
 
 ---
 
@@ -181,4 +191,5 @@ Abgeleitet vom ausgelieferten kryptographischen Verhalten 2.0–2.4.1 in
 [M1](milestones/m1-secret-safe-vault.md#32-byte-basierte-geheimnisbehandlung),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md) und [M4](milestones/m4-zero-trust-transfer.md), mit
-[M7](milestones/m7-passkeys.md) für die Passkey-Signatur-Suite. Plattform-APIs, Keystore-Namen, Wire-Formate und Kostenparameter unter [Offenlegungsmodell](documentation-set.md#offenlegungsmodell) zurückgehalten.
+[M7](milestones/m7-passkeys.md) für die Passkey-Signatur-Suite und die ausgelieferten 2.3.4- und
+2.3.8-Funktionen (Password Autofill, Tresoreintragstypen und SSH-Agent-Signieren). Plattform-APIs, Keystore-Namen, Wire-Formate und Kostenparameter unter [Offenlegungsmodell](documentation-set.md#offenlegungsmodell) zurückgehalten.

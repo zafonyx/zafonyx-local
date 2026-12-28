@@ -2,7 +2,7 @@
 
 **Product:** Zafonyx Local
 **Huidige release-lijn:** 2.4.1
-**Platforms:** Windows, macOS, iOS, visionOS, Android (Linux gepland; web niet ondersteund)
+**Platforms:** Windows, macOS, iOS/iPadOS, Android (Linux gepland; geen webkluis)
 **Model:** Local-first. De kluis en de sleutel blijven op het apparaat; geen server bewaart een van beide.
 
 Gerelateerd: [cryptografie](../cryptography.md) voor de volledige sleutelhiërarchie,
@@ -17,12 +17,13 @@ Gerelateerd: [cryptografie](../cryptography.md) voor de volledige sleutelhiërar
 ```
 ┌───────────────────────────────────────────────────────────────┐
 │ Gebruikersinterface                                           │
-│  vergrendelscherm · accounts · authenticator · securities     │
+│  vergrendelscherm · kluisitems · authenticator · securities   │
 │  wallet (gepland) · overschrijving · instellingen             │
 └───────────────┬───────────────────────────────────────────────┘
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Applicatiediensten                                            │
+│  kluisitemtypen · SSH-agent · Password Autofill               │
 │  authenticatorgegevens · passkeygegevens                      │
 │  kaart- / cryptogegevens (gepland) · versleutelde opslag      │
 │  back-upcontainer · overschrijvingssessie · klembord          │
@@ -51,8 +52,9 @@ hardware- of OS-wrapsleutel  →  ingepakte kluissleutel (wrap-record)
         │
         ▼
 kluissleutel van 32 bytes
-        ├── geauthenticeerde versleuteling: wachtwoorden, authenticatorgeheimen, back-ups
-        └── doelafgeleide sleutel: versleutelde database
+        ├── geauthenticeerde versleuteling: wachtwoorden, authenticatorgeheimen, passkey- en SSH-
+        │   privésleutels, geheimen van API-sleutels, privésleutels van sleutelparen, back-ups
+        └── doelafgeleide sleutels: versleutelde database, lokale Autofill-kopie (Apple)
 ```
 
 De kluissleutel is altijd 32 bytes en het ciphertext-formaat verandert niet. Elke mijlpaal verandert alleen **waar de sleutel rust** en **wat hij beschermt**.
@@ -89,11 +91,11 @@ graph LR
 | 1 | De kluissleutel verlaat nooit het apparaat en wordt nooit oningepakt opgeslagen | Alleen een wrap-record rust op schijf; de live sleutel is een beschermde native sessie, geen langlevende buffer op app-niveau |
 | 2 | Geheimen zijn bytes, geen strings | Wisbare buffers met één eigenaar; ciphertext mag tekst zijn omdat het niet gewist hoeft te worden |
 | 3 | Elke geheime buffer heeft precies één eigenaar | Helpers lenen, eigenaren wissen |
-| 4 | Geen geheim in logs, crashrapporten of diagnostische uitvoer | Tokens, PIN's, wachtwoorden, authenticator-seeds en ruwe koppelcodes zijn uitgesloten |
-| 5 | Vertrouwelijkheid dekt inhoud en metadata | Categorienamen, titels, notities en aantallen mogen niet lekken in een back-up of overdrachtslichaam |
+| 4 | Geen geheim in logs, crashrapporten of diagnostische uitvoer | Tokens, PIN's, wachtwoorden, authenticator-seeds, privésleutels, API-geheimen en ruwe koppelcodes zijn uitgesloten |
+| 5 | Vertrouwelijkheid dekt inhoud en metadata | Categorienamen, titels, notities, hosts, endpoints, openbare sleutels en aantallen mogen niet lekken in een back-up of overdrachtslichaam |
 | 6 | Geen stille downgrade | Oude peers worden geweigerd in plaats van een zwakker protocol te krijgen |
-| 7 | Eén schema per recordtype | Accounts, authenticatoritems, passkeys, kaarten en crypto-back-ups hebben elk hun eigen opslag en back-upsleutel |
-| 8 | Local-first | Geen cloudrelay, geen sleutel aan serverzijde, geen account nodig voor kluisfunctionaliteit |
+| 7 | Recordtypen zijn geïsoleerd | Kluisitemtypen (login, SSH-sleutel, API-sleutel, sleutelpaar) delen de kluisitemopslag maar houden hun eigen veldsets; authenticatoritems, passkeys, kaarten en crypto-back-ups hebben elk hun eigen opslag en back-upsleutel |
+| 8 | Local-first | Geen cloudrelay, geen sleutel aan serverzijde, geen accountsysteem; lokale netwerksynchronisatie en delen zijn apparaat-naar-apparaat |
 | 9 | De apparaatvergrendelings-PIN is een apparaatreferentie | Nooit verzonden, nooit gebruikt als overdrachtssleutel, nooit in platte tekst opgeslagen waar hardware kan verzegelen |
 | 10 | Gebruikersaanwezigheid is vereist om de sleutel vrij te geven | Een achtergrondproces kan de kluis niet ontsluiten door een bestand te lezen |
 
@@ -112,8 +114,9 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 | Gestolen back-upbestand | Heel document verzegeld onder een van een wachtwoordzin afgeleide sleutel; geen metadata in het helder (M4) |
 | Oude peer die een zwakkere uitwisseling afdwingt | Expliciete protocolversie; oude peers geweigerd; geen fallback (M4) |
 | Offline brute force van de app-PIN | Hardwareteller of geheugenharde wrap (M2); restrisico alleen op apparaten zonder beveiligingshardware |
-| Een optioneel recordtype dat lekt naar accountgegevens | Eén opslag per recordtype; de accountopslag bevat nooit een kaart, seed of passkey (M7 uitgebracht; M5–M6 gepland) |
-| Stil gebruik van een passkey | Een platformgebaar is vereist voor elke assertion (M7) |
+| Een niet-login-item of -record dat lekt naar logingegevens | Kluisitemtypen houden afzonderlijke veldsets en alleen login-items worden aangeboden door Autofill en snel zoeken; authenticator-, passkey-, kaart- en crypto-records hebben hun eigen opslag (M7 uitgebracht; M5–M6 gepland) |
+| Stil gebruik van een passkey of SSH-sleutel | Een platformgebaar is vereist voor elke passkey-assertion; SSH-ondertekening vraagt per verzoek om goedkeuring (M7; 2.3.8) |
+| Password Autofill-kopie die op schijf achterblijft | De Apple Autofill-kopie is verzegeld en wordt gewist bij vergrendeling of wanneer Autofill wordt uitgeschakeld (2.3.4) |
 
 **Geaccepteerd restrisico:** een proces dat al dezelfde gebruiker is en de app kan observeren tijdens een cryptografische bewerking. Hardware-wrapping hardt offline kopieën en rustend geheugen; het verslaat geen code-injectie. Zie [open-questions.md](../open-questions.md) §4 voor hoe ver elke claim reikt.
 
@@ -129,9 +132,13 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 | Wachtwoordzin-KDF | Argon2id | Geheugenhard; parameters reizen mee met de container |
 | Post-quantum KEM | ML-KEM-768 | Efemeer per overdrachtssessie |
 | Sleutelbewaring | OS-keystore of beveiligingschip van het apparaat | Alleen vrijgegeven na gebruikersaanwezigheid; zie M2 |
+| Kluisitemtypen | Login, SSH-sleutel, API-sleutel, sleutelpaar | Typespecifieke velden; alleen login-items worden aangeboden door Autofill en snel zoeken (2.3.8) |
+| SSH-agent | macOS en Windows | Goedkeuring per verzoek; host-gescopete sleutels; ondertekende sleutel uit geheugen gewist (2.3.8) |
+| Password Autofill | Systeemproviders van Apple en Android | Safari op Apple; Chrome getest en gebonden apps op Android; Windows slaat velden op voor een toekomstige extensie en gebruikt auto-type (2.3.4) |
+| Klembord | Begrensd wissen per soort en klembord-uit-schakelaar | Voorbereide levering van Windows typt zonder het klembord te schrijven (2.3.3) |
 | Eenmalige codes | RFC 6238 | Meerdere algoritmen, cijferaantallen en perioden |
 | Codes scannen | QR | Koppelen en authenticator importeren |
-| Store-ontgrendeling | In-app aankoop op het platform | Eenmalige ontgrendeling |
+| Store-ontgrendeling | In-app aankoop op het platform | Gratis met limieten; eenmalige aankoop ontgrendelt onbeperkte aantallen en overdrachten |
 | Crashrapportage | Optionele dienst van derden, opt-out | Geen kluisinhoud, geheimen of klembord |
 
 ---
@@ -147,7 +154,11 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 | 2.2.7 | M2 | Shipped | Sleutelbewaring na aanwezigheid vanuit een beveiligingschip van het apparaat |
 | 2.2.8 | M3 | Shipped | Versleutelde relationele database |
 | 2.3.0 | M4 | Shipped | Wachtwoordzin-back-upcontainer, eenrichtingsdeling, post-quantum koppeling |
+| 2.3.3 | — | Shipped | Voorbereide klembordlevering, begrensde klembordlevensduur, klembord-uit-schakelaar |
+| 2.3.4 | — | Shipped | Password Autofill op Apple en Android; vergrendelingspoort voor AutoFill |
+| 2.3.8 | — | Shipped | Kluisitemtypen (login, SSH-sleutel, API-sleutel, sleutelpaar); SSH-agent op macOS en Windows |
 | 2.4.0 | M7 | Shipped | Passkey-opslag, platform-authenticator, import, synchronisatie |
+| 2.4.1 | — | Shipped | Huidige release-lijn |
 | 2.5.0 | M5, M6 | Planned | Account / Wallet / Securities, bankkaarten en back-uprecords voor cryptovaluta |
 
 ---
@@ -156,7 +167,7 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 
 | Mijlpaal | Zichtbaar resultaat voor de gebruiker | Architecturaal resultaat |
 |-----------|----------------------|-----------------------|
-| M0 | Een lokale wachtwoordmanager op vijf platforms | Categorie-/itemmodel, versleuteling per geheim, vergrendelscherm |
+| M0 | Een lokale kluis op vier platforms | Categorie-/itemmodel, versleuteling per geheim, vergrendelscherm |
 | M1 | Authenticatorcodes in de app; veiliger kopiëren en invoeren | Aparte authenticatoropslag; geheimverwerking op byteniveau |
 | M2 | Ontgrendelen met een apparaatgebaar; sleutel verzegeld in een beveiligingschip | Sleutelbewaringslaag; wrap-record; beschermde sessie |
 | M3 | Snellere, transactionele kluis; expliciete reset in plaats van corruptie | Relationele opslag; geverifieerde migratie van het oude formaat |
@@ -165,16 +176,25 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 | M6 | Crypto back-uprecords in Wallet | Alleen-opslag crypto-schema |
 | M7 | Passkeys zonder browserextensie | Integratie met platformauthenticator |
 
+Capaciteiten na de mijlpalen die op dezelfde architectuur zijn uitgebracht:
+
+- **2.3.3–2.3.4** — voorbereide klembordlevering en begrensde klembordlevensduur; Password Autofill op
+  Apple en Android.
+- **2.3.8** — kluisitemtypen (login, SSH-sleutel, API-sleutel, sleutelpaar) en de SSH-agent op macOS en
+  Windows.
+- **2.4.0–2.4.1** — passkeys (M7) en de huidige release-lijn.
+
 ---
 
 ## 8. Niet-doelen voor alle mijlpalen
 
-- Cloudsynchronisatie, een kluis aan serverzijde of door de server ondersteund accountherstel.
+- Cloudsynchronisatie, een cloudkluis, een leveranciersaccountsysteem of door de server ondersteund accountherstel.
 - Het wijzigen van het kluiscipher-formaat of het roteren van de kluissleutel als onderdeel van een functie.
-- Kaarten, crypto-back-ups of passkeys opslaan in de accountopslag.
+- Kaarten, crypto-back-ups of passkeys opslaan in de login-itemopslag.
 - Een live, volledig gecompromitteerd proces verslaan (injectie, hooking tijdens een crypto-bewerking).
 - Bluetooth-overdracht, cloudrelay of delen met meerdere ontvangers.
-- Een vergeten back-upwachtwoordzin herstellen.
+- Een vergeten back-upwachtwoordzin of een verloren hardwaregebonden sleutel herstellen zonder back-up of
+  een ander gesynchroniseerd apparaat.
 - Implementatie-identificaties, schema's of wire-layouts publiceren in deze documenten.
 
 ---

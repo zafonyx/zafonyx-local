@@ -19,13 +19,15 @@ document en [openstaande vragen](open-questions.md) van elkaar afwijken, wint de
 
 | Activa | Waarom het ertoe doet | Waar het zich bevindt |
 |-------|----------------|----------------|
-| Kluisgeheimen | Wachtwoorden, seeds voor eenmalige codes, kaartgeheimen, crypto-herstelmateriaal | Cijfertekst op schijf; platte tekst alleen in een uitwisbare buffer terwijl onthuld |
-| Kluismetadata | Categorienamen, itemtitels, notities, aantallen | Vertrouwelijk, opgeslagen als metadata; verzegeld in een back-upcontainer |
+| Kluisgeheimen | Login-wachtwoorden, authenticator-seeds, SSH-privésleutels, geheimen van API-sleutels, privésleutels van sleutelparen, privésleutels van passkeys, kaartgeheimen (gepland), crypto-herstelmateriaal (gepland) | Cijfertekst op schijf; platte tekst alleen in een uitwisbare buffer terwijl onthuld |
+| Kluismetadata | Categorienamen, itemtitels, notities, gebruikersnamen, host-doelen, API-endpoints, openbare sleutels, aantallen | Vertrouwelijk, opgeslagen als metadata; verzegeld in een back-upcontainer |
 | Kluissleutel | Eén sleutel van 32 bytes opent alles | Nooit ontsleuteld in rust; alleen vrijgegeven na aanwezigheid van de gebruiker |
 | Apparaatreferentie | Ontgrendelt de app; kan een PIN-kopie verzegelen | Nooit verzonden, nooit gebruikt als overdrachtsreferentie |
 | Back-upwachtwoordzin | De enige sleutel tot een container die het apparaat heeft verlaten | Alleen bekend bij de gebruiker; geen escrow, geen herstel |
 | Koppelingstoken | Draagt de entropie voor een overdrachtssessie | Lokaal weergegeven, nooit verzonden |
 | Privésleutels van passkeys | Authenticatie bij relying parties | Cijfertekst in rust; platte tekst alleen tijdens ondertekenen |
+| SSH-agentmachtigingen | Onthouden goedkeuringen voor de levensduur van één proces | Alleen in geheugen; verwijderd wanneer de kluis vergrendelt of de agent wordt uitgeschakeld |
+| Lokale Autofill-kopie (Apple) | Login-velden die de systeem-Autofill-extensie mogelijk aanbiedt | Verzegeld onder een doelafgeleide sleutel op het apparaat; gewist wanneer de kluis vergrendelt of Autofill wordt uitgeschakeld |
 | Entitlement-status | Of de betaalde oppervlakken zijn ontgrendeld | Platformwinkel, of voor de single-machine-build de betalingsdienst van de leverancier; nooit kluisgegevens |
 
 **`THR-01`** De vertrouwelijkheid van een geheim omvat de metadata ervan. Een categorienaam of een itemtitel
@@ -77,8 +79,10 @@ wordt even vertrouwelijk behandeld als het wachtwoord ernaast.
 | **`THR-08`** | Peer die een zwakkere uitwisseling afdwingt | Oude protocolversie, herhaalde berichten | Ja | Expliciete versiepoort, geen fallback; herhaling geweigerd |
 | **`THR-09`** | Proces van dezelfde gebruiker tijdens een crypto-bewerking | Injecteert of hookt terwijl de kluis open is | **Nee** | Vermeld restrisico; zie §5 |
 | **`THR-10`** | Meekijker over de schouder | Fotografeert het scherm | Gedeeltelijk | Gemaskeerde weergave, onthulling op verzoek, schermopname geblokkeerd waar het OS dit toestaat |
-| **`THR-11`** | Klembord- en geschiedeniswaarnemer | Leest klembordbeheerders en OS-geschiedenis | Gedeeltelijk | Eén kopieerpad, automatisch wissen, platformgeschiedenis gewist waar toegestaan |
+| **`THR-11`** | Klembord- en geschiedeniswaarnemer | Leest klembordbeheerders en OS-geschiedenis | Gedeeltelijk | Eén kopieerpad, begrensd wissen per soort, wissen bij terugkeer naar de app, klembord-uit-schakelaar; platformgeschiedenis gewist waar toegestaan, en voorbereide levering van Windows typt het geheim zonder het klembord te schrijven |
 | **`THR-12`** | Gecompromitteerd OS of hypervisor | Volledige controle over geheugen en I/O | **Nee** | Buiten bereik voor elk ontwerp op applicatieniveau |
+| **`THR-14`** | Lokaal proces dat om een SSH-handtekening vraagt | Draait als de ingelogde gebruiker; vraagt de SSH-agent om te ondertekenen | Ja, afhankelijk van de kluisstatus | De kluis moet ontgrendeld zijn; elk verzoek vraagt om goedkeuring in de app en bevestigt de identiteit met OS-/apparaatauthenticatie waar beschikbaar; onthouden goedkeuring bestaat alleen in geheugen tot vergrendeling; optionele hosts op het item beperken welke servers de sleutel ontvangen; de sleutel wordt alleen gebruikt om te ondertekenen en daarna gewist |
+| **`THR-15`** | Kwaadwillende app of website die om Password Autofill vraagt | Presenteert een site- of app-identiteit aan de systeem-Autofill-provider | Gedeeltelijk | Alleen login-items met een overeenkomende site of gebonden app worden aangeboden; de systeemprovider levert de invulling; gebruikersaanwezigheid is vereist; geen klembord; vergrendelen van de kluis stopt invullingen; gespoofte webdomeinen worden niet vertrouwd bovenop de browser-allowlist, en meerlabelige publieke suffixen matchen alleen exact |
 
 ---
 
@@ -107,6 +111,7 @@ anders zou aannemen.
 | Geen chip-ondersteund niveau op Linux (gepland) | Linux | Bekende kloof voor het geplande platform; de hardware-verzegelde claim is dienovereenkomstig afgebakend |
 | Entropie van de back-upwachtwoordzin is de verantwoordelijkheid van de gebruiker | Bestandsback-ups | Alleen een minimale lengte wordt afgedwongen; er is geen sterkte meter |
 | Verloren back-upwachtwoordzin is onherstelbaar | Bestandsback-ups | Naar ontwerp: geen escrow, geen hersteldienst, geen achterdeur |
+| Verlies van een hardwaregebonden sleutel (Windows Hello verwijderd, TPM gewist of profiel verplaatst) kan de kluis op die pc onopenbaar maken | Hardwaregebonden platforms | Herstel uit een geëxporteerde back-up of synchroniseer vanaf een ander apparaat; geen herstel door de leverancier |
 | Een host op hetzelfde netwerk kan een koppelingsvenster bezetten | LAN-overdracht | Beschikbaarheidsoverlast; geen impact op vertrouwelijkheid |
 | Metadata is platte tekst in rust op het apparaat | Lokale opslag | Zelfde model als itemtitels; geheimen zijn wat versleuteld is, en de apparaatgrens is de grens |
 | Een gecompromitteerd besturingssysteem verslaat alles hierboven | Elk platform | Geen enkele beheersmaatregel op applicatieniveau overleeft het |
@@ -125,8 +130,10 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 | M2 | Diefstal van sleutels op bestandsniveau en malware van dezelfde gebruiker zonder aanwezigheid (`THR-02`, `THR-03`) |
 | M3 | Corruptie van het hele document en gedeeltelijke schrijfacties; transactionele integriteit |
 | M4 | Back-upvertrouwelijkheid, overdrachtsvertrouwelijkheid, downgrade en herhaling (`THR-05`–`THR-08`) |
+| 2.3.4 (uitgebracht) | Password Autofill: levenscyclus van de lokale kopie, vergrendelingspoort, site- en app-matching |
+| 2.3.8 (uitgebracht) | Veldisolatie van kluisitemtypen; opslag van SSH-privésleutels en goedkeuring per verzoek voor ondertekenen (`THR-14`) |
+| M7 (2.4.0) | Passkey-opslag, versleutelde privésleutels, aanwezigheidsgestuurde assertie |
 | M5–M6 (gepland) | Wallet-recordisolatie; geheimen voor bankkaarten en crypto-herstel |
-| M7 | Passkey-opslag, versleutelde privésleutels, aanwezigheidsgestuurde assertie |
 
 ---
 
@@ -135,7 +142,7 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 - Een claim noemt de eigenschap, niet het mechanisme. Als u het mechanisme nodig hebt om een beslissing te nemen,
   is dat een vraag voor een schriftelijke overeenkomst — zie [assurance](assurance.md#6-bewijs-onder-nda).
 - Als een platform niet in een claim wordt genoemd, dekt de claim het niet.
-- "Hardware-verzegeld" betekent altijd de vijf-platformscope in
+- "Hardware-verzegeld" betekent altijd de vier-platformscope in
   [cryptografie §3](cryptography.md#3-bewaringsniveaus-voor-sleutels).
 - Documentatie die meer lijkt te claimen dan deze sectie toestaat, moet worden gemeld, niet
   aangenomen als de sterkere lezing.

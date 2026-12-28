@@ -48,6 +48,10 @@ nodig heeft, gebruik dan een wegwerpwaarde.
   vergrendelen, resetten of verwijderen.
 - Back-up, herstel, eenmalig delen en LAN-overdracht, inclusief protocol-downgrade en replay.
 - Omgaan met geheimen in de draaiende app: buffers, klembord, logs, crashrapporten, schermopname.
+- Kluisitemtypen en de SSH-agent: veldisolatie, opslag van privésleutels, host-scoping,
+  goedkeuring per verzoek en het wissen van werkgeheugen.
+- Password Autofill: site- en app-matching, de verzegelde Apple Autofill-kopie en het gedrag van de
+  vergrendelingspoort.
 - Het pad via de platform-authenticator voor passkeys: opslag van referenties, aanmaken, assertion en de
   gebruikersaanwezigheidspoort.
 - Alles waardoor een proces dat als dezelfde gebruiker draait kluisinhoud kan verkrijgen zonder
@@ -63,8 +67,9 @@ nodig heeft, gebruik dan een wegwerpwaarde.
   vertrouwelijkheid. Dit is een geaccepteerd risico — zie [openstaande vragen](open-questions.md).
 - Kwetsbaarheden in externe bibliotheken of platform-SDK's. Meld die upstream; laat het ons alleen
   weten als de manier waarop wij de bibliotheek gebruiken een afzonderlijke impact oplevert.
-- Ontbrekende functies, waaronder het ontbreken van cloudsynchronisatie, accountherstel of
-  licentiehandhaving aan de serverzijde. Deze zijn bewust weggelaten.
+- Ontbrekende functies, waaronder het ontbreken van cloudsynchronisatie, accountherstel door de
+  leverancier, webformulier-Autofill op Windows of licentiehandhaving aan de serverzijde. Deze zijn
+  bewust weggelaten of gedocumenteerde hiaten, geen defecten.
 - Bevindingen waarvoor het wijzigen van de app-bundel, het opnieuw ondertekenen ervan of het
   uitschakelen van OS-beveiligingen nodig is.
 

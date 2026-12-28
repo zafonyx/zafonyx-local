@@ -51,6 +51,10 @@ segredo, use um valor descartável.
   de protocolo e replay.
 - Tratamento de segredos no app em execução: buffers, área de transferência, logs, relatórios de
   falha, captura de tela.
+- Tipos de entrada do cofre e o agente SSH: isolamento de campos, armazenamento de chaves privadas, restrição de hosts,
+  aprovação por solicitação e limpeza da memória de trabalho.
+- Preenchimento automático de senhas: correspondência de site e app, a cópia selada do Autofill da Apple e o comportamento
+  do portão de bloqueio.
 - O caminho do autenticador de plataforma de passkeys: armazenamento de credenciais, criação, asserção e o
   portão de presença do usuário.
 - Qualquer coisa que permita a um processo em execução com o mesmo usuário obter o conteúdo do
@@ -67,8 +71,9 @@ segredo, use um valor descartável.
   na confidencialidade. Este é um risco aceito — consulte [questões em aberto](open-questions.md).
 - Vulnerabilidades em bibliotecas de terceiros ou SDKs de plataforma. Relate essas upstream; avise-nos
   apenas se a forma como usamos a biblioteca criar um impacto separado.
-- Funcionalidades ausentes, incluindo a ausência de sincronização em nuvem, recuperação de conta ou
-  aplicação de licença no lado do servidor. Essas ausências são deliberadas.
+- Funcionalidades ausentes, incluindo a ausência de sincronização em nuvem, recuperação de conta pelo fornecedor,
+  preenchimento automático de formulários web no Windows ou aplicação de licença no lado do servidor. Essas ausências são
+  deliberadas ou lacunas documentadas, não defeitos.
 - Descobertas que exijam modificar o pacote do app, reassiná-lo ou desativar proteções do SO.
 
 ---

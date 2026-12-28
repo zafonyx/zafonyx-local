@@ -47,6 +47,9 @@ valore usa e getta.
   ripristino o disinstallazione.
 - Backup, ripristino, condivisione unidirezionale e trasferimento LAN, inclusi downgrade del protocollo e replay.
 - Gestione dei segreti nell’app in esecuzione: buffer, clipboard, log, crash report, acquisizione dello schermo.
+- Tipi di voce del vault e SSH agent: isolamento dei campi, archiviazione delle chiavi private, ambito degli host,
+  approvazione per richiesta e cancellazione dalla memoria di lavoro.
+- Password Autofill: corrispondenza di siti e app, copia sigillata di Autofill su Apple e comportamento del gate di blocco.
 - Il percorso platform authenticator delle passkey: archiviazione delle credenziali, creazione, assertion e gate di presenza utente.
 - Qualsiasi elemento che consenta a un processo in esecuzione come lo stesso utente di ottenere i contenuti del vault senza presenza utente,
   su una piattaforma in cui è rivendicato il livello supportato dall’hardware.
@@ -61,8 +64,9 @@ valore usa e getta.
   riservatezza. Si tratta di un rischio accettato — vedi [domande aperte](open-questions.md).
 - Vulnerabilità nelle librerie di terze parti o negli SDK della piattaforma. Segnalale ai fornitori; comunicacele solo
   se il modo in cui utilizziamo la libreria crea un impatto distinto.
-- Funzionalità mancanti, tra cui l’assenza di sincronizzazione cloud, ripristino dell’account o
-  applicazione delle licenze lato server. Sono intenzionali.
+- Funzionalità mancanti, tra cui l’assenza di sincronizzazione cloud, recupero dell’account da parte del
+  vendor, riempimento automatico dei form web su Windows o applicazione delle licenze lato server. Sono
+  intenzionali o lacune documentate, non difetti.
 - Risultati che richiedono la modifica del pacchetto dell’app, la sua nuova firma o la disabilitazione delle protezioni del sistema operativo.
 
 ---

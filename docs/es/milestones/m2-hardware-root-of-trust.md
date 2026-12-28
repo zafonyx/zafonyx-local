@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Lanzamiento** | 2.2.7 |
-| **Status** | Shipped en Windows, macOS, iOS, visionOS y Android; Linux está planned y la web no está soportada |
+| **Status** | Shipped en Windows, macOS, iOS y Android; Linux está planned y la web no está soportada |
 | **Depende de** | M0, M1 |
 | **Desbloquea** | M4 (derivación de clave de base de datos), M7 (presencia de plataforma) |
 | **Tema** | La clave de bóveda no puede ser usada por un proceso del mismo usuario sin presencia del usuario |
@@ -68,7 +68,7 @@ En lugar de una implementación por plataforma, el producto apunta a un nivel de
 | Plataforma | Custodia disponible |
 |----------|-------------|
 | Windows | Chip de seguridad del dispositivo, cuando esté presente, con o sin gesto del SO; en caso contrario, llavero del SO; envoltura por PIN de aplicación como base |
-| macOS, iOS, visionOS | Chip de seguridad del dispositivo, liberado tras una solicitud de credencial del dispositivo |
+| macOS, iOS | Chip de seguridad del dispositivo, liberado tras una solicitud de credencial del dispositivo |
 | Android | Almacenamiento de claves respaldado por hardware, cuando esté presente; ajuste de PIN de aplicación en emuladores y dispositivos sin él |
 | Linux (planned) | Llavero del SO, con ajuste de PIN de aplicación como base. Está planned un nivel respaldado por chip |
 
@@ -91,7 +91,7 @@ El registro nunca contiene la clave de bóveda desenvuelta y nunca contiene el P
 - **Nuevo proceso, nuevo aviso.** Un nuevo proceso siempre requiere presencia.
 - **Sin degradación silenciosa.** Cancelar el aviso deja la bóveda bloqueada. La app no cae a un nivel más débil en el mismo intento.
 
-Una vez liberada, la clave no permanece en el tiempo de ejecución de la app como un búfer de texto plano de larga duración. En Windows, macOS, iOS, visionOS y Android, se mantiene dentro de una sesión nativa protegida y se usa para cada operación; un volcado de memoria no contiene una clave de almacén legible. En Linux, una vez que se envíe, se mantiene en la memoria de proceso hasta que exista un backend nativo.
+Una vez liberada, la clave no permanece en el tiempo de ejecución de la app como un búfer de texto plano de larga duración. En Windows, macOS, iOS y Android, se mantiene dentro de una sesión nativa protegida y se usa para cada operación; un volcado de memoria no contiene una clave de almacén legible. En Linux, una vez que se envíe, se mantiene en la memoria de proceso hasta que exista un backend nativo.
 
 ### 3.5 Reglas de PIN
 
@@ -175,7 +175,7 @@ Estas son las garantías que se espera que proporcione M2, expuestas para que pu
 |------------|--------|
 | Un proceso vivo ya comprometido podría interferir durante una operación | **Aceptado y fuera de alcance.** La envoltura por hardware refuerza las copias sin conexión y la memoria en reposo; no vence la inyección de código |
 | El nivel de solo PIN se puede atacar sin conexión | Aceptado donde no existe hardware de seguridad; la pantalla de configuración lo dice y recomienda un gesto del SO |
-| Sin nivel respaldado por chip en Linux (planned) | Brecha conocida para la plataforma planned; está documentado que la afirmación «sellado por hardware» se aplica únicamente a Windows, macOS, iOS, visionOS y Android |
+| Sin nivel respaldado por chip en Linux (planned) | Brecha conocida para la plataforma planned; está documentado que la afirmación «sellado por hardware» se aplica únicamente a Windows, macOS, iOS y Android |
 | Presencia eliminada tras la inscripción (gesto o chip no disponible) | La app vuelve a lo que el dispositivo admite ahora y lo dice |
 | PIN olvidado sin gesto del SO y sin copia sellada | No recuperable; la app lo indica en lugar de ofrecer una ruta de recuperación inalcanzable |
 | Un sistema operativo comprometido | Fuera de alcance; ningún control a nivel de aplicación sobrevive |

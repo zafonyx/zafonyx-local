@@ -1,6 +1,6 @@
 # Zafonyx Local — Dokumentensatz
 
-Öffentliche technische Dokumentation für **Zafonyx Local**, einen lokal ausgerichteten Passwortmanager und Geheimnisspeicher. Sie beschreibt die erreichte Sicherheitsarchitektur, die angestrebten Garantien und die verbleibenden Meilensteine.
+Öffentliche technische Dokumentation für **Zafonyx Local**, einen lokalen Tresor für Sicherheitsdaten. Logins, Passkeys, SSH-Schlüssel, API-Schlüssel und Schlüsselpaare bleiben auf den Geräten des Nutzers; Sync und Einweg-Freigabe laufen über das lokale Netzwerk, und Backup-Export und -Import bewegen einen versiegelten Container. Der Satz beschreibt die erreichte Sicherheitsarchitektur, die angestrebten Garantien und die verbleibenden Meilensteine.
 
 | | |
 |---|---|
@@ -80,7 +80,7 @@ Wenn Sie eine Schwachstelle vermuten, melden Sie sie vertraulich über den Kanal
 |---|-----------|---------|--------|-------|
 | M0 | [Grundlage und Produkt-Shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Plattformübergreifende App, lokaler Tresor, einmalige Store-Entsperrung |
 | M1 | [Geheimnissicherer Tresor](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Authenticator-Codes, löschbare Geheimnisse, Clipboard-Hygiene |
-| M2 | [Hardware-Vertrauenswurzel](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped auf fünf Plattformen | Hardware-gewrappter Tresorschlüssel, präsenzgesteuert |
+| M2 | [Hardware-Vertrauenswurzel](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped auf vier Plattformen | Hardware-gewrappter Tresorschlüssel, präsenzgesteuert |
 | M3 | [Verschlüsselter Datenspeicher](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Verschlüsselter relationaler Store mit verifizierter Migration |
 | M4 | [Zero-Trust-Transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Versiegelter Backup-Container, Einweg-Freigabe, post-quanten Pairing |
 | M5 | [Wallet: Bankkarten](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Account / Wallet / Securities-Split, Kartendatensätze |
@@ -103,7 +103,7 @@ Siehe [open-questions.md](open-questions.md) für offene Umfangsentscheidungen u
 2. **Geheimnisse sind Bytes, kein Text.** Ein entschlüsseltes Geheimnis wird nie als unveränderlicher String gehalten; es lebt in einem löschbaren Puffer mit genau einem Owner.
 3. **Kein stilles Downgrade.** Versions- und Protokoll-Gates lehnen alte Peers ab statt auf schwächere Pfade zurückzufallen.
 4. **Metadaten sind Daten.** Kategorienamen, Titel und Notizen sind so vertraulich wie die Geheimnisse daneben.
-5. **Ein Datensatztyp pro Store.** Konten, Authenticator-Einträge, Karten, Krypto-Backups und Passkeys teilen keine Liste und kein Schema.
+5. **Datensatztypen sind isoliert.** Tresoreintragstypen (Login, SSH-Schlüssel, API-Schlüssel, öffentliches/privates Schlüsselpaar) teilen sich den Tresoreintrags-Store, behalten aber eigene Feldsätze; Authenticator-Einträge, Passkeys, Karten und Krypto-Backups teilen keine Liste und kein Schema mit ihnen.
 6. **Behauptungen sind begrenzt.** Eine Garantie hier gilt für ruhende Daten und Netzwerktransport — nicht für kompromittiertes OS oder live injizierten Prozess.
 
 ## Konventionen
@@ -111,5 +111,6 @@ Siehe [open-questions.md](open-questions.md) für offene Umfangsentscheidungen u
 - „Tresorschlüssel": der 32-Byte-Symmetrieschlüssel, der Tresorinhalte schützt.
 - „Versiegelt": authentifizierte Verschlüsselung unter einem Schlüssel, den nur die vorgesehene Partei ableiten kann.
 - „Hardware-versiegelt": Tresorschlüssel von einem nicht exportierbaren Chip- oder OS-Keystore-Schlüssel gewrappt, Freigabe erfordert Nutzerpräsenz.
+- „Tresoreintragstyp“ meint Login, SSH-Schlüssel, API-Schlüssel oder öffentliches/privates Schlüsselpaar. Jeder Typ zeigt nur die Felder, die er braucht; nur Login-Einträge werden von Password Autofill und Quick Search angeboten.
 - Release-Nummern beziehen sich auf öffentliche App-Versionen.
 - Claim-Kennungen (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) sind einmal definiert und zitierbar. CI prüft, dass keiner fehlt.

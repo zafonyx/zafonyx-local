@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Depende de** | — |
 | **Desbloquea** | M1, M2, M3 |
-| **Tema** | Un gestor de contraseñas multiplataforma local con un desbloqueo de tienda único |
+| **Tema** | Una bóveda local-first y multiplataforma con un desbloqueo de tienda único |
 
 ---
 
 ## 1. Objetivo
 
-Incluye un gestor de contraseñas utilizable en Windows, macOS, iOS, visionOS y Android donde la bóveda es local, los secretos están cifrados en reposo y el desbloqueo de pago es una compra única en la tienda en lugar de una suscripción o una cuenta.
+Incluye una bóveda local utilizable en Windows, macOS, iOS y Android donde la bóveda es local, los secretos están cifrados en reposo y el desbloqueo de pago es una compra única en la tienda en lugar de una suscripción o una cuenta.
 
 M0 es la línea base que endurecen los hitos de seguridad posteriores. Varios de sus atajos son la razón por la que existen M1–M4.
 
@@ -22,8 +22,8 @@ M0 es la línea base que endurecen los hitos de seguridad posteriores. Varios de
 
 El producto necesitaba un shell funcional antes de poder justificar una arquitectura de seguridad:
 
-- Cinco plataformas con diferentes reglas de entrada, empaquetado y tienda.
-- Una bóveda utilizable sin una cuenta, con inicio de sesión social opcional.
+- Cuatro plataformas con diferentes reglas de entrada, empaquetado y tienda.
+- Una bóveda sin sistema de cuentas: instalar y usar directamente, sin inicio de sesión ni perfil remoto.
 - Un desbloqueo de pago que funciona sin conexión y sobrevive a la reinstalación sin un servidor de licencias.
 - Un modelo de datos lo bastante sencillo de enviar: categorías de entradas de inicio de sesión.
 
@@ -61,15 +61,15 @@ dentro de su categoría, y su longitud está acotada.
 
 | Área | Comportamiento |
 |------|-----------|
-| Bóveda | Categorías, añadir/editar/eliminar, mover entre categorías, títulos únicos |
+| Bóveda | Categorías, entradas de inicio de sesión, añadir/editar/eliminar, mover entre categorías, títulos únicos |
 | Generador | Longitud ajustable y juegos de caracteres, indicador de fuerza, copia |
 | Seguridad | Puntuación más lista de contraseñas débiles/reutilizadas/antiguas, profundizar en la entrada |
 | Búsqueda | Coincidencia de varios términos con frases entre comillas |
 | Copia de seguridad | Exportación JSON y fusión por hora de actualización |
 | Bloqueo | Pantalla de bloqueo con PIN, biometría opcional, bloqueo automático, bloqueo manual |
-| Cuentas | Correo electrónico, Google, Apple, modo invitado |
-| Ajustes | Idioma, tema, comportamiento del portapapeles, gestión de datos |
-| Perfil | Información de cuenta y uso |
+| Sistema de cuentas | Ninguno: la bóveda se abre directamente, sin inicio de sesión ni perfil remoto |
+| Ajustes | Idioma, tema, ajustes del portapapeles, gestión de datos |
+| Perfil | Información de uso local y restauración de compras; sin inicio de sesión de cuenta |
 
 ### 3.5 Desbloqueo de pago
 
@@ -88,10 +88,10 @@ dentro de su categoría, y su longitud está acotada.
 ## 4. Decisiones que sobrevivieron a M0
 
 1. **Bóveda solo local.** Ningún servidor almacena la bóveda ni la clave.
-2. **Modelo categoría → entrada.** Sigue siendo la tienda de cuentas en M5; otros tipos de registro obtienen sus propias tiendas.
+2. **Modelo categoría → entrada.** Sigue siendo el almacén de entradas de inicio de sesión (cuentas); los tipos de entrada de la bóveda añadidos en 2.3.8 comparten el almacén con sus propios campos, y otros tipos de registro obtienen sus propias tiendas.
 3. **Cifrado autenticado por secreto.** Sigue siendo la primitiva en cada hito posterior.
 4. **Desbloqueo de tienda por única vez.** Sin cambios; solo se reforzó la máquina de estados de titularidad.
-5. **Uso sin cuenta.** El modo invitado sigue siendo una opción de primera clase.
+5. **Sin sistema de cuentas.** La bóveda se abre directamente, sin inicio de sesión, inicio de sesión social ni perfil remoto.
 6. **Título único por categoría.** Aún lo aplica la base de datos cifrada en M3.
 7. **13 idiomas.** Cada función posterior añade cadenas a todos ellos.
 
@@ -132,7 +132,7 @@ Cada hito posterior elimina una debilidad concreta de M0 en lugar de añadir una
 - [x] Un usuario puede crear categorías y entradas, editarlas y moverlas entre categorías.
 - [x] Las contraseñas son texto cifrado en reposo y se descifran solo al revelarse.
 - [x] La app se bloquea bajo demanda y tras el periodo de inactividad configurado.
-- [x] La bóveda se comporta de manera idéntica en las cinco plataformas shipped con el mismo modelo de datos.
+- [x] La bóveda se comporta de manera idéntica en las cuatro plataformas shipped con el mismo modelo de datos.
 - [x] Una compra en la tienda desbloquea las superficies de pago y se puede restaurar.
 - [x] No se requiere cuenta para el uso como invitado.
 - [x] Todas las cadenas visibles para el usuario existen en los idiomas admitidos.

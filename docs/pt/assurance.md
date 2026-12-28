@@ -35,6 +35,9 @@ propriedades em si estão listadas por marco; esta tabela indica como elas são 
 | Uma chave privada de passkey é texto cifrado em repouso e liberada apenas para assinatura após presença do usuário | Inspeção em repouso e teste negativo cancelando o prompt de presença | M7 |
 | Uma asserção exige um gesto de presença do usuário; não há caminho de assinatura silenciosa | Tentativa de asserção sem gesto e com o cofre bloqueado | M7 |
 | Passkeys fazem ida e volta por backup e transferência, recriptografadas; um par mais antigo recebe apenas senhas e códigos | Ida e volta e verificações de par entre versões | M7 |
+| Tipos de entrada do cofre mantêm seus campos e segredos separados; apenas entradas de login são oferecidas pelo preenchimento automático e pela busca rápida | Ida e volta por tipo e verificações negativas de visibilidade | 2.3.8 |
+| Chaves privadas SSH são texto cifrado em repouso e liberadas apenas para assinar após aprovação por solicitação; uma solicitação recusada, cancelada ou bloqueada não assina nada | Inspeção em repouso, testes negativos de aprovação e bloqueio, e testes de escopo de host | 2.3.8 |
+| O preenchimento automático de senhas oferece apenas entradas de login correspondentes, exige um cofre desbloqueado e limpa a cópia do Autofill da Apple ao bloquear | Fixtures correspondentes, testes negativos do portão de bloqueio e inspeção da cópia em repouso | 2.3.4 |
 
 **`ASR-01`** Uma propriedade de segurança só é tratada como entregue quando um teste pode falhar sobre ela. Propriedades
 sem verificação executável são descritas como projetadas, não como garantidas.
@@ -51,7 +54,7 @@ implementação:
 
 - **Ida e volta e inspeção em repouso** para cada tipo de registro criptografado.
 - **Testes negativos** para cada barreira: credencial errada, prompt cancelado, entrada adulterada,
-  par rebaixado, mensagem reproduzida.
+  par rebaixado, mensagem reproduzida, solicitação de assinatura SSH recusada e solicitação de preenchimento automático com o cofre bloqueado.
 - **Injeção de falha** nos dois pontos em que uma falha poderia perder dados: a atualização do empacotamento e a
   migração do armazenamento.
 - **Testes de matriz de dispositivos** para os níveis de custódia, em hardware e em emuladores, incluindo o
@@ -169,7 +172,8 @@ vacuamente, ou um commit que credita uma ferramenta automatizada como coautora.
 Construído a partir das listas de propriedades e seções de risco do
 [M0](milestones/m0-foundation.md#7-security-properties) ao
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), das propriedades de passkey em
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), das regras de compatibilidade em
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), das verificações entregues nas versões 2.3.4–2.3.8 para o
+preenchimento automático de senhas, os tipos de entrada do cofre e o agente SSH, das regras de compatibilidade em
 [questões em aberto §3](open-questions.md#3-regras-de-compatibilidade-e-atualização) e do
 [SECURITY.md](SECURITY.md). Nenhum plano de teste interno, rastreador de defeitos ou registro de engajamento é
 reproduzido.

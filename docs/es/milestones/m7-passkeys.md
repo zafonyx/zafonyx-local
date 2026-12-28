@@ -20,7 +20,7 @@ Shipped en 2.4.0. En una plataforma con un proveedor de sistema, el sistema oper
 
 ## 2. Problema
 
-Antes de 2.4.0 la bóveda almacenaba contraseñas, códigos de autenticación y tipos de entrada, pero no credenciales WebAuthn. A medida que los servicios pasan a claves de acceso, un gestor de contraseñas que no puede contener una se convierte en un registro parcial de las cuentas de un usuario.
+Antes de 2.4.0 la bóveda almacenaba contraseñas, códigos de autenticación y tipos de entrada, pero no credenciales WebAuthn. A medida que los servicios pasan a claves de acceso, una bóveda que no puede contener una se convierte en un registro parcial de las cuentas de un usuario.
 
 Una clave de acceso no es una contraseña ni una semilla de autenticación:
 
@@ -73,7 +73,7 @@ Reglas clave:
 | iOS / iPadOS | Proveedor de credenciales del sistema en iOS/iPadOS 17 o posterior, activado en Ajustes → General → Autollenado y contraseñas. Los navegadores usan la hoja del sistema, así que Zafonyx Local se puede elegir allí. Face ID, Touch ID o el código del dispositivo desbloquea una solicitud |
 | Android | Proveedor de credenciales en Android 14 o posterior; Zafonyx Local se puede elegir como proveedor de credenciales para apps y Chrome. Las versiones anteriores de Android almacenan y sincronizan claves de acceso sin actuar como proveedor |
 
-No se afirma integración como autenticador de plataforma para Linux (planned) ni visionOS. En Linux, las claves de acceso solo se almacenan y sincronizan.
+No se afirma integración como autenticador de plataforma para Linux (planned). En Linux, las claves de acceso solo se almacenan y sincronizan.
 
 **Funciona con estándares:** WebAuthn Nivel 2 o posterior, codificación de claves COSE, CBOR y ES256 sobre claves P-256, usando bibliotecas mantenidas en lugar de primitivas escritas a mano. El registro usa atestación `none`; la atestación packed no está implementada.
 
@@ -163,7 +163,7 @@ Rechazado: un producto de solo extensión, una clave privada en texto plano, la 
 | Riesgo | Estado |
 |------|--------|
 | Las API de autenticador del SO difieren por plataforma y requieren registro del proveedor | Shipped por plataforma; la interfaz orientada a la app sigue estrecha |
-| Sin integración como autenticador de plataforma en Linux (planned) ni visionOS | Brecha conocida; la integración como autenticador de plataforma no se afirma en ninguno, y Linux solo almacena y sincroniza claves de acceso |
+| Sin integración como autenticador de plataforma en Linux (planned) | Brecha conocida; la integración como autenticador de plataforma no se afirma allí, y Linux solo almacena y sincroniza claves de acceso |
 | La atestación es `none` | Aceptado; una parte confiada que exige atestación no está soportada |
 | Las claves de acceso son de gran valor y difíciles de respaldar | Incluidas en la copia de seguridad sellada y la transferencia desde el primer día |
 | La firma requiere una bóveda desbloqueada | Puerta de presencia antes de firmar; la clave de bóveda nunca se guarda en un búfer de texto plano de larga duración |

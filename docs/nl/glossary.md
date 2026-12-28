@@ -22,7 +22,7 @@ geëxporteerd. Deze versleutelt (verpakt) de kluissleutel, zodat de kluissleutel
 deze heeft geproduceerd. Zonder de verpakkingssleutel nutteloos.
 
 **Hardware-verzegeld** — Verpakt door een sleutel die een beveiligingschip niet kan verlaten en die alleen vrijkomt na aanwezigheid van de gebruiker. Geldt
-alleen voor Windows, macOS, iOS, visionOS en Android. Linux is gepland; web wordt niet ondersteund.
+alleen voor Windows, macOS, iOS en Android. Linux is gepland; web wordt niet ondersteund.
 [Cryptografie §3](cryptography.md#3-bewaringsniveaus-voor-sleutels)
 
 **Verzegeld** — Authenticated-encrypted onder een sleutel die alleen de bedoelde partij kan afleiden. Gebruikt voor
@@ -74,15 +74,38 @@ de applicatie-PIN.
 
 ## Records en opslag
 
-**Recordtype** — Een klasse van opgeslagen items met een eigen opslag en een eigen back-upsleutel: accounts,
-authenticator-items, passkeys, bankkaarten (gepland), crypto-records (gepland). Typen delen nooit een lijst.
+**Recordtype** — Een klasse van opgeslagen items met een eigen opslag en een eigen back-upsleutel: login-items,
+authenticator-items, passkeys, bankkaarten (gepland), crypto-records (gepland). Recordtypen delen nooit
+een lijst.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#37-securities-pagina)
+
+**Kluisitemtype** — Een van de soorten items die in de kluis worden opgeslagen: login, SSH-sleutel, API-sleutel of
+openbaar/privaat sleutelpaar. Elk type heeft een eigen veldset en limiet voor geheimgrootte; alleen login-items
+worden aangeboden door Password Autofill en snel zoeken. Een onbekend type van een nieuwere build blijft behouden
+en wordt nooit als login behandeld.
+
+**SSH-agent** — De optionele functie op macOS en Windows die SSH-challenges ondertekent met SSH-privésleutels
+die in de kluis staan. Elk verzoek vraagt om goedkeuring; optionele host-doelen beperken welke servers
+een sleutel ontvangen; de sleutel wordt alleen gebruikt om te ondertekenen en daarna uit het werkgeheugen gewist. iOS en
+Android slaan SSH-sleutelitems op maar draaien de agent niet.
+
+**Password Autofill** — De platformfunctie die opgeslagen login-gebruikersnamen en -wachtwoorden aanbiedt aan
+apps en browsers via de systeem-Autofill-provider, zonder het klembord. Beschikbaar op Apple
+(Safari en apps die systeem-Autofill gebruiken) en Android (Chrome getest en gebonden apps). Alleen login-items
+met een overeenkomende site, of een gebonden Android-app, worden aangeboden; Autofill van verificatiecodes is
+niet inbegrepen. Op Windows slaan items de gebruikersnaam en kale hosts op voor een browserextensie die
+nog niet is uitgebracht; in-app auto-type is in plaats daarvan beschikbaar.
+
+**Autofill-kopie** — Op Apple-platforms de verzegelde kopie op het apparaat van login-velden die de systeem-
+Autofill-extensie leest na gebruikersaanwezigheid. Gewist wanneer de kluis vergrendelt of Autofill wordt
+uitgeschakeld.
 
 **Passkey** — Een WebAuthn-referentie die is opgeslagen in een eigen recordset binnen de versleutelde kluis. De
 privésleutel is ciphertext en komt alleen vrij om te ondertekenen na een gebaar van gebruikersaanwezigheid; een
-optionele niet-geheime koppeling verbindt deze met een accountitem. [M7](milestones/m7-passkeys.md)
+optionele niet-geheime koppeling verbindt deze met een login-item. [M7](milestones/m7-passkeys.md)
 
-**Accountopslag** — Het oorspronkelijke model van categorie naar items met inloggegevens. Het bevat niets anders.
+**Accountopslag** — Het oorspronkelijke model van categorie naar items met login-items. Het bevat niets
+anders en is geen accountsysteem; het product heeft geen aanmelding of extern account.
 
 **Versleutelde relationele opslag** — De enkele versleutelde database die opslag van hele documenten verving,
 waardoor schrijfacties per record en door de opslag afgedwongen beperkingen mogelijk werden.

@@ -26,9 +26,13 @@ wrapping key inside the platform security boundary (non-exportable)
         ▼
 wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
                               ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+                              │     passwords · authenticator secrets
+                              │     passkey private keys · SSH private keys
+                              │     API key secrets · key-pair private keys
+                              │     card secrets · crypto recovery material
+                              └── purpose-derived keys
+                                      ├── database key
+                                      └── local Autofill copy key (Apple)
 ```
 
 | 鍵 | サイズ | 静止場所 | 寿命 | 保護対象 |
@@ -64,7 +68,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 暗号化リレーショナルストア | データベース鍵で鍵付け SQLCipher over SQLite | 非暗号ストアを開くビルドは拒否 | — | `CRY-11` |
 | 乱数 | OS CSPRNG | 全鍵、nonce、トークン、セッション PIN | — | `CRY-12` |
 
-**`CRY-04`** 各シークレットレコードはボールト鍵下で個別に認証付き暗号化。新しい乱数 nonce 毎回。同一鍵下で nonce を再利用しない。
+**`CRY-04`** 各シークレットレコード（ログインパスワード、オーセンティケーターシークレット、パスキー秘密鍵、SSH 秘密鍵、API 鍵シークレット、鍵ペアの秘密鍵を含む）は、ボールト鍵下で個別に認証付き暗号化。新しい乱数 nonce 毎回。同一鍵下で nonce を再利用しない。
 
 **`CRY-05`** バックアップパスフレーズはメモリハード KDF で伸長。宣言パラメータはコンテナから読み、KDF 実行 *前* に境界チェックし、細工されたファイルがデバイスメモリを使い果たせないようにする。
 
@@ -102,14 +106,14 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 | プラットフォーム | 利用可能な最高ティア |
 |----------|---------------------|
-| Windows | 存在時チップバック（A/B/C）、それ以外 OS キーストア（D）、下限 PIN ラップ（E） |
-| macOS、iOS、visionOS | チップバック、デバイス資格情報プロンプト後に解放（A/B） |
-| Android | 存在時ハードウェアバックストレージ（A/B/C）、エミュレータ・非対応デバイスは PIN ラップ（E） |
+| Windows | 存在時は Windows Hello 付き TPM 2.0（A/B/C）、それ以外 OS キーストア（D）、下限 PIN ラップ（E） |
+| macOS、iOS | Secure Enclave、デバイス資格情報プロンプト後に解放（A/B） |
+| Android | 存在時は Android Keystore / StrongBox（A/B/C）、エミュレータ・非対応デバイスは PIN ラップ（E） |
 | Linux（Planned） | OS キーストア（D）、下限 PIN ラップ（E）；チップバックティアは Planned |
 
 **`CRY-13`** ティア A、B、C を使用する全プラットフォームで、ログインユーザーとして動くプロセスは、ユーザーが解放を承認しない限りディスクからボールト鍵を得られない。
 
-**`CRY-14`** 「hardware-sealed」主張は Windows、macOS、iOS、visionOS、Android のみ。Linux 出荷後はボールト鍵は OS セキュアストレージで保護され、コピーした app-data フォルダは同一ユーザーにとって同様に無用にはならない。この限界は主張が現れる箇所すべてで繰り返す。
+**`CRY-14`** 「hardware-sealed」主張は Windows、macOS、iOS、Android のみ。Linux 出荷後はボールト鍵は OS セキュアストレージで保護され、コピーした app-data フォルダは同一ユーザーにとって同様に無用にはならない。この限界は主張が現れる箇所すべてで繰り返す。
 
 ティア挙動、セッション寿命、PIN 取り扱いの詳細: [M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -120,6 +124,10 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 **`CRY-15`** 復号したシークレットは所有者 1 人の消去可能バイトバッファに保持し、表示終了時に消去。ボールトフロー内で不変文字列型に変換しない。GC やクラッシュダンプまで残らない。
 
 **`CRY-16`** 復号したシークレット素材はログ、クラッシュレポート、診断ファイル、ネットワーク本文に書かない。ログはライフサイクルとエラーメタデータのみ。
+
+**`CRY-18`** SSH エージェント署名は、リクエストごとの承認後に、署名操作のためにのみ SSH 秘密鍵を解放する。鍵は署名にのみ使用し、直後に作業メモリから消去する；平文としてボールト外に出ることはない。SSH エントリ上の任意のホストターゲットは、その鍵を受け取れるホストを制限する。
+
+**`CRY-19`** Apple 自動入力拡張がログインレコードのローカルコピーを保持する場合、そのコピーは用途導出鍵下で封印し、ログインを提供・入力するのに必要なフィールドのみを保持し、ボールトのロック時または自動入力のオフ時に消去する。
 
 残余ギャップ — IME テキスト、ペースト経路、クリップボードマネージャー、オフヒープ分離の不在 — は脚注ではなく [未解決事項](open-questions.md#2-既知の制限) に列挙。
 
@@ -171,9 +179,11 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 - **侵害された OS に対する保護なし。** 暗号操作中のプロセスへの注入にもなし。ティア E では PIN へのオフライン攻撃にも保護なし。
 - **ボールト内容の前方秘匿性なし。** ボールト鍵は長寿命設計。セッションごとの ephemeral 性は転送セッションのみ。
 - **否認可能暗号化・隠しボリュームなし。** ボールトは 1 つで、その通り。
+- **検証コードの自動入力なし。** パスワード自動入力が入力するのはログインのユーザー名とパスワードのみ；ワンタイムコードは組み込みオーセンティケーターに留まる。
+- **iOS と Android に SSH エージェントなし。** これらのプラットフォームは SSH 鍵エントリを保存するがエージェントは実行しない；SSH エージェントは macOS と Windows のみに出荷。
 
 ---
 
 ## 8. Provenance
 
-2.0 から 2.4.1 の出荷暗号挙動に基づく（[M0](milestones/m0-foundation.md#33-暗号化と鍵の保存)、[M1](milestones/m1-secret-safe-vault.md#32-バイトのみのシークレット取り扱い)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)）、パスキー署名スイートは [M7](milestones/m7-passkeys.md)。プラットフォーム別 API 選択、キーストア項目名、ワイアレイアウト、正確なコストパラメータは [開示モデル](documentation-set.md#開示モデル) の下で非公開。
+2.0 から 2.4.1 の出荷暗号挙動に基づく（[M0](milestones/m0-foundation.md#33-暗号化と鍵の保存)、[M1](milestones/m1-secret-safe-vault.md#32-バイトのみのシークレット取り扱い)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)）、パスキー署名スイートは [M7](milestones/m7-passkeys.md)、および 2.3.4 と 2.3.8 の出荷済み機能（パスワード自動入力、ボールトエントリタイプ、SSH エージェント署名）。プラットフォーム別 API 選択、キーストア項目名、ワイアレイアウト、正確なコストパラメータは [開示モデル](documentation-set.md#開示モデル) の下で非公開。

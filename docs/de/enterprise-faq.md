@@ -33,10 +33,10 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 
 | Frage | Antwort |
 |----------|--------|
-| Welche Plattformen? | Windows, macOS, iOS, visionOS, Android, gemeinsame UI. Linux Planned; Web nicht unterstützt |
-| Agent, Erweiterung, Hintergrunddienst? | Nein. Die App ist der Client; keine von Ihnen betriebene Server-Komponente, keine Pflicht-Erweiterung |
+| Welche Plattformen? | Windows, macOS, iOS/iPadOS und Android, gemeinsame UI. Linux Planned; es gibt keinen Web-Tresor, und keiner ist kurzfristig geplant |
+| Agent, Erweiterung, Hintergrunddienst? | Keine von Ihnen betriebene Server-Komponente und keine erforderliche Browser-Erweiterung. Unter macOS und Windows enthält die App einen SSH-Agent, der nach Freigabe pro Anfrage durch den Tresor signiert. Password Autofill nutzt den OS-Provider unter Apple und Android; unter Windows sind Eintragsfelder für eine noch nicht ausgelieferte Browser-Erweiterung vorbereitet, und Auto-Type in der App ist heute verfügbar |
 | Enterprise-Rollout? | Pro Gerät über Plattform-App-Distribution. Kein dedizierter MDM-Build |
-| Konto erforderlich? | Nein. Gastnutzung vollwertig — `DAT-07` |
+| Konto erforderlich? | Nein. Es gibt kein Kontosystem; der Tresor öffnet direkt, und Profile dient lokalen Nutzungsinformationen plus Restore Purchases — `DAT-07` |
 | Offline? | Vollständig, inkl. kostenpflichtige Entsperrung nach geprüfter Berechtigung — durch den Plattform-Store oder für den Single-Machine-Build durch eine vorherige Prüfung gegen den Berechtigungs-Endpunkt des Anbieters |
 | Admin-Konsole? | Nein, nicht vorgesehen. Kein zentraler Ort mit Tresordaten oder Benutzerlisten |
 | Updates? | Über Stores, signiert — `ASR-05`. Der Single-Machine-Build liest zusätzlich eine Update-Definition vom Update-Endpunkt des Anbieters |
@@ -48,7 +48,7 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 
 | Frage | Antwort |
 |----------|--------|
-| Schutz im Ruhezustand? | AES-256-GCM, pro Geheimnis, frische Nonce — `CRY-04` |
+| Schutz im Ruhezustand? | AES-256-GCM, pro Geheimnis, frische Nonce — einschließlich SSH-Private-Keys, API-Key-Geheimnisse und Private Keys von Schlüsselpaaren — `CRY-04` |
 | Wo liegt der Tresorschlüssel? | Nie im Ruhezustand unverpackt; gewrappt von nicht exportierbarem Chip- oder Keystore-Schlüssel — `CRY-01`, `CRY-13` |
 | Freigabe ohne Nutzeraktion? | Nein auf Chip-Stufen. Präsenz beim App-Start — `CRY-13` |
 | Post-Quanten? | Transfer-Handshake ML-KEM-768, ephemer pro Session — `CRY-06`. Symmetrische Tresor-Chiffre unverändert für diese Angriffsklasse |
@@ -67,6 +67,7 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 | SSO / SAML? | Nein. Wir betreiben keinen Identitätsdienst, und es gibt keine zentrale Identität zu asserten |
 | MFA? | Kein Remote-Passwort-Login zu schützen. Präsenz-Gate; TOTP-Codes für Nutzerkonten, nicht für unser Produkt |
 | Privilegentrennung? | App unter Nutzer; Nutzer vs. Chip — [Bedrohungsmodell §2](threat-model.md#2-vertrauensgrenzen) |
+| Wie werden SSH-Schlüssel genutzt? | Gespeichert als SSH-Schlüssel-Tresoreinträge. Unter macOS und Windows signiert der optionale SSH-Agent nach Freigabe pro Anfrage mit ihnen und löscht den Schlüssel aus dem Arbeitsspeicher; Hosts am Eintrag begrenzen, welche Server diesen Schlüssel erhalten. iOS und Android speichern SSH-Schlüsseleinträge, führen den Agenten aber nicht aus |
 | Wiederholte PIN-Fehler? | Begrenzte Anzahl dann Pause; Hardware-Limit wenn Chip. Schwellen zurückgehalten — [Offenlegungsmodell](documentation-set.md#offenlegungsmodell) |
 
 ---
@@ -113,10 +114,10 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 
 | Frage | Antwort |
 |----------|--------|
-| Lizenz | Einmalkauf: über die Plattform-Stores oder direkt für den Single-Machine-Build. Über Neuinstallationen wiederherstellbar. Kein Abo |
+| Lizenz | Kostenloser Plan mit Eintrags- und Übertragungsgrenzen; ein Einmalkauf über die Plattform-Stores oder direkt für den Single-Machine-Build schaltet unbegrenzte Anzahlen und Übertragungen frei und ist über Neuinstallationen hinweg wiederherstellbar. Kein Abo |
 | Serverseitige Lizenz? | Nein. Berechtigung wird über den Plattform-Store geprüft oder für den Single-Machine-Build gegen den Berechtigungs-Endpunkt des Anbieters; der Tresor selbst hängt nie davon ab, dass diese Prüfung erfolgreich ist |
 | Support | Öffentlicher Tracker für Docs; privater Kanal [SECURITY.md](SECURITY.md) für Schwachstellen |
-| Roadmap | 2.4.0 Passkeys (Shipped); 2.5.0 Wallet-Bankkarten und Krypto-Backup-Datensätze (Planned) — [Meilensteine](milestones/00-overview.md) |
+| Roadmap | 2.3.4 Password Autofill, 2.3.8 Tresoreintragstypen und SSH-Agent sowie 2.4.0 Passkeys (alle Shipped); 2.5.0 Wallet-Bankkarten und Krypto-Backup-Datensätze (Planned) — [Meilensteine](milestones/00-overview.md) |
 | Wenn der Anbieter weg ist? | Lokaler Tresor, dokumentiertes Format; eigenständige Backups. Langzeit-Lesbarkeit hängt von der Stabilität des Chiffretext-Formats ab und bei kostenpflichtiger Entsperrung von der Store-Verfügbarkeit oder einer bereits geprüften Berechtigung — `CRY-02` |
 
 ---

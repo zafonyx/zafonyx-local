@@ -19,7 +19,9 @@ e l’assenza di certificazione è dichiarata anziché attenuata — vedere [ass
 ## 1. Posizione strutturale
 
 **`DAT-01`** Il prodotto non opera alcun server che memorizzi dati del vault, segreti o dati account.
-Non c’è sync cloud, chiave lato server, escrow né backup remoto. L’organizzazione che produce
+Non c’è sistema di account, vault cloud, sincronizzazione cloud, chiave lato server, escrow, recupero
+da parte del vendor né backup remoto. La sincronizzazione sulla rete locale e la condivisione
+unidirezionale spostano dati solo tra i dispositivi dell’utente. L’organizzazione che produce
 Zafonyx Local quindi non detiene, non elabora e non ha accesso al vault di un cliente, e non può
 produrlo su richiesta — inclusa una richiesta da noi a un cliente, o da un cliente a noi.
 
@@ -46,8 +48,9 @@ i propri dati; la chiave del vault non lascia mai il suo dispositivo.
 
 | Dato | Memorizzato sul dispositivo | Cifrato | Può uscire dal dispositivo |
 |------|------------------|-----------|----------------------|
-| Password, seed TOTP, chiavi private passkey, segreti carte (Planned), materiale recupero crypto (Planned) | Sì | Sì, per record | Solo dentro un contenitore sigillato creato o inviato dall’utente |
-| Nomi categoria, titoli voci, note | Sì | Metadata riservati, non cifrati singolarmente a riposo | Solo dentro un contenitore sigillato |
+| Password, seed TOTP, chiavi private passkey, chiavi private SSH, segreti chiave API, chiavi private di coppie di chiavi, segreti carte (Planned), materiale recupero crypto (Planned) | Sì | Sì, per record | Solo dentro un contenitore sigillato creato o inviato dall’utente |
+| Nomi categoria, titoli voci, note, username, target host SSH, endpoint API, chiavi pubbliche | Sì | Metadata riservati, non cifrati singolarmente a riposo | Solo dentro un contenitore sigillato |
+| Copia locale Autofill (piattaforme Apple, usata dall’estensione Autofill di sistema) | Sì | Sigillata sotto una chiave derivata per scopo; limitata ai campi login necessari per offrire e compilare | Mai; cancellata quando il vault si blocca o Autofill viene disattivato |
 | Vault key | No — solo in memoria dopo presenza | n/a | Mai |
 | Wrap record | Sì | Contiene solo la chiave wrappata | Mai |
 | Application PIN | Nessuna copia leggibile | Sigillato da hardware dove disponibile | Mai |
@@ -61,8 +64,8 @@ i propri dati; la chiave del vault non lascia mai il suo dispositivo.
 tracciamento del comportamento, nessun identificatore pubblicitario.
 
 **`DAT-04`** Il crash reporting è opzionale, attivo di default, disattivabile in Impostazioni.
-Esclude contenuti vault, password, clipboard, PIN, seed e metadata. Il payload è limitato a quanto
-serve a riprodurre un crash.
+Esclude contenuti vault, password, chiavi private, segreti API, clipboard, PIN, seed e metadata. Il
+payload è limitato a quanto serve a riprodurre un crash.
 
 ---
 
@@ -77,7 +80,7 @@ dispositivo. Nulla altro esce dal dispositivo.
 | Percorso | Attivatore | Contenuto | Protezione |
 |------|---------|---------|------------|
 | Esportazione file backup | Azione utente | Contenitore intero sigillato | Sigillato sotto chiave derivata da passphrase; nessun metadata in chiaro; destinazione scelta dall’utente |
-| Trasferimento LAN o condivisione unidirezionale | Azione utente, per sessione | Categorie selezionate e i loro segreti | Sessione post-quantum autenticata; consegna monouso; unidirezionale imposto dal mittente |
+| Trasferimento LAN o condivisione unidirezionale | Azione utente, per sessione | Categorie selezionate e i loro record, inclusi i loro segreti | Sessione post-quantum autenticata; consegna monouso; unidirezionale imposto dal mittente |
 | Acquisto piattaforma | Azione utente | Transazione store, come per ogni app a pagamento | Interamente dallo store sotto i suoi termini |
 | Crash report | Attivo di default; opt-out utente | Stack e dati ambiente, nessun dato vault | Unico terzo che riceve qualcosa |
 | Definizione di aggiornamento (build single-machine) | Al controllo di un aggiornamento o al caricamento della schermata di aggiornamento | Una query di versione; nessun dato del vault | Richiesta HTTPS a `app.passwordsafevault.com`; la risposta descrive solo la schermata di aggiornamento |
@@ -103,8 +106,11 @@ indebolisce il contenitore indipendentemente dal KDF.
 | Servizio di ordine e pagamento (build single-machine) | Elabora l’ordine, riscuote il pagamento e registra l’entitlement | Metadata di ordine ed entitlement, come per qualsiasi acquisto diretto; mai dati del vault |
 | Endpoint della definizione di aggiornamento (build single-machine) | Serve la definizione della schermata di aggiornamento | La query di versione; mai dati del vault |
 
-**`DAT-07`** Il vault funziona pienamente in modalità ospite e nessuna funzione vault dipende da un
-account connesso.
+**`DAT-07`** Non c’è sistema di account né social sign-in. Il vault si apre direttamente, e Profile
+serve per informazioni di utilizzo locali e Ripristina acquisti, non come login a Zafonyx Local.
+Dove un acquisto usa un account dello store di piattaforma, quell’account è tra l’utente e lo store
+di piattaforma ed è usato solo per pagamento e ripristino; nessun identity provider riceve dati dal
+prodotto.
 
 **`DAT-08`** Nessun’altra terza parte è coinvolta oltre alle righe precedenti. Nessun fornitore di
 analytics, rete pubblicitaria, intermediario di dati o sub-responsabile del trattamento sul
@@ -124,6 +130,7 @@ processo dell’app che nomini qualsiasi altro server è inattesa e va segnalata
 |-----------|--------------|
 | Uso normale | I dati restano sul dispositivo finché l’utente non li cancella |
 | Eliminazione voce o record | Il record è rimosso dallo store |
+| Copia Password Autofill | Su piattaforme Apple, cancellata quando il vault si blocca o Autofill viene disattivato; su Android, Autofill richiede lo sblocco mentre il vault è bloccato; rimossa con i dati dell’app |
 | Reset esplicito | L’utente conferma, poi vault e wrap record sono rimossi |
 | Disinstallazione app | Se i dati app vengono rimossi dipende dalla piattaforma; trattatelo come non garantito e resettate prima di disinstallare |
 | Crash report | Conservati dal provider secondo la sua policy; noi non riceviamo dati vault da conservare |
@@ -173,10 +180,11 @@ provider crash.
 ## 8. Provenance
 
 Consolida i fatti sul flusso dati pubblicati per milestone — in particolare
-[M0 §3.4](milestones/m0-foundation.md#34-insieme-di-funzionalità) per la superficie account opzionale,
-[M1 §3.3](milestones/m1-secret-safe-vault.md#33-igiene-della-clipboard) per la clipboard,
-[M2](milestones/m2-hardware-root-of-trust.md) per il PIN,
-[M4](milestones/m4-zero-trust-transfer.md) per i due percorsi di uscita, e
-[M7](milestones/m7-passkeys.md) per le chiavi private passkey — più l’invariante local-first
+[M0 §3.4](milestones/m0-foundation.md#34-insieme-di-funzionalità) per la posizione senza account,
+[M1 §3.3](milestones/m1-secret-safe-vault.md#33-igiene-della-clipboard) per la gestione clipboard,
+[M2](milestones/m2-hardware-root-of-trust.md) per il PIN e la custodia hardware delle chiavi,
+[M4](milestones/m4-zero-trust-transfer.md) per i due percorsi di uscita,
+[M7](milestones/m7-passkeys.md) per le chiavi private passkey, e le funzionalità Shipped 2.3.4–2.3.8
+(Password Autofill, tipi di voce del vault, SSH agent) — più l’invariante local-first
 in [00-overview §3](milestones/00-overview.md#3-invarianti-trasversali). Nessun diagramma interno
 né contratto vendor è riprodotto.

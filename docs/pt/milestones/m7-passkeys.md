@@ -25,7 +25,7 @@ em um site.
 ## 2. Problema
 
 Antes da 2.4.0, o cofre armazenava senhas, códigos de autenticador e tipos de entrada, mas não credenciais WebAuthn.
-À medida que os serviços migram para passkeys, um gerenciador de senhas que não consegue armazenar uma torna-se um
+À medida que os serviços migram para passkeys, um cofre que não consegue armazenar uma torna-se um
 registro parcial das contas de um usuário.
 
 Uma passkey não é uma senha nem uma semente de autenticador:
@@ -82,7 +82,7 @@ Regras principais:
 | iOS / iPadOS | Provedor de credenciais do sistema no iOS/iPadOS 17 ou posterior, ativado em Settings → General → AutoFill & Passwords. Os navegadores usam a folha do sistema, então o Zafonyx Local pode ser escolhido lá. O Face ID, o Touch ID ou a senha do dispositivo desbloqueia uma solicitação |
 | Android | Provedor de credenciais no Android 14 ou posterior; o Zafonyx Local pode ser escolhido como provedor de credenciais para apps e para o Chrome. Versões mais antigas do Android armazenam e sincronizam passkeys sem atuar como provedor |
 
-Nenhuma integração de autenticador de plataforma é alegada para Linux (planejado) ou visionOS. No Linux,
+Nenhuma integração de autenticador de plataforma é alegada para Linux (planejado). No Linux,
 as passkeys são apenas armazenadas e sincronizadas.
 
 **Trabalho de padrões:** WebAuthn Level 2 ou posterior, codificação de chaves COSE, CBOR e ES256 sobre chaves P-256,
@@ -186,7 +186,7 @@ Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, as
 | Risco | Status |
 |------|--------|
 | As APIs de autenticador do SO diferem por plataforma e exigem registro de provedor | Shipped por plataforma; a interface voltada ao app permanece estreita |
-| Sem integração de autenticador de plataforma no Linux (planejado) ou visionOS | Lacuna conhecida; a integração com autenticador de plataforma não é alegada em nenhum dos dois, e o Linux apenas armazena e sincroniza passkeys |
+| Sem integração de autenticador de plataforma no Linux (planejado) | Lacuna conhecida; a integração com autenticador de plataforma não é alegada lá, e o Linux apenas armazena e sincroniza passkeys |
 | A attestation é `none` | Aceito; um relying party que exige attestation não é suportado |
 | Passkeys são de alto valor e difíceis de fazer backup | Incluídas no backup selado e na transferência desde o primeiro dia |
 | A assinatura exige um cofre desbloqueado | Portão de presença antes da assinatura; a chave do cofre nunca é mantida em um buffer de texto claro de longa duração |

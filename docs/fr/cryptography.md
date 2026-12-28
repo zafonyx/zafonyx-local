@@ -27,9 +27,13 @@ clé d'enveloppe dans la frontière sécurité plateforme (non exportable)
         ▼
 clé coffre enveloppée  ──►  clé coffre (32 octets, mémoire seulement, après présence)
                               ├── chiffrement authentifié par secret
-                              │     mots de passe · secrets authentificateur · secrets cartes
-                              │     matériel récupération crypto · clés privées passkey
-                              └── clés dérivées par usage ──► clé base de données
+                              │     mots de passe · secrets authentificateur
+                              │     clés privées passkey · clés privées SSH
+                              │     secrets clés API · clés privées paires de clés
+                              │     secrets cartes · matériel récupération crypto
+                              └── clés dérivées par usage
+                                      ├── clé base de données
+                                      └── clé copie Autofill locale (Apple)
 ```
 
 | Clé | Taille | Repos | Durée de vie | Protège |
@@ -65,7 +69,7 @@ clé coffre enveloppée  ──►  clé coffre (32 octets, mémoire seulement, 
 | Magasin relationnel chiffré | SQLCipher sur SQLite, clé base de données | Refus d'ouvrir magasin non chiffré | — | `CRY-11` |
 | Aléatoire | CSPRNG OS | Toute clé, nonce, jeton, PIN session | — | `CRY-12` |
 
-**`CRY-04`** Chaque secret est chiffré authentifié sous la clé coffre avec nonce aléatoire neuf. Jamais de réutilisation de nonce sous la même clé.
+**`CRY-04`** Chaque enregistrement secret — y compris les mots de passe de connexion, les secrets d'authentificateur, les clés privées passkey, les clés privées SSH, les secrets de clés API et les clés privées des paires de clés — est chiffré authentifié individuellement sous la clé coffre avec un nonce aléatoire neuf. Jamais de réutilisation de nonce sous la même clé.
 
 **`CRY-05`** Phrase sauvegarde étirée par KDF memory-hard ; paramètres lus du conteneur et bornés *avant* exécution du KDF, pour qu'un fichier forgé ne puisse pas épuiser la mémoire.
 
@@ -103,14 +107,14 @@ Le produit vise un **niveau de capacité** et utilise le plus élevé que l'appa
 
 | Plateforme | Meilleur niveau |
 |----------|---------------------|
-| Windows | Puce si présente (A/B/C), trousseau sinon (D), enveloppe PIN plancher (E) |
-| macOS, iOS, visionOS | Puce, après identification appareil (A/B) |
-| Android | Stockage matériel si présent (A/B/C), enveloppe PIN émulateurs/sans matériel (E) |
+| Windows | TPM 2.0 avec Windows Hello si présent (A/B/C), trousseau sinon (D), enveloppe PIN plancher (E) |
+| macOS, iOS | Secure Enclave, libéré après identification appareil (A/B) |
+| Android | Android Keystore / StrongBox si présent (A/B/C), enveloppe PIN émulateurs/sans matériel (E) |
 | Linux (Planned) | Trousseau OS (D), enveloppe PIN (E) ; niveau puce Planned |
 
 **`CRY-13`** Sur plateforme où A, B ou C est utilisé, un processus du même utilisateur ne peut pas obtenir la clé disque sans approbation utilisateur.
 
-**`CRY-14`** « Hardware-sealed » = Windows, macOS, iOS, visionOS, Android seulement. Sur Linux Shipped, clé protégée par stockage sécurisé OS ; copie app-data pas inutilisable pour le même utilisateur. Limite répétée partout.
+**`CRY-14`** « Hardware-sealed » = Windows, macOS, iOS, Android seulement. Sur Linux Shipped, clé protégée par stockage sécurisé OS ; copie app-data pas inutilisable pour le même utilisateur. Limite répétée partout.
 
 Détail niveaux et PIN : [M2](milestones/m2-hardware-root-of-trust.md).
 
@@ -121,6 +125,10 @@ Détail niveaux et PIN : [M2](milestones/m2-hardware-root-of-trust.md).
 **`CRY-15`** Secret déchiffré dans tampon d'octets effaçable, un propriétaire, effacé hors affichage. Jamais de chaîne immuable dans le flux coffre.
 
 **`CRY-16`** Matériel secret déchiffré jamais écrit dans journal, plantage, diagnostic ou corps réseau. Seulement métadonnées cycle de vie et erreur.
+
+**`CRY-18`** La signature de l'agent SSH libère une clé privée SSH seulement pour l'opération de signature, après approbation par requête. La clé sert uniquement à signer et est effacée de la mémoire de travail immédiatement après ; elle ne quitte jamais le coffre en clair. Des hôtes optionnels sur l'entrée SSH limitent les hôtes qui peuvent recevoir cette clé.
+
+**`CRY-19`** Lorsque l'extension Apple Autofill conserve une copie locale des enregistrements de connexion, cette copie est scellée sous une clé dérivée par usage, ne détient que les champs nécessaires pour proposer et remplir une connexion, et est effacée lorsque le coffre se verrouille ou qu'Autofill est désactivé.
 
 Lacunes résiduelles — IME, collage, presse-papiers, pas d'isolation hors tas — dans [open questions](open-questions.md#2-limitations-connues).
 
@@ -172,6 +180,8 @@ Nommer une norme décrit la construction ; **pas** validation, certification ou 
 - **Pas de protection SE compromis** ni code injecté pendant opération crypto. Niveau E : pas de protection hors ligne sur PIN.
 - **Pas de forward secrecy pour contenu coffre.** Clé coffre longue durée ; éphémère limité aux sessions transfert.
 - **Pas de chiffrement déniaable ni volume caché.** Un coffre, tel qu'annoncé.
+- **Pas d'Autofill de codes de vérification.** Password Autofill remplit uniquement les identifiants et mots de passe de connexion ; les codes à usage unique restent dans l'authentificateur intégré.
+- **Pas d'agent SSH sur iOS ni Android.** Ces plateformes stockent les entrées de clés SSH mais n'exécutent pas l'agent ; l'agent SSH est livré sur macOS et Windows seulement.
 
 ---
 
@@ -182,4 +192,4 @@ Dérivé du comportement cryptographique Shipped 2.0–2.4.1 décrit dans
 [M1](milestones/m1-secret-safe-vault.md#32-gestion-des-secrets-uniquement-en-octets),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), [M4](milestones/m4-zero-trust-transfer.md), avec
-[M7](milestones/m7-passkeys.md) pour la suite de signatures passkey. API plateforme, noms trousseau, formats fil et paramètres de coût retenus sous [modèle de divulgation](documentation-set.md#modèle-de-divulgation).
+[M7](milestones/m7-passkeys.md) pour la suite de signatures passkey, et les fonctionnalités Shipped 2.3.4 et 2.3.8 (Password Autofill, types d'entrées du coffre et signature par l'agent SSH). API plateforme, noms trousseau, formats fil et paramètres de coût retenus sous [modèle de divulgation](documentation-set.md#modèle-de-divulgation).

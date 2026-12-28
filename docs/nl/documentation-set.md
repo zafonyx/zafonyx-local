@@ -1,8 +1,10 @@
 # Zafonyx Local — documentatieset
 
-Openbare technische documentatie voor **Zafonyx Local**, een local-first wachtwoordmanager en
-geheimenopslag. Het beschrijft de beveiligingsarchitectuur die het product heeft bereikt, de
-garanties die het beoogt te bieden, en de mijlpalen die nog resteren.
+Openbare technische documentatie voor **Zafonyx Local**, een lokale kluis voor beveiligingsgegevens. Login-gegevens,
+passkeys, SSH-sleutels, API-sleutels en sleutelparen blijven op de apparaten van de gebruiker; synchronisatie en
+eenrichtingsdeling lopen via het lokale netwerk, en back-upexport en -import verplaatsen een verzegelde container.
+Deze set beschrijft de beveiligingsarchitectuur die het product heeft bereikt, de garanties die het beoogt te bieden,
+en de mijlpalen die nog resteren.
 
 | | |
 |---|---|
@@ -100,7 +102,7 @@ versie, en voeg nooit echte kluisinhoud toe.
 |---|----------|---------|--------|-------|
 | M0 | [Fundament en productomhulsel](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Cross-platform app, lokale kluis, eenmalige ontgrendeling van de opslag |
 | M1 | [Geheimveilige kluis](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Authenticatorcodes, wisbare geheimen, klembordhygiëne |
-| M2 | [Hardware-root-of-trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped op vijf platforms | Aanwezigheidsgestuurde, hardware-verpakte kluissleutel |
+| M2 | [Hardware-root-of-trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped op vier platforms | Aanwezigheidsgestuurde, hardware-verpakte kluissleutel |
 | M3 | [Versleutelde gegevensopslag](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Versleutelde relationele opslag met geverifieerde migratie |
 | M4 | [Zero-trust-overdracht](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Verzegelde back-upcontainer, eenrichtingsdeling, post-quantum koppeling |
 | M5 | [Wallet: bankkaarten](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Splitsing Account / Wallet / Securities, kaartrecords |
@@ -128,8 +130,9 @@ Lees [open-questions.md](open-questions.md) voor openstaande scope-beslissingen 
    terug te vallen op een zwakker pad.
 4. **Metadata is data.** Categorienamen, itemtitels en notities zijn even vertrouwelijk als de
    geheimen ernaast.
-5. **Eén recordtype per opslag.** Accounts, authenticatoritems, kaarten, crypto-back-ups en
-   passkeys delen geen lijst of schema.
+5. **Recordtypen zijn geïsoleerd.** Kluisitemtypen (login, SSH-sleutel, API-sleutel, openbaar/privaat
+   sleutelpaar) delen de kluisitemopslag maar houden hun eigen veldsets; authenticatoritems, passkeys,
+   kaarten en crypto-back-ups delen geen lijst of schema met hen.
 6. **Claims zijn afgebakend.** Een garantie hier dekt data in rust en netwerktransport. Deze claimt
    niet te overleven bij een gecompromitteerd besturingssysteem of een live geïnjecteerd proces.
 
@@ -141,6 +144,8 @@ Lees [open-questions.md](open-questions.md) voor openstaande scope-beslissingen 
 - "Hardware-verzegeld" betekent dat de kluissleutel is verpakt door een sleutel die niet kan worden
   geëxporteerd uit een beveiligingschip of OS-sleutelopslag, en dat het vrijgeven ervan
   aanwezigheid van de gebruiker vereist.
+- "Kluisitemtype" betekent login, SSH-sleutel, API-sleutel of openbaar/privaat sleutelpaar. Elk type toont
+  alleen de velden die het nodig heeft; alleen login-items worden aangeboden door Password Autofill en snel zoeken.
 - Release-nummers verwijzen naar de openbare app-versies.
 - Claim-identifiers (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) worden één keer gedefinieerd en zijn
   citeerbaar. CI verifieert dat er geen enkele loshangt.

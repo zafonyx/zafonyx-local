@@ -19,7 +19,7 @@ Gerät und wird nie unverpackt gespeichert. [Kryptographie §1](cryptography.md#
 
 **Wrap-Datensatz** — Die einzige dauerhafte Kopie des Tresorschlüssels: gewrappter Schlüssel plus Verwahrungsstufe, die ihn erzeugt hat. Ohne Wrap-Schlüssel wertlos.
 
-**Hardware-versiegelt** — Von einem Schlüssel gewrappt, der den Chip nicht verlässt, Freigabe nur nach Nutzerpräsenz. Nur Windows, macOS, iOS, visionOS und Android. Linux Planned; Web nicht unterstützt.
+**Hardware-versiegelt** — Von einem Schlüssel gewrappt, der den Chip nicht verlässt, Freigabe nur nach Nutzerpräsenz. Nur Windows, macOS, iOS und Android. Linux Planned; Web nicht unterstützt.
 [Kryptographie §3](cryptography.md#3-schlüssel-verwahrungsstufen)
 
 **Versiegelt** — Authentifiziert verschlüsselt unter einem Schlüssel, den nur die vorgesehene Partei ableiten kann. Für Geheimnisse und Container, nicht zur Gerätebeschreibung.
@@ -56,12 +56,20 @@ Gerät und wird nie unverpackt gespeichert. [Kryptographie §1](cryptography.md#
 
 ## Datensätze und Speicher
 
-**Datensatztyp** — Klasse gespeicherter Einträge mit eigenem Store und eigenem Backup-Schlüssel: Konten, Authenticator-Einträge, Passkeys, Bankkarten (Planned), Krypto-Datensätze (Planned). Typen teilen nie eine Liste.
+**Datensatztyp** — Klasse gespeicherter Einträge mit eigenem Store und eigenem Backup-Schlüssel: Login-Einträge, Authenticator-Einträge, Passkeys, Bankkarten (Planned), Krypto-Datensätze (Planned). Datensatztypen teilen nie eine Liste.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-und-informationsarchitektur)
 
-**Passkey** — Ein WebAuthn-Credential, gespeichert in eigener Datensatzmenge innerhalb des verschlüsselten Tresors. Der private Schlüssel ist Chiffretext und wird nur nach einer Nutzerpräsenz-Geste zum Signieren freigegeben; ein optionaler nicht-geheimer Link hängt ihn an einen Kontoeintrag. [M7](milestones/m7-passkeys.md)
+**Tresoreintragstyp** — Einer der Eintragstypen im Tresor: Login, SSH-Schlüssel, API-Schlüssel oder öffentliches/privates Schlüsselpaar. Jeder Typ hat seinen eigenen Feldsatz und sein eigenes Geheimnisgrößenlimit; nur Login-Einträge werden von Password Autofill und Quick Search angeboten. Ein unbekannter Typ aus einem neueren Build wird erhalten und nie als Login behandelt.
 
-**Konten-Store** — Ursprüngliches Kategorie-zu-Einträgen-Modell für Logins. Nichts anderes.
+**SSH-Agent** — Das optionale Feature unter macOS und Windows, das SSH-Challenges mit im Tresor gespeicherten SSH-Private-Keys signiert. Jede Anfrage verlangt eine Freigabe; optionale Host-Ziele begrenzen, welche Server einen Schlüssel erhalten; der Schlüssel wird nur zum Signieren verwendet und danach aus dem Arbeitsspeicher gelöscht. iOS und Android speichern SSH-Schlüsseleinträge, führen den Agenten aber nicht aus.
+
+**Password Autofill** — Das Plattform-Feature, das gespeicherte Login-Benutzernamen und Passwörter Apps und Browsern über den System-Autofill-Provider ohne Clipboard anbietet. Verfügbar unter Apple (Safari und Apps, die System-Autofill nutzen) und Android (Chrome getestet und gebundene Apps). Nur Login-Einträge mit passender Website oder gebundener Android-App werden angeboten; Verifikationscode-Autofill ist nicht enthalten. Unter Windows speichern Einträge den Benutzernamen und nackte Hosts für eine noch nicht ausgelieferte Browser-Erweiterung; stattdessen ist Auto-Type in der App verfügbar.
+
+**Autofill-Kopie** — Unter Apple-Plattformen die versiegelte On-Device-Kopie von Login-Feldern, die die System-Autofill-Erweiterung nach Nutzerpräsenz liest. Gelöscht, wenn der Tresor gesperrt oder Autofill ausgeschaltet wird.
+
+**Passkey** — Ein WebAuthn-Credential, gespeichert in eigener Datensatzmenge innerhalb des verschlüsselten Tresors. Der private Schlüssel ist Chiffretext und wird nur nach einer Nutzerpräsenz-Geste zum Signieren freigegeben; ein optionaler nicht-geheimer Link hängt ihn an einen Login-Eintrag. [M7](milestones/m7-passkeys.md)
+
+**Konten-Store** — Ursprüngliches Kategorie-zu-Einträgen-Modell für Login-Einträge. Nichts anderes und kein Kontosystem; das Produkt hat keinen Login und kein Remote-Konto.
 
 **Verschlüsselter relationaler Store** — Einzelne verschlüsselte Datenbank, die Ganzdokument-Speicher ersetzt, mit Schreibvorgängen pro Datensatz und Store-Einschränkungen.
 [M3](milestones/m3-encrypted-data-store.md)

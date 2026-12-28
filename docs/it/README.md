@@ -1,7 +1,9 @@
 # Zafonyx Local — Documentazione di sicurezza pubblica
 
-[Zafonyx Local](https://www.zafonyx.com) è un password manager e archivio di segreti local-first per
-Windows, macOS, iOS, visionOS e Android. Questo repository ne contiene la documentazione di sicurezza pubblica: cosa protegge il prodotto, come è progettato per proteggerlo e cosa non dichiara.
+[Zafonyx Local](https://www.zafonyx.com) è un vault locale per dati di sicurezza su Windows, macOS,
+iOS/iPadOS e Android. Login, passkey, chiavi SSH, chiavi API e coppie di chiavi restano sui vostri dispositivi.
+Condivideteli tra dispositivi, esportate un backup sigillato e reimportatelo. Non c’è un vault cloud né
+sincronizzazione cloud. Questo repository ne contiene la documentazione di sicurezza pubblica: cosa protegge il prodotto, come è progettato per proteggerlo e cosa non dichiara.
 
 | | |
 |---|---|
@@ -32,16 +34,23 @@ di procurement, e [SECURITY.md](SECURITY.md) se segnalate una vulnerabilità.
 
 ## Cos’è il prodotto
 
-- **Local-first.** Il vault e la sua chiave restano sul dispositivo. Non c’è un server che li
-  conservi, nessuna sincronizzazione cloud e nessun account richiesto per usare il vault.
-- **Cinque piattaforme** da un’interfaccia condivisa: Windows, macOS, iOS, visionOS e Android. Linux è
-  planned; il web non è supportato né previsto nel breve periodo.
-- **Acquisto una tantum.** Tramite gli store di piattaforma, oppure direttamente per la build
-  single-machine. Nessun abbonamento.
+- **Local-first.** Il vault, la sua chiave e i suoi dati restano sui vostri dispositivi. Non c’è un server
+  che conservi il vault o la sua chiave, nessun sistema di account e nessuna sincronizzazione cloud.
+  La sincronizzazione sulla rete locale e la condivisione unidirezionale spostano dati solo tra i
+  vostri dispositivi; un backup sigillato può essere esportato e importato dall’utente.
+- **Quattro piattaforme** da un’interfaccia condivisa: Windows, macOS, iOS/iPadOS e Android. Linux è
+  planned; non esiste un vault web e nessuno è previsto nel breve periodo.
+- **Gratuito con limiti, sbloccato una volta.** Il piano gratuito include ogni funzionalità con limiti
+  su voci e trasferimenti; un acquisto una tantum tramite gli store di piattaforma — oppure
+  direttamente per la build single-machine — rimuove i limiti. Nessun abbonamento.
 - **Shipped** fino alla 2.4.1: chiave del vault avvolta in hardware rilasciata solo dopo presenza
   utente, store relazionale cifrato con migrazione verificata, contenitore di backup sigillato,
-  trasferimento post-quantum autenticato, authenticator integrato, passkey come platform
-  authenticator.
+  sincronizzazione locale e condivisione unidirezionale post-quantum autenticate, authenticator
+  integrato, tipi di voce del vault (login, chiavi SSH, chiavi API e coppie di chiavi
+  pubblico/private), SSH agent su macOS e Windows, Password Autofill su Apple (Safari e app di
+  sistema) e Android (Chrome testato), e passkey come platform authenticator. Windows usa oggi
+  l’auto-type integrato nell’app; il riempimento automatico nei form web attende un’estensione per
+  browser non ancora distribuita.
 - **Planned**: una sezione Wallet per carte bancarie e record di backup di criptovalute (2.5.0). Il
   materiale Planned è design, non comportamento Shipped, ed è etichettato come tale ovunque compaia.
 
@@ -99,8 +108,10 @@ I revisori dovrebbero scontare qualsiasi lettura più forte di questo elenco:
 - **Nessuna protezione contro un sistema operativo compromesso**, né contro codice iniettato nel
   processo in esecuzione durante un’operazione crittografica. Il wrapping hardware indurisce le copie offline
   e la memoria a riposo; non è una sandbox di runtime.
-- **Nessun cloud, sync né recupero.** Non c’è vault lato server, escrow di chiavi né modo
-  di recuperare una passphrase di backup dimenticata. È una proprietà di design, non una funzione mancante.
+- **Nessun vault cloud, nessuna sincronizzazione cloud, nessun recupero.** Non c’è vault lato server,
+  escrow di chiavi, recupero da parte del vendor né modo di recuperare una passphrase di backup
+  dimenticata. La sincronizzazione e la condivisione sulla rete locale sono dispositivo-to-dispositivo
+  e richiedono un’azione dell’utente. È una proprietà di design, non una funzione mancante.
 - **Nessun vault su server, nessuna licenza imposta dal server.** Nessun server detiene dati del
   vault, una chiave in escrow o una copia del vostro vault. Lo store di piattaforma — o, per la
   build single-machine, l’endpoint di entitlement del vendor — viene consultato per confermare un

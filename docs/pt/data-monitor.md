@@ -16,7 +16,8 @@ internos do produto.
 ## 1. O que este manual mostra, e o que não mostra
 
 A afirmação do produto é estreita e testável: não há servidor que armazene dados do cofre, nenhuma análise de produto
-e nenhuma sincronização. O relatório de falhas é opcional e pode ser desativado nas Configurações.
+e nenhuma sincronização em nuvem. A sincronização em rede local e o compartilhamento unidirecional são somente dispositivo a dispositivo.
+O relatório de falhas é opcional e pode ser desativado nas Configurações.
 
 Este manual permite observar o tráfego de rede atribuído ao processo do aplicativo e comparar o que você
 vê com essa afirmação, no macOS ou no Windows.
@@ -252,7 +253,7 @@ canal em [SECURITY.md](SECURITY.md).
 
 Qual conjunto se aplica depende da build que você executa.
 
-### 8.1 Build da loja (conta)
+### 8.1 Build da loja
 
 | Nome do servidor (`sni`) | Finalidade | O que recebe |
 |---------------------|---------|------------------|
@@ -278,8 +279,8 @@ para esse serviço é publicado aqui — o modelo de divulgação em
 
 ### 8.3 Transferência em rede local (não é um servidor público)
 
-A sincronização em rede local é ponto a ponto entre dois dispositivos na mesma rede local
-(Ethernet ou Wi-Fi). Ela não contata nenhum servidor público, então nenhum nome de servidor aparece em uma
+A sincronização em rede local e o compartilhamento unidirecional são ponto a ponto entre dois dispositivos na mesma rede local
+(Ethernet ou Wi-Fi). Eles não contatam nenhum servidor público, então nenhum nome de servidor aparece em uma
 captura para esse tráfego — o par é um endereço na sub-rede local, não um `sni` público.
 
 O dispositivo receptor escuta apenas enquanto uma janela de pareamento de sincronização ou compartilhamento está aberta, e apenas na

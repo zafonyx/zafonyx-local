@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.2.7 |
-| **Status** | Shipped op Windows, macOS, iOS, visionOS en Android; Linux is gepland en web wordt niet ondersteund |
+| **Status** | Shipped op Windows, macOS, iOS en Android; Linux is gepland en web wordt niet ondersteund |
 | **Afhankelijk van** | M0, M1 |
 | **Ontsluit** | M4 (afleiding van databasesleutel), M7 (platformaanwezigheid) |
 | **Thema** | De kluissleutel is onbruikbaar voor een proces van dezelfde gebruiker zonder gebruikersaanwezigheid |
@@ -68,7 +68,7 @@ In plaats van één implementatie per platform richt het product zich op een cap
 | Platform | Beschikbare bewaring |
 |----------|-------------------|
 | Windows | Beveiligingschip van het apparaat waar aanwezig, met of zonder OS-gebaar; anders OS-sleutelopslag; applicatie-PIN-verpakking als ondergrens |
-| macOS, iOS, visionOS | Beveiligingschip van het apparaat, vrijgegeven na een prompt voor apparaatreferentie |
+| macOS, iOS | Beveiligingschip van het apparaat, vrijgegeven na een prompt voor apparaatreferentie |
 | Android | Hardwareondersteunde sleutelopslag waar aanwezig; applicatie-PIN-verpakking op emulators en apparaten zonder |
 | Linux (gepland) | OS-sleutelopslag, met applicatie-PIN-verpakking als ondergrens. Een chipondersteund niveau is gepland |
 
@@ -91,7 +91,7 @@ Het record bevat nooit de ontsleutelde kluissleutel en nooit de PIN in leesbare 
 - **Nieuw proces, nieuwe prompt.** Een vers proces vereist altijd aanwezigheid.
 - **Geen stille downgrade.** Annuleren van de prompt laat de kluis vergrendeld. De app valt niet terug op een zwakker niveau bij dezelfde poging.
 
-Eenmaal vrijgegeven rust de sleutel niet in de applicatieruntime als een langlevende plaintext-buffer. Op Windows, macOS, iOS, visionOS en Android wordt deze binnen een beschermde native sessie gehouden en per bewerking gebruikt; een crashdump bevat geen leesbare kluissleutel. Op Linux, zodra het wordt uitgebracht, wordt deze in procesgeheugen gehouden totdat er een native backend bestaat.
+Eenmaal vrijgegeven rust de sleutel niet in de applicatieruntime als een langlevende plaintext-buffer. Op Windows, macOS, iOS en Android wordt deze binnen een beschermde native sessie gehouden en per bewerking gebruikt; een crashdump bevat geen leesbare kluissleutel. Op Linux, zodra het wordt uitgebracht, wordt deze in procesgeheugen gehouden totdat er een native backend bestaat.
 
 ### 3.5 PIN-regels
 
@@ -175,7 +175,7 @@ Dit zijn de garanties die M2 wordt geacht te bieden, geformuleerd zodat ze van b
 |------------|--------|
 | Een live proces dat al is gecompromitteerd zou tijdens een bewerking kunnen interfereren | **Geaccepteerd en buiten scope.** Hardwareverpakking hardt offline kopieën en rustend geheugen; het verslaat geen code-injectie |
 | Het PIN-only niveau kan offline worden aangevallen | Geaccepteerd waar geen beveiligingshardware bestaat; het installatiescherm zegt dit en raadt een OS-gebaar aan |
-| Geen chipondersteund niveau op Linux (gepland) | Bekend hiaat voor het geplande platform; de bewering "hardware-sealed" is gedocumenteerd als alleen van toepassing op Windows, macOS, iOS, visionOS en Android |
+| Geen chipondersteund niveau op Linux (gepland) | Bekend hiaat voor het geplande platform; de bewering "hardware-sealed" is gedocumenteerd als alleen van toepassing op Windows, macOS, iOS en Android |
 | Aanwezigheid verwijderd na inschrijving (gebaar of chip niet beschikbaar) | De app valt terug op wat het apparaat nu ondersteunt en zegt dit |
 | Vergeten PIN zonder OS-gebaar en zonder verzegelde kopie | Niet herstelbaar; de app stelt dit in plaats van een onbereikbaar herstelpad te bieden |
 | Een gecompromitteerd besturingssysteem | Buiten scope; geen enkele controle op applicatieniveau overleeft dit |

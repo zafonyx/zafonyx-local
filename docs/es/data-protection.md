@@ -19,10 +19,11 @@ y la ausencia de una certificación se indica en lugar de disimularse; consulte 
 ## 1. La posición estructural
 
 **`DAT-01`** El producto no opera ningún servidor que almacene datos de bóveda, secretos o datos de cuenta.
-No hay sincronización en la nube, clave del lado del servidor, escrow ni copia de seguridad remota. La organización
-que fabrica Zafonyx Local, por lo tanto, no retiene, procesa ni tiene acceso a la bóveda de un cliente,
-y no puede producirla a petición, incluida una solicitud nuestra a un cliente, o de un
-cliente hacia nosotros.
+No hay sistema de cuentas, ni bóveda en la nube, ni sincronización en la nube, ni clave del lado del servidor, ni escrow, ni
+recuperación por el vendedor, ni copia de seguridad remota. La sincronización en red local y la compartición unidireccional mueven datos solo
+entre los propios dispositivos del usuario. La organización que fabrica Zafonyx Local, por lo tanto, no
+retiene, procesa ni tiene acceso a la bóveda de un cliente, y no puede producirla a petición —
+incluida una solicitud nuestra a un cliente, o de un cliente hacia nosotros.
 
 Existe un pequeño conjunto de endpoints de servicio para la compilación de máquina única: una definición
 de actualización, una API de pedidos y pagos y una comprobación de titularidad del dispositivo. Retienen
@@ -47,8 +48,9 @@ posee sus propios datos; la clave de bóveda nunca sale de su dispositivo.
 
 | Datos | Almacenado en el dispositivo | Cifrado | Puede salir del dispositivo |
 |------|------------------|-----------|-------------|
-| Contraseñas, semillas de códigos de un solo uso, claves privadas de claves de acceso, secretos de tarjetas (planned), material de recuperación criptográfica (planned) | Sí | Sí, por registro | Solo dentro de un contenedor sellado que el usuario crea o envía |
-| Nombres de categoría, títulos de entrada, notas | Sí | Metadatos confidenciales, no cifrados individualmente en reposo | Solo dentro de un contenedor sellado |
+| Contraseñas, semillas de códigos de un solo uso, claves privadas de claves de acceso, claves privadas SSH, secretos de claves de API, claves privadas de pares de claves, secretos de tarjetas (planned), material de recuperación criptográfica (planned) | Sí | Sí, por registro | Solo dentro de un contenedor sellado que el usuario crea o envía |
+| Nombres de categoría, títulos de entrada, notas, nombres de usuario, hosts SSH, endpoints de API, claves públicas | Sí | Metadatos confidenciales, no cifrados individualmente en reposo | Solo dentro de un contenedor sellado |
+| Copia local de Autollenado (plataformas Apple, usada por la extensión de Autollenado del sistema) | Sí | Sellada bajo una clave derivada por propósito; limitada a los campos de inicio de sesión necesarios para ofrecer y rellenar | Nunca; se borra cuando la bóveda se bloquea o el Autollenado se desactiva |
 | Clave de bóveda | No: en memoria solo tras presencia | n/a | Nunca |
 | Registro de envoltura | Sí | Contiene solo la clave envuelta | Nunca |
 | PIN de aplicación | No hay copia legible | Sellado por hardware donde esté disponible | Nunca |
@@ -62,7 +64,8 @@ posee sus propios datos; la clave de bóveda nunca sale de su dispositivo.
 seguimiento del comportamiento y ningún uso de identificadores publicitarios.
 
 **`DAT-04`** El informe de fallos es opcional, está activado por defecto y se puede desactivar en Ajustes.
-Excluye el contenido de la bóveda, las contraseñas, el contenido del portapapeles, los PIN, las semillas y los metadatos. Su
+Excluye el contenido de la bóveda, las contraseñas, las claves privadas, los secretos de API, el contenido del portapapeles, los PIN,
+las semillas y los metadatos. Su
 carga útil se limita a lo necesario para reproducir un fallo.
 
 ---
@@ -78,7 +81,7 @@ dispositivo. Nada más sale del dispositivo.
 | Ruta | Disparador | Contenido | Protección |
 |------|---------|---------|------------|
 | Exportación de archivo de respaldo | Acción del usuario | Contenedor sellado completo | Sellado bajo una clave derivada de una frase de contraseña; sin metadatos claros; el usuario elige adónde va |
-| Transferencia LAN o compartición unidireccional | Acción del usuario, por sesión | Categorías seleccionadas y sus secretos | Sesión post-cuántica autenticada; entrega única; unidireccionalidad aplicada por el emisor |
+| Transferencia LAN o compartición unidireccional | Acción del usuario, por sesión | Categorías seleccionadas y sus registros, incluidos sus secretos | Sesión post-cuántica autenticada; entrega única; unidireccionalidad aplicada por el emisor |
 | Compra de plataforma | Acción del usuario | Transacción de la tienda, como para cualquier app de pago | Gestionada íntegramente por la tienda de la plataforma bajo sus propios términos |
 | Informe de fallo | Activado por defecto; el usuario puede optar por no participar | Datos de pila y entorno, sin datos de bóveda | El proveedor es el único tercero que recibe algo |
 | Definición de actualización (compilación de máquina única) | Cuando se comprueba una actualización o se carga la pantalla de actualización | Una consulta de versión; sin datos de la bóveda | Solicitud HTTPS a `app.passwordsafevault.com`; la respuesta solo describe la pantalla de actualización |
@@ -103,8 +106,11 @@ frase de contraseña débil debilita el contenedor con independencia del KDF.
 | Servicio de pedidos y pagos (compilación de máquina única) | Procesa el pedido, cobra el pago y registra la titularidad | Metadatos de pedido y titularidad, como para cualquier compra directa; nunca datos de la bóveda |
 | Endpoint de definición de actualizaciones (compilación de máquina única) | Sirve la definición de la pantalla de actualización | La consulta de versión; nunca datos de la bóveda |
 
-**`DAT-07`** La bóveda funciona completamente en modo invitado y ninguna función de la bóveda depende
-de una cuenta iniciada.
+**`DAT-07`** No hay sistema de cuentas ni inicio de sesión social. La bóveda se abre directamente y
+Perfil se usa para información de uso local y Restaurar compras, no como inicio de sesión de Zafonyx Local.
+Cuando una compra usa una cuenta de tienda de plataforma, esa cuenta es entre el usuario y la tienda de
+plataforma y se usa solo para el pago y la restauración; ningún proveedor de identidad recibe datos del
+producto.
 
 **`DAT-08`** Ningún otro tercero está involucrado más allá de las filas anteriores. No hay proveedor de analítica,
 red publicitaria, intermediario de datos ni subencargado que maneje el contenido de la bóveda.
@@ -123,6 +129,7 @@ de la app que nombra cualquier otro servidor es inesperada y debe reportarse a t
 |-----------|--------------|
 | Uso normal | Los datos permanecen en el dispositivo hasta que el usuario los elimina |
 | Eliminar una entrada o registro | Ese registro se elimina del almacén |
+| Copia de Autollenado de contraseñas | En plataformas Apple, se borra cuando la bóveda se bloquea o el Autollenado se desactiva; en Android, el Autollenado requiere desbloqueo mientras la bóveda está bloqueada; se elimina con los datos de la app |
 | Restablecimiento explícito | Se pide al usuario que confirme y luego se eliminan la bóveda y su registro de envoltura |
 | Desinstalar la app | La eliminación de los datos de la app depende de la plataforma; trátelo como no garantizado y restablézcalo antes de desinstalar |
 | Informes de fallos | Retenidos por el proveedor bajo su propia política; no recibimos datos de bóveda que conservar |
@@ -172,10 +179,11 @@ informes de fallos.
 ## 8. Provenance
 
 Consolida los datos del flujo de datos publicados por hito, en particular
-[M0 §3.4](milestones/m0-foundation.md#34-conjunto-de-funciones) para la superficie de cuenta opcional,
+[M0 §3.4](milestones/m0-foundation.md#34-conjunto-de-funciones) para la postura sin cuentas,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-higiene-del-portapapeles) para el manejo del portapapeles,
-[M2](milestones/m2-hardware-root-of-trust.md) para el PIN,
-[M4](milestones/m4-zero-trust-transfer.md) para las dos rutas de salida, y
-[M7](milestones/m7-passkeys.md) para las claves privadas de claves de acceso — más el invariante
+[M2](milestones/m2-hardware-root-of-trust.md) para el PIN y la custodia de claves por hardware,
+[M4](milestones/m4-zero-trust-transfer.md) para las dos rutas de salida,
+[M7](milestones/m7-passkeys.md) para las claves privadas de claves de acceso, y las funciones shipped de 2.3.4–2.3.8
+(Autollenado de contraseñas, tipos de entrada de la bóveda, agente SSH) — más el invariante
 local-first en [00-overview §3](milestones/00-overview.md#3-invariantes-transversales). No se
 reproduce ningún diagrama de flujo de datos interno ni contrato de proveedor.

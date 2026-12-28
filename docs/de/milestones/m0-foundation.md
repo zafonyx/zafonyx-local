@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Hängt ab von** | — |
 | **Schaltet frei** | M1, M2, M3 |
-| **Thema** | Local-first Passwortmanager auf fünf Plattformen mit einmaliger Store-Entsperrung |
+| **Thema** | Local-first Tresor auf vier Plattformen mit einmaliger Store-Entsperrung |
 
 ---
 
 ## 1. Ziel
 
-Nutzbaren Manager auf Windows, macOS, iOS, visionOS und Android liefern: lokaler Tresor, ruhend verschlüsselte Geheimnisse, kostenpflichtige Entsperrung per Einmalkauf im Store, kein Abo, kein Konto.
+Nutzbaren lokalen Tresor auf Windows, macOS, iOS und Android liefern: lokaler Tresor, ruhend verschlüsselte Geheimnisse, kostenpflichtige Entsperrung per Einmalkauf im Store, kein Abo, kein Konto.
 
 M0 ist die Basis, die folgende Meilensteine härten. Mehrere M0-Shortcuts motivieren M1–M4.
 
@@ -22,8 +22,8 @@ M0 ist die Basis, die folgende Meilensteine härten. Mehrere M0-Shortcuts motivi
 
 Funktionierende Shell vor Rechtfertigung der Sicherheitsarchitektur:
 
-- Fünf Plattformen mit unterschiedlichen Eingabe-, Paket- und Store-Regeln.
-- Tresor ohne Konto; Social Login optional.
+- Vier Plattformen mit unterschiedlichen Eingabe-, Paket- und Store-Regeln.
+- Tresor ohne Kontosystem: direkt installieren und nutzen, ohne Login oder Remote-Profil.
 - Kostenpflichtige Offline-Entsperrung, überlebt Reinstall ohne Lizenzserver.
 - Einfaches Datenmodell: Kategorien von Login-Einträgen.
 
@@ -58,15 +58,15 @@ Ein Eintrag: Titel, Passwort, optionale Notiz, letztes Update. Nur das Passwort 
 
 | Bereich | Verhalten |
 |------|-----------|
-| Tresor | Kategorien, hinzufügen/bearbeiten/löschen, verschieben, eindeutige Titel |
+| Tresor | Kategorien, Login-Einträge, hinzufügen/bearbeiten/löschen, verschieben, eindeutige Titel |
 | Generator | Länge und Zeichensätze, Stärkeanzeige, Kopieren |
 | Security | Score + schwach/wiederverwendet/alt, Sprung zum Eintrag |
 | Suche | Mehrbegriffs-Abgleich, Anführungszeichen |
 | Backup | JSON-Export, Merge nach Update-Datum |
 | Sperre | PIN-Bildschirm, optionale Biometrie, Auto-Sperre, manuell |
-| Accounts | E-Mail, Google, Apple, Gast |
-| Einstellungen | Sprache, Design, Clipboard, Datenverwaltung |
-| Profile | Konto und Nutzungsinfos |
+| Kontosystem | Keines: der Tresor öffnet direkt, ohne Login oder Remote-Profil |
+| Einstellungen | Sprache, Design, Clipboard-Einstellungen, Datenverwaltung |
+| Profile | Lokale Nutzungsinfos und Kaufwiederherstellung; kein Konto-Login |
 
 ### 3.5 Kostenpflichtige Entsperrung
 
@@ -84,10 +84,10 @@ Ein Eintrag: Titel, Passwort, optionale Notiz, letztes Update. Nur das Passwort 
 ## 4. Entscheidungen, die M0 überleben
 
 1. **Nur lokaler Tresor.** Kein Server speichert Tresor oder Schlüssel.
-2. **Kategorie→Eintrag-Modell.** Bleibt Konten-Store in M5; andere Typen = separate Stores.
+2. **Kategorie→Eintrag-Modell.** Bleibt der Login-Eintrags-(Konten-)Store; in 2.3.8 hinzugekommene Tresoreintragstypen teilen sich den Store mit eigenen Feldern, und andere Datensatztypen erhalten eigene Stores.
 3. **Authentifizierte Verschlüsselung pro Geheimnis.** Primitive danach unverändert.
 4. **Einzelne Store-Entsperrung.** Nur Härtung der Berechtigungs-State-Machine.
-5. **Nutzung ohne Konto.** Gastmodus first-class.
+5. **Kein Kontosystem.** Der Tresor öffnet direkt, ohne Login, Social Login oder Remote-Profil.
 6. **Eindeutiger Titel pro Kategorie.** Später durch verschlüsselte DB erzwungen (M3).
 7. **13 Sprachen.** Jedes neue Feature fügt Strings überall hinzu.
 

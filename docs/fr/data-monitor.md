@@ -16,7 +16,8 @@ des internes du produit.
 ## 1. Ce que ce manuel montre, et ce qu'il ne montre pas
 
 La revendication du produit est étroite et testable : aucun serveur ne stocke les données du coffre, pas d'analytique
-produit, et pas de synchronisation. Les rapports de plantage sont optionnels et peuvent être désactivés dans Réglages.
+produit, et pas de synchronisation cloud. La synchronisation sur réseau local et le partage unidirectionnel sont d'appareil à appareil seulement.
+Les rapports de plantage sont optionnels et peuvent être désactivés dans Réglages.
 
 Ce manuel vous permet d'observer le trafic réseau attribué au processus de l'application et de comparer ce que vous
 voyez avec cette revendication, sur macOS ou sous Windows.
@@ -252,7 +253,7 @@ canal de [SECURITY.md](SECURITY.md).
 
 L'ensemble applicable dépend de la build que vous exécutez.
 
-### 8.1 Build boutique (compte)
+### 8.1 Build boutique
 
 | Nom de serveur (`sni`) | Rôle | Reçoit |
 |---------------------|---------|------------------|
@@ -279,8 +280,8 @@ Une capture vous montre l'hôte dans tous les cas.
 
 ### 8.3 Transfert sur réseau local (pas un serveur public)
 
-La synchronisation sur réseau local est de pair à pair entre deux appareils sur le même réseau local
-(Ethernet ou Wi-Fi). Elle ne contacte aucun serveur public : aucun nom de serveur n'apparaît donc dans une
+La synchronisation sur réseau local et le partage unidirectionnel sont de pair à pair entre deux appareils sur le même réseau
+local (Ethernet ou Wi-Fi). Ils ne contactent aucun serveur public : aucun nom de serveur n'apparaît donc dans une
 capture pour ce trafic — le pair est une adresse du sous-réseau local, pas un `sni` public.
 
 L'appareil récepteur n'écoute que pendant qu'une fenêtre d'appairage de synchronisation ou de partage est ouverte, et uniquement sur

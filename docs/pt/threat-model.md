@@ -19,13 +19,15 @@ documento e as [questões em aberto](open-questions.md) divergirem, a limitaçã
 
 | Ativo | Por que importa | Onde fica |
 |-------|-----------------|-----------|
-| Segredos do cofre | Senhas, sementes de códigos de uso único, segredos de cartão, material de recuperação criptográfica | Texto cifrado em disco; texto claro apenas em um buffer apagável enquanto revelado |
-| Metadados do cofre | Nomes de categorias, títulos de entradas, notas, contagens | Confidencial, armazenado como metadados; selado dentro de um contêiner de backup |
+| Segredos do cofre | Senhas de login, sementes de autenticador, chaves privadas SSH, segredos de chave de API, chaves privadas de pares de chaves, chaves privadas de passkey, segredos de cartão (planejados), material de recuperação criptográfica (planejado) | Texto cifrado em disco; texto claro apenas em um buffer apagável enquanto revelado |
+| Metadados do cofre | Nomes de categorias, títulos de entradas, notas, nomes de usuário, alvos de host, endpoints de API, chaves públicas, contagens | Confidencial, armazenado como metadados; selado dentro de um contêiner de backup |
 | Chave do cofre | Uma chave de 32 bytes abre tudo | Nunca em repouso sem encapsulamento; liberada apenas após presença do usuário |
 | Credencial do dispositivo | Desbloqueia o aplicativo; pode selar uma cópia do PIN | Nunca transmitida, nunca usada como credencial de transferência |
 | Frase-senha de backup | A única chave para um contêiner que saiu do dispositivo | Conhecida apenas pelo usuário; sem custódia, sem recuperação |
 | Token de pareamento | Carrega a entropia para uma sessão de transferência | Exibido localmente, nunca transmitido |
 | Chaves privadas de passkey | Autenticação junto a relying parties | Texto cifrado em repouso; texto claro apenas durante a assinatura |
+| Concessões do agente SSH | Aprovações memorizadas por um ciclo de vida do processo | Apenas em memória; descartadas quando o cofre é bloqueado ou o agente é desativado |
+| Cópia local do preenchimento automático (Apple) | Campos de login que a extensão Autofill do sistema pode oferecer | Selada sob uma chave derivada por finalidade no dispositivo; limpa quando o cofre é bloqueado ou o preenchimento automático é desativado |
 | Estado de direito de uso | Se as superfícies pagas estão desbloqueadas | Loja da plataforma, ou para a build de máquina única o serviço de pagamento do fornecedor; nunca dados do cofre |
 
 **`THR-01`** A confidencialidade de um segredo abrange seus metadados. Um nome de categoria ou um título
@@ -78,8 +80,10 @@ de entrada é tratado como confidencial tanto quanto a senha ao lado dele.
 | **`THR-08`** | Par forçando uma troca mais fraca | Versão antiga do protocolo, mensagens reproduzidas | Sim | Verificação explícita de versão, sem fallback; reprodução recusada |
 | **`THR-09`** | Processo do mesmo usuário durante uma operação criptográfica | Injeta ou intercepta enquanto o cofre está aberto | **Não** | Risco residual declarado; ver §5 |
 | **`THR-10`** | Curioso por cima do ombro | Fotografa a tela | Parcialmente | Exibição mascarada, revelação sob demanda, captura de tela bloqueada onde o SO permite |
-| **`THR-11`** | Observador da área de transferência e do histórico | Lê gerenciadores de área de transferência e o histórico do SO | Parcialmente | Caminho único de cópia, limpeza automática, histórico da plataforma purgado onde permitido |
+| **`THR-11`** | Observador da área de transferência e do histórico | Lê gerenciadores de área de transferência e o histórico do SO | Parcialmente | Caminho único de cópia, limpeza limitada por tipo, limpeza ao retornar ao app, chave de desativação da área de transferência; histórico da plataforma purgado onde permitido, e a entrega armada do Windows digita o segredo sem gravar na área de transferência |
 | **`THR-12`** | SO ou hipervisor comprometido | Controle total da memória e de E/S | **Não** | Fora do escopo de qualquer design em nível de aplicação |
+| **`THR-14`** | Processo local solicitando uma assinatura SSH | Roda como o usuário conectado; pede ao agente SSH para assinar | Sim, sujeito ao estado do cofre | O cofre precisa estar desbloqueado; cada solicitação pede aprovação no app e confirma a identidade com autenticação do SO/dispositivo onde disponível; aprovação memorizada fica apenas em memória até o bloqueio; hosts opcionais na entrada limitam quais servidores recebem a chave; a chave é usada apenas para assinar e limpa depois |
+| **`THR-15`** | App ou site malicioso solicitando preenchimento automático de senhas | Apresenta uma identidade de site ou app ao provedor de preenchimento automático do sistema | Parcialmente | Apenas entradas de login com um site correspondente ou app vinculado são oferecidas; o provedor do sistema entrega o preenchimento; a presença do usuário é exigida; sem área de transferência; bloquear o cofre interrompe os preenchimentos; domínios web falsificados não são confiados sobre a allowlist do navegador, e sufixos públicos de múltiplos rótulos correspondem apenas por igualdade exata |
 
 ---
 
@@ -108,6 +112,7 @@ de outra forma assumiria o contrário.
 | Nenhum nível com suporte de chip no Linux (planejado) | Linux | Lacuna conhecida para a plataforma planejada; a afirmação de selagem por hardware tem escopo correspondente |
 | A entropia da frase-senha de backup é responsabilidade do usuário | Backups em arquivo | Apenas um comprimento mínimo é imposto; não há medidor de força |
 | Frase-senha de backup perdida é irrecuperável | Backups em arquivo | Por design: sem custódia, sem serviço de recuperação, sem back door |
+| Perder uma chave vinculada ao hardware (Windows Hello removido, TPM limpo ou perfil movido) pode tornar o cofre impossível de abrir naquele PC | Plataformas vinculadas ao hardware | Restaure de um backup exportado ou sincronize de outro dispositivo; sem recuperação pelo fornecedor |
 | Um host na mesma rede pode ocupar uma janela de pareamento | Transferência por LAN | Incômodo de disponibilidade; nenhum impacto na confidencialidade |
 | Metadados ficam em texto claro em repouso no dispositivo | Armazenamento local | Mesmo modelo dos títulos de entrada; os segredos são o que é cifrado, e a fronteira do dispositivo é a fronteira |
 | Um sistema operacional comprometido derrota tudo acima | Todas as plataformas | Nenhum controle em nível de aplicação sobrevive a isso |
@@ -126,8 +131,10 @@ aqui sobrevive a um sistema operacional comprometido ou a um processo injetado e
 | M2 | Roubo de chave em nível de arquivo e malware do mesmo usuário sem presença (`THR-02`, `THR-03`) |
 | M3 | Corrupção do documento inteiro e gravações parciais; integridade transacional |
 | M4 | Confidencialidade de backup, confidencialidade de transferência, downgrade e reprodução (`THR-05`–`THR-08`) |
+| 2.3.4 (entregue) | Preenchimento automático de senhas: ciclo de vida da cópia local, portão de bloqueio, correspondência de site e app |
+| 2.3.8 (entregue) | Isolamento de campos dos tipos de entrada do cofre; armazenamento de chaves privadas SSH e aprovação de assinatura por solicitação (`THR-14`) |
+| M7 (2.4.0) | Armazenamento de passkeys, chaves privadas criptografadas, asserção condicionada à presença |
 | M5–M6 (planejado) | Isolamento de registros de carteira; segredos de cartão bancário e de recuperação cripto |
-| M7 | Armazenamento de passkeys, chaves privadas criptografadas, asserção condicionada à presença |
 
 ---
 
@@ -136,7 +143,7 @@ aqui sobrevive a um sistema operacional comprometido ou a um processo injetado e
 - Uma afirmação nomeia a propriedade, não o mecanismo. Se você precisa do mecanismo para tomar uma decisão,
   isso é uma questão para um acordo escrito — ver [garantia](assurance.md#6-evidências-sob-nda).
 - Se uma plataforma não é nomeada em uma afirmação, a afirmação não a cobre.
-- "Selado por hardware" sempre significa o escopo de cinco plataformas em
+- "Selado por hardware" sempre significa o escopo de quatro plataformas em
   [criptografia §3](cryptography.md#3-níveis-de-custódia-de-chaves).
 - Documentação que pareça afirmar mais do que esta seção permite deve ser reportada, não
   presumida como a leitura mais forte.

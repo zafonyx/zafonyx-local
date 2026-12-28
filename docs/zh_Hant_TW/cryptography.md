@@ -26,9 +26,13 @@ wrapping key inside the platform security boundary (non-exportable)
         ▼
 wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
                               ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+                              │     passwords · authenticator secrets
+                              │     passkey private keys · SSH private keys
+                              │     API key secrets · key-pair private keys
+                              │     card secrets · crypto recovery material
+                              └── purpose-derived keys
+                                      ├── database key
+                                      └── local Autofill copy key (Apple)
 ```
 
 | 金鑰 | 大小 | 存放位置 | 生命週期 | 保護物件 |
@@ -64,7 +68,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 加密關係型儲存 | SQLCipher over SQLite，由資料庫金鑰加密 | 構建無法確認加密層則拒絕開啟未加密儲存 | — | `CRY-11` |
 | 隨機性 | 作業系統 CSPRNG | 每個金鑰、nonce、令牌、會話 PIN | — | `CRY-12` |
 
-**`CRY-04`** 每條機密記錄在密保庫金鑰下單獨認證加密，每次使用新的隨機 nonce。同一金鑰下絕不復用 nonce。
+**`CRY-04`** 每條機密記錄——包括登入密碼、驗證器機密、通行金鑰私鑰、SSH 私鑰、API 金鑰機密與金鑰對的私鑰——在密保庫金鑰下單獨認證加密，每次使用新的隨機 nonce。同一金鑰下絕不復用 nonce。
 
 **`CRY-05`** 備份口令經記憶體困難 KDF 拉伸，宣告引數自容器讀取並在 KDF 執行*前*邊界檢查，故 crafted 檔案無法耗盡裝置記憶體。
 
@@ -102,14 +106,14 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 | 平台 | 最佳可用層級 |
 |----------|---------------------|
-| Windows | 有則晶片支撐（A/B/C），否則作業系統金鑰庫（D），PIN 包裹為底（E） |
-| macOS、iOS、visionOS | 晶片支撐，裝置憑據提示後釋放（A/B） |
-| Android | 有則硬體支撐儲存（A/B/C），模擬器與無硬體裝置為 PIN 包裹（E） |
+| Windows | 有則 TPM 2.0 搭配 Windows Hello（A/B/C），否則作業系統金鑰庫（D），PIN 包裹為底（E） |
+| macOS、iOS | Secure Enclave，裝置憑據提示後釋放（A/B） |
+| Android | 有則 Android Keystore / StrongBox（A/B/C），模擬器與無硬體裝置為 PIN 包裹（E） |
 | Linux（Planned） | 作業系統金鑰庫（D），PIN 包裹為底（E）；晶片層級 Planned |
 
 **`CRY-13`** 在使用 A、B 或 C 的各平台，以已登入使用者身份執行的程序無法在無使用者批准釋放的情況下從磁碟獲得密保庫金鑰。
 
-**`CRY-14`** 「hardware-sealed」宣告僅適用於 Windows、macOS、iOS、visionOS、Android。Linux 一旦 Shipped，密保庫金鑰由作業系統安全儲存保護，複製的應用程式資料資料夾對同一使用者在該平台上並非無用。該限制在宣告出現處重複。
+**`CRY-14`** 「hardware-sealed」宣告僅適用於 Windows、macOS、iOS 與 Android。Linux 一旦 Shipped，密保庫金鑰由作業系統安全儲存保護，複製的應用程式資料資料夾對同一使用者在該平台上並非無用。該限制在宣告出現處重複。
 
 完整層級行為、會話生命週期與 PIN 處理：[M2](milestones/m2-hardware-root-of-trust.md)。
 
@@ -120,6 +124,10 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 **`CRY-15`** 解密後的機密置於可擦除位元組緩衝區，恰一所有者，不再顯示時清除。密保庫流程中機密不轉換為不可變字串型別，故不會留存至垃圾回收或進入崩潰轉儲。
 
 **`CRY-16`** 解密後的機密材料不寫入日誌、崩潰報告、診斷檔案或網路正文。僅記錄生命週期與錯誤後設資料。
+
+**`CRY-18`** SSH 代理程式簽名僅在逐次請求核准後，為簽名操作釋出 SSH 私鑰。該金鑰僅用於簽名，並在之後立即自工作記憶體清除；絕不以明文離開密保庫。SSH 項目上的選用主機目標可限制哪些主機可接收該金鑰。
+
+**`CRY-19`** Apple 自動填寫擴充功能保留登入記錄的本機副本時，該副本在用途衍生金鑰下密封，僅保存提供並填入登入所需的欄位，並在密保庫鎖定或自動填寫關閉時清除。
 
 本領域殘餘缺口——輸入法文字、貼上路徑、剪貼簿管理器、無堆外隔離——列於 [未決問題](open-questions.md#2-已知限制)，非腳註。
 
@@ -171,9 +179,13 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 - **不防護已洩露的作業系統**，亦不防護在密碼操作期間注入程序的程式碼。層級 E 上，不防護對 PIN 的離線攻擊。
 - **密保庫內容無前向機密。** 密保庫金鑰按設計長期有效；每會話臨時性僅適用於傳輸會話。
 - **無可否認加密、無隱藏卷。** 單一密保庫，即其所言。
+- **無驗證碼自動填寫。** 密碼自動填寫只填入登入使用者名稱與密碼；
+  一次性驗證碼留在內建驗證器。
+- **iOS 或 Android 上無 SSH 代理程式。** 這些平台儲存 SSH 金鑰項目但不執行
+  代理程式；SSH 代理程式僅在 macOS 與 Windows Shipped。
 
 ---
 
 ## 8. Provenance
 
-摘自 2.0 至 2.4.1 Shipped 密碼行為，見 [M0](milestones/m0-foundation.md#33-密碼學與金鑰儲存)、[M1](milestones/m1-secret-safe-vault.md#32-僅位元組級機密處理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，以及 [M7](milestones/m7-passkeys.md) 的通行金鑰簽名套件。各平台 API 選擇、金鑰庫項名、纜線佈局、精確成本引數按 [披露模型](documentation-set.md#披露模型) 保留。
+摘自 2.0 至 2.4.1 Shipped 密碼行為，見 [M0](milestones/m0-foundation.md#33-密碼學與金鑰儲存)、[M1](milestones/m1-secret-safe-vault.md#32-僅位元組級機密處理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)、[M7](milestones/m7-passkeys.md) 的通行金鑰簽名套件，以及已 Shipped 的 2.3.4 與 2.3.8 功能（密碼自動填寫、密保庫項目類型與 SSH 代理程式簽名）。各平台 API 選擇、金鑰庫項名、纜線佈局、精確成本引數按 [披露模型](documentation-set.md#披露模型) 保留。

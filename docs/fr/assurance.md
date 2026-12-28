@@ -34,6 +34,9 @@ Les propriétés sont listées par jalon ; ce tableau indique comment elles sont
 | Une clé privée passkey est en ciphertext au repos et libérée pour la signature seulement après présence utilisateur | Inspection au repos et test négatif annulant l'invite de présence | M7 |
 | Une assertion exige un geste de présence utilisateur ; pas de chemin de signature silencieuse | Tentative d'assertion sans geste et coffre verrouillé | M7 |
 | Les passkeys font l'aller-retour via sauvegarde et transfert, rechiffrées ; un pair plus ancien reçoit seulement mots de passe et codes | Contrôles d'aller-retour et de pair entre versions | M7 |
+| Les types d'entrées du coffre gardent leurs champs et secrets séparés ; seules les entrées de connexion sont proposées par Autofill et la recherche rapide | Aller-retour par type et contrôles négatifs de visibilité | 2.3.8 |
+| Les clés privées SSH sont en ciphertext au repos et libérées pour signer seulement après approbation par requête ; une requête refusée, annulée ou verrouillée ne signe rien | Inspection au repos, tests négatifs d'approbation et de verrouillage, et tests de portée par hôte | 2.3.8 |
+| Password Autofill ne propose que les entrées de connexion correspondantes, exige un coffre déverrouillé et efface la copie Apple Autofill au verrouillage | Jeux de correspondance, tests négatifs de barrière de verrouillage et inspection de la copie au repos | 2.3.4 |
 
 **`ASR-01`** Une propriété de sécurité n'est Shipped que si un test peut échouer dessus. Sans test exécutable, elle est **conçue**, pas garantie.
 
@@ -46,7 +49,7 @@ Les propriétés sont listées par jalon ; ce tableau indique comment elles sont
 Au niveau utile à un relecteur, sans publier un plan de test cartographiant l'implémentation :
 
 - **Aller-retour et inspection au repos** pour chaque type d'enregistrement chiffré.
-- **Tests négatifs** pour chaque barrière : mauvais identifiant, invite annulée, entrée altérée, pair dégradé, message rejoué.
+- **Tests négatifs** pour chaque barrière : mauvais identifiant, invite annulée, entrée altérée, pair dégradé, message rejoué, requête de signature SSH refusée et requête Autofill avec coffre verrouillé.
 - **Injection de fautes** aux deux points pouvant perdre des données : mise à niveau enveloppe et migration magasin.
 - **Matrice d'appareils** pour les niveaux de garde, matériel et émulateurs, y compris sans puce.
 - **Comparaison comportementale** pour l'indistinguabilité — un mauvais jeton doit ressembler à un mauvais PIN pour le pair.
@@ -141,6 +144,7 @@ Les revendications portent des identifiants pour citation et vérification autom
 Construit à partir des listes de propriétés et sections risque de
 [M0](milestones/m0-foundation.md#7-security-properties) à
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), les propriétés passkey dans
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), les règles de compatibilité dans
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), les contrôles livrés 2.3.4–2.3.8 pour
+Password Autofill, les types d'entrées du coffre et l'agent SSH, les règles de compatibilité dans
 [questions ouvertes §3](open-questions.md#3-compatibilité-et-règles-de-mise-à-niveau), et
 [SECURITY.md](SECURITY.md). Aucun plan de test interne, suivi de défauts ni dossier d'engagement n'est reproduit.

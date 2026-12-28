@@ -115,6 +115,9 @@ celular, enquanto o produto é voltado ao desktop. Risco residual aceito: o buff
 - Um canal de suporte no aplicativo.
 - **2.2.6 — renomeação do produto.** O nome voltado ao usuário mudou. A identidade do pacote foi preservada para que
   as atualizações mantenham os dados do cofre e as compras.
+- **2.3.3 — controles da área de transferência.** A entrega armada protege a cópia automática no Windows sem
+  escrever na área de transferência; os tempos de vida da área de transferência são limitados por tipo de cópia, e uma chave de desativação da área de transferência
+  impede a cópia; a busca rápida aprende quais tipos de entrada e identificadores ocultar.
 
 ---
 

@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Dépend de** | — |
 | **Débloque** | M1, M2, M3 |
-| **Thème** | Gestionnaire de mots de passe local-first multiplateforme avec déverrouillage boutique unique |
+| **Thème** | Coffre local-first multiplateforme avec déverrouillage boutique unique |
 
 ---
 
 ## 1. Objectif
 
-Livrer un gestionnaire utilisable sur Windows, macOS, iOS, visionOS et Android : coffre local, secrets chiffrés au repos, déverrouillage payant en achat unique boutique, pas d'abonnement ni de compte.
+Livrer un coffre local utilisable sur Windows, macOS, iOS et Android : coffre local, secrets chiffrés au repos, déverrouillage payant en achat unique boutique, pas d'abonnement ni de compte.
 
 M0 est la base que les jalons suivants durcissent. Plusieurs raccourcis M0 motivent M1–M4.
 
@@ -22,8 +22,8 @@ M0 est la base que les jalons suivants durcissent. Plusieurs raccourcis M0 motiv
 
 Il fallait une coque fonctionnelle avant de justifier une architecture de sécurité :
 
-- Cinq plateformes aux règles d’entrée, d’empaquetage et de boutique différentes.
-- Coffre utilisable sans compte, connexion sociale optionnelle.
+- Quatre plateformes aux règles d’entrée, d’empaquetage et de boutique différentes.
+- Un coffre sans système de compte : installation et usage directs, sans connexion ni profil distant.
 - Déverrouillage payant hors ligne, survivant à la réinstallation sans serveur de licence.
 - Modèle de données simple : catégories d'entrées de connexion.
 
@@ -58,15 +58,15 @@ Une entrée : titre, mot de passe, note optionnelle, dernière mise à jour. Seu
 
 | Domaine | Comportement |
 |------|-----------|
-| Coffre | Catégories, ajout / édition / suppression, déplacement, titres uniques |
+| Coffre | Catégories, entrées de connexion, ajout / édition / suppression, déplacement, titres uniques |
 | Générateur | Longueur et jeux de caractères, indicateur de force, copie |
 | Sécurité | Score + listes faible / réutilisé / ancien, accès à l'entrée |
 | Recherche | Correspondance multi-termes, guillemets |
 | Sauvegarde | Export JSON, fusion par date de mise à jour |
 | Verrou | Écran PIN, biométrie optionnelle, auto-verrouillage, verrou manuel |
-| Comptes | E-mail, Google, Apple, invité |
-| Réglages | Langue, thème, presse-papiers, gestion des données |
-| Profil | Compte et informations d'usage |
+| Système de compte | Aucun : le coffre s'ouvre directement, sans connexion ni profil distant |
+| Réglages | Langue, thème, réglages du presse-papiers, gestion des données |
+| Profil | Informations d'usage locales et restauration d'achat ; pas de connexion de compte |
 
 ### 3.5 Déverrouillage payant
 
@@ -84,10 +84,10 @@ Une entrée : titre, mot de passe, note optionnelle, dernière mise à jour. Seu
 ## 4. Décisions qui survivent à M0
 
 1. **Coffre local uniquement.** Aucun serveur ne stocke coffre ou clé.
-2. **Modèle catégorie → entrée.** Toujours le magasin comptes en M5 ; autres types = magasins séparés.
+2. **Modèle catégorie → entrée.** Toujours le magasin d'entrées de connexion (comptes) ; les types d'entrées du coffre ajoutés en 2.3.8 partagent le magasin avec leurs propres champs, et les autres types d'enregistrement ont leurs propres magasins.
 3. **Chiffrement authentifié par secret.** Primitive inchangée ensuite.
 4. **Déverrouillage boutique unique.** Machine d'état habilitation durcie seulement.
-5. **Usage sans compte.** Mode invité de premier niveau.
+5. **Pas de système de compte.** Le coffre s'ouvre directement, sans connexion, connexion sociale ni profil distant.
 6. **Titre unique par catégorie.** Toujours imposé par la base chiffrée en M3.
 7. **13 langues.** Chaque fonctionnalité ajoute des chaînes partout.
 
@@ -128,7 +128,7 @@ Chaque jalon suivant enlève une faiblesse M0 concrète.
 - [x] Catégories et entrées, édition, déplacement entre catégories.
 - [x] Mots de passe ciphertext au repos, déchiffrement à la révélation seulement.
 - [x] Verrouillage à la demande et après inactivité configurée.
-- [x] Comportement identique sur les cinq plateformes Shipped.
+- [x] Comportement identique sur les quatre plateformes Shipped.
 - [x] Achat boutique déverrouille les surfaces payantes, restaurable.
 - [x] Pas de compte requis pour l'invité.
 - [x] Toutes chaînes visibles dans les langues supportées.

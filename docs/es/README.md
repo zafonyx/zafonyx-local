@@ -1,7 +1,9 @@
 # Zafonyx Local — documentación de seguridad pública
 
-[Zafonyx Local](https://www.zafonyx.com) es un gestor de contraseñas y almacén de secretos local-first para
-Windows, macOS, iOS, visionOS y Android. Este repositorio es su documentación de seguridad pública: qué protege el producto, cómo
+[Zafonyx Local](https://www.zafonyx.com) es una bóveda local para datos de seguridad en Windows, macOS,
+iOS/iPadOS y Android. Inicios de sesión, claves de acceso, claves SSH, claves de API y pares de claves permanecen en sus dispositivos.
+Compártalos entre dispositivos, exporte una copia de seguridad sellada e impórtela de nuevo. No hay bóveda en la nube ni
+sincronización en la nube. Este repositorio es su documentación de seguridad pública: qué protege el producto, cómo
 está diseñado para protegerlo y qué no afirma.
 
 | | |
@@ -33,15 +35,22 @@ compras, y [SECURITY.md](SECURITY.md) si está informando de una vulnerabilidad.
 
 ## Qué es el producto
 
-- **Local-first.** La bóveda y su clave permanecen en el dispositivo. No hay servidor que retenga
-  ninguno de los dos, no hay sincronización en la nube ni cuenta obligatoria para usar la bóveda.
-- **Cinco plataformas** desde una interfaz compartida: Windows, macOS, iOS, visionOS y Android. Linux está
-  Planned; la web no está soportada ni está Planned a corto plazo.
-- **Compra única.** A través de las tiendas de plataforma, o directamente para la compilación de máquina
-  única. No hay suscripción.
+- **Local-first.** La bóveda, su clave y sus datos permanecen en sus dispositivos. No hay servidor que retenga
+  ni la bóveda ni su clave, no hay sistema de cuentas ni sincronización en la nube. La sincronización en red local y
+  la compartición unidireccional mueven datos solo entre sus propios dispositivos; una copia de seguridad sellada puede exportarla e
+  importarla el usuario.
+- **Cuatro plataformas** desde una interfaz compartida: Windows, macOS, iOS/iPadOS y Android. Linux está
+  Planned; no hay bóveda web, y no está Planned a corto plazo.
+- **Gratis con límites, desbloqueada una vez.** El plan gratuito incluye todas las funciones con límites de elementos y transferencias;
+  una compra única a través de las tiendas de plataforma — o directamente para la compilación de máquina
+  única — elimina los límites. No hay suscripción.
 - **Shipped** hasta 2.4.1: clave de bóveda envuelta por hardware liberada solo tras presencia del usuario,
-  almacén relacional cifrado con migración verificada, contenedor de copia de seguridad sellado, transferencia
-  post-cuántica autenticada, autenticador integrado, claves de acceso como autenticador de plataforma.
+  almacén relacional cifrado con migración verificada, contenedor de copia de seguridad sellado, sincronización local
+  post-cuántica autenticada y compartición unidireccional, autenticador integrado, tipos de entrada de la bóveda (inicios de sesión,
+  claves SSH, claves de API y pares de claves pública/privada), agente SSH en macOS y Windows, Autollenado de contraseñas
+  en Apple (Safari y apps del sistema) y Android (Chrome probado), y claves de acceso como
+  autenticador de plataforma. Windows usa autoescritura integrada en la app hoy; el Autollenado de formularios web espera una
+  extensión del navegador que aún no se ha enviado.
 - **Planned**: una sección Cartera para tarjetas bancarias y registros de copia de seguridad cripto (2.5.0).
   El material Planned es diseño, no comportamiento Shipped, y se etiqueta como tal donde aparece.
 
@@ -99,8 +108,9 @@ Los revisores deben descartar cualquier lectura más fuerte que esta lista:
 - **Sin protección frente a un sistema operativo comprometido**, ni frente a código inyectado en el
   proceso en ejecución durante una operación criptográfica. El envoltorio por hardware endurece copias offline
   y memoria en reposo; no es un sandbox en tiempo de ejecución.
-- **Sin nube, sin sync, sin recuperación.** No hay bóveda en servidor, ni escrow de claves, ni forma
-  de recuperar una frase de copia de seguridad olvidada. Es una propiedad de diseño, no una función ausente.
+- **Sin bóveda en la nube, sin sincronización en la nube, sin recuperación.** No hay bóveda en servidor, ni escrow de claves,
+  ni recuperación por el vendedor, ni forma de recuperar una frase de copia de seguridad olvidada. La sincronización en red local y
+  la compartición son dispositivo a dispositivo y requieren acción del usuario. Es una propiedad de diseño, no una función ausente.
 - **Sin bóveda en servidor, sin licencia impuesta por servidor.** Ningún servidor retiene datos de la
   bóveda, una clave de escrow ni una copia de su bóveda. La tienda de plataforma — o, para la compilación
   de máquina única, el endpoint de titularidad del vendedor — se consulta para confirmar una compra;

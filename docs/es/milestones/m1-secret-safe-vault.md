@@ -114,6 +114,9 @@ y las páginas del generador en lugar de ocupar un espacio propio en la barra in
 - Un canal de soporte en la app.
 - **2.2.6 — cambio de nombre del producto.** El nombre de cara al usuario cambió. La identidad del paquete se conservó para que
   las actualizaciones mantengan los datos de la bóveda y las compras.
+- **2.3.3 — controles del portapapeles.** La entrega armada protege la copia automática en Windows sin
+  escribir en el portapapeles; las vidas del portapapeles están acotadas por tipo de copia y un interruptor para desactivar el portapapeles
+  detiene la copia; la búsqueda rápida aprende qué tipos de entrada e identificadores ocultar.
 
 ---
 

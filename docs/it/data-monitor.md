@@ -16,8 +16,9 @@ degli interni del prodotto.
 ## 1. Cosa mostra questo manuale, e cosa non mostra
 
 La dichiarazione del prodotto è ristretta e verificabile: non esiste un server che memorizza dati
-del vault, nessuna analytics di prodotto e nessuna sincronizzazione. Il crash reporting è opzionale
-e può essere disattivato in Impostazioni.
+del vault, nessuna analytics di prodotto e nessuna sincronizzazione cloud. La sincronizzazione sulla
+rete locale e la condivisione unidirezionale sono solo dispositivo-to-dispositivo. Il crash reporting
+è opzionale e può essere disattivato in Impostazioni.
 
 Questo manuale permette di osservare il traffico di rete attribuito al processo dell’app e
 confrontare ciò che vedete con quella dichiarazione, su macOS o su Windows.
@@ -255,7 +256,7 @@ canale in [SECURITY.md](SECURITY.md).
 
 Quale insieme si applica dipende dalla build che eseguite.
 
-### 8.1 Build Store (account)
+### 8.1 Build Store
 
 | Nome server (`sni`) | Scopo | Cosa riceve |
 |---------------------|---------|------------------|
@@ -283,9 +284,10 @@ dispositivo. Una cattura vi mostra comunque l’host.
 
 ### 8.3 Trasferimento sulla rete locale (non un server pubblico)
 
-La sincronizzazione di rete locale è peer-to-peer tra due dispositivi sulla stessa rete locale
-(Ethernet o Wi-Fi). Non contatta alcun server pubblico, quindi nessun nome server compare in una
-cattura per questo traffico — il peer è un indirizzo sulla subnet locale, non un `sni` pubblico.
+La sincronizzazione di rete locale e la condivisione unidirezionale sono peer-to-peer tra due
+dispositivi sulla stessa rete locale (Ethernet o Wi-Fi). Non contattano alcun server pubblico, quindi
+nessun nome server compare in una cattura per questo traffico — il peer è un indirizzo sulla subnet
+locale, non un `sni` pubblico.
 
 Il dispositivo ricevente ascolta solo mentre è aperta una finestra di pairing per sync o
 condivisione, e solo sull’interfaccia di rete locale. Non è un server aperto: non è raggiungibile

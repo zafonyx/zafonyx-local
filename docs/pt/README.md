@@ -1,7 +1,9 @@
 # Zafonyx Local — Documentação Pública de Segurança
 
-[Zafonyx Local](https://www.zafonyx.com) é um gerenciador de senhas e cofre de segredos local-first para
-Windows, macOS, iOS, visionOS e Android. Este repositório é a sua documentação pública de segurança: o que o produto protege, como ele
+[Zafonyx Local](https://www.zafonyx.com) é um cofre local para dados de segurança no Windows, macOS,
+iOS/iPadOS e Android. Logins, passkeys, chaves SSH, chaves de API e pares de chaves permanecem nos seus dispositivos.
+Compartilhe-os entre dispositivos, exporte um backup selado e importe-o de volta. Não há cofre em nuvem e
+não há sincronização em nuvem. Este repositório é a sua documentação pública de segurança: o que o produto protege, como ele
 foi projetado para protegê-lo e o que ele não afirma.
 
 | | |
@@ -33,15 +35,21 @@ de compras, e o [SECURITY.md](SECURITY.md) se estiver relatando uma vulnerabilid
 
 ## O que o produto é
 
-- **Local-first.** O cofre e sua chave permanecem no dispositivo. Não há servidor que guarde
-  qualquer um dos dois, não há sincronização em nuvem e não é necessária conta para usar o cofre.
-- **Cinco plataformas** a partir de uma interface de usuário compartilhada: Windows, macOS, iOS, visionOS e Android. Linux está
-  planejado; web não é suportado e não está planejado para o curto prazo.
-- **Compra única.** Pelas lojas das plataformas, ou diretamente para a build de máquina única.
-  Não há assinatura.
+- **Local-first.** O cofre, sua chave e seus dados permanecem nos seus dispositivos. Não há servidor que guarde
+  o cofre ou sua chave, não há sistema de contas e não há sincronização em nuvem. A sincronização em rede
+  local e o compartilhamento unidirecional movem dados apenas entre os seus próprios dispositivos; um backup selado pode ser exportado e
+  importado pelo usuário.
+- **Quatro plataformas** a partir de uma interface de usuário compartilhada: Windows, macOS, iOS/iPadOS e Android.
+  Linux está planejado; não há cofre web, e nenhum está planejado para o curto prazo.
+- **Gratuito com limites, desbloqueado uma vez.** O plano gratuito inclui todos os recursos com limites de itens e de transferências;
+  uma compra única pelas lojas das plataformas — ou diretamente para a build de máquina única — remove os limites. Não há assinatura.
 - **Shipped** até a 2.4.1: chave do cofre encapsulada por hardware liberada somente após presença do usuário,
-  armazenamento relacional criptografado com migração verificada, contêiner de backup selado, transferência
-  pós-quântica autenticada, autenticador integrado, passkeys como autenticador de plataforma.
+  armazenamento relacional criptografado com migração verificada, contêiner de backup selado, sincronização local
+  e compartilhamento unidirecional pós-quânticos autenticados, autenticador integrado, tipos de entrada do cofre (logins,
+  chaves SSH, chaves de API e pares de chaves públicas/privadas), agente SSH no macOS e no Windows, preenchimento
+  automático de senhas na Apple (Safari e apps do sistema) e no Android (Chrome testado), e passkeys como autenticador
+  de plataforma. O Windows usa digitação automática dentro do app hoje; o preenchimento automático de formulários web
+  aguarda uma extensão de navegador que ainda não foi lançada.
 - **Planned**: uma seção Carteira para cartões bancários e registros de backup de criptomoedas (2.5.0).
   O material planejado é design, não comportamento entregue, e é rotulado como tal em todos os lugares em que aparece.
 
@@ -98,8 +106,9 @@ Os revisores devem desconsiderar qualquer leitura mais forte do que esta lista:
 - **Nenhuma proteção contra um sistema operacional comprometido**, nem contra código injetado no
   processo em execução durante uma operação criptográfica. O encapsulamento por hardware reforça cópias offline
   e a memória em repouso; não é um sandbox de runtime.
-- **Sem nuvem, sem sincronização, sem recuperação.** Não há cofre no lado do servidor, nem custódia de chaves, nem forma
-  de recuperar uma frase-senha de backup esquecida. Esta é uma propriedade de design, não um recurso ausente.
+- **Sem cofre em nuvem, sem sincronização em nuvem, sem recuperação.** Não há cofre no lado do servidor, nem custódia de chaves,
+  nem recuperação pelo fornecedor, nem forma de recuperar uma frase-senha de backup esquecida. A sincronização em rede local e
+  o compartilhamento são dispositivo a dispositivo e exigem ação do usuário. Esta é uma propriedade de design, não um recurso ausente.
 - **Sem cofre mantido por servidor, sem licença imposta por servidor.** Nenhum servidor detém dados do cofre,
   uma chave de custódia ou uma cópia do seu cofre. A loja da plataforma — ou, para a build de máquina única,
   o endpoint de direito do fornecedor — é consultada para confirmar uma compra; nenhuma das duas recebe dados do cofre.

@@ -51,6 +51,10 @@ une valeur jetable.
   protocole et rejeu.
 - Traitement des secrets dans l'application en cours d'exécution : tampons, presse-papiers, journaux,
   rapports de plantage, capture d'écran.
+- Les types d'entrées du coffre et l'agent SSH : isolement des champs, stockage des clés privées,
+  portée par hôte, approbation par requête et effacement de la mémoire de travail.
+- Password Autofill : correspondance site et application, copie Apple Autofill scellée et
+  comportement de la barrière de verrouillage.
 - Le chemin d'authentificateur de plateforme des passkeys : stockage des credentials, création, assertion et
   barrière de présence utilisateur.
 - Tout ce qui permet à un processus exécuté sous le même utilisateur d'obtenir le contenu du coffre
@@ -67,7 +71,8 @@ une valeur jetable.
 - Vulnérabilités dans des bibliothèques tierces ou des SDK de plateforme. Signalez-les en amont ;
   indiquez-nous seulement si notre utilisation de la bibliothèque crée un impact distinct.
 - Fonctionnalités manquantes, y compris l'absence de synchronisation cloud, de récupération de
-  compte ou d'application de licence côté serveur. Ce sont des choix délibérés.
+  compte par le vendeur, d'Autofill de formulaires web sous Windows ou d'application de licence côté serveur.
+  Ce sont des choix délibérés ou des lacunes documentées, pas des défauts.
 - Des constatations qui exigent de modifier le bundle de l'application, de le re-signer ou de
   désactiver les protections du SE.
 

@@ -36,10 +36,10 @@ adivinhar.** Uma resposta errada em um formulário de fornecedor é pior do que 
 
 | Pergunta | Resposta |
 |----------|--------|
-| Quais plataformas? | Windows, macOS, iOS, visionOS e Android, a partir de uma interface compartilhada. Linux está planejado; web não é suportado |
-| Existe um agente, uma extensão de navegador ou um serviço em segundo plano? | Não. O aplicativo é o cliente; não há componente de servidor que vocês operem e nenhuma extensão obrigatória |
+| Quais plataformas? | Windows, macOS, iOS/iPadOS e Android, a partir de uma interface compartilhada. Linux está planejado; não há cofre web, e nenhum está planejado para o curto prazo |
+| Existe um agente, uma extensão de navegador ou um serviço em segundo plano? | Nenhum componente de servidor que vocês operem e nenhuma extensão de navegador obrigatória. No macOS e no Windows, o app inclui um agente SSH que assina através do cofre após aprovação por solicitação. O preenchimento automático de senhas usa o provedor do SO na Apple e no Android; no Windows, os campos da entrada são preparados para uma extensão de navegador que ainda não foi lançada, e a digitação automática dentro do app está disponível hoje |
 | Como é implantado em uma empresa? | Instalação por dispositivo através da distribuição normal de aplicativos da plataforma. Não há build específico para MDM; aplica-se o gerenciamento padrão da plataforma |
-| Exige uma conta? | Não. O uso como convidado é um caminho de primeira classe — `DAT-07` |
+| Exige uma conta? | Não. Não há sistema de contas; o cofre abre diretamente, e o Perfil é informações locais de uso mais Restaurar compras — `DAT-07` |
 | Funciona offline? | Totalmente, incluindo o desbloqueio pago assim que o direito tiver sido verificado — pela loja de plataforma, ou para a build de máquina única por uma verificação anterior contra o endpoint de direito do fornecedor |
 | Existe um console de administração? | Não, e nenhum está planejado. Não há um local central onde existam dados de cofre ou listas de usuários |
 | Como as atualizações são entregues? | Através das lojas de plataforma, que as assinam — `ASR-05`. A build de máquina única adicionalmente lê uma definição de atualização do endpoint de atualização do fornecedor |
@@ -51,7 +51,7 @@ adivinhar.** Uma resposta errada em um formulário de fornecedor é pior do que 
 
 | Pergunta | Resposta |
 |----------|--------|
-| O que protege os segredos em repouso? | AES-256-GCM, por segredo, nonce novo a cada vez — `CRY-04` |
+| O que protege os segredos em repouso? | AES-256-GCM, por segredo, nonce novo a cada vez — incluindo chaves privadas SSH, segredos de chave de API e chaves privadas de pares de chaves — `CRY-04` |
 | Onde fica a chave do cofre? | Nunca em repouso sem encapsulamento; encapsulada por uma chave não exportável no chip de segurança do dispositivo ou no keystore do SO — `CRY-01`, `CRY-13` |
 | A chave é liberada sem ação do usuário? | Não, nas camadas com suporte de chip. A presença é exigida uma vez por inicialização do aplicativo — `CRY-13` |
 | É pós-quântico? | O handshake de transferência usa ML-KEM-768, efêmero por sessão — `CRY-06`. A cifra simétrica do cofre não é afetada por essa classe de ataque |
@@ -70,6 +70,7 @@ adivinhar.** Uma resposta errada em um formulário de fornecedor é pior do que 
 | SSO ou SAML estão disponíveis? | Não. Não operamos nenhum serviço de identidade, e não há identidade central a afirmar |
 | MFA está disponível? | O cofre não tem login remoto baseado em senha a proteger. O portão de presença é o controle; códigos baseados em tempo existem para as próprias contas do usuário, não para o nosso produto |
 | Como a separação de privilégios é tratada? | O aplicativo roda como o usuário; a separação é entre o usuário e a fronteira do chip de segurança, não entre papéis do aplicativo — [modelo de ameaças §2](threat-model.md#2-fronteiras-de-confiança) |
+| Como as chaves SSH são usadas? | Armazenadas como entradas de chave SSH do cofre. No macOS e no Windows, o agente SSH opcional assina com elas após aprovação por solicitação e limpa a chave da memória de trabalho; hosts na entrada limitam quais servidores recebem essa chave. O iOS e o Android armazenam entradas de chave SSH mas não executam o agente |
 | O que acontece após tentativas repetidas de PIN com falha? | Um número limitado de falhas aciona um cooldown, e uma camada com suporte de chip também atinge o limite de tentativas do hardware. Os limites exatos são omitidos — veja o [modelo de divulgação](documentation-set.md#modelo-de-divulgação) |
 
 ---
@@ -120,10 +121,10 @@ declaração de conformidade contra a qual não tenhamos sido avaliados.
 
 | Pergunta | Resposta |
 |----------|--------|
-| Modelo de licenciamento | Compra única: através das lojas de plataforma, ou diretamente para a build de máquina única. Restaurada entre reinstalações. Sem assinatura |
+| Modelo de licenciamento | Plano gratuito com limites de itens e de transferências; uma compra única pelas lojas de plataforma, ou diretamente para a build de máquina única, desbloqueia contagens e transferências ilimitadas e é restaurada entre reinstalações. Sem assinatura |
 | A licença é aplicada do lado do servidor? | Não. O direito é verificado com a loja de plataforma, ou para a build de máquina única contra o endpoint de direito do fornecedor; o cofre em si nunca depende de essa verificação ser bem-sucedida |
 | Qual é o canal de suporte? | O issue tracker público deste repositório para dúvidas de documentação; o canal privado em [SECURITY.md](SECURITY.md) para vulnerabilidades |
-| Qual é o roadmap? | 2.4.0 passkeys (Shipped); 2.5.0 cartões bancários de carteira e registros de backup de criptomoedas (Planned) — veja [marcos](milestones/00-overview.md) |
+| Qual é o roadmap? | 2.3.4 preenchimento automático de senhas, 2.3.8 tipos de entrada do cofre e agente SSH, e 2.4.0 passkeys (todos Shipped); 2.5.0 cartões bancários de carteira e registros de backup de criptomoedas (Planned) — veja [marcos](milestones/00-overview.md) |
 | O que acontece se o fornecedor desaparecer? | O cofre é local e o formato é documentado em nível de design; os contêineres de backup são autocontidos. A legibilidade de longo prazo depende de o formato do texto cifrado permanecer estável, e para um desbloqueio pago da disponibilidade da loja ou de um direito já verificado — `CRY-02` |
 
 ---

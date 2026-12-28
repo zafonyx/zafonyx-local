@@ -1,8 +1,10 @@
 # Zafonyx Local — documentation de sécurité publique
 
-[Zafonyx Local](https://www.zafonyx.com) est un gestionnaire de mots de passe et magasin de secrets local-first pour
-Windows, macOS, iOS, visionOS et Android. Ce dépôt en est la documentation de sécurité publique : ce que le produit protège, comment il
-est conçu pour le protéger, et ce qu'il ne revendique pas.
+[Zafonyx Local](https://www.zafonyx.com) est un coffre local pour les données de sécurité sous Windows, macOS,
+iOS/iPadOS et Android. Identifiants, passkeys, clés SSH, clés API et paires de clés restent sur vos appareils.
+Partagez-les entre appareils, exportez une sauvegarde scellée et importez-la à nouveau. Pas de coffre cloud et
+pas de synchronisation cloud. Ce dépôt en est la documentation de sécurité publique : ce que le produit protège,
+comment il est conçu pour le protéger, et ce qu'il ne revendique pas.
 
 | | |
 |---|---|
@@ -33,14 +35,22 @@ d'achat, et [SECURITY.md](SECURITY.md) si vous signalez une vulnérabilité.
 
 ## Ce qu'est le produit
 
-- **Local-first.** Le coffre et sa clé restent sur l'appareil. Aucun serveur ne détient
-  l'un ou l'autre, pas de synchronisation cloud, pas de compte requis pour utiliser le coffre.
-- **Cinq plateformes** depuis une interface partagée : Windows, macOS, iOS, visionOS et Android. Linux est
-  Planned ; le web n'est pas supporté et n'est pas prévu à court terme.
-- **Achat unique.** Via les boutiques de plateforme, ou directement pour la build monoposte. Pas d'abonnement.
+- **Local-first.** Le coffre, sa clé et ses données restent sur vos appareils. Aucun serveur ne détient
+  ni le coffre ni sa clé, pas de système de compte, pas de synchronisation cloud. La synchronisation
+  sur réseau local et le partage unidirectionnel déplacent les données seulement entre vos propres appareils ;
+  une sauvegarde scellée peut être exportée et importée par l'utilisateur.
+- **Quatre plateformes** depuis une interface partagée : Windows, macOS, iOS/iPadOS et Android. Linux est
+  Planned ; il n'y a pas de coffre web, et aucun n'est prévu à court terme.
+- **Gratuit avec plafonds, débloqué une fois.** L'offre gratuite inclut toutes les fonctionnalités avec des
+  plafonds d'éléments et de transferts ; un achat unique via les boutiques de plateforme — ou directement
+  pour la build monoposte — relève les plafonds. Pas d'abonnement.
 - **Shipped** jusqu'à la 2.4.1 : clé de coffre enveloppée matériel, libérée seulement après présence utilisateur ;
-  magasin relationnel chiffré avec migration vérifiée ; conteneur de sauvegarde scellé ; transfert
-  post-quantique authentifié ; authentificateur intégré ; passkeys comme authentificateur de plateforme.
+  magasin relationnel chiffré avec migration vérifiée ; conteneur de sauvegarde scellé ; synchronisation locale
+  et partage unidirectionnel post-quantiques authentifiés ; authentificateur intégré ; types d'entrées du
+  coffre (connexions, clés SSH, clés API et paires de clés publiques/privées) ; agent SSH sur macOS et Windows ;
+  Password Autofill sur Apple (Safari et apps système) et Android (Chrome testé) ; et passkeys comme
+  authentificateur de plateforme. Windows utilise aujourd'hui l'auto-saisie dans l'app ; l'Autofill de
+  formulaires web attend une extension navigateur qui n'est pas encore livrée.
 - **Planned** : une section Wallet pour les cartes bancaires et les sauvegardes de records crypto (2.5.0). Le contenu
   Planned est de la conception, pas un comportement Shipped, et est indiqué comme tel partout où il apparaît.
 
@@ -98,8 +108,9 @@ Les relecteurs doivent écarter toute lecture plus forte que cette liste :
 - **Pas de protection contre un SE compromis**, ni contre du code injecté dans le
   processus en cours pendant une opération cryptographique. L'enveloppe matérielle durcit les copies hors ligne
   et la mémoire au repos ; ce n'est pas un bac à sable d'exécution.
-- **Pas de cloud, pas de sync, pas de récupération.** Pas de coffre côté serveur, pas d'escrow de clé, aucun moyen
-  de récupérer une phrase secrète de sauvegarde oubliée. C'est une propriété de conception, pas une fonctionnalité manquante.
+- **Pas de coffre cloud, pas de synchronisation cloud, pas de récupération.** Pas de coffre côté serveur, pas d'escrow de clé,
+  pas de récupération par le vendeur, aucun moyen de récupérer une phrase secrète de sauvegarde oubliée. La synchronisation
+  sur réseau local et le partage sont d'appareil à appareil et exigent une action de l'utilisateur. C'est une propriété de conception, pas une fonctionnalité manquante.
 - **Pas de coffre détenu par un serveur, pas de licence appliquée par serveur.** Aucun serveur ne détient de
   données de coffre, de clé d'escrow ni de copie de votre coffre. La boutique de plateforme — ou, pour la build
   monoposte, le point de terminaison d'habilitation du vendeur — est consultée pour confirmer un achat ; ni l'un

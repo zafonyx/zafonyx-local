@@ -14,7 +14,7 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 
 | # | Questão | Por que importa | Tendência atual |
 |---|----------|----------------|-----------------|
-| Q3 | Um backend de chaves com respaldo de hardware está no escopo para Linux? | Sem ele, a alegação de "chave selada por hardware" cobre apenas Windows, macOS, iOS, visionOS e Android. | Indefinido. Até então, uma build para Linux dependeria do armazenamento seguro do SO e diria isso. |
+| Q3 | Um backend de chaves com respaldo de hardware está no escopo para Linux? | Sem ele, a alegação de "chave selada por hardware" cobre apenas Windows, macOS, iOS e Android. | Indefinido. Até então, uma build para Linux dependeria do armazenamento seguro do SO e diria isso. |
 | Q4 | Como um usuário recupera um PIN esquecido em uma máquina sem gesto do SO e sem cópia do PIN selada por hardware? | Esses usuários atualmente não têm caminho de redefinição. | Um caminho de recuperação assistida por par é uma opção; a alternativa é declarar claramente que a recuperação não está disponível. |
 | Q5 | Registros de conta precisam de um identificador estável? | Cartões, itens de autenticador, registros de cripto e passkeys já têm seus próprios identificadores. Contas ainda são endereçadas por categoria e título. | Adiado até que um recurso precise de vínculos entre registros ou de tratamento de conflitos mais refinado. |
 
@@ -37,6 +37,10 @@ navegador não foram construídos — o provedor de credenciais do sistema opera
 | Um host na mesma rede pode esgotar uma janela de pareamento com requisições falsas | Incômodo de disponibilidade enquanto um código de pareamento é exibido; sem efeito sobre a confidencialidade. |
 | Assinatura silenciosa é impossível por design | Asserções de passkey exigem um gesto de presença do usuário, então um processo em segundo plano não pode atestar em nome do usuário. |
 | O provedor de passkeys tem um piso de SO | A integração com autenticador de plataforma exige Windows 11 22H2, macOS 14, iOS/iPadOS 17 ou Android 14. Builds mais antigas de Android e Windows 10 ainda armazenam e sincronizam passkeys sem atuar como provedor; a build planejada para Linux apenas armazena e sincroniza. |
+| A cobertura de navegadores para passkeys difere | No macOS, o Safari cria novas passkeys; o Chrome pode usar passkeys já salvas; o Edge e o Firefox não conseguem criar novas passkeys. No Windows 11 22H2+, o Chrome e o Edge podem criar e usar passkeys; outros navegadores não são listados. No Android 14+, apps e o Chrome podem criar e usar passkeys; outros navegadores não são listados. |
+| A cobertura do preenchimento automático de senhas difere | Na Apple, o preenchimento em navegadores é apenas o Safari; outros navegadores ainda não são suportados. No Android, o Chrome é o navegador testado e apps vinculados podem ser oferecidos; outros navegadores não são listados. No Windows, o preenchimento automático de formulários web não está nesta build porque a extensão de navegador ainda não foi lançada; use a digitação automática dentro do app hoje. O preenchimento automático de códigos de verificação não está incluído. |
+| O agente SSH roda apenas no desktop | O agente SSH é distribuído no macOS e no Windows. O iOS e o Android armazenam entradas de chave SSH mas não executam o agente. |
+| Perder uma chave vinculada ao hardware pode deixar um dispositivo inutilizável | Se o Windows Hello for removido, o TPM limpo ou o perfil movido, o cofre pode não abrir naquele PC; restaure de um backup exportado ou sincronize de outro dispositivo. Não há recuperação pelo fornecedor. |
 | A attestation de passkey é `none` | O registro não prova qual autenticador criou a credencial; um relying party que exige attestation não é suportado. |
 | O PIN de bloqueio do dispositivo não é uma credencial de transferência | O compartilhamento usa um PIN por sessão exibido no dispositivo remetente. Um receptor nunca precisa do PIN do dispositivo do remetente. |
 
@@ -46,6 +50,7 @@ navegador não foram construídos — o provedor de credenciais do sistema opera
 
 - **Clientes mais antigos ignoram listas de registros mais novas.** Uma build anterior a um tipo de registro mescla o que entende e deixa o restante intacto. Os usuários devem atualizar todos os dispositivos pareados antes de depender de um novo tipo de registro.
 - **Passkeys chegam apenas a um par na 2.4.0 ou posterior.** Um remetente omite passkeys para um par mais antigo, que ainda recebe senhas e itens de autenticador e continua a sincronizá-los.
+- **Os tipos de entrada do cofre chegam a um par na 2.3.8 ou posterior.** Uma build anterior aos tipos de entrada preserva um tipo desconhecido de um par mais novo e nunca o trata como login; atualize os dispositivos pareados antes de depender de entradas de chave SSH, chave de API ou par de chaves.
 - **Contêineres de backup legados são recusados, não lidos.** Formatos anteriores não atendiam ao padrão atual de confidencialidade; manter um leitor manteria essa fraqueza alcançável.
 - **Versões de protocolo são controladas.** Um par que não anuncia o protocolo de transferência atual é recusado antes de conectar. Não há caminho de downgrade.
 - **Um cofre corrompido ou que não abre nunca gera uma nova chave.** O aplicativo permanece bloqueado e oferece uma redefinição explícita e confirmada.

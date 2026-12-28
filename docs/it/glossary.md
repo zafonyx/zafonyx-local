@@ -22,7 +22,7 @@ esportata. Cifra (avvolge) la vault key così che questa non riposi in forma leg
 che l’ha prodotta. Inutile senza la wrapping key.
 
 **Hardware-sealed** — Avvolta da una chiave che non può uscire da un security chip, rilasciata solo dopo
-presenza utente. Vale per Windows, macOS, iOS, visionOS e Android. Linux è planned; il web non è supportato.
+presenza utente. Vale per Windows, macOS, iOS e Android. Linux è planned; il web non è supportato.
 [Cryptography §3](cryptography.md#3-tier-di-custodia-delle-chiavi)
 
 **Sealed** — Cifrato con authenticated encryption sotto una chiave che solo la parte prevista può derivare. Usato per
@@ -73,17 +73,39 @@ dall’application PIN.
 
 ## Record e archiviazione
 
-**Record type** — Classe di elemento memorizzato con proprio store e propria chiave di backup: account,
-voci authenticator, passkey, carte bancarie (Planned), record crypto (Planned). I tipi non
-condividono un elenco.
+**Record type** — Classe di elemento memorizzato con proprio store e propria chiave di backup: voci
+login, voci authenticator, passkey, carte bancarie (Planned), record crypto (Planned). I tipi di
+record non condividono un elenco.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigazione-e-architettura-dellinformazione)
+
+**Tipo di voce del vault** — Uno dei tipi di voce memorizzati nel vault: login, chiave SSH, chiave
+API o coppia di chiavi pubblico/private. Ogni tipo ha il proprio insieme di campi e limite di
+dimensione del segreto; solo le voci login sono offerte da Password Autofill e Quick Search. Un tipo
+sconosciuto proveniente da una build più recente viene preservato e mai trattato come login.
+
+**SSH agent** — La funzionalità facoltativa di macOS e Windows che firma le sfide SSH con chiavi
+private SSH memorizzate nel vault. Ogni richiesta chiede approvazione; target di host facoltativi
+limitano quali server ricevono una chiave; la chiave è usata solo per firmare e cancellata dalla
+memoria di lavoro dopo. iOS e Android archiviano voci di chiavi SSH ma non eseguono l’agent.
+
+**Password Autofill** — La funzionalità di piattaforma che offre username e password di login salvati
+ad app e browser tramite il provider Autofill di sistema, senza clipboard. Disponibile su Apple
+(Safari e app che usano Autofill di sistema) e Android (Chrome testato e app associate). Solo le voci
+login con un sito corrispondente, o un’app Android associata, sono offerte; l’Autofill di codici di
+verifica non è incluso. Su Windows, le voci memorizzano lo username e gli host nudi per
+un’estensione browser non ancora distribuita; è invece disponibile l’auto-type integrato nell’app.
+
+**Copia Autofill** — Su piattaforme Apple, la copia sigillata sul dispositivo dei campi login che
+l’estensione Autofill di sistema legge dopo la presenza utente. Cancellata quando il vault si blocca
+o Autofill viene disattivato.
 
 **Passkey** — Una credenziale WebAuthn memorizzata in un proprio insieme di record dentro il vault
 cifrato. La chiave privata è ciphertext, rilasciata per la firma solo dopo un gesto di presenza
-utente; un link opzionale non segreto la collega a una voce account.
+utente; un link opzionale non segreto la collega a una voce login.
 [M7](milestones/m7-passkeys.md)
 
-**Account store** — Il modello originale categoria → voci con i login. Non contiene altro.
+**Account store** — Il modello originale categoria → voci con le voci login. Non contiene altro e
+non è un sistema di account; il prodotto non ha sign-in né account remoto.
 
 **Encrypted relational store** — L’unico database cifrato che ha sostituito l’archiviazione a documento intero,
 abilitando scritture per record e vincoli imposti dallo store.

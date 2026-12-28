@@ -20,10 +20,11 @@ zie [assurance](assurance.md).
 ## 1. De structurele positie
 
 **`DAT-01`** Het product exploiteert geen server die kluisgegevens, geheimen of accountgegevens
-opslaat. Er is geen cloudsynchronisatie, geen server-side sleutel, geen escrow en geen externe
-back-up. De organisatie die Zafonyx Local maakt, bezit, verwerkt of heeft daarom geen toegang tot
-de kluis van een klant, en kan deze niet op verzoek produceren — inclusief een verzoek van ons aan
-een klant, of van een klant aan ons.
+opslaat. Er is geen accountsysteem, geen cloudkluis, geen cloudsynchronisatie, geen server-side sleutel, geen
+escrow, geen herstel door de leverancier en geen externe back-up. Lokale netwerksynchronisatie en
+eenrichtingsdeling verplaatsen gegevens alleen tussen de eigen apparaten van de gebruiker. De organisatie die
+Zafonyx Local maakt, bezit, verwerkt of heeft daarom geen toegang tot de kluis van een klant, en kan deze niet
+op verzoek produceren — inclusief een verzoek van ons aan een klant, of van een klant aan ons.
 
 Er bestaat wel een kleine set service-endpoints voor de single-machine-build — een updatedefinitie,
 een bestel- en betalings-API en een controle van het aankooprecht van het apparaat. Ze bevatten
@@ -49,8 +50,9 @@ kluisinhoud. De gebruiker bezit zijn eigen gegevens; de kluissleutel verlaat noo
 
 | Gegeven | Opgeslagen op apparaat | Versleuteld | Kan het apparaat verlaten |
 |---------|------------------------|-------------|---------------------------|
-| Wachtwoorden, seeds voor eenmalige codes, privésleutels van passkeys, kaartgeheimen (gepland), crypto-herstelmateriaal (gepland) | Ja | Ja, per record | Alleen binnen een verzegelde container die de gebruiker aanmaakt of verstuurt |
-| Categorienamen, itemtitels, notities | Ja | Vertrouwelijke metadata, niet afzonderlijk versleuteld in rust | Alleen binnen een verzegelde container |
+| Wachtwoorden, seeds voor eenmalige codes, privésleutels van passkeys, SSH-privésleutels, geheimen van API-sleutels, privésleutels van sleutelparen, kaartgeheimen (gepland), crypto-herstelmateriaal (gepland) | Ja | Ja, per record | Alleen binnen een verzegelde container die de gebruiker aanmaakt of verstuurt |
+| Categorienamen, itemtitels, notities, gebruikersnamen, SSH-hostdoelen, API-endpoints, openbare sleutels | Ja | Vertrouwelijke metadata, niet afzonderlijk versleuteld in rust | Alleen binnen een verzegelde container |
+| Lokale Autofill-kopie (Apple-platforms, gebruikt door de systeem-Autofill-extensie) | Ja | Verzegeld onder een doelafgeleide sleutel; beperkt tot de login-velden die nodig zijn om aan te bieden en in te vullen | Nooit; gewist wanneer de kluis vergrendelt of Autofill wordt uitgeschakeld |
 | Kluissleutel | Nee — alleen in het geheugen na aanwezigheid | n.v.t. | Nooit |
 | Wrap-record | Ja | Bevat alleen de ingepakte sleutel | Nooit |
 | Applicatie-PIN | Geen leesbare kopie | Verzegeld door hardware waar beschikbaar | Nooit |
@@ -64,8 +66,8 @@ kluisinhoud. De gebruiker bezit zijn eigen gegevens; de kluissleutel verlaat noo
 gedragstracking en geen gebruik van advertentie-identificatoren.
 
 **`DAT-04`** Crashrapportage is optioneel, standaard aan en kan worden uitgeschakeld in
-Instellingen. Het sluit kluisinhoud, wachtwoorden, klembordinhoud, PIN's, seeds en metadata uit.
-De payload is beperkt tot wat nodig is om een crash te reproduceren.
+Instellingen. Het sluit kluisinhoud, wachtwoorden, privésleutels, API-geheimen, klembordinhoud, PIN's,
+seeds en metadata uit. De payload is beperkt tot wat nodig is om een crash te reproduceren.
 
 ---
 
@@ -80,7 +82,7 @@ aankooprecht van het apparaat. Niets anders verlaat het apparaat.
 | Pad | Trigger | Inhoud | Bescherming |
 |-----|---------|--------|-------------|
 | Export van back-upbestand | Gebruikersactie | Volledige verzegelde container | Verzegeld onder een van een wachtwoordzin afgeleide sleutel; geen metadata in leesbare vorm; de gebruiker kiest waar het naartoe gaat |
-| LAN-overdracht of eenmalige deling | Gebruikersactie, per sessie | Geselecteerde categorieën en hun geheimen | Geauthenticeerde post-quantumsessie; eenmalige levering; eenmaligheid afgedwongen door de afzender |
+| LAN-overdracht of eenmalige deling | Gebruikersactie, per sessie | Geselecteerde categorieën en hun records, inclusief hun geheimen | Geauthenticeerde post-quantumsessie; eenmalige levering; eenmaligheid afgedwongen door de afzender |
 | Platformaankoop | Gebruikersactie | Winkeltransactie, zoals bij elke betaalde app | Volledig afgehandeld door de platformwinkel onder zijn eigen voorwaarden |
 | Crashrapport | Standaard aan; gebruiker kan zich afmelden | Stack- en omgevingsgegevens, geen kluisgegevens | De provider is de enige derde partij die iets ontvangt |
 | Updatedefinitie (single-machine-build) | Wanneer een update wordt gecontroleerd of het updatescherm wordt geladen | Een versiequery; geen kluisgegevens | HTTPS-verzoek naar `app.passwordsafevault.com`; het antwoord beschrijft alleen het updatescherm |
@@ -107,8 +109,11 @@ ongeacht de KDF.
 | Bestel- en betalingsdienst (single-machine-build) | Verwerkt de bestelling, int de betaling en legt het aankooprecht vast | Bestel- en aankooprechtmetadata, zoals bij elke directe aankoop; nooit kluisgegevens |
 | Updatedefinitie-endpoint (single-machine-build) | Levert de definitie van het updatescherm | De versiequery; nooit kluisgegevens |
 
-**`DAT-07`** De kluis werkt volledig in gastmodus en geen enkele kluisfunctie is afhankelijk van een
-ingelogd account.
+**`DAT-07`** Er is geen accountsysteem en geen sociale aanmelding. De kluis opent rechtstreeks en
+Profiel wordt gebruikt voor lokale gebruiksgegevens en Aankopen herstellen, niet als een Zafonyx Local-login.
+Waar een aankoop een account van een platformstore gebruikt, is dat account tussen de gebruiker en de
+platformstore en wordt het alleen gebruikt voor betaling en herstel; geen enkele identiteitsprovider ontvangt
+gegevens van het product.
 
 **`DAT-08`** Er is geen andere derde partij betrokken dan de rijen hierboven. Er is geen
 analyticsleverancier, geen advertentienetwerk, geen databroker en geen subverwerker die kluisinhoud
@@ -128,6 +133,7 @@ toegeschreven en een andere server noemt, is onverwacht en moet worden gemeld vi
 |----------|----------------|
 | Normaal gebruik | Gegevens blijven op het apparaat tot de gebruiker ze verwijdert |
 | Verwijderen van een item of record | Dat record wordt uit de opslag verwijderd |
+| Password Autofill-kopie | Op Apple-platforms gewist wanneer de kluis vergrendelt of Autofill wordt uitgeschakeld; op Android vereist Autofill ontgrendeling terwijl de kluis vergrendeld is; verwijderd met appgegevens |
 | Expliciete reset | De gebruiker wordt om bevestiging gevraagd, waarna de kluis en het bijbehorende wrap-record worden verwijderd |
 | De app verwijderen | Of appgegevens ook worden verwijderd, hangt af van het platform; beschouw dit als niet gegarandeerd en reset vóór het verwijderen |
 | Crashrapporten | Bewaard door de provider onder zijn eigen beleid; wij ontvangen geen kluisgegevens om te bewaren |
@@ -179,9 +185,10 @@ betalingsdienst of het eigen verzoekproces van de crashrapportageprovider.
 ## 8. Provenance
 
 Bundelt de per mijlpaal gepubliceerde gegevensstroomfeiten — met name
-[M0 §3.4](milestones/m0-foundation.md#36-verpakking) voor het optionele accountoppervlak,
+[M0 §3.4](milestones/m0-foundation.md#36-verpakking) voor de afwezigheid van een accountsysteem,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#35-releasekwaliteit-werk) voor klembordafhandeling,
-[M2](milestones/m2-hardware-root-of-trust.md) voor de PIN,
-[M4](milestones/m4-zero-trust-transfer.md) voor de twee uitgaande paden, en
-[M7](milestones/m7-passkeys.md) voor privésleutels van passkeys — plus de local-first invariant in [00-overview §3](milestones/00-overview.md#3-overkoepelende-invarianten). Er wordt geen
+[M2](milestones/m2-hardware-root-of-trust.md) voor de PIN en hardwarematige sleutelbewaring,
+[M4](milestones/m4-zero-trust-transfer.md) voor de twee uitgaande paden,
+[M7](milestones/m7-passkeys.md) voor privésleutels van passkeys, en de uitgebrachte 2.3.4–2.3.8-functies
+(Password Autofill, kluisitemtypen, SSH-agent) — plus de local-first invariant in [00-overview §3](milestones/00-overview.md#3-overkoepelende-invarianten). Er wordt geen
 intern gegevensstroomdiagram of leverancierscontract weergegeven.
