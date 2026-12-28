@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Umfasst** | Versionen 2.0 bis 2.3.5 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
+| **Umfasst** | Versionen 2.0 bis 2.4.1 (ausgeliefert) und 2.5.0 (geplant) |
 | **Zielgruppe** | Nutzer, Security-Reviewer, Integratoren, Interessenten |
 | **Nicht** | Implementierungsleitfaden, Audit-Bericht oder Ersatz für Ihre eigene Bedrohungsbewertung |
 
@@ -21,6 +21,7 @@ Neu im Set? Starten Sie auf der [Startseite](README.md) mit dem 30-Minuten-Evalu
 | [Bedrohungsmodell](threat-model.md) | Assets, Angreifer, Vertrauensgrenzen, STRIDE-Zusammenfassung, Restrisiko |
 | [Datenschutz](data-protection.md) | Dateninventar, Ausgabepfade, Dritte, Aufbewahrung, Löschung |
 | [Zusicherung](assurance.md) | Was verifiziert ist, wie, was nicht zertifiziert ist, Nachweise unter NDA |
+| [data-monitor](data-monitor.md) | Praktische macOS- und Windows-Anleitung, um den eigenen Netzwerkverkehr der App zu beobachten und mit der Behauptung zu vergleichen |
 | [Enterprise-FAQ](enterprise-faq.md) | Antworten im Beschaffungsformat, N/A-Liste, NDA-Grenze |
 | [Glossar](glossary.md) | Jeder hier verwendete Begriff, einmal definiert |
 | [Offene Fragen](open-questions.md) | Offene Umfangsentscheidungen, bekannte Grenzen, wie man eine Behauptung liest |
@@ -82,9 +83,9 @@ Wenn Sie eine Schwachstelle vermuten, melden Sie sie vertraulich über den Kanal
 | M2 | [Hardware-Vertrauenswurzel](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped auf fünf Plattformen | Hardware-gewrappter Tresorschlüssel, präsenzgesteuert |
 | M3 | [Verschlüsselter Datenspeicher](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Verschlüsselter relationaler Store mit verifizierter Migration |
 | M4 | [Zero-Trust-Transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Versiegelter Backup-Container, Einweg-Freigabe, post-quanten Pairing |
-| M5 | [Wallet: Bankkarten](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Account / Wallet / Securities-Split, Kartendatensätze |
+| M5 | [Wallet: Bankkarten](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Account / Wallet / Securities-Split, Kartendatensätze |
 | M6 | [Wallet: Kryptowährung](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Nur-Speicher-Krypto-Backup-Datensätze |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | Passkey-Speicher und Plattform-Authenticator |
+| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.4.0 | Shipped | Passkey-Speicher und Plattform-Authenticator |
 
 Siehe [open-questions.md](open-questions.md) für offene Umfangsentscheidungen und Grenzen jeder Behauptung.
 

@@ -5,7 +5,7 @@ Decisiones que siguen abiertas en el diseño publicado y los límites del produc
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.5 (shipped); las decisiones abiertas afectan a 2.4.0 a 2.6.0 |
+| **Se aplica a** | 2.0 a 2.4.1 (shipped); las decisiones abiertas afectan a 2.5.0 |
 | **Úsese con** | [assurance](assurance.md) y el [threat model](threat-model.md) |
 
 ---
@@ -14,12 +14,14 @@ Decisiones que siguen abiertas en el diseño publicado y los límites del produc
 
 | # | Pregunta | Por qué importa | Tendencia actual |
 |---|----------|-----------------|------------------|
-| Q1 | ¿Una clave de acceso vive en su propio almacén o adjunta a una entrada de cuenta? | Una decisión de esquema es costosa de revertir y afecta a la copia de seguridad y la fusión. | Almacén de claves de acceso separado, lista de claves de acceso en la carga de respaldo y enlace opcional no secreto a una entrada de cuenta. Adjuntar claves de acceso a entradas de cuenta choca con el invariante de un tipo de registro por almacén. |
-| Q2 | ¿Qué plataformas entran en el primer lanzamiento de claves de acceso? | El trabajo de integración con el SO difiere mucho por plataforma. | Windows y macOS primero; móvil después; Linux solo mediante un puente local opcional, y solo cuando la plataforma esté Shipped. |
 | Q3 | ¿Un backend de clave respaldado por hardware entra en el alcance de Linux? | Sin él, la afirmación de «clave sellada por hardware» cubre solo Windows, macOS, iOS, visionOS y Android. | Sin decidir. Hasta entonces, una compilación de Linux usaría almacenamiento seguro del SO y lo indicaría. |
 | Q4 | ¿Cómo recupera un usuario un PIN olvidado en un equipo sin gesto del SO ni copia de PIN sellada por hardware? | Esos usuarios no tienen hoy una vía de restablecimiento. | Una recuperación asistida por un par es una opción; la alternativa es decir claramente que la recuperación no está disponible. |
 | Q5 | ¿Los registros de cuenta necesitan un identificador estable? | Tarjetas, elementos del autenticador, registros cripto y claves de acceso ya tienen identificadores propios. Las cuentas siguen direccionándose por categoría y título. | Aplazado hasta que una función necesite enlaces entre registros o un manejo de conflictos más fino. |
-| Q6 | ¿Se construye alguna vez el puente local y la extensión de navegador para claves de acceso? | Añade un servicio en bucle local y mantenimiento por navegador. | Solo como respaldo si el autenticador de plataforma no cubre un navegador u OS admitido. |
+
+Las preguntas anteriores sobre claves de acceso quedaron resueltas con la versión 2.4.0: una clave de acceso vive en
+su propio almacén con un enlace opcional no secreto a una entrada de cuenta; la integración como autenticador de
+plataforma cubre Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+ y Android 14+; y no se construyeron ni un demonio
+WebAuthn local ni una extensión del navegador — el proveedor de credenciales del sistema operativo es la única ruta.
 
 ---
 
@@ -34,6 +36,8 @@ Decisiones que siguen abiertas en el diseño publicado y los límites del produc
 | Sin recuperación de una frase de respaldo perdida | Por diseño. No hay escrow, servidor ni puerta trasera. |
 | Un host en la misma red puede agotar una ventana de emparejamiento con solicitudes falsas | Molestia de disponibilidad mientras se muestra un código de emparejamiento; sin efecto en la confidencialidad. |
 | La firma silenciosa es imposible por diseño | Las aserciones de claves de acceso requieren un gesto de presencia del usuario; un proceso en segundo plano no puede hacer aserciones en nombre del usuario. |
+| El proveedor de claves de acceso tiene un piso de SO | La integración como autenticador de plataforma requiere Windows 11 22H2, macOS 14, iOS/iPadOS 17 o Android 14. Las builds anteriores de Android y Windows 10 siguen almacenando y sincronizando claves de acceso sin actuar como proveedor; la build planned de Linux solo almacena y sincroniza. |
+| La atestación de claves de acceso es `none` | El registro no prueba qué autenticador creó la credencial; una parte confiada que exige atestación no está soportada. |
 | El PIN de bloqueo del dispositivo no es credencial de transferencia | La compartición usa un PIN de sesión mostrado en el dispositivo emisor. El receptor nunca necesita el PIN del dispositivo del emisor. |
 
 ---
@@ -41,6 +45,7 @@ Decisiones que siguen abiertas en el diseño publicado y los límites del produc
 ## 3. Reglas de compatibilidad y actualización
 
 - **Los clientes antiguos ignoran listas de registros más nuevas.** Una compilación anterior a un tipo de registro fusiona lo que entiende y deja el resto intacto. Los usuarios deben actualizar cada dispositivo emparejado antes de confiar en un tipo de registro nuevo.
+- **Las claves de acceso solo llegan a un par en 2.4.0 o posterior.** Un emisor omite las claves de acceso para un par anterior, que sigue recibiendo contraseñas y elementos de autenticador y continúa sincronizándolos.
 - **Se rechazan contenedores de respaldo heredados, no se leen.** Los formatos anteriores no cumplían la barra de confidencialidad actual; mantener un lector mantendría esa debilidad al alcance.
 - **Las versiones de protocolo tienen compuertas.** Un par que no anuncia el protocolo de transferencia actual se rechaza antes de conectar. No hay ruta de degradación.
 - **Una bóveda corrupta o no abrible nunca genera una clave nueva.** La app permanece bloqueada y ofrece un restablecimiento explícito y confirmado en su lugar.

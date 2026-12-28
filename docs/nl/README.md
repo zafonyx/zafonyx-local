@@ -6,8 +6,8 @@ is ontworpen om dat te beschermen, en wat het niet claimt.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Van toepassing op** | Releases 2.0 tot en met 2.3.5 (uitgebracht) en 2.4.0 tot en met 2.6.0 (gepland) |
+| **Document status** | Public |
+| **Van toepassing op** | Releases 2.0 tot en met 2.4.1 (uitgebracht) en 2.5.0 (gepland) |
 | **Doelgroep** | Beveiligingsreviewers, inkoopteams, integrators, gebruikers |
 | **Licentie** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -37,13 +37,13 @@ en [SECURITY.md](SECURITY.md) als je een kwetsbaarheid meldt.
   een van beide bevat, geen cloudsynchronisatie en geen account nodig om de kluis te gebruiken.
 - **Vijf platforms** vanuit één gedeelde gebruikersinterface: Windows, macOS, iOS, visionOS en Android. Linux is
   gepland; web wordt niet ondersteund en is op de korte termijn niet gepland.
-- **Eenmalige aankoop** via de platformstores. Er is geen abonnement en geen licentieserver.
-- **Uitgebracht** tot en met 2.3.5: door hardware omhulde kluissleutel die alleen vrijkomt na aanwezigheid van de gebruiker,
+- **Eenmalige aankoop.** Via de platformstores, of rechtstreeks voor de single-machine-build. Er is
+  geen abonnement.
+- **Uitgebracht** tot en met 2.4.1: door hardware omhulde kluissleutel die alleen vrijkomt na aanwezigheid van de gebruiker,
   versleutelde relationele opslag met geverifieerde migratie, verzegelde back-upcontainer, geauthenticeerde
-  post-kwantumoverdracht, ingebouwde authenticator.
-- **Gepland**: bankkaarten in een Wallet-sectie (2.4.0), back-uprecords voor cryptovaluta (2.5.0),
-  passkeys als platformauthenticator (2.6.0). Gepland materiaal is ontwerp, geen uitgebracht
-  gedrag, en wordt overal waar het voorkomt als zodanig aangeduid.
+  post-kwantumoverdracht, ingebouwde authenticator, passkeys als platformauthenticator.
+- **Gepland**: een Wallet-sectie voor bankkaarten en back-uprecords voor cryptovaluta (2.5.0). Gepland
+  materiaal is ontwerp, geen uitgebracht gedrag, en wordt overal waar het voorkomt als zodanig aangeduid.
 
 ---
 
@@ -100,9 +100,10 @@ Reviewers moeten elke lezing die sterker is dan deze lijst buiten beschouwing la
   en rustend geheugen; het is geen runtime-sandbox.
 - **Geen cloud, geen synchronisatie, geen herstel.** Er is geen server-side kluis, geen sleutelbewaring en geen manier
   om een vergeten back-upwachtwoordzin te herstellen. Dit is een ontwerpeigenschap, geen ontbrekende functie.
-- **Geen door de server afgedwongen licentie.** Er is geen server, dus het recht wordt geverifieerd bij de
-  platformstore in plaats van bij een licentiedienst.
-- **Geplande mijlpalen zijn ontwerpen.** M5–M7 beschrijven de beoogde scope; ze zijn geen uitgebracht
+- **Geen server-side kluis, geen door de server afgedwongen licentie.** Geen server bevat kluisgegevens, een escrow-sleutel
+  of een kopie van uw kluis. De platformstore — of, voor de single-machine-build, het entitlement-endpoint van de
+  leverancier — wordt geraadpleegd om een aankoop te bevestigen; geen van beide ontvangt kluisgegevens.
+- **Geplande mijlpalen zijn ontwerpen.** M5–M6 beschrijven de beoogde scope; ze zijn geen uitgebracht
   gedrag en bieden geen garantie tot ze zijn vrijgegeven.
 
 ---

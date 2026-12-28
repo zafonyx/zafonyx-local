@@ -74,8 +74,14 @@ dall’application PIN.
 ## Record e archiviazione
 
 **Record type** — Classe di elemento memorizzato con proprio store e propria chiave di backup: account,
-voci authenticator, carte bancarie, record crypto, passkey. I tipi non condividono un elenco.
+voci authenticator, passkey, carte bancarie (Planned), record crypto (Planned). I tipi non
+condividono un elenco.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigazione-e-architettura-dellinformazione)
+
+**Passkey** — Una credenziale WebAuthn memorizzata in un proprio insieme di record dentro il vault
+cifrato. La chiave privata è ciphertext, rilasciata per la firma solo dopo un gesto di presenza
+utente; un link opzionale non segreto la collega a una voce account.
+[M7](milestones/m7-passkeys.md)
 
 **Account store** — Il modello originale categoria → voci con i login. Non contiene altro.
 

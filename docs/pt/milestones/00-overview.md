@@ -1,7 +1,7 @@
 # 00 — Visão geral dos marcos
 
 **Produto:** Zafonyx Local
-**Linha de versão atual:** 2.3.5
+**Linha de versão atual:** 2.4.1
 **Plataformas:** Windows, macOS, iOS, visionOS, Android (Linux planejado; web não suportado)
 **Modelo:** Local-first. O cofre e sua chave permanecem no dispositivo; nenhum servidor detém qualquer um dos dois.
 
@@ -23,7 +23,7 @@ Relacionado: [criptografia](../cryptography.md) para a hierarquia de chaves comp
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Serviços da aplicação                                         │
-│  registros de contas · registros do autenticador              │
+│  registros do autenticador · registros de passkey             │
 │  registros de cartões / cripto (planejado) · armazenamento    │
 │  criptografado · contêiner de backup · sessão de transferência│
 │  área de transferência · pontuação de segurança               │
@@ -74,13 +74,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Carteira: cartões bancários]
   M5 --> M6[M6 Carteira cripto]
-  M5 --> M7[M7 Passkeys]
-  M2 --> M7
+  M2 --> M7[M7 Passkeys]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 e M3 são independentes entre si, mas ambos alimentam M4.
 - M4 precisa da camada de chave encapsulada para a chave do banco de dados e do banco de dados criptografado como alvo de mesclagem transacional.
-- M5 / M6 / M7 são aditivos: não devem reabrir as decisões de armazenamento ou criptografia tomadas em M1–M4.
+- M7 foi Shipped na 2.4.0 e se baseia no armazenamento criptografado e no contêiner selado, não no M5.
+- M5 / M6 permanecem aditivos: não devem reabrir as decisões de armazenamento ou criptografia tomadas em M1–M4.
 
 ---
 
@@ -94,7 +96,7 @@ graph LR
 | 4 | Nenhum segredo em logs, relatórios de falha ou saída de diagnóstico | Tokens, PINs, senhas, sementes do autenticador e códigos de pareamento brutos são excluídos |
 | 5 | A confidencialidade cobre conteúdo e metadados | Nomes de categorias, títulos, notas e contagens não devem vazar em um backup ou corpo de transferência |
 | 6 | Nenhum downgrade silencioso | Pares antigos são recusados em vez de receberem um protocolo mais fraco |
-| 7 | Um esquema por tipo de registro | Contas, itens do autenticador, cartões e backups cripto têm cada um seu próprio armazenamento e chave de backup |
+| 7 | Um esquema por tipo de registro | Contas, itens do autenticador, passkeys, cartões e backups cripto têm cada um seu próprio armazenamento e chave de backup |
 | 8 | Local-first | Sem relay em nuvem, sem chave no lado do servidor, sem conta necessária para o funcionamento do cofre |
 | 9 | O PIN de bloqueio do dispositivo é uma credencial do dispositivo | Nunca transmitido, nunca usado como chave de transferência, nunca armazenado em texto claro onde o hardware possa selá-lo |
 | 10 | A presença do usuário é necessária para liberar a chave | Um processo em segundo plano não pode desencapsular o cofre lendo um arquivo |
@@ -114,7 +116,7 @@ A coluna de proteção descreve a versão atual. Onde uma ameaça foi apenas par
 | Arquivo de backup roubado | Documento inteiro selado sob uma chave derivada de frase secreta; nenhum metadado em claro (M4) |
 | Par antigo forçando uma troca mais fraca | Versão de protocolo explícita; pares antigos recusados; sem fallback (M4) |
 | Força bruta offline do PIN do app | Contador de hardware ou encapsulamento com custo de memória (M2); risco residual apenas em dispositivos sem hardware de segurança |
-| Um tipo de registro opcional vazando para os dados de conta | Um armazenamento por tipo de registro; o armazenamento de contas nunca contém um cartão, semente ou passkey (M5–M7) |
+| Um tipo de registro opcional vazando para os dados de conta | Um armazenamento por tipo de registro; o armazenamento de contas nunca contém um cartão, semente ou passkey (M7 Shipped; M5–M6 planejados) |
 | Uso silencioso de uma passkey | Um gesto da plataforma é exigido para cada asserção (M7) |
 
 **Risco residual aceito:** um processo que já é o mesmo usuário e consegue observar o app durante uma operação criptográfica. O encapsulamento por hardware fortalece cópias offline e memória em repouso; não derrota injeção de código. Veja [open-questions.md](../open-questions.md) §4 para o alcance de cada afirmação.
@@ -149,9 +151,8 @@ A coluna de proteção descreve a versão atual. Onde uma ameaça foi apenas par
 | 2.2.7 | M2 | Shipped | Custódia de chaves condicionada à presença a partir de um chip de segurança do dispositivo |
 | 2.2.8 | M3 | Shipped | Banco de dados relacional criptografado |
 | 2.3.0 | M4 | Shipped | Contêiner de backup com frase secreta, compartilhamento unidirecional, pareamento pós-quântico |
-| 2.4.0 | M5 | Planned | Conta / Carteira / Títulos, cartões bancários |
-| 2.5.0 | M6 | Planned | Registros de backup de criptomoedas |
-| 2.6.0 | M7 | Planned | Passkeys |
+| 2.4.0 | M7 | Shipped | Armazenamento de passkeys, autenticador da plataforma, importação, sincronização |
+| 2.5.0 | M5, M6 | Planned | Conta / Carteira / Títulos, cartões bancários e registros de backup de criptomoedas |
 
 ---
 

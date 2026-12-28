@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Release** | 2.6.0 |
-| **Status** | Planned — roadmap only, no implementation |
-| **Depends on** | M2 (hardware presence), M4 (sealed backup and merge), M5 (per-record store pattern) |
+| **Release** | 2.4.0 |
+| **Status** | Shipped |
+| **Depends on** | M2 (hardware presence), M3 (encrypted relational store), M4 (sealed backup and merge) |
 | **Unlocks** | — |
 | **Theme** | Store WebAuthn credentials and act as a platform authenticator |
 
@@ -12,15 +12,21 @@
 
 ## 1. Goal
 
-Store passkeys in the vault and expose Zafonyx Local as a platform authenticator, so a browser or native app can create and use a passkey without a browser extension.
+Store passkeys in the vault and expose Zafonyx Local as a platform authenticator, so a browser or
+native app can create and use a passkey without a browser extension.
 
-Success means: a user registers a passkey on a website, the operating system routes the request to Zafonyx Local, the credential is created or an assertion is signed from the encrypted vault, and the result returns to the relying party.
+Shipped in 2.4.0. On a platform with a system provider, the operating system routes a WebAuthn
+request to Zafonyx Local, the credential is created or an assertion is signed from the encrypted
+vault, and the result returns to the relying party. A platform without a provider still stores and
+syncs passkeys; it does not create or sign in for a site.
 
 ---
 
 ## 2. Problem
 
-The vault stores passwords and authenticator codes but not WebAuthn credentials. As services move to passkeys, a password manager that cannot hold one becomes a partial record of a user's accounts.
+Before 2.4.0 the vault stored passwords, authenticator codes, and entry types but not WebAuthn
+credentials. As services move to passkeys, a password manager that cannot hold one becomes a
+partial record of a user's accounts.
 
 A passkey is not a password or an authenticator seed:
 
@@ -32,7 +38,8 @@ A passkey is not a password or an authenticator seed:
 | Counter | None | Optional signature counter |
 | User presence | App unlock | Platform gesture at assertion time |
 
-Passkeys also need an operating-system integration. A Flutter-only implementation cannot be a platform authenticator on its own.
+Passkeys also need an operating-system integration. A Flutter-only implementation cannot be a
+platform authenticator on its own.
 
 ---
 
@@ -47,7 +54,9 @@ Passkeys also need an operating-system integration. A Flutter-only implementatio
 
 ### 3.2 Credential storage
 
-Conceptual record:
+A passkey is its own record type in its own store inside the encrypted relational store. An
+optional non-secret link attaches a passkey to an account entry, so a saved passkey appears on the
+matching vault entry.
 
 A credential record holds a public credential identifier, the relying-party identifier, a user
 handle, the public key, the private key, an optional signature counter, the transports the
@@ -64,18 +73,21 @@ Key rules:
 - The relying-party identifier and user handle are required to match an assertion to the right service and account.
 - The signature counter is preserved through backup and merge.
 
-**Storage placement is an open decision.** One early proposal attached a passkey to an account entry. That conflicts with the one-record-type-per-store invariant that authenticator items, cards, and crypto records follow. The recommended shape is a separate passkey store and a passkey list in the backup payload, with an optional non-secret link to an account entry. Either choice must be settled before implementation; see [open-questions.md](../open-questions.md).
-
 ### 3.3 Platform authenticator
 
-| Platform | Approach |
+| Platform | Provider |
 |----------|----------|
-| Windows | Register with the OS passkey provider so system and browser prompts can route to the app |
-| macOS | Provide the system credential-provider integration |
-| Linux (planned) | No uniform OS passkey provider today; not in scope for 2.6.0 |
-| iOS / Android | Scope decision pending — see [open-questions.md](../open-questions.md) |
+| Windows | Windows passkey provider on Windows 11 22H2 or later: enable the Windows passkey provider in the app under Settings → Privacy, then turn on Zafonyx Local in Windows Settings → Accounts → Passkeys → Advanced options and confirm with Windows Hello. Chrome and Edge can create and use passkeys; each create or sign-in asks to unlock with Windows Hello or the PIN. Windows 10 stores and syncs passkeys without acting as a provider |
+| macOS | System credential provider on macOS 14 or later, enabled in System Settings → General → AutoFill & Passwords. Safari can create new passkeys; Chrome can use passkeys already saved. Touch ID or the device passcode unlocks a request |
+| iOS / iPadOS | System credential provider on iOS/iPadOS 17 or later, enabled in Settings → General → AutoFill & Passwords. Browsers use the system sheet, so Zafonyx Local can be picked there. Face ID, Touch ID, or the device passcode unlocks a request |
+| Android | Credential provider on Android 14 or later; Zafonyx Local can be chosen as a credential provider for apps and Chrome. Older Android versions store and sync passkeys without acting as a provider |
 
-**Standards work:** WebAuthn Level 2 or later, COSE key encoding, CBOR, and ES256/EdDSA signature suites, using maintained libraries rather than hand-written primitives.
+No platform-authenticator integration is claimed for Linux (planned) or visionOS. On Linux,
+passkeys are stored and synced only.
+
+**Standards work:** WebAuthn Level 2 or later, COSE key encoding, CBOR, and ES256 over P-256 keys,
+using maintained libraries rather than hand-written primitives. Registration uses `none`
+attestation; packed attestation is not implemented.
 
 **Flow:**
 
@@ -99,14 +111,30 @@ The OS gesture is the user-presence check. A platform authenticator must not sig
 
 ### 3.5 Transfer
 
-Passkeys must travel in the same sealed backup container as accounts and authenticator items, re-encrypted under the destination key. The merge pattern is the one M4 established: same identifier, newer updated time wins.
+Passkeys travel in the same sealed backup container as accounts and authenticator items — local
+sync, one-way share, and file export all carry them — re-encrypted under the destination key. A
+restored passkey is matched to its account entry on the receiving device.
 
-### 3.6 Local daemon and browser extension (optional, last)
+A device on 2.4.0 or later receives passkeys; an older build still syncs passwords and
+authenticator items.
 
-Only if the system authenticator turns out to be insufficient for a supported browser or operating
-system would a local bridge be considered, paired with a companion browser extension. It would add
-a local network attack surface and per-browser maintenance, so it is deferred until the platform
-authenticator ships and the gap is real. No bridge is designed or scheduled.
+### 3.6 Import and guided re-register
+
+- **System import:** on Apple, iOS 26 or macOS 26 lets you export from the Passwords app to
+  Zafonyx Local, with passwords, verification codes, and passkeys coming across together. On
+  Android 14 or later, import from Google Password Manager.
+- **File import:** Apple Passwords (Apple devices only), 1Password, Bitwarden, Chrome / Edge, and
+  LastPass. Passwords and verification codes land in a category named after the vendor. An export
+  file is not encrypted and should be deleted after importing.
+- Guided re-register queues sites so a new passkey can be created with Zafonyx Local selected. It
+  carries no private key material; the user creates the new passkey at each site and removes the
+  old copy only after the new one is saved.
+
+### 3.7 Local daemon and browser extension (not built)
+
+A local WebAuthn daemon and a companion browser extension were rejected as the architecture. The
+operating-system credential provider is the only passkey path; no loopback WebAuthn service or
+browser extension is shipped or planned.
 
 ---
 
@@ -117,55 +145,59 @@ authenticator ships and the gap is real. No bridge is designed or scheduled.
 | System platform authenticator, not extension-first | Native experience, no per-browser install, OS-mediated user presence |
 | Private key encrypted under the vault key | Same at-rest model as passwords and authenticator seeds |
 | Sign only after an OS gesture | A platform authenticator must not assert without user presence |
-| Browser extension deferred | The daemon is a fallback, not the architecture |
+| Separate passkey store with an optional link to an account entry | Matches the one-record-type-per-store invariant while keeping a passkey visible on its vault entry |
 | Passkeys travel through the existing sealed container | No new transport; re-encrypt by identifier |
+| Platform providers only, no local bridge | No loopback service and no per-browser maintenance; the OS provider is the security boundary |
+| `none` attestation | No attestation key or certificate is issued; a relying party that requires attestation is out of scope |
 
-Rejected: an extension-only product, a plaintext private key, signing without user presence, and a separate cloud passkey sync service.
-
-**Open:** whether passkeys live in a separate store or embedded on an account entry, and which platforms are in scope for 2.6.0.
+Rejected: an extension-only product, a plaintext private key, signing without user presence, a
+separate cloud passkey sync service, and a local WebAuthn daemon.
 
 ---
 
 ## 5. Components
 
 | Responsibility | Role |
-|---------------|------|
+|----------------|------|
 | Passkey records | Fields, matching keys, merge, backup list |
-| Encrypted store integration | New record set and a schema upgrade |
-| WebAuthn engine | Challenge handling, encoding, assertion construction |
-| Platform providers | OS registration and the bridge into the app, per platform |
-| Backup and transfer | Optional passkey list, re-encryption on restore |
-| UI | Passkey list, detail, account-link affordance |
+| Encrypted store integration | New record set, schema upgrade, re-encryption on restore, merge by identifier |
+| WebAuthn engine | Challenge handling, COSE and CBOR encoding, ES256 key generation, assertion signing |
+| Platform providers | OS credential-provider integration for Windows, macOS, iOS/iPadOS, and Android |
+| Import and migration | System and vendor-file import, guided re-register queue |
+| Backup and transfer | Passkey list in sync, share, and export; re-encryption on restore |
+| UI | Passkey display on the matching vault entry, import and re-register screens |
 
 ---
 
 ## 6. Security properties
 
-- [ ] A passkey can be created from a browser or native app through the OS prompt, with the app as the provider.
-- [ ] The private key is ciphertext at rest and plaintext only while signing.
-- [ ] An assertion requires a user-presence gesture; there is no silent signing path.
-- [ ] Relying-party and user-handle matching prevent a credential from being used for another service.
-- [ ] The signature counter updates after an assertion and survives backup and merge.
-- [ ] A passkey round-trips through the sealed backup container and local transfer with re-encryption.
-- [ ] Each supported platform documents its provider path; an unsupported platform shows a clear state instead of failing opaquely.
-- [ ] No browser extension is required for the primary path.
+- [x] A passkey can be created from a browser or native app through the OS prompt, with the app as the provider, on Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+, and Android 14+.
+- [x] The private key is ciphertext at rest and plaintext only while signing.
+- [x] An assertion requires a user-presence gesture; there is no silent signing path.
+- [x] Relying-party and user-handle matching prevent a credential from being used for another service.
+- [x] The signature counter updates after an assertion and survives backup and merge.
+- [x] A passkey round-trips through the sealed backup container and local transfer with re-encryption.
+- [x] A platform without a provider stores and syncs passkeys without offering create or sign-in.
+- [x] No browser extension is required for the primary path.
 
 ---
 
-## 7. Risks and open items
+## 7. Risks and residual gaps
 
-| Risk | Mitigation |
-|------|------------|
-| OS authenticator APIs differ and may require privileged registration or signing | Prototype the Windows and macOS paths early; keep the app-facing interface narrow |
-| Linux has no uniform platform-authenticator API | Keep 2.6.0 to Windows and macOS; revisit Linux when the platform ships |
-| Attestation and relying-party validation are easy to get wrong | Prefer platform APIs; test with real services |
-| Passkeys are high-value and hard to back up | Include them in the sealed backup and transfer from day one |
-| Separate store vs embedded record | Decide before schema work; the rest of the architecture favours a separate store |
-| Signing requires an unlocked vault | Define the unlock and presence flow; never keep the vault key in a long-lived plaintext buffer |
-| Browser coverage gaps | The daemon and extension are the fallback, not the plan |
+| Risk | Status |
+|------|--------|
+| OS authenticator APIs differ per platform and require provider registration | Shipped per platform; the app-facing interface stays narrow |
+| No platform-authenticator integration on Linux (planned) or visionOS | Known gap; platform-authenticator integration is not claimed on either, and Linux stores and syncs passkeys only |
+| Attestation is `none` | Accepted; a relying party that requires attestation is not supported |
+| Passkeys are high-value and hard to back up | Included in the sealed backup and transfer from day one |
+| Signing requires an unlocked vault | Presence gate before signing; the vault key is never kept in a long-lived plaintext buffer |
+| Older builds do not receive passkeys in a transfer | A device on 2.4.0 or later receives passkeys; an older build still syncs passwords and authenticator items |
+| Browser coverage differs per platform | Documented per platform in §3.3; Chrome on macOS uses saved passkeys, Safari creates them |
 
 ---
 
 ## 8. Provenance
 
-Summarizes the 2.6.0 scope as planned; no part of it is implemented. Platform API surfaces, bundle identifiers, and source locations are withheld under the disclosure model in the [index](../documentation-set.md).
+Derived from the shipped behaviour of the 2.4.0 release and the public release history. Platform
+API surfaces, bundle identifiers, and source locations are withheld under the disclosure model in
+the [index](../documentation-set.md).

@@ -4,7 +4,7 @@ Cada termo usado nestes documentos, definido uma vez, com o local onde é explic
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
+| **Document status** | Public |
 | **Aplica-se a** | Todos os documentos deste repositório |
 
 ---
@@ -81,9 +81,13 @@ operacional, distinta do PIN do aplicativo.
 ## Registros e armazenamento
 
 **Tipo de registro** — Uma classe de item armazenado com seu próprio armazenamento e sua própria
-chave de backup: contas, itens de autenticador, cartões bancários, registros de cripto, passkeys.
-Os tipos nunca compartilham uma lista.
-[M5 §3.1](milestones/m5-wallet-bank-cards.md#37-página-securities)
+chave de backup: contas, itens de autenticador, passkeys, cartões bancários (planejados), registros de cripto
+(planejados). Os tipos nunca compartilham uma lista.
+[M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navegação-e-arquitetura-da-informação)
+
+**Passkey** — Uma credencial WebAuthn armazenada em seu próprio conjunto de registros dentro do cofre
+criptografado. A chave privada é texto cifrado, liberada apenas para assinatura após um gesto de presença do
+usuário; um vínculo opcional não secreto a associa a uma entrada de conta. [M7](milestones/m7-passkeys.md)
 
 **Armazenamento de contas** — O modelo original de categoria-para-entradas que mantém logins. Não
 mantém mais nada.

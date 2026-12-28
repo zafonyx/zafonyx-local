@@ -6,7 +6,7 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; les décisions ouvertes concernent 2.4.0 à 2.6.0 |
+| **S'applique à** | 2.0 à 2.4.1 (Shipped) ; les décisions ouvertes concernent 2.5.0 |
 | **À utiliser avec** | [assurance](assurance.md) et le [modèle de menace](threat-model.md) |
 
 ---
@@ -15,12 +15,11 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 
 | # | Question | Pourquoi c'est important | Orientation actuelle |
 |---|----------|-------------------------|----------------------|
-| Q1 | Une passkey vit-elle dans son propre magasin, ou rattachée à une entrée de compte ? | Une décision de schéma est coûteuse à inverser et affecte sauvegarde et fusion. | Un magasin passkey séparé, une liste passkey dans la charge utile de sauvegarde, et un lien optionnel non secret vers une entrée de compte. Rattacher les passkeys aux entrées de compte entre en conflit avec l'invariant un type d'enregistrement par magasin. |
-| Q2 | Quelles plateformes entrent dans le périmètre de la première version passkey ? | L'intégration OS diffère fortement par plateforme. | Windows et macOS d'abord ; mobile ensuite ; Linux seulement via un pont local optionnel, et seulement une fois la plateforme livrée. |
 | Q3 | Un backend de clé matériel est-il dans le périmètre pour Linux ? | Sans cela, la revendication « clé scellée matériel » couvre seulement Windows, macOS, iOS, visionOS et Android. | Indécis. Jusqu'alors une build Linux s'appuierait sur le stockage sécurisé du SE et le dirait. |
 | Q4 | Comment un utilisateur récupère-t-il un code PIN oublié sur une machine sans geste OS ni copie PIN scellée matériel ? | Ces utilisateurs n'ont aujourd'hui aucun chemin de réinitialisation. | Une récupération assistée par un pair est une option ; l'alternative est de dire clairement que la récupération est indisponible. |
 | Q5 | Les enregistrements de compte ont-ils besoin d'un identifiant stable ? | Cartes, entrées d'authentificateur, crypto et passkeys ont déjà leurs identifiants. Les comptes sont encore adressés par catégorie et titre. | Reporté jusqu'à ce qu'une fonctionnalité exige des liens inter-enregistrements ou une gestion de conflits plus fine. |
-| Q6 | Le pont local et l'extension navigateur sont-ils un jour construits pour les passkeys ? | Cela ajoute un service en boucle locale et une maintenance par navigateur. | Seulement en secours si l'authentificateur de plateforme ne peut pas couvrir un navigateur ou OS supporté. |
+
+Les questions passkey précédentes ont été tranchées par la version 2.4.0 : une passkey vit dans son propre magasin avec un lien optionnel non secret vers une entrée de compte ; l'intégration d'authentificateur de plateforme couvre Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+ et Android 14+ ; et un daemon WebAuthn local et une extension navigateur n'ont pas été construits — le fournisseur de credentials du système d'exploitation est le seul chemin.
 
 ---
 
@@ -35,6 +34,8 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 | Pas de récupération pour une phrase secrète de sauvegarde perdue | Par conception. Pas d'escrow, pas de serveur, pas de porte dérobée. |
 | Un hôte sur le même réseau peut épuiser une fenêtre d'appariement avec de fausses requêtes | Gêne de disponibilité pendant l'affichage d'un code d'appariement ; aucun effet sur la confidentialité. |
 | La signature silencieuse est impossible par conception | Les assertions passkey exigent un geste de présence utilisateur ; un processus en arrière-plan ne peut pas affirmer pour l'utilisateur. |
+| Le fournisseur passkey a un plancher OS | L'intégration d'authentificateur de plateforme exige Windows 11 22H2, macOS 14, iOS/iPadOS 17 ou Android 14. Les builds Android plus anciennes et Windows 10 stockent et synchronisent quand même les passkeys sans agir comme fournisseur ; la build Linux Planned stocke et synchronise seulement. |
+| L'attestation passkey est `none` | L'enregistrement ne prouve pas quel authentificateur a créé le credential ; une partie de confiance qui exige une attestation n'est pas prise en charge. |
 | Le code PIN de verrouillage de l'appareil n'est pas une identification de transfert | Le partage utilise un PIN de session affiché sur l'appareil émetteur. Un récepteur n'a jamais besoin du code PIN de l'appareil de l'émetteur. |
 
 ---
@@ -42,6 +43,7 @@ et intégrateurs doivent connaître. Rien ici ne bloque la lecture des jalons.
 ## 3. Compatibilité et règles de mise à niveau
 
 - **Les clients plus anciens ignorent les listes d'enregistrements plus récentes.** Une build antérieure à un type d'enregistrement fusionne ce qu'elle comprend et laisse le reste intact. Les utilisateurs doivent mettre à niveau chaque appareil jumelé avant de s'appuyer sur un nouveau type d'enregistrement.
+- **Les passkeys n'atteignent qu'un pair en 2.4.0 ou plus récent.** Un émetteur omet les passkeys pour un pair plus ancien, qui reçoit quand même mots de passe et entrées d'authentificateur et continue de les synchroniser.
 - **Les conteneurs de sauvegarde hérités sont refusés, non lus.** Les formats antérieurs n'atteignaient pas la barre de confidentialité actuelle ; conserver un lecteur garderait cette faiblesse accessible.
 - **Les versions de protocole sont contrôlées.** Un pair qui n'annonce pas le protocole de transfert actuel est refusé avant connexion. Il n'y a pas de chemin de rétrogradation.
 - **Un coffre corrompu ou impossible à ouvrir ne crée jamais une nouvelle clé.** L'application reste verrouillée et propose une réinitialisation explicite et confirmée.

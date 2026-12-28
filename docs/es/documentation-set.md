@@ -6,7 +6,7 @@ y los hitos que quedan.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Cubre** | Versiones 2.0 a 2.3.5 (shipped) y 2.4.0 a 2.6.0 (planned) |
+| **Cubre** | Versiones 2.0 a 2.4.1 (shipped) y 2.5.0 (planned) |
 | **Audiencia** | Usuarios, revisores de seguridad, integradores, clientes potenciales |
 | **No** | Guía de implementación, informe de auditoría ni sustituto de su propia evaluación de amenazas |
 
@@ -23,6 +23,7 @@ y los hitos que quedan.
 | [threat-model](threat-model.md) | Activos, adversarios, límites de confianza, resumen STRIDE, riesgo residual |
 | [data-protection](data-protection.md) | Inventario de datos, rutas de salida, terceros, retención, borrado |
 | [assurance](assurance.md) | Qué está verificado, cómo, qué no está certificado, evidencia bajo NDA |
+| [data-monitor](data-monitor.md) | Receta práctica para macOS y Windows para observar el tráfico de red propio de la app y compararlo con la afirmación |
 | [enterprise-faq](enterprise-faq.md) | Respuestas en formato compras, lista no aplicable, límite NDA |
 | [glossary](glossary.md) | Cada término definido una vez |
 | [open-questions](open-questions.md) | Decisiones de alcance abiertas, limitaciones, lectura de afirmaciones |
@@ -91,9 +92,9 @@ versión, sin incluir nunca contenido real de bóveda.
 | M2 | [Raíz de confianza de hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Clave de bóveda envuelta por hardware, presencia requerida |
 | M3 | [Almacén de datos cifrado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Almacén relacional cifrado con migración verificada |
 | M4 | [Transferencia de confianza cero](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenedor de copia de seguridad sellado, intercambio unidireccional, emparejamiento post-cuántico |
-| M5 | [Cartera: tarjetas bancarias](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Separación Cuenta / Cartera / Valores, registros de tarjetas |
+| M5 | [Cartera: tarjetas bancarias](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Separación Cuenta / Cartera / Valores, registros de tarjetas |
 | M6 | [Cartera: criptomonedas](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Copias de seguridad cripto solo almacenamiento |
-| M7 | [Claves de acceso](milestones/m7-passkeys.md) | 2.6.0 | Planned | Almacenamiento de claves de acceso y autenticador de plataforma |
+| M7 | [Claves de acceso](milestones/m7-passkeys.md) | 2.4.0 | Shipped | Almacenamiento de claves de acceso y autenticador de plataforma |
 
 Véase [open-questions.md](open-questions.md) para decisiones de alcance abiertas y límites de cada afirmación.
 

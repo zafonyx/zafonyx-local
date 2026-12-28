@@ -6,8 +6,8 @@ as lacunas fiquem registradas em vez de serem descobertas em um questionário.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.5 (entregues); itens planejados marcados |
+| **Document status** | Public |
+| **Aplica-se a** | 2.0 até 2.4.1 (entregues); itens planejados marcados |
 | **Identificadores de afirmação** | `ASR-nn` |
 | **Leia junto com** | [questões em aberto](open-questions.md) para os limites de cada afirmação |
 
@@ -32,6 +32,9 @@ propriedades em si estão listadas por marco; esta tabela indica como elas são 
 | Uma versão antiga do protocolo é recusada antes da conexão | Tentativa de rebaixamento de versão | M4 |
 | Um receptor não pode escrever no cofre do remetente | Tentativa de escrita durante uma sessão de compartilhamento | M4 |
 | Códigos de uso único importados correspondem ao aplicativo de origem | Verificação cruzada com geradores de referência | M1 |
+| Uma chave privada de passkey é texto cifrado em repouso e liberada apenas para assinatura após presença do usuário | Inspeção em repouso e teste negativo cancelando o prompt de presença | M7 |
+| Uma asserção exige um gesto de presença do usuário; não há caminho de assinatura silenciosa | Tentativa de asserção sem gesto e com o cofre bloqueado | M7 |
+| Passkeys fazem ida e volta por backup e transferência, recriptografadas; um par mais antigo recebe apenas senhas e códigos | Ida e volta e verificações de par entre versões | M7 |
 
 **`ASR-01`** Uma propriedade de segurança só é tratada como entregue quando um teste pode falhar sobre ela. Propriedades
 sem verificação executável são descritas como projetadas, não como garantidas.
@@ -55,8 +58,8 @@ implementação:
   caminho sem chip.
 - **Comparação comportamental** onde a garantia é sobre indistinguibilidade — um token errado
   deve parecer exatamente como um PIN errado para o par.
-- **Testes com serviços reais** para a integração de passkeys assim que esse trabalho começar, em vez de apenas um
-  relying party simulado.
+- **Verificações de plataforma e navegador** para criação e asserção de passkeys pelos provedores do sistema
+  operacional suportados, em vez de apenas um relying party simulado.
 
 **`ASR-03`** Os testes cobrem o caminho de falha, não apenas o caminho de sucesso. Uma garantia que só se mantém
 quando nada dá errado não é uma garantia.
@@ -76,7 +79,7 @@ do que uma lacuna.
 | **Nenhuma verificação formal** | O design é revisado e testado, não provado |
 | **Nenhum bug bounty** | Relatórios são bem-vindos e creditados; nenhum é pago |
 | **Nenhum SBOM publicado** | Ainda não produzido; disponível sob solicitação e planejado para publicação em uma versão futura |
-| **Nenhuma alegação de build reproduzível** | A distribuição é feita pelas lojas das plataformas; não alegamos um build verificável |
+| **Nenhuma alegação de build reproduzível** | Os builds de loja são distribuídos pelas lojas das plataformas; não alegamos um build verificável |
 | **Nenhuma alegação de sandbox em tempo de execução** | Um processo injetado em execução está fora do escopo; veja o [modelo de ameaças](threat-model.md#5-risco-residual) |
 
 **`ASR-04`** A ausência de uma auditoria é divulgada, não omitida por implicação. Onde uma garantia se baseia
@@ -86,8 +89,11 @@ apenas em testes de primeira parte, este documento o declara.
 
 ## 4. Distribuição e atualizações
 
-**`ASR-05`** Os builds são distribuídos pelas lojas das plataformas, que assinam e entregam as atualizações.
-Não há canal de atualização por sideload nem atualizador automático buscando de um endpoint do fornecedor.
+**`ASR-05`** Os builds de loja são distribuídos pelas lojas das plataformas, que assinam e entregam as atualizações.
+Não há canal de atualização por sideload para um build de loja. O build de máquina única é
+distribuído diretamente e adicionalmente lê uma definição de atualização de `app.passwordsafevault.com`;
+essa definição descreve a tela de atualização e não carrega dados do cofre — seu nome de servidor está listado
+em [data-monitor §8](data-monitor.md#8-os-nomes-de-servidor-esperados-allow-list).
 
 **`ASR-06`** Uma atualização preserva o cofre: a identidade do pacote é estável entre versões, e uma
 mudança de custódia reescreve o registro de empacotamento em vez do conteúdo do cofre, de modo que a atualização não
@@ -162,7 +168,8 @@ vacuamente, ou um commit que credita uma ferramenta automatizada como coautora.
 
 Construído a partir das listas de propriedades e seções de risco do
 [M0](milestones/m0-foundation.md#7-security-properties) ao
-[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), das regras de compatibilidade em
+[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), das propriedades de passkey em
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), das regras de compatibilidade em
 [questões em aberto §3](open-questions.md#3-regras-de-compatibilidade-e-atualização) e do
 [SECURITY.md](SECURITY.md). Nenhum plano de teste interno, rastreador de defeitos ou registro de engajamento é
 reproduzido.

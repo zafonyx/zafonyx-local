@@ -7,7 +7,7 @@ without an NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.5 (shipped); planned items marked |
+| **Applies to** | 2.0 through 2.4.1 (shipped); planned items marked |
 | **Use with** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -19,13 +19,13 @@ block of standard questions inapplicable rather than answered.
 
 | Question | Answer |
 |----------|--------|
-| Where is customer data hosted? | On the customer's own device. We operate no service that stores it — `DAT-01` |
-| Which regions process customer data? | None. There is no server-side processing to locate |
-| Who are the sub-processors? | None for vault content. Platform stores handle purchases; an optional crash reporter receives crash data only — `DAT-08` |
-| What is the data-retention period? | Whatever the customer keeps locally. No server-side copy exists — `DAT-09` |
+| Where is customer data hosted? | On the customer's own device. No service stores vault data — `DAT-01` |
+| Which regions process customer data? | No region processes vault data; it does not leave the device. The single-machine build records an order and an entitlement with the vendor's payment service |
+| Who are the sub-processors? | None for vault content. Platform stores handle purchases, or for the single-machine build the vendor's payment service does; an optional crash reporter receives crash data only — `DAT-08`, `DAT-11` |
+| What is the data-retention period? | Whatever the customer keeps locally. No server-side copy of vault data exists — `DAT-09` |
 | Can you access our vault? | No. The vault key never leaves the device — `CRY-01` |
 | Can you produce data under a legal request? | We hold no vault data to produce. This is stated as a structural fact, not a policy promise — `DAT-01` |
-| What is the RTO/RPO for a service outage? | Not applicable: no service. Availability is bounded by the device and the platform store |
+| What is the RTO/RPO for a service outage? | Not applicable: there is no service whose outage affects the vault. Availability is bounded by the device |
 
 **If a questionnaire row cannot be answered "not applicable", say so in writing rather than
 guessing.** A wrong answer on a vendor form is worse than a gap.
@@ -37,12 +37,12 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 | Question | Answer |
 |----------|--------|
 | What platforms? | Windows, macOS, iOS/iPadOS, visionOS, and Android, from one shared interface. Linux is planned; web is not supported |
-| Is there an agent, a browser extension, or a background service? | No. The app is the client; there is no server component and no required extension |
+| Is there an agent, a browser extension, or a background service? | No. The app is the client; there is no server component you operate, and no required extension |
 | How is it deployed in an enterprise? | Per-device installation through the platform's normal app distribution. There is no MDM-specific build; standard platform management applies |
 | Does it require an account? | No. Guest use is a first-class path — `DAT-07` |
-| Does it work offline? | Fully, including the paid unlock once the store has verified entitlement |
+| Does it work offline? | Fully, including the paid unlock once entitlement has been verified — by the platform store, or for the single-machine build by a prior check against the vendor's entitlement endpoint |
 | Is there an admin console? | No, and none is planned. There is no central place where vault data or user lists exist |
-| How are updates delivered? | Through the platform stores, which sign them — `ASR-05` |
+| How are updates delivered? | Through the platform stores, which sign them — `ASR-05`. The single-machine build additionally reads an update definition from the vendor's update endpoint |
 | Can we pin a version? | Per your platform's app-management capability; a superseded line gets critical fixes only |
 
 ---
@@ -67,7 +67,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 | Question | Answer |
 |----------|--------|
 | How do users authenticate to the vault? | OS biometric, device credential, or an application PIN, depending on the tier the device supports |
-| Is SSO or SAML available? | No. There is no server to federate with, and no central identity to assert |
+| Is SSO or SAML available? | No. We operate no identity service, and there is no central identity to assert |
 | Is MFA available? | The vault has no password-based remote login to protect. The presence gate is the control; time-based codes exist for the user's own accounts, not for our product |
 | How is privilege separation handled? | The app runs as the user; separation is between the user and the security chip boundary, not between app roles — [threat model §2](threat-model.md#2-trust-boundaries) |
 | What happens after repeated failed PIN attempts? | A bounded number of failures triggers a cooldown, and a chip-backed tier also hits the hardware retry limit. Exact thresholds are withheld — see the [disclosure model](documentation-set.md#disclosure-model) |
@@ -82,7 +82,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 | Is there telemetry we must disable? | There is no product analytics. Crash reporting is on by default and can be turned off in Settings; it excludes vault data — `DAT-04` |
 | How is data encrypted in transit? | Transfer payloads are sealed under an authenticated post-quantum session — `CRY-07` |
 | How is data encrypted at rest? | Per-secret authenticated encryption, plus an encrypted relational store — `CRY-04`, `CRY-11` |
-| Do you support data residency requirements? | There is no server-side data to place in a region |
+| Do you support data residency requirements? | There is no vault data on a server to place in a region. Order and entitlement records of the single-machine build sit with the payment service |
 | How do we delete our data? | Locally: delete records, run the explicit reset, or remove app data. An uninstall may leave app data on some platforms, so reset first — `DAT-09` |
 | Are you GDPR compliant? | We do not make compliance claims in public. The architecture minimises personal data to near zero; assess that against your own regime — [data protection §7](data-protection.md#7-compliance-posture-stated-plainly) |
 
@@ -120,11 +120,11 @@ statement of compliance we have not been assessed against.
 
 | Question | Answer |
 |----------|--------|
-| Licensing model | One-time purchase per platform store, restored across reinstalls. No subscription, no licence server |
-| Is the licence enforced server-side? | No server exists. Entitlement is verified with the platform store |
+| Licensing model | One-time purchase: through the platform stores, or directly for the single-machine build. Restored across reinstalls. No subscription |
+| Is the licence enforced server-side? | No. Entitlement is verified with the platform store, or for the single-machine build against the vendor's entitlement endpoint; the vault itself never depends on that check succeeding |
 | What is the support channel? | The public issue tracker of this repository for documentation questions; the private channel in [SECURITY.md](SECURITY.md) for vulnerabilities |
-| What is the roadmap? | 2.4.0 wallet bank cards, 2.5.0 cryptocurrency backup records, 2.6.0 passkeys. All are design, not shipped — see [milestones](milestones/00-overview.md) |
-| What happens if the vendor disappears? | The vault is local and the format is documented at design level; backup containers are self-contained. Long-term readability depends on platform store availability and on the ciphertext format remaining stable — `CRY-02` |
+| What is the roadmap? | 2.4.0 passkeys (shipped); 2.5.0 wallet bank cards and cryptocurrency backup records (planned) — see [milestones](milestones/00-overview.md) |
+| What happens if the vendor disappears? | The vault is local and the format is documented at design level; backup containers are self-contained. Long-term readability depends on the ciphertext format remaining stable, and for a paid unlock on store availability or an already-verified entitlement — `CRY-02` |
 
 ---
 

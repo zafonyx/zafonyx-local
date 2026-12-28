@@ -6,7 +6,7 @@ Windows, macOS, iOS, visionOS und Android. Dieses Repository ist die öffentlich
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | Versionen 2.0 bis 2.3.5 (ausgeliefert) und 2.4.0 bis 2.6.0 (geplant) |
+| **Gilt für** | Versionen 2.0 bis 2.4.1 (ausgeliefert) und 2.5.0 (geplant) |
 | **Zielgruppe** | Sicherheitsprüfer, Beschaffungsteams, Integratoren, Nutzer |
 | **Lizenz** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -36,12 +36,11 @@ abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
   beides hält, keinen Cloud-Sync und kein Konto, das für die Tresornutzung nötig ist.
 - **Fünf Plattformen** mit einer gemeinsamen Benutzeroberfläche: Windows, macOS, iOS, visionOS und Android. Linux ist
   Planned; Web wird nicht unterstützt und ist kurzfristig nicht Planned.
-- **Einmalkauf** über die Plattform-Stores. Es gibt kein Abonnement und keinen Lizenzserver.
-- **Shipped** bis 2.3.5: hardware-umschlossener Tresorschlüssel, der erst nach Anwesenheit des Nutzers freigegeben wird,
+- **Einmalkauf.** Über die Plattform-Stores oder direkt für den Single-Machine-Build. Es gibt kein Abonnement.
+- **Shipped** bis 2.4.1: hardware-umschlossener Tresorschlüssel, der erst nach Anwesenheit des Nutzers freigegeben wird,
   verschlüsselter relationaler Speicher mit verifizierter Migration, versiegelter Backup-Container, authentifizierte
-  post-quantenfähige Übertragung, integrierter Authenticator.
-- **Planned**: Bankkarten in einem Wallet-Bereich (2.4.0), Kryptowährungs-Backup-Datensätze (2.5.0),
-  Passkeys als Plattform-Authenticator (2.6.0). Geplantes Material ist Design, kein ausgeliefertes
+  post-quantenfähige Übertragung, integrierter Authenticator, Passkeys als Plattform-Authenticator.
+- **Planned**: ein Wallet-Bereich für Bankkarten und Kryptowährungs-Backup-Datensätze (2.5.0). Geplantes Material ist Design, kein ausgeliefertes
   Verhalten, und ist überall entsprechend gekennzeichnet.
 
 ---
@@ -99,9 +98,10 @@ Prüfer sollten jede Lesart stärker als diese Liste verwerfen:
   und ruhenden Speicher; sie ist kein Laufzeit-Sandbox.
 - **Keine Cloud, kein Sync, keine Wiederherstellung.** Es gibt keinen serverseitigen Tresor, kein Schlüssel-Escrow und keinen Weg,
   eine vergessene Backup-Passphrase wiederherzustellen. Das ist eine Design-Eigenschaft, kein fehlendes Feature.
-- **Keine serverseitig erzwungene Lizenz.** Es gibt keinen Server; Berechtigung wird mit dem
-  Plattform-Store geprüft, nicht gegen einen Lizenzdienst.
-- **Geplante Meilensteine sind Designs.** M5–M7 beschreiben beabsichtigten Umfang; sie sind kein ausgeliefertes
+- **Kein serverseitig gehaltener Tresor, keine serverseitig erzwungene Lizenz.** Kein Server hält Tresordaten, einen Escrow-Schlüssel
+  oder eine Kopie Ihres Tresors. Der Plattform-Store — oder für den Single-Machine-Build der Berechtigungs-Endpunkt des
+  Anbieters — wird zur Kaufbestätigung konsultiert; keiner von beiden erhält Tresordaten.
+- **Geplante Meilensteine sind Designs.** M5–M6 beschreiben beabsichtigten Umfang; sie sind kein ausgeliefertes
   Verhalten und geben keine Garantie, bis sie veröffentlicht sind.
 
 ---

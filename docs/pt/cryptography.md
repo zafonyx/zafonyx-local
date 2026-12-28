@@ -5,8 +5,8 @@ O design criptográfico do Zafonyx Local: quais primitivas protegem o quê, onde
 
 | | |
 |---|---|
-| | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.5 (Shipped); primitivas de passkey estão Planned para 2.6.0 |
+| **Document status** | Public |
+| **Aplica-se a** | 2.0 até 2.4.1 (Shipped); registros de carteira reutilizam as mesmas primitivas |
 | **Identificadores de afirmação** | `CRY-nn`, referenciados no [FAQ empresarial](enterprise-faq.md) e na [garantia](assurance.md) |
 | **Revisado conforme** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -69,7 +69,7 @@ propósito, então a exposição de uma chave derivada não expõe a chave de co
 | Selagem de transporte de sessão | Criptografia autenticada com chaves por direção | Uma chave por direção por sessão | — | `CRY-07` |
 | Códigos de uso único | TOTP | SHA-1, SHA-256, SHA-512; contagens de dígitos e períodos padrão | RFC 6238 | `CRY-08` |
 | Hashing de integridade | Família SHA-2 | 256 bits e acima | FIPS 180-4 | `CRY-09` |
-| Assinaturas de curva elíptica (Planned) | ES256 e EdDSA sobre chaves COSE | Chaves de credencial WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Assinaturas de passkey | ES256 sobre chaves COSE P-256 | Chaves de credencial WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Armazenamento relacional criptografado | SQLCipher sobre SQLite, com chave da chave do banco de dados | A build se recusa a abrir um armazenamento não criptografado | — | `CRY-11` |
 | Aleatoriedade | CSPRNG do SO | Toda chave, nonce, token e PIN de sessão | — | `CRY-12` |
 
@@ -92,8 +92,9 @@ código gerado corresponde ao aplicativo de origem.
 **`CRY-09`** O hashing de integridade usa SHA-2 em 256 bits e acima. Nem MD5 nem SHA-1 são usados para
 uma decisão de integridade.
 
-**`CRY-10`** Assinaturas de passkey usarão ES256 e EdDSA sobre chaves COSE com bibliotecas mantidas,
-não primitivas escritas à mão. Planned para M7; nenhuma parte está Shipped.
+**`CRY-10`** Assinaturas de passkey usam ES256 sobre chaves COSE P-256 com bibliotecas mantidas, não
+primitivas escritas à mão. O registro usa attestation none. Um relying party que exige
+attestation não é suportado. Shipped na 2.4.0.
 
 **`CRY-11`** O armazenamento relacional é criptografado sob a chave de banco de dados derivada por propósito. Uma build que
 não consegue confirmar que a camada de criptografia está ativa se recusa a abrir o armazenamento em vez de gravar um
@@ -195,7 +196,7 @@ Fornecido para que um revisor possa verificar nosso vocabulário contra fontes r
 | Hashing de senhas / KDF | RFC 9106 (Argon2) | Argon2id, memory-hard |
 | Senhas de uso único | RFC 6238 (TOTP) | Parâmetros por registro preservados na importação |
 | Autenticação de transporte | Vocabulário RFC 8446 | Não é TLS; o padrão de selagem segue o mesmo modelo de registro autenticado |
-| Credenciais WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| Credenciais WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | Tratamento de vulnerabilidades | ISO/IEC 29147, ISO/IEC 30111 | Referenciado em [SECURITY.md](SECURITY.md) |
 
 Nomear um padrão descreve a construção que implementamos. Isso **não** significa que o produto é
@@ -220,11 +221,12 @@ validado, certificado ou aprovado sob esse padrão. Veja [garantia](assurance.md
 
 ## 8. Proveniência
 
-Derivado do comportamento criptográfico Shipped de 2.0 até 2.3.5 conforme descrito em
-[M0](milestones/m0-foundation.md#36-empacotamento),
-[M1](milestones/m1-secret-safe-vault.md#35-trabalho-de-qualidade-de-release),
+Derivado do comportamento criptográfico Shipped de 2.0 até 2.4.1 conforme descrito em
+[M0](milestones/m0-foundation.md#33-criptografia-e-armazenamento-de-chaves),
+[M1](milestones/m1-secret-safe-vault.md#32-tratamento-de-segredos-apenas-em-bytes),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md) e
-[M4](milestones/m4-zero-trust-transfer.md), com M7 para as suítes de assinatura Planned. Escolhas de API por
+[M4](milestones/m4-zero-trust-transfer.md), com
+[M7](milestones/m7-passkeys.md) para a suíte de assinatura de passkey. Escolhas de API por
 plataforma, nomes de itens do keystore, layouts de rede e parâmetros exatos de custo são omitidos sob o
 [modelo de divulgação](documentation-set.md#modelo-de-divulgação).

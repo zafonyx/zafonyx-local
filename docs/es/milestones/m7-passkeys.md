@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Lanzamiento** | 2.6.0 |
-| **Status** | Planned — solo hoja de ruta, sin implementación |
-| **Depende de** | M2 (presencia de hardware), M4 (copia de seguridad sellada y fusión), M5 (patrón de almacenamiento por registro) |
+| **Lanzamiento** | 2.4.0 |
+| **Status** | Shipped |
+| **Depende de** | M2 (presencia de hardware), M3 (almacén relacional cifrado), M4 (copia de seguridad sellada y fusión) |
 | **Desbloquea** | — |
 | **Tema** | Almacenar credenciales WebAuthn y actuar como autenticador de plataforma |
 
@@ -14,13 +14,13 @@
 
 Almacenar claves de acceso en la bóveda y exponer Zafonyx Local como un autenticador de plataforma, de modo que un navegador o una app nativa pueda crear y usar una clave de acceso sin una extensión del navegador.
 
-Éxito significa: un usuario registra una clave de acceso en un sitio web, el SO enruta la solicitud a Zafonyx Local, se crea la credencial o se firma una aserción desde la bóveda cifrada y el resultado regresa a la parte confiada.
+Shipped en 2.4.0. En una plataforma con un proveedor de sistema, el sistema operativo enruta una solicitud WebAuthn a Zafonyx Local, se crea la credencial o se firma una aserción desde la bóveda cifrada y el resultado regresa a la parte confiada. Una plataforma sin proveedor sigue almacenando y sincronizando claves de acceso; no crea ni inicia sesión por un sitio.
 
 ---
 
 ## 2. Problema
 
-La bóveda almacena contraseñas y códigos de autenticación, pero no credenciales WebAuthn. A medida que los servicios pasan a claves de acceso, un gestor de contraseñas que no puede contener una se convierte en un registro parcial de las cuentas de un usuario.
+Antes de 2.4.0 la bóveda almacenaba contraseñas, códigos de autenticación y tipos de entrada, pero no credenciales WebAuthn. A medida que los servicios pasan a claves de acceso, un gestor de contraseñas que no puede contener una se convierte en un registro parcial de las cuentas de un usuario.
 
 Una clave de acceso no es una contraseña ni una semilla de autenticación:
 
@@ -47,7 +47,7 @@ Las claves de acceso también necesitan una integración con el SO. Una implemen
 
 ### 3.2 Almacenamiento de credenciales
 
-Registro conceptual:
+Una clave de acceso es su propio tipo de registro en su propio almacén dentro del almacén relacional cifrado. Un enlace opcional no secreto adjunta una clave de acceso a una entrada de cuenta, de modo que una clave de acceso guardada aparece en la entrada de bóveda correspondiente.
 
 Un registro de credencial contiene un identificador de credencial público, el identificador de la parte confiada, un
 identificador de usuario, la clave pública, la clave privada, un contador de firmas opcional, los transportes que
@@ -64,18 +64,18 @@ Reglas clave:
 - El identificador de la parte confiada y el identificador de usuario son necesarios para emparejar una aserción con el servicio y la cuenta correctos.
 - El contador de firmas se conserva mediante copia de seguridad y fusión.
 
-**La ubicación del almacenamiento es una decisión abierta.** Una de las primeras propuestas adjuntaba una clave de acceso a una entrada de cuenta. Esto entra en conflicto con el invariante de un tipo de registro por tienda que siguen los elementos de autenticador, las tarjetas y los registros cripto. La forma recomendada es un almacén de claves de acceso separado y una lista de claves de acceso en la carga útil de respaldo, con un enlace no secreto opcional a una entrada de cuenta. Cualquiera de las dos opciones debe decidirse antes de su implementación; consulte [open-questions.md](../open-questions.md).
-
 ### 3.3 Autenticador de plataforma
 
-| Plataforma | Enfoque |
+| Plataforma | Proveedor |
 |----------|----------|
-| Windows | Registrarse con el proveedor de claves de acceso del SO para que los avisos del sistema y del navegador puedan dirigirse a la app |
-| macOS | Proporcionar la integración del proveedor de credenciales del sistema |
-| Linux (planned) | Hoy no existe un proveedor uniforme de claves de acceso del SO; no está dentro del alcance de 2.6.0 |
-| iOS/Android | Decisión de alcance pendiente: consulte [open-questions.md](../open-questions.md) |
+| Windows | Proveedor de claves de acceso de Windows en Windows 11 22H2 o posterior: active el proveedor de claves de acceso de Windows en la app en Ajustes → Privacidad, luego active Zafonyx Local en Configuración de Windows → Cuentas → Claves de acceso → Opciones avanzadas y confirme con Windows Hello. Chrome y Edge pueden crear y usar claves de acceso; cada creación o inicio de sesión pide desbloquear con Windows Hello o el PIN. Windows 10 almacena y sincroniza claves de acceso sin actuar como proveedor |
+| macOS | Proveedor de credenciales del sistema en macOS 14 o posterior, activado en Ajustes del Sistema → General → Autollenado y contraseñas. Safari puede crear claves de acceso nuevas; Chrome puede usar claves de acceso ya guardadas. Touch ID o el código del dispositivo desbloquea una solicitud |
+| iOS / iPadOS | Proveedor de credenciales del sistema en iOS/iPadOS 17 o posterior, activado en Ajustes → General → Autollenado y contraseñas. Los navegadores usan la hoja del sistema, así que Zafonyx Local se puede elegir allí. Face ID, Touch ID o el código del dispositivo desbloquea una solicitud |
+| Android | Proveedor de credenciales en Android 14 o posterior; Zafonyx Local se puede elegir como proveedor de credenciales para apps y Chrome. Las versiones anteriores de Android almacenan y sincronizan claves de acceso sin actuar como proveedor |
 
-**Funciona con estándares:** WebAuthn Nivel 2 o posterior, codificación de claves COSE, CBOR y conjuntos de firmas ES256/EdDSA, usando bibliotecas mantenidas en lugar de primitivas escritas a mano.
+No se afirma integración como autenticador de plataforma para Linux (planned) ni visionOS. En Linux, las claves de acceso solo se almacenan y sincronizan.
+
+**Funciona con estándares:** WebAuthn Nivel 2 o posterior, codificación de claves COSE, CBOR y ES256 sobre claves P-256, usando bibliotecas mantenidas en lugar de primitivas escritas a mano. El registro usa atestación `none`; la atestación packed no está implementada.
 
 **Flujo:**
 
@@ -99,14 +99,19 @@ El gesto del SO es la verificación de la presencia del usuario. Un autenticador
 
 ### 3.5 Transferencia
 
-Las claves de acceso deben viajar en el mismo contenedor de respaldo sellado que las cuentas y los elementos de autenticador, recifradas con la clave de destino. El patrón de fusión es el que estableció M4: mismo identificador, gana la hora más actualizada.
+Las claves de acceso viajan en el mismo contenedor de respaldo sellado que las cuentas y los elementos de autenticador — la sincronización local, la compartición unidireccional y la exportación de archivo las llevan — recifradas con la clave de destino. Una clave de acceso restaurada se empareja con su entrada de cuenta en el dispositivo receptor.
 
-### 3.6 Demonio local y extensión del navegador (opcional, último recurso)
+Un dispositivo en 2.4.0 o posterior recibe claves de acceso; una build anterior sigue sincronizando contraseñas y elementos de autenticador.
 
-Solo si el autenticador del sistema resulta insuficiente para un navegador o sistema operativo soportado se
-consideraría un puente local, combinado con una extensión de navegador complementaria. Añadiría
-una superficie de ataque de red local y mantenimiento por navegador, por lo que se difiere hasta que el
-autenticador de plataforma esté Shipped y la brecha sea real. No se ha diseñado ni programado ningún puente.
+### 3.6 Importación y re-registro guiado
+
+- **Importación del sistema:** en Apple, iOS 26 o macOS 26 permite exportar desde la app Contraseñas a Zafonyx Local, con contraseñas, códigos de verificación y claves de acceso pasando juntos. En Android 14 o posterior, importe desde Google Password Manager.
+- **Importación de archivo:** Apple Passwords (solo dispositivos Apple), 1Password, Bitwarden, Chrome / Edge y LastPass. Las contraseñas y los códigos de verificación aterrizan en una categoría con el nombre del vendedor. Un archivo de exportación no está cifrado y debe borrarse tras importarlo.
+- El re-registro guiado pone sitios en cola para que se pueda crear una clave de acceso nueva con Zafonyx Local seleccionado. No lleva material de clave privada; el usuario crea la clave de acceso nueva en cada sitio y elimina la copia antigua solo después de guardar la nueva.
+
+### 3.7 Demonio local y extensión del navegador (no construidos)
+
+Un demonio WebAuthn local y una extensión de navegador complementaria se rechazaron como arquitectura. El proveedor de credenciales del sistema operativo es la única ruta de claves de acceso; no se envía ni se planea ningún servicio WebAuthn en bucle local ni extensión de navegador.
 
 ---
 
@@ -117,55 +122,56 @@ autenticador de plataforma esté Shipped y la brecha sea real. No se ha diseñad
 | Autenticador de plataforma del sistema, no extensión primero | Experiencia nativa, sin instalación por navegador, presencia del usuario mediada por el SO |
 | Clave privada cifrada bajo la clave de bóveda | Mismo modelo en reposo que las contraseñas y las semillas de autenticador |
 | Firmar solo después de un gesto del SO | Un autenticador de plataforma no debe afirmar sin presencia del usuario |
-| Extensión del navegador diferida | El demonio es un recurso alternativo, no la arquitectura |
+| Almacén de claves de acceso separado con enlace opcional a una entrada de cuenta | Cumple el invariante de un tipo de registro por almacén y mantiene visible la clave de acceso en su entrada de bóveda |
 | Las claves pasan por el contenedor sellado existente | Sin transporte nuevo; recifrar por identificador |
+| Solo proveedores de plataforma, sin puente local | Sin servicio en bucle local ni mantenimiento por navegador; el proveedor del SO es el límite de seguridad |
+| Atestación `none` | No se emite ninguna clave ni certificado de atestación; una parte confiada que exige atestación queda fuera de alcance |
 
-Rechazado: un producto de solo extensión, una clave privada en texto plano, la firma sin presencia del usuario y un servicio de sincronización de claves de acceso en la nube independiente.
-
-**Abierto:** si las claves de acceso viven en una tienda separada o se integran en una entrada de cuenta, y qué plataformas están dentro del alcance de 2.6.0.
+Rechazado: un producto de solo extensión, una clave privada en texto plano, la firma sin presencia del usuario, un servicio de sincronización de claves de acceso en la nube independiente y un demonio WebAuthn local.
 
 ---
 
 ## 5. Componentes
 
 | Responsabilidad | Rol |
-|---------------|------|
+|----------------|------|
 | Registros de claves de acceso | Campos, emparejamiento de claves, fusión, lista de respaldo |
-| Integración con la tienda cifrada | Nuevo conjunto de registros y actualización del esquema |
-| Motor WebAuthn | Manejo de desafíos, codificación, construcción de aserciones |
-| Proveedores de plataforma | Registro del SO y puente hacia la app, por plataforma |
-| Copia de seguridad y transferencia | Lista de claves de acceso opcional, recifrado al restaurar |
-| Interfaz de usuario | Lista de claves de acceso, detalle, posibilidades de vinculación de cuentas |
+| Integración con la tienda cifrada | Nuevo conjunto de registros, actualización del esquema, recifrado al restaurar, fusión por identificador |
+| Motor WebAuthn | Manejo de desafíos, codificación COSE y CBOR, generación de claves ES256, firma de aserciones |
+| Proveedores de plataforma | Integración del proveedor de credenciales del SO para Windows, macOS, iOS/iPadOS y Android |
+| Importación y migración | Importación del sistema y de archivos de vendedores, cola de re-registro guiado |
+| Copia de seguridad y transferencia | Lista de claves de acceso en sincronización, compartición y exportación; recifrado al restaurar |
+| Interfaz de usuario | Visualización de claves de acceso en la entrada de bóveda correspondiente, pantallas de importación y re-registro |
 
 ---
 
 ## 6. Security properties
 
-- [ ] Se puede crear una clave de acceso desde un navegador o una app nativa a través del aviso del SO, con la app como proveedor.
-- [ ] La clave privada es texto cifrado en reposo y texto plano solo al firmar.
-- [ ] Una aserción requiere un gesto de presencia del usuario; no existe una ruta de firma silenciosa.
-- [ ] El emparejamiento entre la parte confiada y el identificador de usuario impide que una credencial se use para otro servicio.
-- [ ] El contador de firmas se actualiza tras una aserción y sobrevive a la copia de seguridad y la fusión.
-- [ ] Una clave de acceso recorre el contenedor de respaldo sellado y la transferencia local con recifrado.
-- [ ] Cada plataforma soportada documenta su ruta de proveedor; una plataforma sin soporte muestra un estado claro en lugar de fallar de forma opaca.
-- [ ] No se requiere ninguna extensión del navegador para la ruta principal.
+- [x] Se puede crear una clave de acceso desde un navegador o una app nativa a través del aviso del SO, con la app como proveedor, en Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+ y Android 14+.
+- [x] La clave privada es texto cifrado en reposo y texto plano solo al firmar.
+- [x] Una aserción requiere un gesto de presencia del usuario; no existe una ruta de firma silenciosa.
+- [x] El emparejamiento entre la parte confiada y el identificador de usuario impide que una credencial se use para otro servicio.
+- [x] El contador de firmas se actualiza tras una aserción y sobrevive a la copia de seguridad y la fusión.
+- [x] Una clave de acceso recorre el contenedor de respaldo sellado y la transferencia local con recifrado.
+- [x] Una plataforma sin proveedor almacena y sincroniza claves de acceso sin ofrecer creación ni inicio de sesión.
+- [x] No se requiere ninguna extensión del navegador para la ruta principal.
 
 ---
 
-## 7. Riesgos y partidas abiertas
+## 7. Riesgos y brechas residuales
 
-| Riesgo | Mitigación |
-|------|------------|
-| Las API de autenticador del SO difieren y pueden requerir registro o firma con privilegios | Prototipar las rutas de Windows y macOS con antelación; mantener estrecha la interfaz orientada a la app |
-| Linux no tiene una API de autenticador de plataforma uniforme | Mantener 2.6.0 para Windows y macOS; revisar Linux cuando se lance la plataforma |
-| Es fácil equivocarse en la atestación y la validación de la parte confiada | Preferir las API de plataforma; probar con servicios reales |
-| Las claves de acceso son de gran valor y difíciles de respaldar | Incluirlas en la copia de seguridad sellada y la transferencia desde el primer día |
-| Almacén separado versus registro integrado | Decidir antes del trabajo de esquema; el resto de la arquitectura favorece una tienda independiente |
-| La firma requiere una bóveda desbloqueada | Definir el flujo de desbloqueo y presencia; nunca guardar la clave de bóveda en un búfer de texto plano de larga duración |
-| Brechas en la cobertura del navegador | El demonio y la extensión son el recurso alternativo, no el plan |
+| Riesgo | Estado |
+|------|--------|
+| Las API de autenticador del SO difieren por plataforma y requieren registro del proveedor | Shipped por plataforma; la interfaz orientada a la app sigue estrecha |
+| Sin integración como autenticador de plataforma en Linux (planned) ni visionOS | Brecha conocida; la integración como autenticador de plataforma no se afirma en ninguno, y Linux solo almacena y sincroniza claves de acceso |
+| La atestación es `none` | Aceptado; una parte confiada que exige atestación no está soportada |
+| Las claves de acceso son de gran valor y difíciles de respaldar | Incluidas en la copia de seguridad sellada y la transferencia desde el primer día |
+| La firma requiere una bóveda desbloqueada | Puerta de presencia antes de firmar; la clave de bóveda nunca se guarda en un búfer de texto plano de larga duración |
+| Las builds anteriores no reciben claves de acceso en una transferencia | Un dispositivo en 2.4.0 o posterior recibe claves de acceso; una build anterior sigue sincronizando contraseñas y elementos de autenticador |
+| La cobertura del navegador difiere por plataforma | Documentada por plataforma en §3.3; Chrome en macOS usa claves de acceso guardadas, Safari las crea |
 
 ---
 
 ## 8. Provenance
 
-Resume el alcance de 2.6.0 según lo planeado; ninguna parte está implementada. Las superficies de API de la plataforma, los identificadores de paquete y las ubicaciones de origen se retienen según el modelo de divulgación del [índice](../documentation-set.md).
+Derivado del comportamiento shipped de la versión 2.4.0 y del historial de versiones públicas. Las superficies de API de la plataforma, los identificadores de paquete y las ubicaciones de origen se retienen según el modelo de divulgación del [índice](../documentation-set.md).

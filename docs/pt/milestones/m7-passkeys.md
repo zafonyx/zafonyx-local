@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Release** | 2.6.0 |
-| **Status** | Planned — apenas roadmap, sem implementação |
-| **Depende de** | M2 (presença por hardware), M4 (backup selado e mesclagem), M5 (padrão de armazenamento por registro) |
+| **Release** | 2.4.0 |
+| **Status** | Shipped |
+| **Depende de** | M2 (presença por hardware), M3 (armazenamento relacional criptografado), M4 (backup selado e mesclagem) |
 | **Desbloqueia** | — |
 | **Tema** | Armazenar credenciais WebAuthn e atuar como autenticador de plataforma |
 
@@ -12,15 +12,21 @@
 
 ## 1. Objetivo
 
-Armazenar passkeys no cofre e expor o Zafonyx Local como um autenticador de plataforma, para que um navegador ou aplicativo nativo possa criar e usar uma passkey sem uma extensão de navegador.
+Armazenar passkeys no cofre e expor o Zafonyx Local como um autenticador de plataforma, para que um navegador ou
+aplicativo nativo possa criar e usar uma passkey sem uma extensão de navegador.
 
-Sucesso significa: um usuário registra uma passkey em um site, o sistema operacional encaminha a solicitação ao Zafonyx Local, a credencial é criada ou uma asserção é assinada a partir do cofre criptografado, e o resultado retorna à relying party.
+Shipped na 2.4.0. Em uma plataforma com um provedor de sistema, o sistema operacional encaminha uma solicitação WebAuthn
+ao Zafonyx Local, a credencial é criada ou uma asserção é assinada a partir do cofre criptografado, e o resultado
+retorna à relying party. Uma plataforma sem provedor ainda armazena e sincroniza passkeys; ela não cria nem faz login
+em um site.
 
 ---
 
 ## 2. Problema
 
-O cofre armazena senhas e códigos de autenticador, mas não credenciais WebAuthn. À medida que os serviços migram para passkeys, um gerenciador de senhas que não consegue armazenar uma torna-se um registro parcial das contas de um usuário.
+Antes da 2.4.0, o cofre armazenava senhas, códigos de autenticador e tipos de entrada, mas não credenciais WebAuthn.
+À medida que os serviços migram para passkeys, um gerenciador de senhas que não consegue armazenar uma torna-se um
+registro parcial das contas de um usuário.
 
 Uma passkey não é uma senha nem uma semente de autenticador:
 
@@ -47,7 +53,9 @@ Passkeys também exigem uma integração com o sistema operacional. Uma implemen
 
 ### 3.2 Armazenamento de credenciais
 
-Registro conceitual:
+Uma passkey é seu próprio tipo de registro em seu próprio armazenamento dentro do armazenamento relacional criptografado.
+Um vínculo opcional não secreto associa uma passkey a uma entrada de conta, para que uma passkey salva apareça na
+entrada correspondente do cofre.
 
 Um registro de credencial contém um identificador público de credencial, o identificador da
 relying party, um user handle, a chave pública, a chave privada, um contador de assinatura
@@ -65,18 +73,21 @@ Regras principais:
 - O identificador da relying party e o user handle são necessários para associar uma asserção ao serviço e à conta corretos.
 - O contador de assinatura é preservado através de backup e mesclagem.
 
-**A alocação de armazenamento é uma decisão em aberto.** Uma proposta inicial anexava uma passkey a uma entrada de conta. Isso conflita com o invariante de um tipo de registro por armazenamento que os itens de autenticador, cartões e registros de cripto seguem. A forma recomendada é um armazenamento de passkeys separado e uma lista de passkeys no payload de backup, com um vínculo opcional não secreto a uma entrada de conta. Qualquer que seja a escolha, ela deve ser resolvida antes da implementação; veja [open-questions.md](../open-questions.md).
-
 ### 3.3 Autenticador de plataforma
 
-| Plataforma | Abordagem |
+| Plataforma | Provedor |
 |----------|----------|
-| Windows | Registrar-se no provedor de passkeys do SO para que prompts do sistema e do navegador possam ser encaminhados ao app |
-| macOS | Fornecer a integração com o provedor de credenciais do sistema |
-| Linux (planejado) | Não há provedor de passkeys uniforme no SO hoje; fora do escopo para 2.6.0 |
-| iOS / Android | Decisão de escopo pendente — veja [open-questions.md](../open-questions.md) |
+| Windows | Provedor de passkeys do Windows no Windows 11 22H2 ou posterior: ative o provedor de passkeys do Windows no app em Settings → Privacy, depois ative o Zafonyx Local em Windows Settings → Accounts → Passkeys → Advanced options e confirme com o Windows Hello. O Chrome e o Edge podem criar e usar passkeys; cada criação ou login pede para desbloquear com o Windows Hello ou o PIN. O Windows 10 armazena e sincroniza passkeys sem atuar como provedor |
+| macOS | Provedor de credenciais do sistema no macOS 14 ou posterior, ativado em System Settings → General → AutoFill & Passwords. O Safari pode criar novas passkeys; o Chrome pode usar passkeys já salvas. O Touch ID ou a senha do dispositivo desbloqueia uma solicitação |
+| iOS / iPadOS | Provedor de credenciais do sistema no iOS/iPadOS 17 ou posterior, ativado em Settings → General → AutoFill & Passwords. Os navegadores usam a folha do sistema, então o Zafonyx Local pode ser escolhido lá. O Face ID, o Touch ID ou a senha do dispositivo desbloqueia uma solicitação |
+| Android | Provedor de credenciais no Android 14 ou posterior; o Zafonyx Local pode ser escolhido como provedor de credenciais para apps e para o Chrome. Versões mais antigas do Android armazenam e sincronizam passkeys sem atuar como provedor |
 
-**Trabalho de padrões:** WebAuthn Level 2 ou posterior, codificação de chaves COSE, CBOR e suítes de assinatura ES256/EdDSA, usando bibliotecas mantidas em vez de primitivas escritas à mão.
+Nenhuma integração de autenticador de plataforma é alegada para Linux (planejado) ou visionOS. No Linux,
+as passkeys são apenas armazenadas e sincronizadas.
+
+**Trabalho de padrões:** WebAuthn Level 2 ou posterior, codificação de chaves COSE, CBOR e ES256 sobre chaves P-256,
+usando bibliotecas mantidas em vez de primitivas escritas à mão. O registro usa attestation `none`;
+attestation packed não é implementada.
 
 **Fluxo:**
 
@@ -100,15 +111,30 @@ O gesto do SO é a verificação de presença do usuário. Um autenticador de pl
 
 ### 3.5 Transferência
 
-Passkeys devem viajar no mesmo contêiner de backup selado que contas e itens de autenticador, recriptografadas sob a chave de destino. O padrão de mesclagem é o estabelecido no M4: mesmo identificador, o tempo de atualização mais recente vence.
+Passkeys viajam no mesmo contêiner de backup selado que contas e itens de autenticador — sincronização local,
+compartilhamento unidirecional e exportação de arquivo todos os carregam — recriptografadas sob a chave de destino.
+Uma passkey restaurada é associada à sua entrada de conta no dispositivo receptor.
 
-### 3.6 Daemon local e extensão de navegador (opcional, por último)
+Um dispositivo na 2.4.0 ou posterior recebe passkeys; uma build mais antiga ainda sincroniza senhas e
+itens de autenticador.
 
-Somente se o autenticador do sistema se mostrar insuficiente para um navegador ou sistema
-operacional suportado é que uma ponte local seria considerada, emparelhada com uma extensão de
-navegador complementar. Ela adicionaria uma superfície de ataque de rede local e manutenção por
-navegador, então é adiada até que o autenticador de plataforma seja entregue e a lacuna seja
-real. Nenhuma ponte está projetada ou agendada.
+### 3.6 Importação e re-registro guiado
+
+- **Importação do sistema:** na Apple, o iOS 26 ou o macOS 26 permite exportar do app Passwords para o
+  Zafonyx Local, com senhas, códigos de verificação e passkeys passando juntos. No Android 14 ou posterior,
+  importe do Google Password Manager.
+- **Importação de arquivo:** Apple Passwords (apenas dispositivos Apple), 1Password, Bitwarden, Chrome / Edge e
+  LastPass. Senhas e códigos de verificação vão para uma categoria com o nome do fornecedor. Um arquivo de exportação
+  não é criptografado e deve ser excluído após a importação.
+- O re-registro guiado enfileira sites para que uma nova passkey possa ser criada com o Zafonyx Local selecionado.
+  Ele não carrega material de chave privada; o usuário cria a nova passkey em cada site e remove a
+  cópia antiga somente depois que a nova estiver salva.
+
+### 3.7 Daemon local e extensão de navegador (não construído)
+
+Um daemon WebAuthn local e uma extensão de navegador complementar foram rejeitados como arquitetura. O
+provedor de credenciais do sistema operacional é o único caminho para passkeys; nenhum serviço WebAuthn de loopback ou
+extensão de navegador é distribuído ou planejado.
 
 ---
 
@@ -119,55 +145,56 @@ real. Nenhuma ponte está projetada ou agendada.
 | Autenticador de plataforma do sistema, não extensão primeiro | Experiência nativa, sem instalação por navegador, presença do usuário mediada pelo SO |
 | Chave privada criptografada sob a chave do cofre | Mesmo modelo em repouso que senhas e sementes de autenticador |
 | Assinar somente após um gesto do SO | Um autenticador de plataforma não deve emitir asserção sem presença do usuário |
-| Extensão de navegador adiada | O daemon é um fallback, não a arquitetura |
+| Armazenamento separado de passkeys com um vínculo opcional a uma entrada de conta | Corresponde ao invariante de um tipo de registro por armazenamento, mantendo a passkey visível em sua entrada do cofre |
 | Passkeys viajam pelo contêiner selado existente | Nenhum transporte novo; recriptografar por identificador |
+| Apenas provedores de plataforma, sem ponte local | Sem serviço de loopback e sem manutenção por navegador; o provedor do SO é a fronteira de segurança |
+| Attestation `none` | Nenhuma chave ou certificado de attestation é emitido; um relying party que exige attestation está fora do escopo |
 
-Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, assinatura sem presença do usuário e um serviço separado de sincronização de passkeys na nuvem.
-
-**Em aberto:** se as passkeys ficam em um armazenamento separado ou embutidas em uma entrada de conta, e quais plataformas estão no escopo para 2.6.0.
+Rejeitados: um produto apenas de extensão, uma chave privada em texto claro, assinatura sem presença do usuário, um serviço separado de sincronização de passkeys na nuvem e um daemon WebAuthn local.
 
 ---
 
 ## 5. Componentes
 
 | Responsabilidade | Papel |
-|---------------|------|
+|----------------|------|
 | Registros de passkey | Campos, chaves de correspondência, mesclagem, lista de backup |
-| Integração com o armazenamento criptografado | Novo conjunto de registros e uma atualização de esquema |
-| Motor WebAuthn | Tratamento de desafios, codificação, construção de asserções |
-| Provedores de plataforma | Registro no SO e a ponte para o app, por plataforma |
-| Backup e transferência | Lista opcional de passkeys, recriptografia na restauração |
-| UI | Lista de passkeys, detalhe, recurso de vínculo com conta |
+| Integração com o armazenamento criptografado | Novo conjunto de registros, atualização de esquema, recriptografia na restauração, mesclagem por identificador |
+| Motor WebAuthn | Tratamento de desafios, codificação COSE e CBOR, geração de chaves ES256, assinatura de asserções |
+| Provedores de plataforma | Integração com o provedor de credenciais do SO para Windows, macOS, iOS/iPadOS e Android |
+| Importação e migração | Importação do sistema e de arquivos de fornecedores, fila de re-registro guiado |
+| Backup e transferência | Lista de passkeys na sincronização, no compartilhamento e na exportação; recriptografia na restauração |
+| UI | Exibição de passkeys na entrada correspondente do cofre, telas de importação e re-registro |
 
 ---
 
 ## 6. Security properties
 
-- [ ] Uma passkey pode ser criada a partir de um navegador ou app nativo através do prompt do SO, com o app como provedor.
-- [ ] A chave privada é texto cifrado em repouso e texto claro apenas durante a assinatura.
-- [ ] Uma asserção exige um gesto de presença do usuário; não há caminho de assinatura silenciosa.
-- [ ] A correspondência de relying party e user handle impede que uma credencial seja usada para outro serviço.
-- [ ] O contador de assinatura é atualizado após uma asserção e sobrevive a backup e mesclagem.
-- [ ] Uma passkey faz ida e volta pelo contêiner de backup selado e pela transferência local com recriptografia.
-- [ ] Cada plataforma suportada documenta seu caminho de provedor; uma plataforma não suportada mostra um estado claro em vez de falhar de forma opaca.
-- [ ] Nenhuma extensão de navegador é necessária para o caminho principal.
+- [x] Uma passkey pode ser criada a partir de um navegador ou app nativo através do prompt do SO, com o app como provedor, no Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+ e Android 14+.
+- [x] A chave privada é texto cifrado em repouso e texto claro apenas durante a assinatura.
+- [x] Uma asserção exige um gesto de presença do usuário; não há caminho de assinatura silenciosa.
+- [x] A correspondência de relying party e user handle impede que uma credencial seja usada para outro serviço.
+- [x] O contador de assinatura é atualizado após uma asserção e sobrevive a backup e mesclagem.
+- [x] Uma passkey faz ida e volta pelo contêiner de backup selado e pela transferência local com recriptografia.
+- [x] Uma plataforma sem provedor armazena e sincroniza passkeys sem oferecer criação ou login.
+- [x] Nenhuma extensão de navegador é necessária para o caminho principal.
 
 ---
 
-## 7. Riscos e itens em aberto
+## 7. Riscos e lacunas residuais
 
-| Risco | Mitigação |
-|------|------------|
-| As APIs de autenticador do SO diferem e podem exigir registro ou assinatura privilegiados | Prototipar os caminhos de Windows e macOS cedo; manter a interface voltada ao app estreita |
-| Linux não tem uma API uniforme de autenticador de plataforma | Manter 2.6.0 para Windows e macOS; revisitar Linux quando a plataforma for entregue |
-| Attestation e validação de relying party são fáceis de errar | Preferir APIs de plataforma; testar com serviços reais |
-| Passkeys são de alto valor e difíceis de fazer backup | Incluí-las no backup selado e na transferência desde o primeiro dia |
-| Armazenamento separado vs registro embutido | Decidir antes do trabalho de esquema; o restante da arquitetura favorece um armazenamento separado |
-| A assinatura exige um cofre desbloqueado | Definir o fluxo de desbloqueio e presença; nunca manter a chave do cofre em um buffer de texto claro de longa duração |
-| Lacunas de cobertura de navegadores | O daemon e a extensão são o fallback, não o plano |
+| Risco | Status |
+|------|--------|
+| As APIs de autenticador do SO diferem por plataforma e exigem registro de provedor | Shipped por plataforma; a interface voltada ao app permanece estreita |
+| Sem integração de autenticador de plataforma no Linux (planejado) ou visionOS | Lacuna conhecida; a integração com autenticador de plataforma não é alegada em nenhum dos dois, e o Linux apenas armazena e sincroniza passkeys |
+| A attestation é `none` | Aceito; um relying party que exige attestation não é suportado |
+| Passkeys são de alto valor e difíceis de fazer backup | Incluídas no backup selado e na transferência desde o primeiro dia |
+| A assinatura exige um cofre desbloqueado | Portão de presença antes da assinatura; a chave do cofre nunca é mantida em um buffer de texto claro de longa duração |
+| Builds mais antigas não recebem passkeys em uma transferência | Um dispositivo na 2.4.0 ou posterior recebe passkeys; uma build mais antiga ainda sincroniza senhas e itens de autenticador |
+| A cobertura de navegadores difere por plataforma | Documentada por plataforma em §3.3; o Chrome no macOS usa passkeys salvas, o Safari as cria |
 
 ---
 
 ## 8. Provenance
 
-Resume o escopo de 2.6.0 conforme planejado; nenhuma parte dele está implementada. Superfícies de API de plataforma, identificadores de bundle e localizações de código-fonte são omitidos sob o modelo de divulgação no [índice](../documentation-set.md).
+Derivado do comportamento Shipped da versão 2.4.0 e do histórico público de releases. Superfícies de API de plataforma, identificadores de bundle e localizações de código-fonte são omitidos sob o modelo de divulgação no [índice](../documentation-set.md).

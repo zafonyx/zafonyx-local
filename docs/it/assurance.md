@@ -7,7 +7,7 @@ di tenere le lacune in evidenza anziché scoprirle in un questionario.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.5 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.4.1 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `ASR-nn` |
 | **Da leggere con** | [open questions](open-questions.md) per i limiti di ogni affermazione |
 
@@ -32,6 +32,9 @@ Le proprietà sono elencate per milestone; questa tabella indica come vengono ve
 | Una vecchia versione di protocollo è rifiutata prima della connessione | Tentativo di downgrade di versione | M4 |
 | Il ricevente non può scrivere nel vault del mittente | Tentativo di scrittura durante una sessione di condivisione | M4 |
 | I codici monouso importati corrispondono all’app di origine | Confronto con generatori di riferimento | M1 |
+| Una chiave privata passkey è ciphertext a riposo e viene rilasciata per la firma solo dopo presenza utente | Ispezione a riposo e test negativo che annulla il prompt di presenza | M7 |
+| Un’assertion richiede un gesto di presenza utente; non esiste un percorso di firma silenziosa | Tentativo di assertion senza gesto e con il vault bloccato | M7 |
+| Le passkey fanno round-trip attraverso backup e trasferimento, ri-cifrate; un peer più vecchio riceve solo password e codici | Controlli round-trip e cross-version tra peer | M7 |
 
 **`ASR-01`** Una proprietà di sicurezza è trattata come Shipped solo quando un test può fallire su di essa.
 Proprietà senza controllo eseguibile sono descritte come progettate, non come garantite.
@@ -54,8 +57,8 @@ dell’implementazione:
 - **Matrice dispositivi** per i tier di custodia, su hardware ed emulatori, incluso il percorso senza chip.
 - **Confronto comportamentale** dove la garanzia riguarda l’indistinguibilità — un token errato deve
   apparire esattamente come un PIN errato al peer.
-- **Test su servizio reale** per l’integrazione passkey una volta avviato il lavoro, non solo un mock
-  relying party.
+- **Controlli su piattaforma e browser** per la creazione e l’assertion delle passkey attraverso i
+  provider del sistema operativo supportati, non solo un mock relying party.
 
 **`ASR-03`** I test coprono il percorso di fallimento, non solo quello di successo. Una garanzia che
 regge solo quando nulla va storto non è una garanzia.
@@ -75,7 +78,7 @@ di una lacuna dichiarata.
 | **Nessuna verifica formale** | Il design è revisionato e testato, non dimostrato |
 | **Nessun bug bounty** | Le segnalazioni sono benvenute e accreditate; non sono retribuite |
 | **Nessun SBOM pubblicato** | Non ancora prodotto; disponibile su richiesta e previsto per una release futura |
-| **Nessuna affermazione di build riproducibile** | La distribuzione avviene tramite gli store di piattaforma; non rivendichiamo una build verificabile |
+| **Nessuna affermazione di build riproducibile** | Le build store sono distribuite tramite gli store di piattaforma; non rivendichiamo una build verificabile |
 | **Nessuna affermazione di sandbox runtime** | Un processo live iniettato è fuori ambito; vedere il [threat model](threat-model.md#5-rischio-residuo) |
 
 **`ASR-04`** L’assenza di un audit è dichiarata, non insinuata. Dove una garanzia si appoggia solo a test
@@ -85,8 +88,12 @@ di prima parte, questo documento lo dice.
 
 ## 4. Distribuzione e aggiornamenti
 
-**`ASR-05`** Le build sono distribuite tramite gli store di piattaforma, che firmano e consegnano gli
-aggiornamenti. Non c’è un canale di aggiornamento sideload e nessun auto-updater da un endpoint del vendor.
+**`ASR-05`** Le build store sono distribuite tramite gli store di piattaforma, che firmano e
+consegnano gli aggiornamenti. Non c’è un canale di aggiornamento sideload per una build store. La
+build single-machine è distribuita direttamente e legge inoltre una definizione di aggiornamento da
+`app.passwordsafevault.com`; tale definizione descrive la schermata di aggiornamento e non porta
+dati del vault — il suo nome server è elencato in
+[data-monitor §8](data-monitor.md#8-i-nomi-server-attesi-allow-list).
 
 **`ASR-06`** Un aggiornamento preserva il vault: l’identità del pacchetto è stabile tra le release e un
 cambio di custodia riscrive il wrap record anziché i contenuti del vault, quindi l’upgrade non
@@ -161,6 +168,7 @@ strumento automatizzato come co-autore.
 
 Costruito dalle liste di proprietà e dalle sezioni rischio di
 [M0](milestones/m0-foundation.md#7-security-properties) fino a
-[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), le regole di compatibilità in
+[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), le proprietà passkey in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), le regole di compatibilità in
 [open questions §3](open-questions.md#3-regole-di-compatibilità-e-aggiornamento) e
 [SECURITY.md](SECURITY.md). Nessun piano di test interno, tracker difetti o registro di impegno è riprodotto.

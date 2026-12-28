@@ -7,7 +7,7 @@ sin acuerdo de confidencialidad.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.4.1 (shipped); elementos planned marcados |
 | **Úsese con** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -19,13 +19,13 @@ bloque de preguntas estándar sea inaplicable en lugar de responderse.
 
 | Pregunta | Respuesta |
 |----------|--------|
-| ¿Dónde se alojan los datos de los clientes? | En el propio dispositivo del cliente. No operamos ningún servicio que los almacene — `DAT-01` |
-| ¿Qué regiones procesan los datos de los clientes? | Ninguna. No hay ningún procesamiento del lado del servidor que localizar |
-| ¿Quiénes son los subencargados? | Ninguno para el contenido del almacén. Las tiendas de plataforma gestionan las compras; un proveedor opcional de informes de fallos recibe solo datos de fallos — `DAT-08` |
-| ¿Cuál es el periodo de retención de los datos? | Lo que el cliente conserve localmente. No existe ninguna copia del lado del servidor — `DAT-09` |
+| ¿Dónde se alojan los datos de los clientes? | En el propio dispositivo del cliente. Ningún servicio almacena datos de la bóveda — `DAT-01` |
+| ¿Qué regiones procesan los datos de los clientes? | Ninguna región procesa datos de la bóveda; no salen del dispositivo. La compilación de máquina única registra un pedido y una titularidad con el servicio de pagos del vendedor |
+| ¿Quiénes son los subencargados? | Ninguno para el contenido de la bóveda. Las tiendas de plataforma gestionan las compras o, para la compilación de máquina única, lo hace el servicio de pagos del vendedor; un proveedor opcional de informes de fallos recibe solo datos de fallos — `DAT-08`, `DAT-11` |
+| ¿Cuál es el periodo de retención de los datos? | Lo que el cliente conserve localmente. No existe ninguna copia del lado del servidor de los datos de la bóveda — `DAT-09` |
 | ¿Puede acceder a nuestra bóveda? | No. La clave de bóveda nunca sale del dispositivo — `CRY-01` |
 | ¿Se pueden producir datos bajo una solicitud legal? | No tenemos datos de bóveda que producir. Esto se afirma como un hecho estructural, no como una promesa política — `DAT-01` |
-| ¿Cuál es el RTO/RPO para una interrupción del servicio? | No aplicable: sin servicio. La disponibilidad está limitada por el dispositivo y la tienda de la plataforma |
+| ¿Cuál es el RTO/RPO para una interrupción del servicio? | No aplicable: no hay ningún servicio cuya interrupción afecte a la bóveda. La disponibilidad está limitada por el dispositivo |
 
 **Si una fila del cuestionario no puede responderse como «no aplicable», dígalo por escrito en lugar de
 adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que un espacio en blanco.
@@ -37,12 +37,12 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 | Pregunta | Respuesta |
 |----------|--------|
 | ¿Qué plataformas? | Windows, macOS, iOS, visionOS y Android, desde una interfaz compartida. Linux está planned; la web no es compatible |
-| ¿Existe un agente, una extensión del navegador o un servicio en segundo plano? | No. La app es el cliente; no hay ningún componente de servidor ni extensión requerida |
+| ¿Existe un agente, una extensión del navegador o un servicio en segundo plano? | No. La app es el cliente; no hay ningún componente de servidor que usted opere ni extensión requerida |
 | ¿Cómo se despliega en una empresa? | Instalación por dispositivo a través de la distribución normal de apps de la plataforma. No existe una compilación específica de MDM; se aplica la gestión de plataforma estándar |
 | ¿Requiere una cuenta? | No. El uso como invitado es una ruta de primera clase — `DAT-07` |
-| ¿Funciona sin conexión? | Completamente, incluido el desbloqueo de pago una vez que la tienda ha verificado la titularidad |
+| ¿Funciona sin conexión? | Completamente, incluido el desbloqueo de pago una vez verificada la titularidad — por la tienda de plataforma o, para la compilación de máquina única, por una comprobación previa contra el endpoint de titularidad del vendedor |
 | ¿Existe una consola de administración? | No, y no hay ninguna prevista. No existe un lugar central donde existan datos de bóveda o listas de usuarios |
-| ¿Cómo se entregan las actualizaciones? | A través de las tiendas de la plataforma, que las firman — `ASR-05` |
+| ¿Cómo se entregan las actualizaciones? | A través de las tiendas de la plataforma, que las firman — `ASR-05`. La compilación de máquina única lee además una definición de actualización del endpoint de actualizaciones del vendedor |
 | ¿Podemos fijar una versión? | Según la capacidad de gestión de apps de su plataforma; una línea sustituida solo recibe correcciones críticas |
 
 ---
@@ -67,7 +67,7 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 | Pregunta | Respuesta |
 |----------|--------|
 | ¿Cómo se autentican los usuarios ante la bóveda? | Datos biométricos del SO, credencial del dispositivo o PIN de aplicación, según el nivel que admita el dispositivo |
-| ¿Está disponible SSO o SAML? | No. No hay ningún servidor con el que federarse ni una identidad central que afirmar |
+| ¿Está disponible SSO o SAML? | No. No operamos ningún servicio de identidad, y no hay ninguna identidad central que afirmar |
 | ¿Está disponible MFA? | La bóveda no tiene un inicio de sesión remoto basado en contraseña que proteger. La puerta de presencia es el control; los códigos basados en tiempo existen para las cuentas del usuario, no para nuestro producto |
 | ¿Cómo se maneja la separación de privilegios? | La app se ejecuta como el usuario; la separación es entre el usuario y el límite del chip de seguridad, no entre roles de la app — [threat model §2](threat-model.md#2-límites-de-confianza) |
 | ¿Qué sucede tras repetidos intentos fallidos de PIN? | Un número acotado de fallos activa un tiempo de reutilización y un nivel respaldado por chip alcanza además el límite de reintentos de hardware. Los umbrales exactos se retienen: consulte el [modelo de divulgación](documentation-set.md#modelo-de-divulgación) |
@@ -82,7 +82,7 @@ adivinar.** Una respuesta incorrecta en un formulario de proveedor es peor que u
 | ¿Hay telemetría que debamos desactivar? | No hay analítica de producto. Los informes de fallos están activados por defecto y se pueden desactivar en Ajustes; excluyen los datos de la bóveda — `DAT-04` |
 | ¿Cómo se cifran los datos en tránsito? | Las cargas útiles de transferencia están selladas bajo una sesión post-cuántica autenticada — `CRY-07` |
 | ¿Cómo se cifran los datos en reposo? | Cifrado autenticado por secreto, más un almacén relacional cifrado — `CRY-04`, `CRY-11` |
-| ¿Admite requisitos de residencia de datos? | No hay datos del lado del servidor que ubicar en una región |
+| ¿Admite requisitos de residencia de datos? | No hay datos de la bóveda en un servidor que ubicar en una región. Los registros de pedidos y titularidad de la compilación de máquina única residen con el servicio de pagos |
 | ¿Cómo eliminamos nuestros datos? | Localmente: elimine registros, ejecute el restablecimiento explícito o elimine los datos de la app. Una desinstalación puede dejar datos de la app en algunas plataformas, así que restablézcalo primero — `DAT-09` |
 | ¿Cumple el RGPD? | No hacemos declaraciones de cumplimiento en público. La arquitectura minimiza los datos personales a casi cero; evalúe eso frente a su propio régimen — [data protection §7](data-protection.md#7-postura-de-cumplimiento-expresada-claramente) |
 
@@ -120,11 +120,11 @@ declaración de cumplimiento con la que no hayamos sido evaluados.
 
 | Pregunta | Respuesta |
 |----------|--------|
-| Modelo de licencia | Compra única por tienda de plataforma, restaurada tras reinstalar. Sin suscripción, sin servidor de licencias |
-| ¿Se aplica la licencia del lado del servidor? | No existe ningún servidor. La titularidad se verifica con la tienda de la plataforma |
+| Modelo de licencia | Compra única: a través de las tiendas de plataforma o directamente para la compilación de máquina única. Restaurada tras reinstalar. Sin suscripción |
+| ¿Se aplica la licencia del lado del servidor? | No. La titularidad se verifica con la tienda de plataforma o, para la compilación de máquina única, contra el endpoint de titularidad del vendedor; la bóveda en sí nunca depende de que esa comprobación tenga éxito |
 | ¿Cuál es el canal de soporte? | El rastreador de issues público de este repositorio para preguntas sobre documentación; el canal privado en [SECURITY.md](SECURITY.md) para vulnerabilidades |
-| ¿Cuál es la hoja de ruta? | 2.4.0 tarjetas bancarias de cartera, 2.5.0 registros de respaldo de criptomonedas, 2.6.0 claves de acceso. Todo es diseño, no shipped — véase [milestones](milestones/00-overview.md) |
-| ¿Qué pasa si el vendedor desaparece? | La bóveda es local y el formato está documentado a nivel de diseño; los contenedores de respaldo son autónomos. La legibilidad a largo plazo depende de la disponibilidad de la tienda de la plataforma y de que el formato del texto cifrado permanezca estable — `CRY-02` |
+| ¿Cuál es la hoja de ruta? | 2.4.0 claves de acceso (shipped); 2.5.0 tarjetas bancarias de cartera y registros de respaldo de criptomonedas (planned) — véase [milestones](milestones/00-overview.md) |
+| ¿Qué pasa si el vendedor desaparece? | La bóveda es local y el formato está documentado a nivel de diseño; los contenedores de respaldo son autónomos. La legibilidad a largo plazo depende de que el formato del texto cifrado permanezca estable y, para un desbloqueo de pago, de la disponibilidad de la tienda o de una titularidad ya verificada — `CRY-02` |
 
 ---
 

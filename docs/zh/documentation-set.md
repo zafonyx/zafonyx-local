@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **涵盖版本** | 2.0 至 2.3.5（Shipped）及 2.4.0 至 2.6.0（Planned） |
+| **涵盖版本** | 2.0 至 2.4.1（Shipped）及 2.5.0（Planned） |
 | **受众** | 用户、安全评审、集成方、潜在客户 |
 | **不是** | 实现指南、审计报告，或替代您自己的威胁评估 |
 
@@ -21,6 +21,7 @@
 | [threat-model](threat-model.md) | 资产、对手方、信任边界、STRIDE 摘要、残余风险 |
 | [data-protection](data-protection.md) | 数据清单、外泄路径、第三方、保留、删除 |
 | [assurance](assurance.md) | 什么已验证、如何验证、什么未经认证、保密协议下证据 |
+| [data-monitor](data-monitor.md) | 观察应用自身网络流量并与声明对照的 macOS 与 Windows 动手操作指南 |
 | [enterprise-faq](enterprise-faq.md) | 采购形态答案、不适用列表、保密协议边界 |
 | [glossary](glossary.md) | 本文档集术语，一处定义 |
 | [open-questions](open-questions.md) | 未决范围决策、已知限制、如何阅读声明 |
@@ -82,9 +83,9 @@
 | M2 | [硬件信任根](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 需在场、硬件包裹的密保库密钥 |
 | M3 | [加密数据存储](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 带验证迁移的加密关系型存储 |
 | M4 | [零信任传输](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 密封备份容器、单向共享、后量子配对 |
-| M5 | [Wallet：银行卡](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | 账户 / Wallet / Securities 划分、卡记录 |
+| M5 | [Wallet：银行卡](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | 账户 / Wallet / Securities 划分、卡记录 |
 | M6 | [Wallet：加密货币](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | 仅存储的加密备份记录 |
-| M7 | [通行密钥](milestones/m7-passkeys.md) | 2.6.0 | Planned | 通行密钥存储与平台身份验证器 |
+| M7 | [通行密钥](milestones/m7-passkeys.md) | 2.4.0 | Shipped | 通行密钥存储与平台身份验证器 |
 
 阅读 [open-questions.md](open-questions.md) 了解未决范围决策与各声明极限。
 

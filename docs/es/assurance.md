@@ -6,7 +6,7 @@ permite a un revisor separar una garantía probada de una intención de diseño 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.4.1 (shipped); elementos planned marcados |
 | **Identificadores de afirmación** | `ASR-nn` |
 | **Léase con** | [preguntas abiertas](open-questions.md) para los límites de cada afirmación |
 
@@ -31,6 +31,9 @@ Las propiedades se listan por hito; esta tabla indica cómo se comprueban.
 | Versión antigua de protocolo rechazada antes de conectar | Intento de degradación | M4 |
 | El receptor no puede escribir en la bóveda del emisor | Intento de escritura durante la compartición | M4 |
 | Los códigos importados coinciden con la app origen | Verificación cruzada con generadores de referencia | M1 |
+| Una clave privada de clave de acceso es texto cifrado en reposo y se libera solo para firmar tras la presencia del usuario | Inspección en reposo y una prueba negativa cancelando el aviso de presencia | M7 |
+| Una aserción requiere un gesto de presencia del usuario; no existe una ruta de firma silenciosa | Intento de aserción sin gesto y con la bóveda bloqueada | M7 |
+| Las claves de acceso recorren la copia de seguridad y la transferencia ida y vuelta, recifradas; un par anterior recibe solo contraseñas y códigos | Pruebas de ida y vuelta y con pares de versión cruzada | M7 |
 
 **`ASR-01`** Una propiedad de seguridad solo es Shipped si una prueba puede fallar sobre ella. Sin prueba ejecutable, está **diseñada**, no garantizada.
 
@@ -47,7 +50,7 @@ Al nivel útil para un revisor, sin publicar un plan de pruebas que cartografiar
 - **Inyección de fallos** en los dos puntos que pueden perder datos: actualización del envoltorio y migración del almacén.
 - **Matriz de dispositivos** para niveles de custodia, hardware y emuladores, incluido sin chip.
 - **Comparación conductual** para indistinguibilidad — un token malo debe parecer un PIN malo ante el par.
-- **Pruebas en servicio real** para la integración de claves de acceso una vez iniciada, no solo un RP simulado.
+- **Comprobaciones de plataforma y navegador** para la creación y aserción de claves de acceso a través de los proveedores de sistema operativo admitidos, en lugar de solo un RP simulado.
 
 **`ASR-03`** Las pruebas cubren el fallo, no solo el éxito.
 
@@ -65,7 +68,7 @@ Expresado claramente: un revisor descubrirá estas lagunas; la sorpresa cuesta m
 | **Sin verificación formal** | Diseño revisado y probado, no demostrado |
 | **Sin bug bounty** | Informes bienvenidos y acreditados; no remunerados |
 | **Sin SBOM publicado** | No producido; bajo solicitud; publicación Planned |
-| **Sin afirmación de build reproducible** | Distribución vía tiendas de plataforma |
+| **Sin afirmación de build reproducible** | Las builds de tienda se distribuyen a través de las tiendas de plataforma; no afirmamos una build verificable |
 | **Sin sandbox de ejecución** | Proceso inyectado en vivo fuera de alcance — [modelo de amenazas](threat-model.md#5-riesgo-residual) |
 
 **`ASR-04`** La ausencia de auditoría se divulga. Cuando una garantía reposa solo en pruebas de primera parte, este documento lo dice.
@@ -74,7 +77,7 @@ Expresado claramente: un revisor descubrirá estas lagunas; la sorpresa cuesta m
 
 ## 4. Distribución y actualizaciones
 
-**`ASR-05`** Las builds pasan por tiendas de plataforma, que firman y entregan actualizaciones. Sin canal side-load ni auto-actualización desde un endpoint del vendedor.
+**`ASR-05`** Las builds de tienda se distribuyen a través de las tiendas de plataforma, que firman y entregan las actualizaciones. No hay canal de actualización side-load para una build de tienda. La compilación de máquina única se distribuye directamente y además lee una definición de actualización desde `app.passwordsafevault.com`; esa definición describe la pantalla de actualización y no lleva datos de la bóveda — su nombre de servidor se lista en [data-monitor §8](data-monitor.md#8-los-nombres-de-servidor-esperados-lista-de-permitidos).
 
 **`ASR-06`** Una actualización preserva la bóveda: identidad de paquete estable, el cambio de custodia reescribe el envoltorio y no el contenido; ni recifrado ni invalidación de compra.
 
@@ -137,6 +140,7 @@ Las afirmaciones llevan identificadores para citación y verificación automáti
 
 Construido a partir de las listas de propiedades y secciones de riesgo de
 [M0](milestones/m0-foundation.md#7-security-properties) a
-[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), reglas de compatibilidad en
+[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), las propiedades de claves de acceso en
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), las reglas de compatibilidad en
 [preguntas abiertas §3](open-questions.md#3-reglas-de-compatibilidad-y-actualización), y
 [SECURITY.md](SECURITY.md). Ningún plan de pruebas interno, seguimiento de defectos ni expediente de compromiso se reproduce aquí.

@@ -5,7 +5,7 @@ Kryptographisches Design von Zafonyx Local: welche Primitive was schützen, wo S
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); Passkey-Primitive Planned für 2.6.0 |
+| **Gilt für** | 2.0 bis 2.4.1 (ausgeliefert); Wallet-Datensätze nutzen dieselben Primitive |
 | **Claim-Kennungen** | `CRY-nn`, zitiert aus [Enterprise-FAQ](enterprise-faq.md) und [Zusicherung](assurance.md) |
 | **Geprüft gegen** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -60,7 +60,7 @@ gewrappter Tresorschlüssel  ──►  Tresorschlüssel (32 Byte, nur Speicher,
 | Session-Transport-Versiegelung | Authentifizierte Verschlüsselung, Richtungsschlüssel | Ein Schlüssel pro Richtung und Session | — | `CRY-07` |
 | Einmal-Codes | TOTP | SHA-1, SHA-256, SHA-512; Standardperioden und -ziffern | RFC 6238 | `CRY-08` |
 | Integritäts-Hashing | SHA-2-Familie | 256 Bit und mehr | FIPS 180-4 | `CRY-09` |
-| Elliptische-Kurven-Signaturen (Planned) | ES256 und EdDSA auf COSE-Schlüsseln | WebAuthn-Credential-Schlüssel | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Passkey-Signaturen | ES256 auf P-256-COSE-Schlüsseln | WebAuthn-Credential-Schlüssel | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Verschlüsselter relationaler Store | SQLCipher auf SQLite, Datenbankschlüssel | Weigert unverschlüsselten Store | — | `CRY-11` |
 | Zufall | OS CSPRNG | Jeder Schlüssel, jede Nonce, jedes Token, jede Session-PIN | — | `CRY-12` |
 
@@ -76,7 +76,7 @@ gewrappter Tresorschlüssel  ──►  Tresorschlüssel (32 Byte, nur Speicher,
 
 **`CRY-09`** SHA-2-Integrität mindestens 256 Bit. Weder MD5 noch SHA-1 für Integritätsentscheidungen.
 
-**`CRY-10`** Passkey-Signaturen ES256 und EdDSA auf COSE mit gepflegten Bibliotheken, keine Eigenbau-Primitive. Planned M7; nichts Shipped.
+**`CRY-10`** Passkey-Signaturen nutzen ES256 auf P-256-COSE-Schlüsseln mit gepflegten Bibliotheken, keine Eigenbau-Primitive. Registrierung nutzt None-Attestation. Eine Relying Party, die Attestation verlangt, wird nicht unterstützt. Ausgeliefert in 2.4.0.
 
 **`CRY-11`** Store unter abgeleitetem Datenbankschlüssel verschlüsselt. Build ohne bestätigte Verschlüsselungsschicht weigert Öffnen statt Klartext zu schreiben.
 
@@ -156,7 +156,7 @@ Vergleich von Vokabular mit anerkannten Quellen.
 | Passwort-Hash / KDF | RFC 9106 (Argon2) | Argon2id memory-hard |
 | Einmal-Passwörter | RFC 6238 (TOTP) | Parameter beim Import erhalten |
 | Transport-Authentifizierung | RFC 8446-Vokabular | Nicht TLS; ähnliches authentifiziertes Datensatzmodell |
-| WebAuthn-Credentials | WebAuthn L2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| WebAuthn-Credentials | WebAuthn L2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | Schwachstellen | ISO/IEC 29147, ISO/IEC 30111 | Verweist auf [SECURITY.md](SECURITY.md) |
 
 Eine Norm zu nennen beschreibt die Konstruktion; **nicht** Validierung, Zertifizierung oder Zulassung. Siehe [Zusicherung](assurance.md).
@@ -176,8 +176,9 @@ Eine Norm zu nennen beschreibt die Konstruktion; **nicht** Validierung, Zertifiz
 
 ## Provenance
 
-Abgeleitet vom ausgelieferten kryptographischen Verhalten 2.0–2.3.5 in
+Abgeleitet vom ausgelieferten kryptographischen Verhalten 2.0–2.4.1 in
 [M0](milestones/m0-foundation.md#33-kryptographie-und-schlüsselspeicherung),
 [M1](milestones/m1-secret-safe-vault.md#32-byte-basierte-geheimnisbehandlung),
 [M2](milestones/m2-hardware-root-of-trust.md),
-[M3](milestones/m3-encrypted-data-store.md), [M4](milestones/m4-zero-trust-transfer.md), M7 für geplante Signatur-Suiten. Plattform-APIs, Keystore-Namen, Wire-Formate und Kostenparameter unter [Offenlegungsmodell](documentation-set.md#offenlegungsmodell) zurückgehalten.
+[M3](milestones/m3-encrypted-data-store.md) und [M4](milestones/m4-zero-trust-transfer.md), mit
+[M7](milestones/m7-passkeys.md) für die Passkey-Signatur-Suite. Plattform-APIs, Keystore-Namen, Wire-Formate und Kostenparameter unter [Offenlegungsmodell](documentation-set.md#offenlegungsmodell) zurückgehalten.

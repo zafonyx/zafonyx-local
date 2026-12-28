@@ -6,7 +6,7 @@ Descrive l’architettura di sicurezza raggiunta, le garanzie mirate e le milest
 | | |
 |---|---|
 | **Document status** | Public |
-| **Copre** | Release 2.0–2.3.5 (Shipped) e 2.4.0–2.6.0 (Planned) |
+| **Copre** | Release 2.0–2.4.1 (Shipped) e 2.5.0 (Planned) |
 | **Pubblico** | Utenti, revisori sicurezza, integratori, clienti potenziali |
 | **Non è** | Guida implementativa, report di audit o sostituto della vostra valutazione delle minacce |
 
@@ -23,6 +23,7 @@ valutazione in 30 minuti, o da [00-overview](milestones/00-overview.md) per tutt
 | [threat-model](threat-model.md) | Asset, avversari, confini di fiducia, sintesi STRIDE, rischio residuo |
 | [data-protection](data-protection.md) | Inventario dati, percorsi di uscita, terze parti, conservazione, eliminazione |
 | [assurance](assurance.md) | Cosa è verificato, come, cosa non è certificato, prove sotto NDA |
+| [data-monitor](data-monitor.md) | Ricetta pratica per macOS e Windows per osservare il traffico di rete proprio dell’app e confrontarlo con l’affermazione |
 | [enterprise-faq](enterprise-faq.md) | Risposte in forma procurement, elenco N/A, confine NDA |
 | [glossary](glossary.md) | Ogni termine usato qui, definito una volta |
 | [open-questions](open-questions.md) | Decisioni di ambito aperte, limitazioni note, come leggere un’affermazione |
@@ -99,9 +100,9 @@ includete mai contenuti reali del vault.
 | M2 | [Radice di fiducia hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped su cinque piattaforme | Chiave vault hardware-wrapped, rilasciata solo con presenza utente |
 | M3 | [Archivio dati cifrato](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Store relazionale cifrato con migrazione verificata |
 | M4 | [Trasferimento zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contenitore backup sigillato, condivisione unidirezionale, pairing post-quantum |
-| M5 | [Wallet: carte bancarie](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Divisione Account / Wallet / Securities, record carte |
+| M5 | [Wallet: carte bancarie](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Divisione Account / Wallet / Securities, record carte |
 | M6 | [Wallet: criptovalute](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Record backup crypto solo storage |
-| M7 | [Passkey](milestones/m7-passkeys.md) | 2.6.0 | Planned | Storage passkey e authenticator di piattaforma |
+| M7 | [Passkey](milestones/m7-passkeys.md) | 2.4.0 | Shipped | Storage passkey e authenticator di piattaforma |
 
 Leggere [open-questions.md](open-questions.md) per decisioni di ambito aperte e limiti di ogni affermazione.
 

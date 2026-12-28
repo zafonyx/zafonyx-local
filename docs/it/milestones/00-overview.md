@@ -1,7 +1,7 @@
 # 00 — Panoramica milestone
 
 **Prodotto:** Zafonyx Local
-**Linea di release corrente:** 2.3.5
+**Linea di release corrente:** 2.4.1
 **Piattaforme:** Windows, macOS, iOS, visionOS, Android (Linux Planned; web non supportato)
 **Modello:** Local-first. Il vault e la sua chiave restano sul dispositivo; nessun server detiene l’uno o l’altro.
 
@@ -23,7 +23,7 @@ Correlati: [cryptography](../cryptography.md) per la gerarchia chiavi completa,
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Servizi applicativi                                           │
-│  record account · record authenticator                        │
+│  record authenticator · record passkey                        │
 │  record carte / crypto (planned) · store cifrato              │
 │  contenitore di backup · sessione di trasferimento · clipboard│
 │  security scoring · entitlement di acquisto                   │
@@ -71,13 +71,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Wallet: carte bancarie]
   M5 --> M6[M6 Wallet: criptovalute]
-  M5 --> M7[M7 Passkey]
-  M2 --> M7
+  M2 --> M7[M7 Passkey]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 e M3 sono indipendenti ma alimentano entrambi M4.
 - M4 richiede il layer wrapped-key per la database key e il database cifrato come target di merge transazionale.
-- M5 / M6 / M7 sono additivi: non devono riaprire decisioni storage o crypto di M1–M4.
+- M7 è stata Shipped nella 2.4.0 e si basa sullo store cifrato e sul contenitore sigillato, non su M5.
+- M5 / M6 restano additive: non devono riaprire decisioni storage o crypto di M1–M4.
 
 ---
 
@@ -91,7 +93,7 @@ graph LR
 | 4 | Nessun segreto in log, crash report o output diagnostico | Token, PIN, password, seed authenticator e pairing code grezzi esclusi |
 | 5 | La riservatezza copre contenuto e metadata | Nomi categoria, titoli, note e conteggi non devono trapelare nel corpo backup o trasferimento |
 | 6 | Nessun downgrade silenzioso | I peer vecchi sono rifiutati anziché serviti un protocollo più debole |
-| 7 | Uno schema per tipo di record | Account, item authenticator, carte e backup crypto hanno ciascuno store e chiave backup propri |
+| 7 | Uno schema per tipo di record | Account, item authenticator, passkey, carte e backup crypto hanno ciascuno store e chiave backup propri |
 | 8 | Local-first | Nessun relay cloud, chiave lato server, account richiesto per funzione vault |
 | 9 | Il PIN di blocco dispositivo è una credenziale dispositivo | Mai trasmesso, mai chiave di trasferimento, mai in plaintext dove l’hardware può sigillare |
 | 10 | La presenza utente è richiesta per rilasciare la chiave | Un processo background non può unwrap il vault leggendo un file |
@@ -111,7 +113,7 @@ La colonna protezione descrive la release corrente. Dove una minaccia era copert
 | File di backup rubato | Documento intero sigillato sotto chiave derivata da passphrase; nessun metadata in chiaro (M4) |
 | Peer vecchio che forza scambio più debole | Versione protocollo esplicita; peer vecchi rifiutati; nessun fallback (M4) |
 | Brute force offline del PIN app | Contatore hardware o wrap memory-hard (M2); rischio residuo solo su dispositivi senza hardware di sicurezza |
-| Tipo di record opzionale che trapeli nei dati account | Uno store per tipo; l’account store non contiene mai carta, seed o passkey (M5–M7) |
+| Tipo di record opzionale che trapeli nei dati account | Uno store per tipo; l’account store non contiene mai carta, seed o passkey (M7 Shipped; M5–M6 Planned) |
 | Uso silenzioso di passkey | Un gesto piattaforma è richiesto per ogni assertion (M7) |
 
 **Rischio residuo accettato:** un processo che è già lo stesso utente e può osservare l’app durante un’operazione crittografica. L’hardware wrapping indurisce copie offline e memoria a riposo; non sconfigge l’iniezione di codice. Vedere [open-questions.md](../open-questions.md) §4 per l’estensione di ogni affermazione.
@@ -146,9 +148,8 @@ La colonna protezione descrive la release corrente. Dove una minaccia era copert
 | 2.2.7 | M2 | Shipped | Custodia chiave condizionata da presenza con chip di sicurezza |
 | 2.2.8 | M3 | Shipped | Database relazionale cifrato |
 | 2.3.0 | M4 | Shipped | Contenitore backup passphrase, condivisione unidirezionale, pairing post-quantum |
-| 2.4.0 | M5 | Planned | Account / Wallet / Securities, carte bancarie |
-| 2.5.0 | M6 | Planned | Record backup criptovalute |
-| 2.6.0 | M7 | Planned | Passkey |
+| 2.4.0 | M7 | Shipped | Storage passkey, authenticator di piattaforma, import, sync |
+| 2.5.0 | M5, M6 | Planned | Account / Wallet / Securities, carte bancarie e record backup criptovalute |
 
 ---
 

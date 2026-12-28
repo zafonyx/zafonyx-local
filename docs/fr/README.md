@@ -7,7 +7,7 @@ est conçu pour le protéger, et ce qu'il ne revendique pas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | Versions 2.0 à 2.3.5 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
+| **S'applique à** | Versions 2.0 à 2.4.1 (Shipped) et 2.5.0 (Planned) |
 | **Public cible** | Revues de sécurité, équipes d'achat, intégrateurs, utilisateurs |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -37,13 +37,12 @@ d'achat, et [SECURITY.md](SECURITY.md) si vous signalez une vulnérabilité.
   l'un ou l'autre, pas de synchronisation cloud, pas de compte requis pour utiliser le coffre.
 - **Cinq plateformes** depuis une interface partagée : Windows, macOS, iOS, visionOS et Android. Linux est
   Planned ; le web n'est pas supporté et n'est pas prévu à court terme.
-- **Achat unique** via les boutiques de plateforme. Pas d'abonnement ni de serveur de licence.
-- **Shipped** jusqu'à la 2.3.5 : clé de coffre enveloppée matériel, libérée seulement après présence utilisateur ;
+- **Achat unique.** Via les boutiques de plateforme, ou directement pour la build monoposte. Pas d'abonnement.
+- **Shipped** jusqu'à la 2.4.1 : clé de coffre enveloppée matériel, libérée seulement après présence utilisateur ;
   magasin relationnel chiffré avec migration vérifiée ; conteneur de sauvegarde scellé ; transfert
-  post-quantique authentifié ; authentificateur intégré.
-- **Planned** : cartes bancaires dans une section Wallet (2.4.0), sauvegardes de records crypto (2.5.0),
-  passkeys en authentificateur de plateforme (2.6.0). Le contenu Planned est de la conception, pas un comportement
-  Shipped, et est indiqué comme tel partout où il apparaît.
+  post-quantique authentifié ; authentificateur intégré ; passkeys comme authentificateur de plateforme.
+- **Planned** : une section Wallet pour les cartes bancaires et les sauvegardes de records crypto (2.5.0). Le contenu
+  Planned est de la conception, pas un comportement Shipped, et est indiqué comme tel partout où il apparaît.
 
 ---
 
@@ -100,9 +99,11 @@ Les relecteurs doivent écarter toute lecture plus forte que cette liste :
   et la mémoire au repos ; ce n'est pas un bac à sable d'exécution.
 - **Pas de cloud, pas de sync, pas de récupération.** Pas de coffre côté serveur, pas d'escrow de clé, aucun moyen
   de récupérer une phrase secrète de sauvegarde oubliée. C'est une propriété de conception, pas une fonctionnalité manquante.
-- **Pas de licence appliquée par serveur.** Il n'y a pas de serveur ; l'habilitation est vérifiée auprès de la
-  boutique de plateforme, pas d'un service de licence.
-- **Les jalons Planned sont des conceptions.** M5–M7 décrivent un périmètre prévu ; ce n'est pas un comportement
+- **Pas de coffre détenu par un serveur, pas de licence appliquée par serveur.** Aucun serveur ne détient de
+  données de coffre, de clé d'escrow ni de copie de votre coffre. La boutique de plateforme — ou, pour la build
+  monoposte, le point de terminaison d'habilitation du vendeur — est consultée pour confirmer un achat ; ni l'un
+  ni l'autre ne reçoit de données de coffre.
+- **Les jalons Planned sont des conceptions.** M5–M6 décrivent un périmètre prévu ; ce n'est pas un comportement
   Shipped et aucune garantie n'existe tant que ce n'est pas publié.
 
 ---

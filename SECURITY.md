@@ -6,7 +6,7 @@ English is canonical for meaning.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.5 |
+| **Applies to** | Releases 2.0 through 2.4.1 |
 | **Canonical locale** | [docs/en/SECURITY.md](docs/en/SECURITY.md) |
 
 ---

@@ -56,8 +56,10 @@ Gerät und wird nie unverpackt gespeichert. [Kryptographie §1](cryptography.md#
 
 ## Datensätze und Speicher
 
-**Datensatztyp** — Klasse gespeicherter Einträge mit eigenem Store und eigenem Backup-Schlüssel: Konten, Authenticator-Einträge, Bankkarten, Krypto-Datensätze, Passkeys. Typen teilen nie eine Liste.
+**Datensatztyp** — Klasse gespeicherter Einträge mit eigenem Store und eigenem Backup-Schlüssel: Konten, Authenticator-Einträge, Passkeys, Bankkarten (Planned), Krypto-Datensätze (Planned). Typen teilen nie eine Liste.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-und-informationsarchitektur)
+
+**Passkey** — Ein WebAuthn-Credential, gespeichert in eigener Datensatzmenge innerhalb des verschlüsselten Tresors. Der private Schlüssel ist Chiffretext und wird nur nach einer Nutzerpräsenz-Geste zum Signieren freigegeben; ein optionaler nicht-geheimer Link hängt ihn an einen Kontoeintrag. [M7](milestones/m7-passkeys.md)
 
 **Konten-Store** — Ursprüngliches Kategorie-zu-Einträgen-Modell für Logins. Nichts anderes.
 

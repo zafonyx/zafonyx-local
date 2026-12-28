@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Lanzamiento** | 2.5.0 |
-| **Status** | Planned — forma de registro fijada en el diseño 2.4.0 para no volver a abrirla |
+| **Status** | Planned — forma de registro fijada en el diseño de Cartera para no volver a abrirla |
 | **Depende de** | M5 (página de cartera, patrón de tienda por registro) |
 | **Desbloquea** | — |
 | **Tema** | Almacenar copias de seguridad cripto sin convertirse en una cartera cripto |
@@ -45,7 +45,7 @@ M5 rechazó una lista de cartera compartida con un campo de tipo por la misma ra
 | Almacenamiento | Su propia lista plana de registros, del mismo estilo que los elementos de autenticador y las tarjetas |
 | Clave de respaldo | Su propia lista opcional en la carga útil de respaldo |
 | Fusión | Recifrar por identificador, después de las tarjetas |
-| Compatibilidad | Una compilación 2.4.0 ignora la lista cripto; una compilación 2.5.0 la fusiona; se omite una lista vacía |
+| Compatibilidad | Una compilación anterior a 2.5.0 ignora la lista cripto; una compilación 2.5.0 la fusiona; se omite una lista vacía |
 
 ### 3.2 Campos
 
@@ -170,4 +170,4 @@ Rechazados: tipos de cuenta, una lista de cartera compartida, generación de sem
 
 ## 8. Provenance
 
-Resume el alcance de 2.5.0 según lo previsto. Las claves de almacenamiento y las ubicaciones de origen se retienen según el modelo de divulgación del [índice](../documentation-set.md).
+Resume el alcance de 2.5.0 según lo previsto, junto con las tarjetas bancarias en la misma versión de Cartera. Las claves de almacenamiento y las ubicaciones de origen se retienen según el modelo de divulgación del [índice](../documentation-set.md).

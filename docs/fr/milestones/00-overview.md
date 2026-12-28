@@ -1,7 +1,7 @@
 # 00 — Vue d'ensemble des jalons
 
 **Produit:** Zafonyx Local
-**Ligne de version actuelle:** 2.3.5
+**Ligne de version actuelle:** 2.4.1
 **Plateformes:** Windows, macOS, iOS, visionOS, Android (Linux Planned ; web non supporté)
 **Modèle:** Local-first. Coffre et clé sur l'appareil ; aucun serveur ne détient l'un ou l'autre.
 
@@ -23,7 +23,7 @@ Voir : [cryptographie](../cryptography.md) pour la hiérarchie de clés,
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Services applicatifs                                          │
-│  comptes · authentificateur · cartes / crypto (Planned)     │
+│  authentificateur · passkeys · cartes / crypto (Planned)    │
 │  magasin chiffré · conteneur sauvegarde · session transfert  │
 │  presse-papiers · score sécurité · habilitation achat       │
 └───────────────┬───────────────────────────────────────────────┘
@@ -68,13 +68,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Wallet : cartes bancaires]
   M5 --> M6[M6 Wallet : cryptomonnaie]
-  M5 --> M7[M7 Passkeys]
-  M2 --> M7
+  M2 --> M7[M7 Passkeys]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 et M3 sont indépendants mais alimentent M4.
 - M4 a besoin de l'enveloppe pour la clé base et de la base transactionnelle pour fusion.
-- M5 / M6 / M7 sont additifs : ne rouvrent pas les décisions M1–M4.
+- M7 a été livré en 2.4.0 et s'appuie sur le magasin chiffré et le conteneur scellé, pas sur M5.
+- M5 / M6 restent additifs : ne rouvrent pas les décisions M1–M4.
 
 ---
 
@@ -88,7 +90,7 @@ graph LR
 | 4 | Pas de secret dans journaux, plantages, diagnostic | Jetons, PIN, mots de passe, seeds, codes appariement exclus |
 | 5 | Confidentialité contenu et métadonnées | Catégories, titres, notes, comptes scellés en sauvegarde / transfert |
 | 6 | Pas de rétrogradation silencieuse | Pairs anciens refusés |
-| 7 | Un schéma par type d'enregistrement | Comptes, auth., cartes, crypto : magasins et clés sauvegarde séparés |
+| 7 | Un schéma par type d'enregistrement | Comptes, auth., passkeys, cartes et sauvegardes crypto : magasins et clés sauvegarde séparés |
 | 8 | Local-first | Pas de relais cloud, pas de clé serveur, pas de compte requis |
 | 9 | PIN verrou appareil = identifiant appareil | Jamais transmis, jamais clé transfert, jamais en clair si matériel scelle |
 | 10 | Présence requise pour libérer la clé | Processus arrière-plan ne peut pas déballer en lisant un fichier |
@@ -108,7 +110,7 @@ La colonne protection décrit la version actuelle. Si une menace n'était que pa
 | Fichier sauvegarde volé | Document entier scellé phrase ; pas de métadonnées claires (M4) |
 | Pair imposant échange faible | Version protocole ; refus pairs anciens (M4) |
 | Force brute hors ligne PIN app | Compteur matériel ou enveloppe coûteuse (M2) |
-| Type optionnel dans données compte | Un magasin par type (M5–M7) |
+| Type optionnel dans données compte | Un magasin par type ; le magasin comptes ne détient jamais carte, seed ou passkey (M7 Shipped ; M5–M6 Planned) |
 | Usage passkey silencieux | Geste plateforme pour chaque assertion (M7) |
 
 **Risque résiduel accepté :** processus même utilisateur observant l'app pendant une opération crypto. Voir [open-questions.md](../open-questions.md) §4.
@@ -143,9 +145,8 @@ La colonne protection décrit la version actuelle. Si une menace n'était que pa
 | 2.2.7 | M2 | Shipped | Garde clé puce, présence |
 | 2.2.8 | M3 | Shipped | Base relationnelle chiffrée |
 | 2.3.0 | M4 | Shipped | Sauvegarde scellée, partage unidirectionnel, appariement PQ |
-| 2.4.0 | M5 | Planned | Account / Wallet / Securities, cartes |
-| 2.5.0 | M6 | Planned | Sauvegardes crypto |
-| 2.6.0 | M7 | Planned | Passkeys |
+| 2.4.0 | M7 | Shipped | Stockage passkeys, authentificateur plateforme, import, synchronisation |
+| 2.5.0 | M5, M6 | Planned | Account / Wallet / Securities, cartes bancaires et sauvegardes crypto |
 
 ---
 

@@ -70,7 +70,7 @@ Une entrée : titre, mot de passe, note optionnelle, dernière mise à jour. Seu
 
 ### 3.5 Déverrouillage payant
 
-- Achat non consommable unique via boutiques.
+- Achat non consommable unique : via les boutiques de plateforme, ou directement pour la build monoposte.
 - Restauration supportée, usage hors ligne après habilitation vérifiée.
 
 ### 3.6 Empaquetage
@@ -143,7 +143,7 @@ Propriétés M0 historiques : comportement Shipped, pas nouveau plan de test.
 - Secrets en texte immuable (M1).
 - Réécritures document entier → écritures partielles (M3).
 - Chemin sauvegarde = trou confidentialité (M4).
-- Habilitation vérifiée boutique ; pas de licence serveur, accepté.
+- Habilitation vérifiée auprès de la boutique plateforme, ou pour la build monoposte auprès du point de terminaison d'habilitation du vendeur. Accepté : pas de service de licence devant le coffre, donc le produit vend de la commodité plutôt qu'un abonnement.
 
 ---
 

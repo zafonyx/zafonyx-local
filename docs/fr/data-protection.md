@@ -6,9 +6,9 @@ sont impliqués. Pour un DPO ou un juriste évaluant un produit local-first, pas
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.4.1 (Shipped) ; éléments Planned indiqués |
 | **Identifiants de revendication** | `DAT-nn` |
-| **Point clé** | Aucun service ne stocke les données client : la plupart des questions fournisseur = « non applicable » |
+| **Point clé** | Aucun service ne stocke les données du coffre : la plupart des questions fournisseur = « non applicable » ; la build monoposte dispose de points de terminaison de commande et d'habilitation qui détiennent des enregistrements, jamais de contenu de coffre — `DAT-11` |
 
 Ce document décrit la conception prévue du traitement des données. Ce n'est pas un avis juridique ;
 l'absence de certification est dite clairement — voir [assurance](assurance.md).
@@ -22,11 +22,19 @@ Pas de sync cloud, pas de clé serveur, pas d'escrow ni sauvegarde distante. L'o
 derrière Zafonyx Local ne détient, ne traite ni n'accède au coffre client,
 et ne peut pas le produire sur demande — y compris de nous vers un client ou inversement.
 
+Un petit ensemble de points de terminaison de service existe pour la build monoposte — une définition
+de mise à jour, une API de commande et de paiement, et une vérification d'habilitation d'appareil. Ils
+détiennent des enregistrements de commande et d'habilitation, jamais de contenu de coffre. Ils sont
+listés par hôte dans [data-monitor §8](data-monitor.md#8-les-noms-de-serveur-attendus-liste-autorisée)
+et au §3 ci-dessous.
+
 Trois conséquences, réponse à une large part des questionnaires fournisseur :
 
 1. Pas de sous-traitant sur le contenu du coffre : rien n'est transmis.
 2. Pas de transfert transfrontalier des données coffre : pas de transfert.
-3. Pas de durée de rétention serveur : pas de copie serveur. La rétention est ce que l'utilisateur garde sur son appareil.
+3. Pas de durée de rétention serveur pour les données du coffre : pas de copie serveur. La rétention
+   d'un coffre est ce que l'utilisateur garde sur son appareil. Les enregistrements de commande et
+   d'habilitation détenus par le point de terminaison de paiement ont leur propre rétention — voir §5.
 
 **`DAT-02`** L'organisation n'est ni responsable de traitement ni sous-traitant du contenu du coffre. L'utilisateur détient ses données ; la clé ne quitte jamais son appareil.
 
@@ -36,14 +44,14 @@ Trois conséquences, réponse à une large part des questionnaires fournisseur :
 
 | Données | Sur appareil | Chiffré | Peut quitter l'appareil |
 |------|------------------|-----------|----------------------|
-| Mots de passe, seeds TOTP, secrets cartes, matériel récupération crypto | Oui | Oui, par enregistrement | Seulement dans conteneur scellé créé ou envoyé par l'utilisateur |
+| Mots de passe, seeds TOTP, clés privées passkey, secrets cartes (Planned), matériel récupération crypto (Planned) | Oui | Oui, par enregistrement | Seulement dans conteneur scellé créé ou envoyé par l'utilisateur |
 | Catégories, titres, notes | Oui | Métadonnées confidentielles, pas chiffrement individuel au repos | Seulement dans conteneur scellé |
 | Clé de coffre | Non — mémoire après présence | n/a | Jamais |
 | Enregistrement d'enveloppe | Oui | Contient seulement la clé enveloppée | Jamais |
 | PIN application | Pas de copie lisible | Scellé matériel si disponible | Jamais |
 | Phrase secrète sauvegarde | Non | Jamais stockée | Jamais |
 | Jeton d'appariement | Affiché, non stocké | n/a | Jamais transmis |
-| Habilitation achat | Détenue par boutique plateforme | n/a | Seulement vers la boutique émettrice |
+| Habilitation achat | Builds boutique : détenue par la boutique plateforme. Build monoposte : détenue par l'appareil, confirmée auprès du point de terminaison d'habilitation du vendeur | n/a | Builds boutique : seulement vers la boutique émettrice. Build monoposte : une requête d'habilitation vers `app.circlecoin.me` |
 | Données plantage / diagnostic | Activé par défaut ; opt-out Réglages | Pas de données coffre | Oui, vers fournisseur plantages si activé |
 | Analytique d'usage | **Aucune collecte** | n/a | n/a |
 
@@ -56,7 +64,10 @@ Excluent coffre, mots de passe, presse-papiers, PIN, seeds et métadonnées. Cha
 
 ## 3. Chemins de sortie
 
-Quatre chemins : actions utilisateur, plantages (opt-out Réglages), ou achats imposés par la plateforme. Rien d'autre ne quitte l'appareil.
+Sept chemins : actions utilisateur (export de sauvegarde, transfert LAN ou partage unidirectionnel),
+rapports de plantage activés par défaut (opt-out Réglages), flux d'achat imposés par la plateforme, et
+les appels de service propres à la build monoposte — une définition de mise à jour, une API de commande
+et de paiement, et une vérification d'habilitation d'appareil. Rien d'autre ne quitte l'appareil.
 
 | Chemin | Déclencheur | Contenu | Protection |
 |------|---------|---------|------------|
@@ -64,6 +75,9 @@ Quatre chemins : actions utilisateur, plantages (opt-out Réglages), ou achats i
 | Transfert LAN ou partage unidirectionnel | Action utilisateur, par session | Catégories et secrets sélectionnés | Session post-quantique authentifiée ; livraison unique ; unidirectionnel côté émetteur |
 | Achat plateforme | Action utilisateur | Transaction boutique | Entièrement sous conditions de la boutique |
 | Rapport plantage | Défaut on ; opt-out | Pile et environnement, pas coffre | Seul tiers recevant quoi que ce soit |
+| Définition de mise à jour (build monoposte) | Lorsqu'une mise à jour est vérifiée, ou que l'écran de mise à jour est chargé | Une requête de version ; aucune donnée de coffre | Requête HTTPS vers `app.passwordsafevault.com` ; la réponse décrit seulement l'écran de mise à jour |
+| Commande et paiement (build monoposte) | Action utilisateur, lors de l'achat de l'application | Métadonnées de commande et de paiement ; aucune donnée de coffre | Requête HTTPS vers `api.circlecoin.me` ; le flux de paiement est celui de ce service |
+| Vérification d'habilitation (build monoposte) | Lorsque l'application vérifie si cet appareil a payé | Une requête d'habilitation d'appareil ; aucune donnée de coffre | Requête HTTPS vers `app.circlecoin.me` |
 
 **`DAT-05`** Le PIN de verrouillage appareil n'est jamais transmis, jamais identifiant de transfert, jamais stocké lisiblement. Le partage utilise un PIN de session affiché sur l'appareil émetteur.
 
@@ -78,10 +92,18 @@ Quatre chemins : actions utilisateur, plantages (opt-out Réglages), ou achats i
 | Apple App Store, Google Play, Microsoft Store | Achat unique et restauration | Transaction et habilitation, comme toute app payante |
 | Fournisseur plantages optionnel | Plantages tant que reporting activé | Données techniques, jamais coffre |
 | Connexion sociale optionnelle (Google, Apple) | Si choisie pour la surface profil | Fait de connexion et profil de base partagé |
+| Service de commande et de paiement (build monoposte) | Traite la commande, encaisse le paiement et enregistre l'habilitation | Métadonnées de commande et d'habilitation, comme pour tout achat direct ; jamais de données de coffre |
+| Point de terminaison de définition de mise à jour (build monoposte) | Sert la définition de l'écran de mise à jour | La requête de version ; jamais de données de coffre |
 
 **`DAT-07`** Connexion sociale optionnelle, surface compte/profil seulement. Coffre pleinement utilisable en invité ; aucune fonction coffre ne dépend d'un compte connecté.
 
-**`DAT-08`** Aucun autre tiers. Pas d'analytique, publicité, courtier de données, ni sous-traitant sur le contenu du coffre.
+**`DAT-08`** Aucun autre tiers au-delà des lignes ci-dessus. Pas de fournisseur d'analytique, de réseau publicitaire, de courtier de données, ni de sous-traitant traitant le contenu du coffre.
+
+**`DAT-11`** L'ensemble complet des noms de serveur que l'application contacte est publié dans
+[data-monitor §8](data-monitor.md#8-les-noms-de-serveur-attendus-liste-autorisée). Aucun d'eux ne reçoit
+le contenu du coffre, les métadonnées des entrées ni la clé du coffre. Une connexion attribuée au processus
+de l'application qui nomme tout autre serveur est inattendue et doit être signalée via
+[SECURITY.md](SECURITY.md).
 
 ---
 
@@ -94,7 +116,7 @@ Quatre chemins : actions utilisateur, plantages (opt-out Réglages), ou achats i
 | Réinitialisation explicite | Confirmation puis suppression coffre et enveloppe |
 | Désinstallation | Nettoyage app-data selon plateforme ; pas garanti — réinitialiser avant |
 | Rapports plantage | Rétention selon politique fournisseur ; nous ne recevons pas de coffre |
-| Données serveur | Aucune |
+| Données serveur | Aucune donnée de coffre n'existe. Les enregistrements de commande et d'habilitation de la build monoposte sont détenus par le service qui a traité la commande |
 
 **`DAT-09`** Pas d'effacement silencieux ni suppression automatique. Coffre corrompu → explication et réinitialisation explicite confirmée. Voir [M3 §3.5](milestones/m3-encrypted-data-store.md#35-échec-et-réinitialisation).
 
@@ -110,14 +132,18 @@ Comme l'organisation ne détient pas le coffre client, le flux d'accès classiqu
 - **Rectification** — l'utilisateur édite ses enregistrements.
 - **Opposition** — pas de traitement du contenu coffre à objecter.
 
-**`DAT-10`** Demande impossible = données non détenues. Pour achat boutique ou plantage envoyé pendant reporting activé → boutique ou processus du fournisseur plantages.
+**`DAT-10`** Demande impossible = données non détenues. Pour une demande portant sur les données limitées
+que nous traitons — un enregistrement d'achat chez une boutique plateforme, un enregistrement de commande
+chez le service de paiement, ou un rapport de plantage envoyé pendant que les rapports étaient activés —
+la voie la plus rapide est la boutique plateforme, le service de paiement ou le processus de demande propre
+du fournisseur de plantages.
 
 ---
 
 ## 7. Posture de conformité, énoncée clairement
 
 - **Aucune certification revendiquée.** Pas de SOC 2, ISO/IEC 27001, FIPS 140-3. Voir [assurance](assurance.md).
-- **Conception minimisant les données par architecture**, pas par politique : pas de serveur à mal configurer, pas de base à violer, pas de clé à subpoéner.
+- **Conception minimisant les données par architecture**, pas par politique : aucun serveur ne détient de données de coffre ni de clé, donc pas de base de coffre à violer ni de clé à subpoéner. Les points de terminaison de commande et d'habilitation détiennent des enregistrements, jamais de contenu de coffre.
 - **Obligations propres du client** — registres, analyses d'impact, registres fournisseurs — souvent satisfaites par « rien ne quitte l'appareil sauf action utilisateur », à confirmer selon votre régime.
 - **Nous ne qualifions pas le produit conforme à un texte précis.** Toute telle déclaration appartient à un accord signé, pas à un document public.
 
@@ -128,4 +154,5 @@ Comme l'organisation ne détient pas le coffre client, le flux d'accès classiqu
 Consolide les faits de flux publiés par jalon — [M0 §3.4](milestones/m0-foundation.md#34-jeu-de-fonctionnalités) surface compte optionnelle,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-hygiène-du-presse-papiers) presse-papiers,
 [M2](milestones/m2-hardware-root-of-trust.md) pour le PIN,
-[M4](milestones/m4-zero-trust-transfer.md) pour les deux chemins de sortie — plus l'invariant local-first dans [00-overview §3](milestones/00-overview.md#3-invariants-transversaux). Aucun schéma de flux interne ni contrat fournisseur reproduit.
+[M4](milestones/m4-zero-trust-transfer.md) pour les deux chemins de sortie, et
+[M7](milestones/m7-passkeys.md) pour les clés privées passkey — plus l'invariant local-first dans [00-overview §3](milestones/00-overview.md#3-invariants-transversaux). Aucun schéma de flux interne ni contrat fournisseur reproduit.

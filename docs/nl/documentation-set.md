@@ -6,8 +6,8 @@ garanties die het beoogt te bieden, en de mijlpalen die nog resteren.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Bestrijkt** | Releases 2.0 tot en met 2.3.5 (uitgebracht) en 2.4.0 tot en met 2.6.0 (gepland) |
+| **Document status** | Public |
+| **Bestrijkt** | Releases 2.0 tot en met 2.4.1 (uitgebracht) en 2.5.0 (gepland) |
 | **Doelgroep** | Gebruikers, beveiligingsreviewers, integrators, potentiële klanten |
 | **Niet** | Een implementatiehandleiding, een auditrapport, of een vervanging voor uw eigen dreigingsanalyse |
 
@@ -24,6 +24,7 @@ evaluatietraject, of bij [00-overzicht](milestones/00-overview.md) voor de volle
 | [dreigingsmodel](threat-model.md) | Assets, tegenstanders, vertrouwensgrenzen, STRIDE-samenvatting, restrisico |
 | [gegevensbescherming](data-protection.md) | Gegevensinventaris, uitgaande paden, derde partijen, bewaring, verwijdering |
 | [waarborging](assurance.md) | Wat is geverifieerd, hoe, wat niet is gecertificeerd, bewijs onder NDA |
+| [data-monitor](data-monitor.md) | Praktische macOS- en Windows-recept voor het observeren van het eigen netwerkverkeer van de app en het vergelijken met de claim |
 | [enterprise-faq](enterprise-faq.md) | Antwoorden in inkoopvorm, de lijst van niet-van-toepassing, de NDA-grens |
 | [woordenlijst](glossary.md) | Elke hier gebruikte term, één keer gedefinieerd |
 | [open-vragen](open-questions.md) | Openstaande scope-beslissingen, bekende beperkingen, hoe een claim te lezen |
@@ -102,9 +103,9 @@ versie, en voeg nooit echte kluisinhoud toe.
 | M2 | [Hardware-root-of-trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped op vijf platforms | Aanwezigheidsgestuurde, hardware-verpakte kluissleutel |
 | M3 | [Versleutelde gegevensopslag](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Versleutelde relationele opslag met geverifieerde migratie |
 | M4 | [Zero-trust-overdracht](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Verzegelde back-upcontainer, eenrichtingsdeling, post-quantum koppeling |
-| M5 | [Wallet: bankkaarten](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Splitsing Account / Wallet / Securities, kaartrecords |
+| M5 | [Wallet: bankkaarten](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Splitsing Account / Wallet / Securities, kaartrecords |
 | M6 | [Wallet: cryptocurrency](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Crypto-back-uprecords, alleen voor opslag |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | Passkey-opslag en platform-authenticator |
+| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.4.0 | Shipped | Passkey-opslag en platform-authenticator |
 
 Lees [open-questions.md](open-questions.md) voor openstaande scope-beslissingen en de grenzen van elke claim.
 

@@ -7,7 +7,7 @@ está diseñado para protegerlo y qué no afirma.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | Versiones 2.0 a 2.3.5 (shipped) y 2.4.0 a 2.6.0 (planned) |
+| **Se aplica a** | Versiones 2.0 a 2.4.1 (shipped) y 2.5.0 (planned) |
 | **Audiencia** | Revisores de seguridad, equipos de compras, integradores, usuarios |
 | **Licencia** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -37,13 +37,13 @@ compras, y [SECURITY.md](SECURITY.md) si está informando de una vulnerabilidad.
   ninguno de los dos, no hay sincronización en la nube ni cuenta obligatoria para usar la bóveda.
 - **Cinco plataformas** desde una interfaz compartida: Windows, macOS, iOS, visionOS y Android. Linux está
   Planned; la web no está soportada ni está Planned a corto plazo.
-- **Compra única** a través de las tiendas de plataforma. No hay suscripción ni servidor de licencias.
-- **Shipped** hasta 2.3.5: clave de bóveda envuelta por hardware liberada solo tras presencia del usuario,
+- **Compra única.** A través de las tiendas de plataforma, o directamente para la compilación de máquina
+  única. No hay suscripción.
+- **Shipped** hasta 2.4.1: clave de bóveda envuelta por hardware liberada solo tras presencia del usuario,
   almacén relacional cifrado con migración verificada, contenedor de copia de seguridad sellado, transferencia
-  post-cuántica autenticada, autenticador integrado.
-- **Planned**: tarjetas bancarias en una sección Cartera (2.4.0), registros de copia de seguridad cripto (2.5.0),
-  claves de acceso como autenticador de plataforma (2.6.0). El material Planned es diseño, no comportamiento
-  Shipped, y se etiqueta como tal donde aparece.
+  post-cuántica autenticada, autenticador integrado, claves de acceso como autenticador de plataforma.
+- **Planned**: una sección Cartera para tarjetas bancarias y registros de copia de seguridad cripto (2.5.0).
+  El material Planned es diseño, no comportamiento Shipped, y se etiqueta como tal donde aparece.
 
 ---
 
@@ -100,9 +100,11 @@ Los revisores deben descartar cualquier lectura más fuerte que esta lista:
   y memoria en reposo; no es un sandbox en tiempo de ejecución.
 - **Sin nube, sin sync, sin recuperación.** No hay bóveda en servidor, ni escrow de claves, ni forma
   de recuperar una frase de copia de seguridad olvidada. Es una propiedad de diseño, no una función ausente.
-- **Sin licencia impuesta por servidor.** No hay servidor; la titularidad se verifica con la
-  tienda de plataforma, no con un servicio de licencias.
-- **Los hitos Planned son diseños.** M5–M7 describen alcance previsto; no son comportamiento
+- **Sin bóveda en servidor, sin licencia impuesta por servidor.** Ningún servidor retiene datos de la
+  bóveda, una clave de escrow ni una copia de su bóveda. La tienda de plataforma — o, para la compilación
+  de máquina única, el endpoint de titularidad del vendedor — se consulta para confirmar una compra;
+  ninguno recibe datos de la bóveda.
+- **Los hitos Planned son diseños.** M5–M6 describen alcance previsto; no son comportamiento
   Shipped y no conllevan garantía hasta su publicación.
 
 ---

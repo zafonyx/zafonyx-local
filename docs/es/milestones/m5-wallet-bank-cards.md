@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Lanzamiento** | 2.4.0 |
-| **Status** | Planned — diseño completo, implementación no iniciada |
+| **Lanzamiento** | 2.5.0 |
+| **Status** | Planned — diseño completo, aún no publicado |
 | **Depende de** | M3 (almacenamiento por registro), M4 (patrón de clave de respaldo) |
 | **Desbloquea** | M6 (registros cripto en la misma página) |
 | **Tema** | Dividir la bóveda por tipo de registro en lugar de añadir «tipos» a las cuentas |
@@ -39,7 +39,7 @@ C sigue el patrón que el almacén de autenticador ya estableció, por lo que es
 Destinos en orden:
 
 1. **Cuenta**: la página de la bóveda actual, solo cuentas. La etiqueta cambia de Bóveda a Cuenta. Las categorías, la edición en línea, el enlace del autenticador y la búsqueda se comportan como hoy.
-2. **Cartera** — nueva página. 2.4.0 muestra tarjetas bancarias.
+2. **Cartera** — nueva página. 2.5.0 muestra tarjetas bancarias.
 3. **Valores**: generador de contraseñas y estado de seguridad de la cuenta en una sola página. Generador y Seguridad se eliminan como destinos.
 4. **Autenticador**: el escritorio mantiene el elemento de la barra lateral; el móvil lo abre desde Valores.
 5. **Transferencia**, **Ajustes**: sin cambios.
@@ -190,4 +190,4 @@ Rechazado: un campo tipo en cuentas, una lista de cartera compartida, almacenar 
 
 ## 8. Provenance
 
-Resume el alcance de 2.4.0 según lo previsto. Las claves de almacenamiento, las ubicaciones de origen y los identificadores internos se retienen según el modelo de divulgación del [índice](../documentation-set.md).
+Resume el alcance de 2.5.0 según lo previsto. Las claves de almacenamiento, las ubicaciones de origen y los identificadores internos se retienen según el modelo de divulgación del [índice](../documentation-set.md).

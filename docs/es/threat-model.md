@@ -6,7 +6,7 @@ y aquello contra lo que deliberadamente no se defiende.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.4.1 (shipped); elementos planned marcados |
 | **Identificadores de afirmación** | `THR-nn` |
 | **Método** | Modelo basado en activos con categorías STRIDE por límite de confianza |
 
@@ -25,8 +25,8 @@ documento y [preguntas abiertas](open-questions.md) no estén de acuerdo, gana l
 | Credencial del dispositivo | Desbloquea la app; puede sellar una copia del PIN | Nunca transmitida, nunca usada como credencial de transferencia |
 | Frase de contraseña de respaldo | La única clave de un contenedor que ha salido del dispositivo | Conocida solo por el usuario; sin escrow, sin recuperación |
 | Token de emparejamiento | Lleva la entropía de una sesión de transferencia | Mostrado localmente, nunca transmitido |
-| Claves privadas de claves de acceso (planned) | Autenticación ante partes confiables | Texto cifrado en reposo; texto plano solo al firmar |
-| Estado de titularidad | Si las superficies pagas están desbloqueadas | Tienda de plataforma; sin licencia del lado del servidor |
+| Claves privadas de claves de acceso | Autenticación ante partes confiables | Texto cifrado en reposo; texto plano solo al firmar |
+| Estado de titularidad | Si las superficies pagas están desbloqueadas | Tienda de plataforma o, para la compilación de máquina única, el servicio de pagos del vendedor; nunca datos de la bóveda |
 
 **`THR-01`** La confidencialidad de un secreto cubre sus metadatos. Un nombre de categoría o un título
 de entrada se trata con la misma confidencialidad que la contraseña que aparece a su lado.
@@ -49,7 +49,7 @@ de entrada se trata con la misma confidencialidad que la contraseña que aparece
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
             │                                   │
-            │ red no confiable                  │ tienda de plataforma
+            │ red no confiable                  │ tienda / servicio de pagos
             ▼                                   ▼
    par de emparejamiento / observador LAN   titularidad de compra
 ```
@@ -59,8 +59,8 @@ de entrada se trata con la misma confidencialidad que la contraseña que aparece
 | Usuario → app | Datos biométricos del SO, credencial del dispositivo o PIN de aplicación | Bóveda desbloqueada para esa sesión |
 | App → límite de seguridad | Una operación de clave que realiza el límite, nunca una exportación de clave | Nada: la clave de envoltura no se puede leer |
 | App → almacenamiento local | Nada; cualquier cosa que se ejecute como el usuario puede leer archivos | Solo texto cifrado y registro de envoltura |
-| App → red | Una transferencia explícita iniciada por el usuario | Una carga útil sellada de una sola entrega |
-| App → tienda de plataforma | Una compra o restauración | Estado de titularidad; sin datos de bóveda |
+| App → red | Una transferencia explícita iniciada por el usuario, o la llamada de actualización, pedido o titularidad de la compilación de máquina única | Una carga útil sellada de una sola entrega; una consulta de versión o titularidad, o metadatos de pedido |
+| App → tienda de plataforma o servicio de pagos | Una compra o restauración | Estado de titularidad; sin datos de bóveda |
 
 ---
 
@@ -88,7 +88,7 @@ de entrada se trata con la misma confidencialidad que la contraseña que aparece
 |----------|------------------------------|---------|
 | Suplantación de identidad | Un par falso que responde a una solicitud de emparejamiento | Token de emparejamiento más PIN de sesión; cada rechazo parece idéntico ante el par |
 | Manipulación | Modificar una cabecera de respaldo o un cuerpo de transferencia | Cabecera totalmente autenticada; cada dirección sellada; cualquier cambio rechazado |
-| Repudio | — | No aplicable: no hay acción del lado del servidor que repudiar |
+| Repudio | — | No aplicable: no hay acción del lado del servidor que toque la bóveda que repudiar |
 | Divulgación de información | Metadatos en una copia de seguridad; secretos en registros o volcados de memoria | Metadatos sellados con el contenido; búferes de solo bytes; el registro excluye contenidos |
 | Denegación de servicio | Agotar memoria con una cabecera KDF diseñada; ocupar una ventana de emparejamiento | Límites de parámetros verificados antes de su uso; ocupación aceptada como molestia de disponibilidad |
 | Elevación de privilegios | Leer el registro de envoltura para obtener la clave; firma silenciosa de claves de acceso | Clave de envoltura no exportable; puerta de presencia; sin ruta de afirmación silenciosa |
@@ -106,7 +106,7 @@ asumiría lo contrario.
 | El nivel E (solo PIN) resiste ataques sin conexión solo por el coste del KDF | Dispositivos sin hardware de seguridad | La pantalla de configuración lo dice y recomienda un gesto del SO |
 | Sin nivel respaldado por chip en Linux (planned) | Linux | Brecha conocida para la plataforma planned; la afirmación de sellado por hardware tiene el alcance correspondiente |
 | La entropía de la frase de contraseña de respaldo es responsabilidad del usuario | Copias de seguridad de archivos | Solo se aplica una longitud mínima; no hay medidor de fuerza |
-| La frase de contraseña de respaldo perdida es irrecuperable | Copias de seguridad de archivos | Por diseño: sin escrow, sin servidor, sin puerta trasera |
+| La frase de contraseña de respaldo perdida es irrecuperable | Copias de seguridad de archivos | Por diseño: sin escrow, sin servicio de recuperación, sin puerta trasera |
 | Un host de la misma red puede ocupar una ventana de emparejamiento | Transferencia LAN | Molestia de disponibilidad; sin impacto en la confidencialidad |
 | Los metadatos son texto plano en reposo en el dispositivo | Almacenamiento local | Mismo modelo que los títulos de entrada; los secretos son lo que se cifra y el límite del dispositivo es el límite |
 | Un sistema operativo comprometido vence todo lo anterior | Cada plataforma | Ningún control a nivel de aplicación sobrevive |
@@ -125,7 +125,8 @@ aquí sobrevive a un sistema operativo comprometido ni a un proceso inyectado en
 | M2 | Robo de claves a nivel de archivo y malware del mismo usuario sin presencia (`THR-02`, `THR-03`) |
 | M3 | Corrupción de todo el documento y escrituras parciales; integridad transaccional |
 | M4 | Confidencialidad de la copia de seguridad, confidencialidad de la transferencia, degradación y repetición (`THR-05`–`THR-08`) |
-| M5–M7 (planned) | Aislamiento por tipo de registro; secretos de cartera y claves de acceso; afirmación silenciosa |
+| M5–M6 (planned) | Aislamiento de registros de cartera; secretos de tarjetas bancarias y recuperación cripto |
+| M7 | Almacenamiento de claves de acceso, claves privadas cifradas, aserción con puerta de presencia |
 
 ---
 
@@ -144,6 +145,7 @@ aquí sobrevive a un sistema operativo comprometido ni a un proceso inyectado en
 ## 8. Provenance
 
 Consolida el material sobre amenazas publicado por hito: [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problema),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-objetivo), [preguntas abiertas §4](open-questions.md#4-cómo-leer-una-afirmación-de-seguridad-aquí)
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-objetivo), [M7](milestones/m7-passkeys.md),
+[preguntas abiertas §4](open-questions.md#4-cómo-leer-una-afirmación-de-seguridad-aquí)
 y los invariantes transversales en [00-overview §3](milestones/00-overview.md#3-invariantes-transversales).
 No se cita ni reproduce ningún artefacto del modelo de amenazas interno.

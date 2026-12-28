@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Release** | 2.4.0 |
-| **Status** | Planned — design concluído, implementação não iniciada |
+| **Release** | 2.5.0 |
+| **Status** | Planned — design concluído, ainda não lançado |
 | **Depende de** | M3 (armazenamento por registro), M4 (padrão de chave de backup) |
 | **Desbloqueia** | M6 (registros de cripto na mesma página) |
 | **Tema** | Dividir o cofre por tipo de registro em vez de adicionar "tipos" às contas |
@@ -39,7 +39,7 @@ C segue o padrão que o armazenamento do autenticador já estabeleceu, portanto 
 Destinos em ordem:
 
 1. **Account** — a página atual do cofre, apenas contas. O rótulo muda de Vault para Account. Categorias, edição em linha, vínculo com autenticador e busca comportam-se como hoje.
-2. **Wallet** — nova página. A 2.4.0 mostra cartões bancários.
+2. **Wallet** — nova página. A 2.5.0 mostra cartões bancários.
 3. **Securities** — gerador de senhas e saúde de segurança da conta em uma única página. Generator e Security são removidos como destinos.
 4. **Authenticator** — o desktop mantém o item na barra lateral; o mobile o abre a partir de Securities.
 5. **Transfer**, **Settings** — inalterados.
@@ -190,4 +190,4 @@ Rejeitados: um campo de tipo em contas, uma lista de carteira compartilhada, arm
 
 ## 8. Provenance
 
-Resume o escopo da 2.4.0 conforme planejado. Chaves de armazenamento, localizações de código-fonte e identificadores internos são omitidos sob o modelo de divulgação no [índice](../documentation-set.md).
+Resume o escopo da 2.5.0 conforme planejado. Chaves de armazenamento, localizações de código-fonte e identificadores internos são omitidos sob o modelo de divulgação no [índice](../documentation-set.md).

@@ -5,7 +5,7 @@ Decisions that are still open in the published design, and the limits of the shi
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.5 (shipped); open decisions concern 2.4.0 through 2.6.0 |
+| **Applies to** | 2.0 through 2.4.1 (shipped); open decisions concern 2.5.0 |
 | **Use with** | [assurance](assurance.md) and the [threat model](threat-model.md) |
 
 ---
@@ -14,12 +14,14 @@ Decisions that are still open in the published design, and the limits of the shi
 
 | # | Question | Why it matters | Current leaning |
 |---|----------|----------------|-----------------|
-| Q1 | Does a passkey live in its own store, or attached to an account entry? | A schema decision is expensive to reverse and affects backup and merge. | A separate passkey store, a passkey list in the backup payload, and an optional non-secret link to an account entry. Attaching passkeys to account entries conflicts with the one-record-type-per-store invariant. |
-| Q2 | Which platforms are in scope for the first passkey release? | The operating-system integration work differs greatly per platform. | Windows and macOS first; mobile next; Linux only through an optional local bridge, and only once the platform ships. |
 | Q3 | Is a hardware-backed key backend in scope for Linux? | Without one, the "hardware-sealed key" claim covers Windows, macOS, iOS, visionOS, and Android only. | Undecided. Until then a Linux build would rely on OS secure storage and would say so. |
 | Q4 | How does a user recover a forgotten PIN on a machine with no OS gesture and no hardware-sealed PIN copy? | Those users currently have no reset path. | A peer-assisted recovery path is an option; the alternative is to state plainly that recovery is unavailable. |
 | Q5 | Do account records need a stable identifier? | Cards, authenticator items, crypto records, and passkeys already have their own identifiers. Accounts are still addressed by category and title. | Deferred until a feature needs cross-record links or finer conflict handling. |
-| Q6 | Is the local bridge and browser extension ever built for passkeys? | It adds a loopback service and per-browser maintenance. | Only as a fallback if the platform authenticator cannot cover a supported browser or OS. |
+
+The earlier passkey questions were settled by the 2.4.0 release: a passkey lives in its own store
+with an optional non-secret link to an account entry; platform-authenticator integration covers
+Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+, and Android 14+; and a local WebAuthn daemon and
+browser extension were not built — the operating-system credential provider is the only path.
 
 ---
 
@@ -34,6 +36,8 @@ Decisions that are still open in the published design, and the limits of the shi
 | No recovery for a lost backup passphrase | By design. There is no escrow, no server, and no back door. |
 | A host on the same network can exhaust a pairing window with bogus requests | Availability nuisance while a pairing code is displayed; no effect on confidentiality. |
 | Silent signing is impossible by design | Passkey assertions require a user-presence gesture, so a background process cannot assert on the user's behalf. |
+| Passkey provider has an OS floor | Platform-authenticator integration needs Windows 11 22H2, macOS 14, iOS/iPadOS 17, or Android 14. Older Android and Windows 10 builds still store and sync passkeys without acting as a provider; the planned Linux build stores and syncs only. |
+| Passkey attestation is `none` | Registration does not prove which authenticator created the credential; a relying party that requires attestation is not supported. |
 | The device lock PIN is not a transfer credential | Sharing uses a per-session PIN shown on the sending device. A receiver never needs the sender's device PIN. |
 
 ---
@@ -41,6 +45,7 @@ Decisions that are still open in the published design, and the limits of the shi
 ## 3. Compatibility and upgrade rules
 
 - **Older clients ignore newer record lists.** A build that predates a record type merges what it understands and leaves the rest untouched. Users should upgrade every paired device before relying on a new record type.
+- **Passkeys reach only a peer on 2.4.0 or later.** A sender omits passkeys for an older peer, which still receives passwords and authenticator items and continues to sync them.
 - **Legacy backup containers are refused, not read.** Earlier formats did not meet the current confidentiality bar; keeping a reader would keep that weakness reachable.
 - **Protocol versions are gated.** A peer that does not advertise the current transfer protocol is refused before connecting. There is no downgrade path.
 - **A corrupt or unopenable vault never mints a new key.** The app stays locked and offers an explicit, confirmed reset instead.

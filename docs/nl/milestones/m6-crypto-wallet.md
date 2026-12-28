@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — recordvorm vastgelegd in het 2.4.0-ontwerp zodat het niet opnieuw wordt geopend |
+| **Status** | Planned — recordvorm vastgelegd in het Wallet-ontwerp zodat deze niet opnieuw wordt geopend |
 | **Afhankelijk van** | M5 (Wallet-pagina, opslagpatroon per record) |
 | **Ontsluit** | — |
 | **Thema** | Crypto-back-ups opslaan zonder een cryptowallet te worden |
@@ -45,7 +45,7 @@ M5 verwierp een gedeelde wallet-lijst met een typeveld om dezelfde reden waarom 
 | Opslag | Een eigen platte recordlijst, dezelfde stijl als authenticator-items en kaarten |
 | Back-upsleutel | Een eigen optionele lijst in de back-up-payload |
 | Samenvoegen | Her-versleutelen op identifier, na kaarten |
-| Compatibiliteit | Een 2.4.0-build negeert de crypto-lijst; een 2.5.0-build voegt deze samen; een lege lijst wordt weggelaten |
+| Compatibiliteit | Een build van vóór 2.5.0 negeert de crypto-lijst; een 2.5.0-build voegt deze samen; een lege lijst wordt weggelaten |
 
 ### 3.2 Velden
 
@@ -170,4 +170,4 @@ Verworpen: accountsoorten, een gedeelde wallet-lijst, seed-generatie, saldoweerg
 
 ## 8. Provenance
 
-Vat de 2.5.0-scope samen zoals gepland. Opslagsleutels en bronlocaties worden achtergehouden onder het openbaarmakingsmodel in de [index](../documentation-set.md).
+Vat de 2.5.0-scope samen zoals gepland, samen met bankkaarten in dezelfde Wallet-release. Opslagsleutels en bronlocaties worden achtergehouden onder het openbaarmakingsmodel in de [index](../documentation-set.md).

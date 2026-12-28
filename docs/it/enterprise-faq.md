@@ -7,7 +7,7 @@ senza NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Dalla 2.0 alla 2.3.5 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | Dalla 2.0 alla 2.4.1 (Shipped); le voci Planned sono indicate |
 | **Da usare con** | [cryptography](cryptography.md), [threat model](threat-model.md), [data protection](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -19,13 +19,13 @@ blocco di domande standard è «non applicabile» anziché risposto.
 
 | Domanda | Risposta |
 |----------|--------|
-| Dove sono ospitati i dati del cliente? | Sul dispositivo del cliente. Non gestiamo alcun servizio che li conservi — `DAT-01` |
-| Quali regioni elaborano i dati del cliente? | Nessuna. Non c’è elaborazione lato server da collocare |
-| Chi sono i subprocessori? | Nessuno per i contenuti del vault. Gli store di piattaforma gestiscono gli acquisti; un crash reporter opzionale riceve solo dati di crash — `DAT-08` |
-| Qual è il periodo di conservazione dei dati? | Quello che il cliente mantiene in locale. Nessuna copia lato server — `DAT-09` |
+| Dove sono ospitati i dati del cliente? | Sul dispositivo del cliente. Nessun servizio memorizza dati del vault — `DAT-01` |
+| Quali regioni elaborano i dati del cliente? | Nessuna regione elabora dati del vault; non lasciano il dispositivo. La build single-machine registra un ordine e un entitlement con il servizio di pagamento del vendor |
+| Chi sono i subprocessori? | Nessuno per i contenuti del vault. Gli store di piattaforma gestiscono gli acquisti, oppure per la build single-machine lo fa il servizio di pagamento del vendor; un crash reporter opzionale riceve solo dati di crash — `DAT-08`, `DAT-11` |
+| Qual è il periodo di conservazione dei dati? | Quello che il cliente mantiene in locale. Non esiste alcuna copia lato server dei dati del vault — `DAT-09` |
 | Potete accedere al nostro vault? | No. La vault key non lascia mai il dispositivo — `CRY-01` |
 | Potete produrre dati su richiesta legale? | Non conserviamo dati del vault da produrre. È un fatto strutturale, non una promessa di policy — `DAT-01` |
-| Quali sono RTO/RPO per un’interruzione del servizio? | Non applicabile: non c’è servizio. La disponibilità dipende dal dispositivo e dallo store di piattaforma |
+| Quali sono RTO/RPO per un’interruzione del servizio? | Non applicabile: non esiste un servizio la cui interruzione influenzi il vault. La disponibilità è limitata dal dispositivo |
 
 **Se una riga del questionario non può essere «non applicabile», dichiaratelo per iscritto invece di
 indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
@@ -37,12 +37,12 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 | Domanda | Risposta |
 |----------|--------|
 | Quali piattaforme? | Windows, macOS, iOS, visionOS e Android, da un’interfaccia condivisa. Linux è planned; il web non è supportato |
-| Esiste agent, estensione browser o servizio in background? | No. L’app è il client; non c’è componente server né estensione obbligatoria |
+| Esiste agent, estensione browser o servizio in background? | No. L’app è il client; non c’è un componente server che gestite voi, né un’estensione obbligatoria |
 | Come si distribuisce in enterprise? | Installazione per dispositivo tramite la distribuzione app normale della piattaforma. Nessuna build MDM dedicata; vale la gestione standard della piattaforma |
 | Richiede un account? | No. L’uso guest è un percorso di prima classe — `DAT-07` |
-| Funziona offline? | Sì, incluso lo sblocco a pagamento una volta verificato l’entitlement nello store |
+| Funziona offline? | Sì, incluso lo sblocco a pagamento una volta verificato l’entitlement — dallo store di piattaforma, oppure per la build single-machine da un controllo precedente sull’endpoint di entitlement del vendor |
 | C’è una console admin? | No, e non è prevista. Non esiste un punto centrale con dati del vault o elenchi utenti |
-| Come arrivano gli aggiornamenti? | Tramite gli store di piattaforma, che li firmano — `ASR-05` |
+| Come arrivano gli aggiornamenti? | Tramite gli store di piattaforma, che li firmano — `ASR-05`. La build single-machine legge inoltre una definizione di aggiornamento dall’endpoint di aggiornamento del vendor |
 | Possiamo bloccare una versione? | Secondo la gestione app della vostra piattaforma; una linea superata riceve solo fix critici |
 
 ---
@@ -67,7 +67,7 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 | Domanda | Risposta |
 |----------|--------|
 | Come si autenticano gli utenti al vault? | Biometrica del SO, device credential o application PIN, secondo il livello supportato dal dispositivo |
-| SSO o SAML disponibili? | No. Non c’è server con cui federarsi né identità centrale da asserire |
+| SSO o SAML disponibili? | No. Non gestiamo alcun servizio di identità e non esiste un’identità centrale da asserire |
 | MFA disponibile? | Il vault non ha login remoto basato su password da proteggere. Il gate di presenza è il controllo; i codici temporali servono agli account dell’utente, non al nostro prodotto |
 | Come è gestita la separazione dei privilegi? | L’app gira come l’utente; la separazione è tra utente e confine del security chip, non tra ruoli app — [threat model §2](threat-model.md#2-confini-di-fiducia) |
 | Cosa succede dopo tentativi PIN falliti ripetuti? | Un numero limitato di fallimenti attiva un cooldown; un livello chip-backed rispetta anche il limite hardware di retry. Le soglie esatte sono trattenute — vedi il [modello di disclosure](documentation-set.md#modello-di-disclosure) |
@@ -82,7 +82,7 @@ indovinare.** Una risposta errata sul modulo è peggio di un vuoto.
 | C’è telemetry da disabilitare? | Non c’è product analytics. Il crash reporting è attivo di default e si disattiva in Impostazioni; esclude i dati del vault — `DAT-04` |
 | Come sono cifrati i dati in transito? | I payload di trasferimento sono sigillati sotto sessione post-quantum autenticata — `CRY-07` |
 | Come sono cifrati i dati a riposo? | Cifratura autenticata per segreto, più store relazionale cifrato — `CRY-04`, `CRY-11` |
-| Supportate requisiti di data residency? | Non esistono dati lato server da collocare in una regione |
+| Supportate requisiti di data residency? | Non esistono dati del vault su un server da collocare in una regione. I record di ordine ed entitlement della build single-machine risiedono presso il servizio di pagamento |
 | Come eliminiamo i nostri dati? | In locale: eliminare record, reset esplicito o rimuovere app data. La disinstallazione può lasciare dati su alcune piattaforme: reset prima — `DAT-09` |
 | Siete conformi GDPR? | Non facciamo claim di conformità in pubblico. L’architettura riduce i dati personali quasi a zero; valutatelo nel vostro regime — [data protection §7](data-protection.md#7-postura-di-conformità-dichiarata-chiaramente) |
 
@@ -120,11 +120,11 @@ senza assessment.
 
 | Domanda | Risposta |
 |----------|--------|
-| Modello di licenza | Acquisto una tantum per store di piattaforma, ripristinabile dopo reinstall. Nessun abbonamento né server di licenze |
-| La licenza è imposta lato server? | Non esiste server. L’entitlement è verificato con lo store di piattaforma |
+| Modello di licenza | Acquisto una tantum: tramite gli store di piattaforma, oppure direttamente per la build single-machine. Ripristinabile dopo reinstall. Nessun abbonamento |
+| La licenza è imposta lato server? | No. L’entitlement è verificato con lo store di piattaforma, oppure per la build single-machine con l’endpoint di entitlement del vendor; il vault stesso non dipende mai dalla riuscita di quel controllo |
 | Canale di supporto | Issue tracker pubblico di questo repository per domande sulla documentazione; canale privato in [SECURITY.md](SECURITY.md) per vulnerabilità |
-| Roadmap | 2.4.0 carte bancarie wallet, 2.5.0 record backup criptovalute, 2.6.0 passkeys. Tutto design, non Shipped — vedi [milestones](milestones/00-overview.md) |
-| Se il vendor scompare | Il vault è locale e il formato è documentato a livello design; i contenitori backup sono autocontenuti. La leggibilità a lungo termine dipende dagli store e dalla stabilità del ciphertext — `CRY-02` |
+| Roadmap | 2.4.0 passkey (Shipped); 2.5.0 carte bancarie wallet e record backup criptovalute (Planned) — vedi [milestones](milestones/00-overview.md) |
+| Se il vendor scompare | Il vault è locale e il formato è documentato a livello design; i contenitori backup sono autocontenuti. La leggibilità a lungo termine dipende dalla stabilità del formato ciphertext e, per uno sblocco a pagamento, dalla disponibilità dello store o da un entitlement già verificato — `CRY-02` |
 
 ---
 

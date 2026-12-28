@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Release** | 2.4.0 |
-| **Status** | Planned — design complete, implementation not started |
+| **Release** | 2.5.0 |
+| **Status** | Planned — design complete, not yet released |
 | **Depends on** | M3（レコード単位ストレージ）、M4（バックアップ鍵パターン） |
 | **Unlocks** | M6（同一ページの暗号レコード） |
 | **Theme** | アカウントに「種類」を足すのではなくレコードタイプでボールトを分割 |
@@ -39,7 +39,7 @@
 行き先の順序:
 
 1. **Account** — 現行ボールトページ、アカウントのみ。ラベル Vault→Account。カテゴリ、インライン編集、オーセンティケーターリンク、検索は現状どおり。
-2. **Wallet** — 新規。2.4.0 は銀行カード。
+2. **Wallet** — 新規。2.5.0 は銀行カード。
 3. **Securities** — パスワードジェネレーターとアカウントセキュリティヘルスを 1 ページ。Generator と Security 行き先を削除。
 4. **Authenticator** — デスクトップはサイドバー項目維持；モバイルは Securities から。
 5. **Transfer**、**Settings** — 変更なし。
@@ -184,4 +184,4 @@ Generator と Security 行き先は廃止；両方 Securities 内のみ。オー
 
 ## 8. Provenance
 
-2.4.0 スコープを Planned として要約。ストレージキー、ソース位置、内部識別子は [索引](../documentation-set.md) の開示モデル下で非公開。
+2.5.0 スコープを Planned として要約。ストレージキー、ソース位置、内部識別子は [索引](../documentation-set.md) の開示モデル下で非公開。

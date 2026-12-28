@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | 2.0 through 2.3.5 (shipped) و 2.4.0 through 2.6.0 (planned) |
+| **Covers** | 2.0 through 2.4.1 (shipped) و 2.5.0 (planned) |
 | **Audience** | مستخدمون، مراجعون أمان، مكاملون، عملاء محتملون |
 | **Not** | دليل تنفيذ، تقرير تدقيق، أو بديل لتقييم تهديداتكم |
 
@@ -21,6 +21,7 @@
 | [threat-model](threat-model.md) | الأصول، الخصوم، حدود الثقة، ملخص STRIDE، الخطر المتبقي |
 | [data-protection](data-protection.md) | جرد البيانات، مسارات الخروج، أطراف ثالثة، الاحتفاظ، الحذف |
 | [assurance](assurance.md) | ما يُتحقق منه، كيف، ما غير معتمد، أدلة تحت NDA |
+| [data-monitor](data-monitor.md) | وصفة عملية على macOS وWindows لمراقبة حركة شبكة التطبيق نفسه ومقارنتها بالادعاء |
 | [enterprise-faq](enterprise-faq.md) | إجابات بصيغة المشتريات، قائمة لا ينطبق، حد NDA |
 | [glossary](glossary.md) | كل مصطلح هنا، مُعرَّف مرة واحدة |
 | [open-questions](open-questions.md) | قرارات نطاق مفتوحة، قيود معروفة، كيف تقرأ ادعاءً |
@@ -86,9 +87,9 @@
 | M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped على خمس منصات | مفتاح خزنة ملفوف بالعتاد، مُقيَّد بالحضور |
 | M3 | [Encrypted data store](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | مخزن علائقي مشفر مع ترحيل مُتحقق منه |
 | M4 | [Zero-trust transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | حاوية نسخ احتياطي مختومة، مشاركة أحادية، اقتران ما بعد الكم |
-| M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | تقسيم Account / Wallet / Securities، سجلات بطاقات |
+| M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | تقسيم Account / Wallet / Securities، سجلات بطاقات |
 | M6 | [Wallet: cryptocurrency](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | سجلات نسخ احتياطي للعملات فقط تخزين |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | تخزين passkeys ومصادق منصة |
+| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.4.0 | Shipped | تخزين passkeys ومصادق منصة |
 
 اقرأ [open-questions.md](open-questions.md) لقرارات النطاق المفتوحة وحدود كل ادعاء.
 

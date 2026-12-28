@@ -75,8 +75,12 @@ del PIN de aplicación.
 ## Registros y almacenamiento
 
 **Tipo de registro**: una clase de elemento almacenado con su propio almacén y su propia clave de respaldo: cuentas,
-elementos de autenticador, tarjetas bancarias, registros cripto, claves de acceso. Los tipos nunca comparten una lista.
+elementos de autenticador, claves de acceso, tarjetas bancarias (planned), registros cripto (planned). Los tipos nunca comparten una lista.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navegación-y-arquitectura-de-la-información)
+
+**Clave de acceso**: una credencial WebAuthn almacenada en su propio conjunto de registros dentro de la bóveda cifrada. La
+clave privada es texto cifrado, liberada solo para firmar tras un gesto de presencia del usuario; un enlace opcional
+no secreto la adjunta a una entrada de cuenta. [M7](milestones/m7-passkeys.md)
 
 **Tienda de cuentas**: el modelo original de categoría a entradas que contiene inicios de sesión. No contiene nada más.
 

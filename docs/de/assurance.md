@@ -5,7 +5,7 @@ Was für Zafonyx Local verifiziert ist, wie, und was nicht. Dieses Dokument hilf
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.4.1 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Claim-Kennungen** | `ASR-nn` |
 | **Zusammen lesen mit** | [offene Fragen](open-questions.md) für Grenzen jeder Behauptung |
 
@@ -30,6 +30,9 @@ Eigenschaften sind nach Meilenstein gelistet; diese Tabelle zeigt, wie sie gehal
 | Alte Protokollversion vor Verbindung abgelehnt | Downgrade-Versuch | M4 |
 | Empfänger kann nicht in Sender-Tresor schreiben | Schreibversuch während der Freigabe | M4 |
 | Importierte Codes stimmen mit Quell-App | Gegenprüfung mit Referenzgeneratoren | M1 |
+| Ein Passkey-Private-Key ist im Ruhezustand Chiffretext und wird erst nach Nutzerpräsenz zum Signieren freigegeben | Ruhezustands-Inspektion und ein Negativtest, der die Präsenzaufforderung abbricht | M7 |
+| Eine Assertion erfordert eine Nutzerpräsenz-Geste; es gibt keinen stillen Signierpfad | Assertionsversuch ohne Geste und bei gesperrtem Tresor | M7 |
+| Passkeys machen einen Round-Trip durch Backup und Transfer, neu verschlüsselt; ein älterer Peer erhält nur Passwörter und Codes | Round-Trip- und versionsübergreifende Peer-Prüfungen | M7 |
 
 **`ASR-01`** Eine Sicherheitseigenschaft ist nur Shipped, wenn ein Test daran scheitern kann. Ohne ausführbaren Test ist sie **entworfen**, nicht garantiert.
 
@@ -46,7 +49,8 @@ Auf für Reviewer nützlicher Ebene, ohne Testplan zu veröffentlichen, der die 
 - **Fehlerinjektion** an zwei Datenverlust-Punkten: Wrap-Upgrade und Store-Migration.
 - **Gerätematrix** für Verwahrungsstufen, Hardware und Emulatoren, inkl. ohne Chip.
 - **Verhaltensvergleich** für Untrennbarkeit — falscher Token soll wie falsche PIN für den Peer wirken.
-- **Tests gegen echten Service** für Passkey-Integration nach Start, nicht nur simulierter RP.
+- **Plattform- und Browser-Prüfungen** für Passkey-Erstellung und Assertion über die unterstützten
+  Betriebssystem-Provider, nicht nur eine simulierte Relying Party.
 
 **`ASR-03`** Tests decken Fehler ab, nicht nur Erfolg.
 
@@ -64,7 +68,7 @@ Klar benannt: Reviewer finden diese Lücken; Überraschung kostet mehr Vertrauen
 | **Keine formale Verifikation** | Design geprüft und getestet, nicht bewiesen |
 | **Kein Bug-Bounty** | Meldungen willkommen und gewürdigt; unbezahlt |
 | **Kein veröffentlichtes SBOM** | Nicht produziert; auf Anfrage; Veröffentlichung Planned |
-| **Keine reproduzierbare Build-Behauptung** | Distribution über Plattform-Stores |
+| **Keine reproduzierbare Build-Behauptung** | Store-Builds werden über die Plattform-Stores verteilt; wir beanspruchen keinen verifizierbaren Build |
 | **Keine Ausführungs-Sandbox** | Live injizierter Prozess außerhalb des Umfangs — [Bedrohungsmodell](threat-model.md#5-restrisiko) |
 
 **`ASR-04`** Fehlendes Audit ist offengelegt. Wo eine Garantie nur auf First-Party-Tests basiert, sagt dieses Dokument das.
@@ -73,7 +77,7 @@ Klar benannt: Reviewer finden diese Lücken; Überraschung kostet mehr Vertrauen
 
 ## 4. Distribution und Updates
 
-**`ASR-05`** Builds laufen über Plattform-Stores, die signieren und Updates liefern. Kein Sideload, kein Auto-Update von einem Vendor-Endpunkt.
+**`ASR-05`** Store-Builds werden über die Plattform-Stores verteilt, die Updates signieren und liefern. Für einen Store-Build gibt es keinen Sideload-Update-Kanal. Der Single-Machine-Build wird direkt verteilt und liest zusätzlich eine Update-Definition von `app.passwordsafevault.com`; diese Definition beschreibt den Update-Bildschirm und enthält keine Tresordaten — ihr Servername ist in [data-monitor §8](data-monitor.md#8-die-erwarteten-servernamen-allow-list) aufgeführt.
 
 **`ASR-06`** Update erhält Tresor: stabile Package-Identität, Verwahrungsänderung schreibt Wrap nicht Inhalt; weder Neuverschlüsselung noch Kauf-Invalidierung.
 
@@ -136,6 +140,7 @@ Behauptungen tragen IDs zur Zitation und Automatisierung:
 
 Aus Eigenschaften-Listen und Risikoabschnitten von
 [M0](milestones/m0-foundation.md#7-security-properties) bis
-[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), Kompatibilitätsregeln in
+[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), den Passkey-Eigenschaften in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), den Kompatibilitätsregeln in
 [offene Fragen §3](open-questions.md#3-kompatibilität-und-upgrade-regeln), und
 [SECURITY.md](SECURITY.md). Keine internen Testpläne, Defektverfolgung oder Engagement-Dossiers reproduziert.

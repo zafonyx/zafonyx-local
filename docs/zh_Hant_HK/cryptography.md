@@ -5,7 +5,7 @@ Zafonyx Local 的密碼設計：哪些原語保護什麼、密鑰存放何處、
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 至 2.3.5（Shipped）；通行密鑰原語為 2.6.0 Planned |
+| **Applies to** | 2.0 至 2.4.1（Shipped）；錢包記錄重用相同原語 |
 | **Claim identifiers** | `CRY-nn`，見 [enterprise FAQ](enterprise-faq.md) 與 [assurance](assurance.md) |
 | **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -61,7 +61,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 工作階段傳輸密封 | 每方向密鑰的經驗證加密 | 每工作階段每方向一密鑰 | — | `CRY-07` |
 | 一次性碼 | TOTP | SHA-1, SHA-256, SHA-512；標準位數與週期 | RFC 6238 | `CRY-08` |
 | 完整性雜湊 | SHA-2 family | 256-bit 及以上 | FIPS 180-4 | `CRY-09` |
-| 橢圓曲線簽名（Planned） | ES256 與 COSE 密鑰上的 EdDSA | WebAuthn 憑證密鑰 | WebAuthn L2, RFC 9052 | `CRY-10` |
+| 通行密鑰簽名 | P-256 COSE 密鑰上的 ES256 | WebAuthn 憑證密鑰 | WebAuthn L2, RFC 9052 | `CRY-10` |
 | 加密關聯式儲存 | 以資料庫密鑰加密的 SQLCipher over SQLite | 建置拒絕開啟未加密儲存 | — | `CRY-11` |
 | 隨機性 | OS CSPRNG | 每個密鑰、nonce、令牌、工作階段 PIN | — | `CRY-12` |
 
@@ -77,7 +77,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 **`CRY-09`** 完整性雜湊使用 256 位元及以上 SHA-2。完整性決策不用 MD5 或 SHA-1。
 
-**`CRY-10`** 通行密鑰簽名將使用 ES256 與 COSE 密鑰上的 EdDSA 及維護中的函式庫，非手寫原語。M7 Planned；尚無部分 Shipped。
+**`CRY-10`** 通行密鑰簽名使用 P-256 COSE 密鑰上的 ES256 及維護中的函式庫，非手寫原語。註冊使用 none 證明。要求證明的依賴方不受支援。Shipped 於 2.4.0。
 
 **`CRY-11`** 關聯式儲存在用途衍生的資料庫密鑰下加密。無法確認加密層啟用的建置拒絕開啟儲存，而非寫入未加密密保庫。
 
@@ -157,7 +157,7 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 | 密碼雜湊 / KDF | RFC 9106 (Argon2) | Argon2id，記憶體密集型 |
 | 一次性密碼 | RFC 6238 (TOTP) | 匯入時保留每記錄參數 |
 | 傳輸驗證 | RFC 8446 詞彙 | 非 TLS；密封模式遵循相同經驗證記錄模型 |
-| WebAuthn 憑證 | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned，M7 |
+| WebAuthn 憑證 | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped，M7 |
 | 漏洞處理 | ISO/IEC 29147, ISO/IEC 30111 | [SECURITY.md](SECURITY.md) 引用 |
 
 點名標準描述我們實作的構造。**並不**表示產品在該標準下已驗證、認證或核准。見 [assurance](assurance.md)。
@@ -177,10 +177,11 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-源自 2.0 至 2.3.5 Shipped 密碼行為，見
+源自 2.0 至 2.4.1 Shipped 密碼行為，見
 [M0](milestones/m0-foundation.md#33-密碼學與密鑰儲存)、
 [M1](milestones/m1-secret-safe-vault.md#32-僅位元組秘密處理)、
 [M2](milestones/m2-hardware-root-of-trust.md)、
-[M3](milestones/m3-encrypted-data-store.md)、
-[M4](milestones/m4-zero-trust-transfer.md)，M7 為 Planned 簽名套件。各平台 API 選擇、金鑰庫項目名、線路版面與精確成本參數依
+[M3](milestones/m3-encrypted-data-store.md) 及
+[M4](milestones/m4-zero-trust-transfer.md)，以及
+[M7](milestones/m7-passkeys.md) 的通行密鑰簽名套件。各平台 API 選擇、金鑰庫項目名、線路版面與精確成本參數依
 [披露模型](documentation-set.md#披露模型) 保留。

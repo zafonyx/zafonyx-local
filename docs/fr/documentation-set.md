@@ -6,7 +6,7 @@ et les jalons restants.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Couvre** | Versions 2.0 à 2.3.5 (Shipped) et 2.4.0 à 2.6.0 (Planned) |
+| **Couvre** | Versions 2.0 à 2.4.1 (Shipped) et 2.5.0 (Planned) |
 | **Public cible** | Utilisateurs, revues de sécurité, intégrateurs, prospects |
 | **N'est pas** | Guide d'implémentation, rapport d'audit, ni substitut à votre propre évaluation des menaces |
 
@@ -23,6 +23,7 @@ en 30 minutes, ou par [00-overview](milestones/00-overview.md) pour l'architectu
 | [threat-model](threat-model.md) | Actifs, adversaires, limites de confiance, synthèse STRIDE, risque résiduel |
 | [data-protection](data-protection.md) | Inventaire des données, chemins de sortie, tiers, rétention, suppression |
 | [assurance](assurance.md) | Ce qui est vérifié, comment, ce qui n'est pas certifié, preuves sous NDA |
+| [data-monitor](data-monitor.md) | Recette pratique macOS et Windows pour observer le trafic réseau propre à l'application et le comparer à la revendication |
 | [enterprise-faq](enterprise-faq.md) | Réponses format achat, liste non applicable, limite NDA |
 | [glossary](glossary.md) | Chaque terme défini une fois |
 | [open-questions](open-questions.md) | Décisions de périmètre ouvertes, limitations, lecture des revendications |
@@ -91,9 +92,9 @@ version, sans jamais inclure de vrais contenus de coffre.
 | M2 | [Racine matérielle de confiance](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Clé de coffre enveloppée matériel, présence requise |
 | M3 | [Magasin de données chiffré](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Magasin relationnel chiffré avec migration vérifiée |
 | M4 | [Transfert zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Conteneur sauvegarde scellé, partage unidirectionnel, appariement post-quantique |
-| M5 | [Wallet : cartes bancaires](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Séparation Account / Wallet / Securities, records cartes |
+| M5 | [Wallet : cartes bancaires](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Séparation Account / Wallet / Securities, records cartes |
 | M6 | [Wallet : cryptomonnaie](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Sauvegardes crypto stockage seul |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | Stockage passkeys et authentificateur de plateforme |
+| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.4.0 | Shipped | Stockage passkeys et authentificateur de plateforme |
 
 Voir [open-questions.md](open-questions.md) pour les décisions de périmètre ouvertes et les limites de chaque revendication.
 

@@ -6,7 +6,7 @@ passe après votre signalement.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | Versions 2.0 à 2.3.5 |
+| **S'applique à** | Versions 2.0 à 2.4.1 |
 | **Alternative** | Si le canal privé n'est pas disponible, ouvrez un ticket minimal demandant un contact privé, sans détail technique |
 
 ---
@@ -51,7 +51,8 @@ une valeur jetable.
   protocole et rejeu.
 - Traitement des secrets dans l'application en cours d'exécution : tampons, presse-papiers, journaux,
   rapports de plantage, capture d'écran.
-- Le chemin d'authentificateur de plateforme, une fois la prise en charge des passkeys publiée.
+- Le chemin d'authentificateur de plateforme des passkeys : stockage des credentials, création, assertion et
+  barrière de présence utilisateur.
 - Tout ce qui permet à un processus exécuté sous le même utilisateur d'obtenir le contenu du coffre
   sans présence de l'utilisateur, sur une plateforme où le niveau soutenu par le matériel est revendiqué.
 
@@ -117,9 +118,9 @@ l'objet d'un crédit.
 
 | Ligne de version | Status | Correctifs de sécurité |
 |------------------|--------|-------------------------|
-| 2.3.x | Current | Oui |
-| 2.2.x | Superseded | Correctifs critiques seulement, à notre discrétion |
-| 2.0 – 2.1 | End of life | Non |
+| 2.4.x | Current | Oui |
+| 2.3.x | Superseded | Correctifs critiques seulement, à notre discrétion |
+| 2.2.x et antérieurs | End of life | Non |
 
 Mettez à jour via la boutique de la plateforme. Un changement de garde de clé réécrit
 l'enregistrement d'enveloppe et jamais le contenu du coffre : la mise à niveau ne rechiffre pas et

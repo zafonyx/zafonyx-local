@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 2.5.0 |
-| **Status** | Planned — Datensatzform im 2.4.0-Design festgelegt, damit sie nicht neu aufgerollt wird |
+| **Status** | Planned — Datensatzform im Wallet-Design festgelegt, damit sie nicht neu aufgerollt wird |
 | **Hängt ab von** | M5 (Wallet-Seite, Store-Muster pro Datensatz) |
 | **Schaltet frei** | — |
 | **Thema** | Krypto-Backups speichern, ohne eine Krypto-Wallet zu werden |
@@ -45,7 +45,7 @@ M5 verwarf eine geteilte Wallet-Liste mit Typfeld aus demselben Grund wie bei Ka
 | Speicher | Eigene flache Datensatzliste, gleicher Stil wie Authenticator-Einträge und Karten |
 | Backup-Schlüssel | Eigene optionale Liste in der Backup-Nutzlast |
 | Merge | Neu-Verschlüsseln über die ID, nach Karten |
-| Kompatibilität | Ein 2.4.0-Build ignoriert die Krypto-Liste; ein 2.5.0-Build führt sie zusammen; eine leere Liste wird weggelassen |
+| Kompatibilität | Ein Build vor 2.5.0 ignoriert die Krypto-Liste; ein 2.5.0-Build führt sie zusammen; eine leere Liste wird weggelassen |
 
 ### 3.2 Felder
 
@@ -165,4 +165,4 @@ Verworfen: Konto-Arten, eine geteilte Wallet-Liste, Seed-Erzeugung, Saldo-Anzeig
 
 ## Provenance
 
-Fasst den 2.5.0-Umfang wie geplant zusammen. Speicherschlüssel und Quellorte werden unter dem [Offenlegungsmodell](../documentation-set.md) zurückgehalten.
+Fasst den 2.5.0-Umfang wie geplant zusammen, zusammen mit Bankkarten im selben Wallet-Release. Speicherschlüssel und Quellorte werden unter dem [Offenlegungsmodell](../documentation-set.md) zurückgehalten.

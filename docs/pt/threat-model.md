@@ -5,8 +5,8 @@ e contra o que ele deliberadamente não se defende.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.5 (entregue); itens planejados marcados |
+| **Document status** | Public |
+| **Aplica-se a** | 2.0 até 2.4.1 (entregue); itens planejados marcados |
 | **Identificadores de afirmação** | `THR-nn` |
 | **Método** | Modelo baseado em ativos com categorias STRIDE por fronteira de confiança |
 
@@ -25,8 +25,8 @@ documento e as [questões em aberto](open-questions.md) divergirem, a limitaçã
 | Credencial do dispositivo | Desbloqueia o aplicativo; pode selar uma cópia do PIN | Nunca transmitida, nunca usada como credencial de transferência |
 | Frase-senha de backup | A única chave para um contêiner que saiu do dispositivo | Conhecida apenas pelo usuário; sem custódia, sem recuperação |
 | Token de pareamento | Carrega a entropia para uma sessão de transferência | Exibido localmente, nunca transmitido |
-| Chaves privadas de passkey (planejado) | Autenticação junto a relying parties | Texto cifrado em repouso; texto claro apenas durante a assinatura |
-| Estado de direito de uso | Se as superfícies pagas estão desbloqueadas | Loja da plataforma; sem licença no lado do servidor |
+| Chaves privadas de passkey | Autenticação junto a relying parties | Texto cifrado em repouso; texto claro apenas durante a assinatura |
+| Estado de direito de uso | Se as superfícies pagas estão desbloqueadas | Loja da plataforma, ou para a build de máquina única o serviço de pagamento do fornecedor; nunca dados do cofre |
 
 **`THR-01`** A confidencialidade de um segredo abrange seus metadados. Um nome de categoria ou um título
 de entrada é tratado como confidencial tanto quanto a senha ao lado dele.
@@ -50,7 +50,7 @@ de entrada é tratado como confidencial tanto quanto a senha ao lado dele.
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
             │                                   │
-            │ rede não confiável                │ loja da plataforma
+            │ rede não confiável                │ loja / serviço de pagamento
             ▼                                   ▼
    par de pareamento / observador da LAN   direito de compra
 ```
@@ -60,8 +60,8 @@ de entrada é tratado como confidencial tanto quanto a senha ao lado dele.
 | Usuário → app | Biometria do SO, credencial do dispositivo ou PIN do aplicativo | Cofre desbloqueado para aquela sessão |
 | App → fronteira de segurança | Uma operação de chave que a fronteira executa, nunca exportação de chave | Nada: a chave de encapsulamento não pode ser lida |
 | App → armazenamento local | Nada; qualquer coisa executando como o usuário pode ler arquivos | Apenas texto cifrado e o registro de encapsulamento |
-| App → rede | Uma transferência explícita iniciada pelo usuário | Um payload selado e de uso único |
-| App → loja da plataforma | Uma compra ou restauração | Estado de direito de uso; nenhum dado do cofre |
+| App → rede | Uma transferência explícita iniciada pelo usuário, ou a chamada de atualização, pedido ou direito da build de máquina única | Um payload selado e de uso único; uma consulta de versão ou direito, ou metadados de pedido |
+| App → loja da plataforma ou serviço de pagamento | Uma compra ou restauração | Estado de direito de uso; nenhum dado do cofre |
 
 ---
 
@@ -89,7 +89,7 @@ de entrada é tratado como confidencial tanto quanto a senha ao lado dele.
 |-----------|------------------------------|----------|
 | Spoofing | Um par falso respondendo a uma solicitação de pareamento | Token de pareamento mais PIN de sessão; toda rejeição parece idêntica ao par |
 | Tampering | Alterar um cabeçalho de backup ou um corpo de transferência | Cabeçalho totalmente autenticado; cada direção com chave própria; qualquer alteração recusada |
-| Repudiation | — | Não aplicável: nenhuma ação no lado do servidor a repudiar |
+| Repudiation | — | Não aplicável: nenhuma ação no lado do servidor que toque no cofre a repudiar |
 | Information disclosure | Metadados em um backup; segredos em logs ou despejos de falha | Metadados selados junto com o conteúdo; buffers apenas de bytes; registro exclui conteúdos |
 | Denial of service | Esgotar memória com um cabeçalho de KDF forjado; ocupar uma janela de pareamento | Parâmetros verificados quanto a limites antes do uso; ocupação aceita como incômodo de disponibilidade |
 | Elevation of privilege | Ler o registro de encapsulamento para obter a chave; assinatura silenciosa de passkey | Chave de encapsulamento não exportável; barreira de presença; nenhum caminho de asserção silenciosa |
@@ -107,7 +107,7 @@ de outra forma assumiria o contrário.
 | O nível E (apenas PIN) resiste a ataque offline apenas pelo custo do KDF | Dispositivos sem hardware de segurança | A tela de configuração diz isso e recomenda um gesto do SO |
 | Nenhum nível com suporte de chip no Linux (planejado) | Linux | Lacuna conhecida para a plataforma planejada; a afirmação de selagem por hardware tem escopo correspondente |
 | A entropia da frase-senha de backup é responsabilidade do usuário | Backups em arquivo | Apenas um comprimento mínimo é imposto; não há medidor de força |
-| Frase-senha de backup perdida é irrecuperável | Backups em arquivo | Por design: sem custódia, sem servidor, sem back door |
+| Frase-senha de backup perdida é irrecuperável | Backups em arquivo | Por design: sem custódia, sem serviço de recuperação, sem back door |
 | Um host na mesma rede pode ocupar uma janela de pareamento | Transferência por LAN | Incômodo de disponibilidade; nenhum impacto na confidencialidade |
 | Metadados ficam em texto claro em repouso no dispositivo | Armazenamento local | Mesmo modelo dos títulos de entrada; os segredos são o que é cifrado, e a fronteira do dispositivo é a fronteira |
 | Um sistema operacional comprometido derrota tudo acima | Todas as plataformas | Nenhum controle em nível de aplicação sobrevive a isso |
@@ -126,7 +126,8 @@ aqui sobrevive a um sistema operacional comprometido ou a um processo injetado e
 | M2 | Roubo de chave em nível de arquivo e malware do mesmo usuário sem presença (`THR-02`, `THR-03`) |
 | M3 | Corrupção do documento inteiro e gravações parciais; integridade transacional |
 | M4 | Confidencialidade de backup, confidencialidade de transferência, downgrade e reprodução (`THR-05`–`THR-08`) |
-| M5–M7 (planejado) | Isolamento por tipo de registro; segredos de carteira e passkey; asserção silenciosa |
+| M5–M6 (planejado) | Isolamento de registros de carteira; segredos de cartão bancário e de recuperação cripto |
+| M7 | Armazenamento de passkeys, chaves privadas criptografadas, asserção condicionada à presença |
 
 ---
 
@@ -145,6 +146,7 @@ aqui sobrevive a um sistema operacional comprometido ou a um processo injetado e
 ## 8. Proveniência
 
 Consolida o material de ameaças publicado por marco — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problema),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-objetivo), [questões em aberto §4](open-questions.md#4-como-ler-uma-alegação-de-segurança-aqui)
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-objetivo), [M7](milestones/m7-passkeys.md),
+[questões em aberto §4](open-questions.md#4-como-ler-uma-alegação-de-segurança-aqui)
 — e os invariantes transversais em [00-overview §3](milestones/00-overview.md#3-invariantes-transversais).
 Nenhum artefato interno de modelo de ameaças é citado ou reproduzido.

@@ -6,7 +6,7 @@ document détaillé, pour remplir un questionnaire sans appel commercial ni NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.4.1 (Shipped) ; éléments Planned indiqués |
 | **À utiliser avec** | [cryptographie](cryptography.md), [modèle de menace](threat-model.md), [protection des données](data-protection.md), [assurance](assurance.md) |
 
 ---
@@ -17,13 +17,13 @@ La plupart des questionnaires supposent un service. Ici c'est une application lo
 
 | Question | Réponse |
 |----------|--------|
-| Où sont hébergées les données client ? | Sur l'appareil du client. Nous n'exploitons aucun service qui les stocke — `DAT-01` |
-| Quelles régions traitent les données ? | Aucune. Pas de traitement serveur à localiser |
-| Quels sous-traitants ? | Aucun pour le contenu coffre. Boutiques pour achats ; plantages optionnels — `DAT-08` |
-| Durée de rétention ? | Ce que le client garde localement. Pas de copie serveur — `DAT-09` |
+| Où sont hébergées les données client ? | Sur l'appareil du client. Aucun service ne stocke les données du coffre — `DAT-01` |
+| Quelles régions traitent les données ? | Aucune région ne traite les données du coffre ; elles ne quittent pas l'appareil. La build monoposte enregistre une commande et une habilitation auprès du service de paiement du vendeur |
+| Quels sous-traitants ? | Aucun pour le contenu du coffre. Les boutiques gèrent les achats, ou pour la build monoposte le service de paiement du vendeur ; un rapporteur de plantages optionnel ne reçoit que des données de plantage — `DAT-08`, `DAT-11` |
+| Durée de rétention ? | Ce que le client garde localement. Aucune copie serveur des données du coffre n'existe — `DAT-09` |
 | Pouvez-vous accéder à notre coffre ? | Non. La clé ne quitte jamais l'appareil — `CRY-01` |
 | Données sous demande légale ? | Nous ne détenons pas de coffre à produire. Fait structurel — `DAT-01` |
-| RTO/RPO panne service ? | N/A : pas de service. Disponibilité = appareil et boutique |
+| RTO/RPO panne service ? | N/A : aucun service dont la panne affecte le coffre. Disponibilité bornée par l'appareil |
 
 **Si une ligne ne peut pas être « non applicable », le dire par écrit plutôt que deviner.**
 
@@ -34,12 +34,12 @@ La plupart des questionnaires supposent un service. Ici c'est une application lo
 | Question | Réponse |
 |----------|--------|
 | Quelles plateformes ? | Windows, macOS, iOS, visionOS, Android, interface partagée. Linux Planned ; web non supporté |
-| Agent, extension, service arrière-plan ? | Non. L'app est le client ; pas de composant serveur ni extension obligatoire |
+| Agent, extension, service arrière-plan ? | Non. L'app est le client ; pas de composant serveur que vous exploitez, ni extension obligatoire |
 | Déploiement entreprise ? | Installation par appareil via distribution app plateforme. Pas de build MDM dédié |
 | Compte requis ? | Non. Mode invité de premier niveau — `DAT-07` |
-| Hors ligne ? | Totalement, y compris déverrouillage payant après vérification boutique |
+| Hors ligne ? | Totalement, y compris le déverrouillage payant une fois l'habilitation vérifiée — par la boutique plateforme, ou pour la build monoposte par une vérification préalable auprès du point de terminaison d'habilitation du vendeur |
 | Console admin ? | Non, non prévue. Pas de lieu central avec données coffre ou listes utilisateurs |
-| Mises à jour ? | Via boutiques, signées — `ASR-05` |
+| Mises à jour ? | Via les boutiques, qui les signent — `ASR-05`. La build monoposte lit en plus une définition de mise à jour depuis le point de terminaison de mise à jour du vendeur |
 | Épingler une version ? | Selon gestion app plateforme ; ligne supplantée : correctifs critiques seulement |
 
 ---
@@ -64,7 +64,7 @@ La plupart des questionnaires supposent un service. Ici c'est une application lo
 | Question | Réponse |
 |----------|--------|
 | Auth au coffre ? | Biométrie OS, identifiant appareil ou PIN application selon niveau |
-| SSO / SAML ? | Non. Pas de serveur à fédérer |
+| SSO / SAML ? | Non. Nous n'exploitons aucun service d'identité, et il n'y a pas d'identité centrale à affirmer |
 | MFA ? | Pas de login distant mot de passe à protéger. Barrière présence ; codes TOTP pour comptes utilisateur, pas pour notre produit |
 | Séparation privilèges ? | App sous utilisateur ; séparation utilisateur / puce — [menace §2](threat-model.md#2-limites-de-confiance) |
 | Échecs PIN répétés ? | Nombre borné puis pause ; limite matérielle si puce. Seuils retenus — [modèle divulgation](documentation-set.md#modèle-de-divulgation) |
@@ -79,7 +79,7 @@ La plupart des questionnaires supposent un service. Ici c'est une application lo
 | Télémétrie à désactiver ? | Pas d'analytique produit. Plantages opt-out Réglages ; pas de coffre — `DAT-04` |
 | Transit chiffré ? | Charges transfert scellées session post-quantique — `CRY-07` |
 | Repos chiffré ? | Chiffrement authentifié par secret + magasin relationnel — `CRY-04`, `CRY-11` |
-| Résidence données ? | Pas de données serveur à placer |
+| Résidence données ? | Aucune donnée de coffre sur un serveur à placer dans une région. Les enregistrements de commande et d'habilitation de la build monoposte résident chez le service de paiement |
 | Suppression ? | Local : supprimer, réinitialiser, retirer app-data. Désinstaller peut laisser données — réinitialiser d'abord — `DAT-09` |
 | GDPR conforme ? | Pas de revendication conformité publique. Architecture minimise données ; évaluez votre régime — [protection §7](data-protection.md#7-posture-de-conformité-énoncée-clairement) |
 
@@ -113,11 +113,11 @@ La plupart des questionnaires supposent un service. Ici c'est une application lo
 
 | Question | Réponse |
 |----------|--------|
-| Licence | Achat unique par boutique, restaurable. Pas d'abonnement ni serveur licence |
-| Licence côté serveur ? | Pas de serveur ; habilitation via boutique |
+| Licence | Achat unique : via les boutiques de plateforme, ou directement pour la build monoposte. Restaurable après réinstallation. Pas d'abonnement |
+| Licence côté serveur ? | Non. L'habilitation est vérifiée auprès de la boutique plateforme, ou pour la build monoposte auprès du point de terminaison d'habilitation du vendeur ; le coffre lui-même ne dépend jamais du succès de cette vérification |
 | Support | Tracker public pour doc ; canal privé [SECURITY.md](SECURITY.md) pour vulnérabilités |
-| Feuille de route | 2.4.0 cartes, 2.5.0 crypto, 2.6.0 passkeys. Conception, pas Shipped — [jalons](milestones/00-overview.md) |
-| Si le vendeur disparaît ? | Coffre local, format documenté ; sauvegardes autonomes. Lisibilité long terme = boutique + stabilité format — `CRY-02` |
+| Feuille de route | 2.4.0 passkeys (Shipped) ; 2.5.0 cartes bancaires Wallet et sauvegardes de records crypto (Planned) — [jalons](milestones/00-overview.md) |
+| Si le vendeur disparaît ? | Coffre local, format documenté au niveau conception ; sauvegardes autonomes. Lisibilité long terme = stabilité du format ciphertext, et pour un déverrouillage payant disponibilité de la boutique ou habilitation déjà vérifiée — `CRY-02` |
 
 ---
 

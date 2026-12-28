@@ -8,7 +8,7 @@ claim.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.5 (shipped) and 2.4.0 through 2.6.0 (planned) |
+| **Applies to** | Releases 2.0 through 2.4.1 (shipped) and 2.5.0 (planned) |
 | **Audience** | Security reviewers, procurement teams, integrators, users |
 | **Licence** | [CC BY-ND 4.0](LICENSE) |
 | **Canonical locale** | English (`docs/en/`) — authoritative for meaning |

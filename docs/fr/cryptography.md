@@ -6,7 +6,7 @@ reposent, ce qu'il faut pour les libérer, et quelles parties restent non prouv�
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; primitives passkey Planned pour 2.6.0 |
+| **S'applique à** | 2.0 à 2.4.1 (Shipped) ; les enregistrements Wallet réutilisent les mêmes primitives |
 | **Identifiants de revendication** | `CRY-nn`, cités dans la [FAQ entreprise](enterprise-faq.md) et [assurance](assurance.md) |
 | **Vérifié par rapport à** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -61,7 +61,7 @@ clé coffre enveloppée  ──►  clé coffre (32 octets, mémoire seulement, 
 | Scellement transport session | Chiffrement authentifié, clés par direction | Une clé par direction et session | — | `CRY-07` |
 | Codes à usage unique | TOTP | SHA-1, SHA-256, SHA-512 ; périodes et chiffres standard | RFC 6238 | `CRY-08` |
 | Hachage intégrité | Famille SHA-2 | 256 bits et plus | FIPS 180-4 | `CRY-09` |
-| Signatures courbe elliptique (Planned) | ES256 et EdDSA sur clés COSE | Clés credentials WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Signatures passkey | ES256 sur clés COSE P-256 | Clés credentials WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Magasin relationnel chiffré | SQLCipher sur SQLite, clé base de données | Refus d'ouvrir magasin non chiffré | — | `CRY-11` |
 | Aléatoire | CSPRNG OS | Toute clé, nonce, jeton, PIN session | — | `CRY-12` |
 
@@ -77,7 +77,7 @@ clé coffre enveloppée  ──►  clé coffre (32 octets, mémoire seulement, 
 
 **`CRY-09`** Intégrité SHA-2 à 256 bits minimum. Ni MD5 ni SHA-1 pour décision d'intégrité.
 
-**`CRY-10`** Signatures passkey ES256 et EdDSA sur COSE avec bibliothèques maintenues, pas primitives maison. Planned M7 ; rien Shipped.
+**`CRY-10`** Les signatures passkey utilisent ES256 sur des clés COSE P-256 avec des bibliothèques maintenues, pas des primitives maison. L'enregistrement utilise l'attestation `none`. Une partie de confiance qui exige une attestation n'est pas prise en charge. Shipped en 2.4.0.
 
 **`CRY-11`** Magasin chiffré sous clé base de données dérivée. Build ne pouvant confirmer la couche de chiffrement refuse d'ouvrir plutôt que d'écrire en clair.
 
@@ -157,7 +157,7 @@ Pour comparer vocabulaire et sources reconnues.
 | Hachage mot de passe / KDF | RFC 9106 (Argon2) | Argon2id memory-hard |
 | Mots de passe à usage unique | RFC 6238 (TOTP) | Paramètres conservés à l'import |
 | Auth transport | Vocabulaire RFC 8446 | Pas TLS ; modèle enregistrement authentifié similaire |
-| Credentials WebAuthn | WebAuthn L2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| Credentials WebAuthn | WebAuthn L2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | Vulnérabilités | ISO/IEC 29147, ISO/IEC 30111 | Référencé dans [SECURITY.md](SECURITY.md) |
 
 Nommer une norme décrit la construction ; **pas** validation, certification ou homologation. Voir [assurance](assurance.md).
@@ -177,8 +177,9 @@ Nommer une norme décrit la construction ; **pas** validation, certification ou 
 
 ## 8. Provenance
 
-Dérivé du comportement cryptographique Shipped 2.0–2.3.5 décrit dans
+Dérivé du comportement cryptographique Shipped 2.0–2.4.1 décrit dans
 [M0](milestones/m0-foundation.md#33-cryptographie-et-stockage-de-clé),
 [M1](milestones/m1-secret-safe-vault.md#32-gestion-des-secrets-uniquement-en-octets),
 [M2](milestones/m2-hardware-root-of-trust.md),
-[M3](milestones/m3-encrypted-data-store.md), [M4](milestones/m4-zero-trust-transfer.md), M7 pour suites signature Planned. API plateforme, noms trousseau, formats fil et paramètres de coût retenus sous [modèle de divulgation](documentation-set.md#modèle-de-divulgation).
+[M3](milestones/m3-encrypted-data-store.md), [M4](milestones/m4-zero-trust-transfer.md), avec
+[M7](milestones/m7-passkeys.md) pour la suite de signatures passkey. API plateforme, noms trousseau, formats fil et paramètres de coût retenus sous [modèle de divulgation](documentation-set.md#modèle-de-divulgation).

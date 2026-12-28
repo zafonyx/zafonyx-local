@@ -6,8 +6,8 @@ foi projetado para protegê-lo e o que ele não afirma.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Aplica-se a** | Versões 2.0 até 2.3.5 (Shipped) e 2.4.0 até 2.6.0 (Planned) |
+| **Document status** | Public |
+| **Aplica-se a** | Versões 2.0 até 2.4.1 (Shipped) e 2.5.0 (Planned) |
 | **Público-alvo** | Revisores de segurança, equipes de compras, integradores, usuários |
 | **Licença** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -37,14 +37,13 @@ de compras, e o [SECURITY.md](SECURITY.md) se estiver relatando uma vulnerabilid
   qualquer um dos dois, não há sincronização em nuvem e não é necessária conta para usar o cofre.
 - **Cinco plataformas** a partir de uma interface de usuário compartilhada: Windows, macOS, iOS, visionOS e Android. Linux está
   planejado; web não é suportado e não está planejado para o curto prazo.
-- **Compra única** pelas lojas das plataformas. Não há assinatura nem servidor
-  de licenças.
-- **Shipped** até a 2.3.5: chave do cofre encapsulada por hardware liberada somente após presença do usuário,
+- **Compra única.** Pelas lojas das plataformas, ou diretamente para a build de máquina única.
+  Não há assinatura.
+- **Shipped** até a 2.4.1: chave do cofre encapsulada por hardware liberada somente após presença do usuário,
   armazenamento relacional criptografado com migração verificada, contêiner de backup selado, transferência
-  pós-quântica autenticada, autenticador integrado.
-- **Planned**: cartões bancários em uma seção Carteira (2.4.0), registros de backup de criptomoedas (2.5.0),
-  passkeys como autenticador de plataforma (2.6.0). O material planejado é design, não comportamento
-  entregue, e é rotulado como tal em todos os lugares em que aparece.
+  pós-quântica autenticada, autenticador integrado, passkeys como autenticador de plataforma.
+- **Planned**: uma seção Carteira para cartões bancários e registros de backup de criptomoedas (2.5.0).
+  O material planejado é design, não comportamento entregue, e é rotulado como tal em todos os lugares em que aparece.
 
 ---
 
@@ -100,9 +99,10 @@ Os revisores devem desconsiderar qualquer leitura mais forte do que esta lista:
   e a memória em repouso; não é um sandbox de runtime.
 - **Sem nuvem, sem sincronização, sem recuperação.** Não há cofre no lado do servidor, nem custódia de chaves, nem forma
   de recuperar uma frase-senha de backup esquecida. Esta é uma propriedade de design, não um recurso ausente.
-- **Sem licença imposta por servidor.** Não há servidor, então o direito de uso é verificado com a
-  loja da plataforma em vez de contra um serviço de licenciamento.
-- **Os marcos planejados são designs.** M5–M7 descrevem o escopo pretendido; não são comportamento
+- **Sem cofre mantido por servidor, sem licença imposta por servidor.** Nenhum servidor detém dados do cofre,
+  uma chave de custódia ou uma cópia do seu cofre. A loja da plataforma — ou, para a build de máquina única,
+  o endpoint de direito do fornecedor — é consultada para confirmar uma compra; nenhuma das duas recebe dados do cofre.
+- **Os marcos planejados são designs.** M5–M6 descrevem o escopo pretendido; não são comportamento
   entregue e não trazem garantia até serem lançados.
 
 ---

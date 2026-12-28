@@ -76,8 +76,13 @@ from the application PIN.
 ## Records and storage
 
 **Record type** — A class of stored item with its own store and its own backup key: accounts,
-authenticator items, bank cards, crypto records, passkeys. Types never share a list.
+authenticator items, passkeys, bank cards (planned), crypto records (planned). Types never share
+a list.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-and-information-architecture)
+
+**Passkey** — A WebAuthn credential stored in its own record set inside the encrypted vault. The
+private key is ciphertext, released only for signing after a user-presence gesture; an optional
+non-secret link attaches it to an account entry. [M7](milestones/m7-passkeys.md)
 
 **Account store** — The original category-to-entries model holding logins. It holds nothing else.
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — formato do registro fixado no design da 2.4.0 para não ser reaberto |
+| **Status** | Planned — formato do registro fixado no design da Carteira para não ser reaberto |
 | **Depende de** | M5 (página Carteira, padrão de armazenamento por registro) |
 | **Desbloqueia** | — |
 | **Tema** | Armazenar backups de criptomoedas sem se tornar uma carteira de criptomoedas |
@@ -45,7 +45,7 @@ O M5 rejeitou uma lista de carteira compartilhada com um campo de tipo pelo mesm
 | Armazenamento | Lista plana de registros própria, no mesmo estilo dos itens do autenticador e dos cartões |
 | Chave de backup | Lista opcional própria no payload de backup |
 | Mesclagem | Recriptografar por identificador, depois dos cartões |
-| Compatibilidade | Uma build 2.4.0 ignora a lista de criptomoedas; uma build 2.5.0 a mescla; uma lista vazia é omitida |
+| Compatibilidade | Uma build anterior à 2.5.0 ignora a lista de criptomoedas; uma build 2.5.0 a mescla; uma lista vazia é omitida |
 
 ### 3.2 Campos
 
@@ -170,4 +170,4 @@ Rejeitados: tipos de conta, uma lista de carteira compartilhada, geração de se
 
 ## 8. Provenance
 
-Resume o escopo da 2.5.0 conforme planejado. Chaves de armazenamento e localizações de código-fonte são omitidas sob o modelo de divulgação no [índice](../documentation-set.md).
+Resume o escopo da 2.5.0 conforme planejado, junto com cartões bancários no mesmo lançamento da Carteira. Chaves de armazenamento e localizações de código-fonte são omitidas sob o modelo de divulgação no [índice](../documentation-set.md).

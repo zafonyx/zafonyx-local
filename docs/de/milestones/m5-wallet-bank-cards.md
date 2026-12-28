@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 2.4.0 |
-| **Status** | Planned — Design abgeschlossen, Implementierung nicht gestartet |
+| **Version** | 2.5.0 |
+| **Status** | Planned — Design abgeschlossen, noch nicht veröffentlicht |
 | **Hängt ab von** | M3 (Speicher pro Datensatz), M4 (Backup-Schlüssel-Muster) |
 | **Schaltet frei** | M6 (Krypto-Datensätze auf derselben Seite) |
 | **Thema** | Tresor nach Datensatztyp trennen statt „kinds“ zu Konten hinzuzufügen |
@@ -39,7 +39,7 @@ C folgt dem Muster, das der Authenticator-Store bereits etabliert hat, und ist d
 Ziele in Reihenfolge:
 
 1. **Account** — die bisherige Tresor-Seite, nur Konten. Die Beschriftung wechselt von Vault zu Account. Kategorien, Inline-Bearbeitung, Authenticator-Link und Suche verhalten sich wie bisher.
-2. **Wallet** — neue Seite. 2.4.0 zeigt Bankkarten.
+2. **Wallet** — neue Seite. 2.5.0 zeigt Bankkarten.
 3. **Securities** — Passwort-Generator und Konto-Sicherheitszustand auf einer Seite. Generator und Security entfallen als Ziele.
 4. **Authenticator** — Desktop behält den Sidebar-Eintrag; Mobile öffnet ihn über Securities.
 5. **Transfer**, **Einstellungen** — unverändert.
@@ -184,4 +184,4 @@ Verworfen: ein kind-Feld auf Konten, eine geteilte Wallet-Liste, das Speichern e
 
 ## Provenance
 
-Fasst den 2.4.0-Umfang wie geplant zusammen. Speicherschlüssel, Quellorte und interne IDs werden unter dem [Offenlegungsmodell](../documentation-set.md) zurückgehalten.
+Fasst den 2.5.0-Umfang wie geplant zusammen. Speicherschlüssel, Quellorte und interne IDs werden unter dem [Offenlegungsmodell](../documentation-set.md) zurückgehalten.

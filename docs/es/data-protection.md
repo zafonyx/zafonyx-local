@@ -7,9 +7,9 @@ local-first, no un servicio en la nube.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.5 (shipped); elementos planned marcados |
+| **Se aplica a** | 2.0 a 2.4.1 (shipped); elementos planned marcados |
 | **Identificadores de afirmación** | `DAT-nn` |
-| **Punto clave** | No existe ningún servicio que almacene datos de clientes, por lo que la mayoría de las preguntas de privacidad de proveedores se resuelven como «no aplicable» |
+| **Punto clave** | Ningún servicio almacena datos de la bóveda, por lo que la mayoría de las preguntas de privacidad de proveedores se resuelven como «no aplicable»; la compilación de máquina única tiene endpoints de pedidos y titularidad que retienen registros, nunca contenido de la bóveda — `DAT-11` |
 
 Este documento describe cómo está diseñado el producto para manejar datos. No es una opinión legal,
 y la ausencia de una certificación se indica en lugar de disimularse; consulte [assurance](assurance.md).
@@ -24,13 +24,19 @@ que fabrica Zafonyx Local, por lo tanto, no retiene, procesa ni tiene acceso a l
 y no puede producirla a petición, incluida una solicitud nuestra a un cliente, o de un
 cliente hacia nosotros.
 
+Existe un pequeño conjunto de endpoints de servicio para la compilación de máquina única: una definición
+de actualización, una API de pedidos y pagos y una comprobación de titularidad del dispositivo. Retienen
+registros de pedidos y titularidad, nunca contenido de la bóveda. Se listan por host en
+[data-monitor §8](data-monitor.md#8-los-nombres-de-servidor-esperados-lista-de-permitidos) y en §3 abajo.
+
 Siguen tres consecuencias, y son la respuesta a gran parte de un cuestionario de proveedor
 estándar:
 
 1. No hay ningún procesador de datos que actúe sobre el contenido de la bóveda, porque no se transmite ningún contenido de bóveda.
 2. No hay transferencia transfronteriza de datos de bóveda, porque no hay transferencia.
-3. No hay un periodo de retención del lado del servidor porque no hay copia del lado del servidor. La retención es
-   lo que el usuario guarde en su propio dispositivo.
+3. No hay un periodo de retención del lado del servidor para los datos de la bóveda, porque no hay copia del
+   lado del servidor. La retención de una bóveda es lo que el usuario guarde en su propio dispositivo. Los
+   registros de pedidos y titularidad que retiene el endpoint de pagos tienen su propia retención — véase §5.
 
 **`DAT-02`** La organización no es responsable ni encargada del contenido de la bóveda. El usuario
 posee sus propios datos; la clave de bóveda nunca sale de su dispositivo.
@@ -41,14 +47,14 @@ posee sus propios datos; la clave de bóveda nunca sale de su dispositivo.
 
 | Datos | Almacenado en el dispositivo | Cifrado | Puede salir del dispositivo |
 |------|------------------|-----------|-------------|
-| Contraseñas, semillas de códigos de un solo uso, secretos de tarjetas, material de recuperación criptográfica | Sí | Sí, por registro | Solo dentro de un contenedor sellado que el usuario crea o envía |
+| Contraseñas, semillas de códigos de un solo uso, claves privadas de claves de acceso, secretos de tarjetas (planned), material de recuperación criptográfica (planned) | Sí | Sí, por registro | Solo dentro de un contenedor sellado que el usuario crea o envía |
 | Nombres de categoría, títulos de entrada, notas | Sí | Metadatos confidenciales, no cifrados individualmente en reposo | Solo dentro de un contenedor sellado |
 | Clave de bóveda | No: en memoria solo tras presencia | n/a | Nunca |
 | Registro de envoltura | Sí | Contiene solo la clave envuelta | Nunca |
 | PIN de aplicación | No hay copia legible | Sellado por hardware donde esté disponible | Nunca |
 | Frase de contraseña de respaldo | No | Nunca almacenada | Nunca |
 | Token de emparejamiento | Mostrado, no almacenado | n/a | Nunca transmitido |
-| Titularidad de compra | Retenida por la tienda de plataforma | n/a | Solo a la tienda que la emitió |
+| Titularidad de compra | Builds de tienda: retenida por la tienda de plataforma. Compilación de máquina única: retenida por el dispositivo, confirmada contra el endpoint de titularidad del vendedor | n/a | Builds de tienda: solo a la tienda que la emitió. Compilación de máquina única: una consulta de titularidad a `app.circlecoin.me` |
 | Datos de fallo y diagnóstico | Activado por defecto; el usuario puede optar por no participar en Ajustes | No contiene datos de bóveda | Sí, al proveedor de informes de fallos cuando está habilitado |
 | Analítica de uso | **Ninguna recogida** | n/a | n/a |
 
@@ -63,8 +69,11 @@ carga útil se limita a lo necesario para reproducir un fallo.
 
 ## 3. Rutas de salida
 
-Existen cuatro rutas: acciones iniciadas por el usuario, informes de fallos activados por defecto (exclusión voluntaria en Ajustes),
-o flujos de compra en tienda exigidos por la plataforma. Nada más sale del dispositivo.
+Existen siete rutas: acciones iniciadas por el usuario (exportación de copia de seguridad, transferencia LAN o
+compartición unidireccional), informes de fallos activados por defecto (exclusión voluntaria en Ajustes), flujos
+de compra en tienda exigidos por la plataforma, y las llamadas a servicios propios de la compilación de máquina
+única — una definición de actualización, una API de pedidos y pagos y una comprobación de titularidad del
+dispositivo. Nada más sale del dispositivo.
 
 | Ruta | Disparador | Contenido | Protección |
 |------|---------|---------|------------|
@@ -72,6 +81,9 @@ o flujos de compra en tienda exigidos por la plataforma. Nada más sale del disp
 | Transferencia LAN o compartición unidireccional | Acción del usuario, por sesión | Categorías seleccionadas y sus secretos | Sesión post-cuántica autenticada; entrega única; unidireccionalidad aplicada por el emisor |
 | Compra de plataforma | Acción del usuario | Transacción de la tienda, como para cualquier app de pago | Gestionada íntegramente por la tienda de la plataforma bajo sus propios términos |
 | Informe de fallo | Activado por defecto; el usuario puede optar por no participar | Datos de pila y entorno, sin datos de bóveda | El proveedor es el único tercero que recibe algo |
+| Definición de actualización (compilación de máquina única) | Cuando se comprueba una actualización o se carga la pantalla de actualización | Una consulta de versión; sin datos de la bóveda | Solicitud HTTPS a `app.passwordsafevault.com`; la respuesta solo describe la pantalla de actualización |
+| Pedido y pago (compilación de máquina única) | Acción del usuario, cuando se compra la app | Metadatos de pedido y pago; sin datos de la bóveda | Solicitud HTTPS a `api.circlecoin.me`; el flujo de pago es el de ese servicio |
+| Comprobación de titularidad (compilación de máquina única) | Cuando la app comprueba si este dispositivo ha pagado | Una consulta de titularidad del dispositivo; sin datos de la bóveda | Solicitud HTTPS a `app.circlecoin.me` |
 
 **`DAT-05`** El PIN de bloqueo del dispositivo nunca se transmite, nunca se usa como credencial de transferencia y
 nunca se almacena en forma legible. La compartición usa un PIN por sesión que se muestra en el dispositivo emisor.
@@ -89,13 +101,21 @@ frase de contraseña débil debilita el contenedor con independencia del KDF.
 | Apple App Store, Google Play, Microsoft Store | Procesar la compra única y la restauración | Datos de transacción y titularidad, como para cualquier app de pago |
 | Proveedor opcional de informes de fallos | Recibe cargas útiles de fallos mientras los informes están habilitados (activado por defecto; exclusión voluntaria en Ajustes) | Datos técnicos de fallos, nunca datos de bóveda |
 | Proveedores opcionales de inicio de sesión social (Google, Apple) | Solo si el usuario elige ese inicio de sesión para la superficie del perfil | El hecho de iniciar sesión y el perfil básico que comparte el proveedor |
+| Servicio de pedidos y pagos (compilación de máquina única) | Procesa el pedido, cobra el pago y registra la titularidad | Metadatos de pedido y titularidad, como para cualquier compra directa; nunca datos de la bóveda |
+| Endpoint de definición de actualizaciones (compilación de máquina única) | Sirve la definición de la pantalla de actualización | La consulta de versión; nunca datos de la bóveda |
 
 **`DAT-07`** El inicio de sesión social es opcional y solo afecta a la superficie de cuenta y perfil. La
 bóveda funciona completamente en modo invitado y ninguna función de la bóveda depende de una cuenta iniciada. Un usuario que
 nunca inicia sesión no envía nada a un proveedor de identidad.
 
-**`DAT-08`** Ningún otro tercero está involucrado. No hay proveedor de analítica, red
-publicitaria, intermediario de datos ni subencargado que maneje el contenido de la bóveda.
+**`DAT-08`** Ningún otro tercero está involucrado más allá de las filas anteriores. No hay proveedor de analítica,
+red publicitaria, intermediario de datos ni subencargado que maneje el contenido de la bóveda.
+
+**`DAT-11`** El conjunto completo de nombres de servidor que contacta la app se publica en
+[data-monitor §8](data-monitor.md#8-los-nombres-de-servidor-esperados-lista-de-permitidos). Ninguno de ellos
+recibe contenido de la bóveda, metadatos de entradas ni la clave de bóveda. Una conexión atribuida al proceso
+de la app que nombra cualquier otro servidor es inesperada y debe reportarse a través de
+[SECURITY.md](SECURITY.md).
 
 ---
 
@@ -108,7 +128,7 @@ publicitaria, intermediario de datos ni subencargado que maneje el contenido de 
 | Restablecimiento explícito | Se pide al usuario que confirme y luego se eliminan la bóveda y su registro de envoltura |
 | Desinstalar la app | La eliminación de los datos de la app depende de la plataforma; trátelo como no garantizado y restablézcalo antes de desinstalar |
 | Informes de fallos | Retenidos por el proveedor bajo su propia política; no recibimos datos de bóveda que conservar |
-| Datos del lado del servidor | No existen |
+| Datos del lado del servidor | No existen datos de la bóveda. Los registros de pedidos y titularidad de la compilación de máquina única los retiene el servicio que procesó el pedido |
 
 **`DAT-09`** No hay borrado silencioso ni eliminación automática de una bóveda. Una bóveda
 corrupta o que no se puede abrir produce una explicación y un restablecimiento explícito y confirmado, nunca uno
@@ -129,9 +149,10 @@ aplica al contenido de la bóveda:
 - **Oposición al procesamiento**: no hay ningún procesamiento del contenido de la bóveda al que oponerse.
 
 **`DAT-10`** Una solicitud que no podemos cumplir es una solicitud sobre datos que no poseemos. Cuando una solicitud
-se refiere a los datos limitados que manejamos —un registro de compra en una tienda de plataforma o un informe de fallo
-enviado mientras los informes estaban habilitados— la ruta más rápida es la tienda de la plataforma o el
-propio proceso de solicitud del proveedor de informes de fallos.
+se refiere a los datos limitados que manejamos —un registro de compra en una tienda de plataforma, un registro de
+pedido en el servicio de pagos o un informe de fallo enviado mientras los informes estaban habilitados— la ruta
+más rápida es la tienda de la plataforma, el servicio de pagos o el propio proceso de solicitud del proveedor de
+informes de fallos.
 
 ---
 
@@ -139,8 +160,9 @@ propio proceso de solicitud del proveedor de informes de fallos.
 
 - **No se afirma ninguna certificación.** Sin informe SOC 2, sin certificado ISO/IEC 27001, sin validación
   FIPS 140-3. Consulte [assurance](assurance.md).
-- **El diseño minimiza los datos por arquitectura**, no por política: no hay ningún servidor que
-  configurar mal, ninguna base de datos que vulnerar y ninguna clave que citar.
+- **El diseño minimiza los datos por arquitectura**, no por política: ningún servidor retiene datos de la
+  bóveda ni una clave, así que no hay base de datos de bóveda que vulnerar ni clave que citar. Los
+  endpoints de pedidos y titularidad retienen registros, nunca contenido de la bóveda.
 - **Obligaciones propias del cliente**: registros de procesamiento, evaluaciones de impacto de transferencias, registros
   de proveedores: generalmente se satisfacen con «ningún dato sale del dispositivo salvo por acción
   explícita del usuario», pero debería confirmarlo contra su propio régimen en lugar de confiar en esta página.
@@ -154,7 +176,8 @@ propio proceso de solicitud del proveedor de informes de fallos.
 Consolida los datos del flujo de datos publicados por hito, en particular
 [M0 §3.4](milestones/m0-foundation.md#34-conjunto-de-funciones) para la superficie de cuenta opcional,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-higiene-del-portapapeles) para el manejo del portapapeles,
-[M2](milestones/m2-hardware-root-of-trust.md) para el PIN, y
-[M4](milestones/m4-zero-trust-transfer.md) para las dos rutas de salida, más el invariante
+[M2](milestones/m2-hardware-root-of-trust.md) para el PIN,
+[M4](milestones/m4-zero-trust-transfer.md) para las dos rutas de salida, y
+[M7](milestones/m7-passkeys.md) para las claves privadas de claves de acceso — más el invariante
 local-first en [00-overview §3](milestones/00-overview.md#3-invariantes-transversales). No se
 reproduce ningún diagrama de flujo de datos interno ni contrato de proveedor.

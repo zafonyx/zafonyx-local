@@ -73,7 +73,8 @@ binnen de categorie, en de lengte ervan is begrensd.
 
 ### 3.5 Betaalde ontgrendeling
 
-- Eenmalige non-consumable aankoop via de platformstores.
+- Eenmalige non-consumable aankoop: via de platformstores, of rechtstreeks voor de
+  single-machine-build.
 - Herstellen wordt ondersteund, inclusief offline gebruik van een reeds geverifieerd recht.
 
 ### 3.6 Verpakking
@@ -146,8 +147,9 @@ M0-eigenschappen zijn historisch: ze beschrijven wat is geleverd, niet een nieuw
 - Geheimenverwerking leunt op onveranderlijke tekst (M1 sluit dit).
 - Herschrijvingen van het hele document riskeren gedeeltelijke schrijfacties en gegevensverlies (M3 sluit dit).
 - Het back-uppad is een vertrouwelijkheidskloof (M4 sluit dit).
-- Het recht wordt geverifieerd met de platformstore. Geaccepteerd: er is geen server, dus er is geen
-  server-side licentiehandhaving; het product verkoopt gemak in plaats van een abonnement.
+- Het recht wordt geverifieerd met de platformstore, of voor de single-machine-build tegen het
+  entitlement-endpoint van de leverancier. Geaccepteerd: er is geen licentiedienst vóór de kluis, dus
+  het product verkoopt gemak in plaats van een abonnement.
 
 ---
 

@@ -6,7 +6,7 @@ Windows, macOS, iOS, visionOS e Android. Questo repository ne contiene la docume
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Release dalla 2.0 alla 2.3.5 (Shipped) e dalla 2.4.0 alla 2.6.0 (Planned) |
+| **Si applica a** | Release dalla 2.0 alla 2.4.1 (Shipped) e 2.5.0 (Planned) |
 | **Destinatari** | Revisori di sicurezza, team procurement, integratori, utenti |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -36,14 +36,14 @@ di procurement, e [SECURITY.md](SECURITY.md) se segnalate una vulnerabilità.
   conservi, nessuna sincronizzazione cloud e nessun account richiesto per usare il vault.
 - **Cinque piattaforme** da un’interfaccia condivisa: Windows, macOS, iOS, visionOS e Android. Linux è
   planned; il web non è supportato né previsto nel breve periodo.
-- **Acquisto una tantum** tramite gli store di piattaforma. Nessun abbonamento e nessun server
-  di licenza.
-- **Shipped** fino a 2.3.5: chiave del vault avvolta in hardware rilasciata solo dopo presenza utente,
-  store relazionale cifrato con migrazione verificata, contenitore di backup sigillato, trasferimento
-  post-quantum autenticato, authenticator integrato.
-- **Planned**: carte bancarie in una sezione Wallet (2.4.0), record di backup di criptovalute (2.5.0),
-  passkey come platform authenticator (2.6.0). Il materiale Planned è design, non comportamento
-  Shipped, ed è etichettato come tale ovunque compaia.
+- **Acquisto una tantum.** Tramite gli store di piattaforma, oppure direttamente per la build
+  single-machine. Nessun abbonamento.
+- **Shipped** fino alla 2.4.1: chiave del vault avvolta in hardware rilasciata solo dopo presenza
+  utente, store relazionale cifrato con migrazione verificata, contenitore di backup sigillato,
+  trasferimento post-quantum autenticato, authenticator integrato, passkey come platform
+  authenticator.
+- **Planned**: una sezione Wallet per carte bancarie e record di backup di criptovalute (2.5.0). Il
+  materiale Planned è design, non comportamento Shipped, ed è etichettato come tale ovunque compaia.
 
 ---
 
@@ -100,9 +100,11 @@ I revisori dovrebbero scontare qualsiasi lettura più forte di questo elenco:
   e la memoria a riposo; non è una sandbox di runtime.
 - **Nessun cloud, sync né recupero.** Non c’è vault lato server, escrow di chiavi né modo
   di recuperare una passphrase di backup dimenticata. È una proprietà di design, non una funzione mancante.
-- **Nessuna licenza imposta dal server.** Non c’è server, quindi l’entitlement è verificato con lo
-  store di piattaforma anziché con un servizio di licensing.
-- **Le milestone Planned sono design.** M5–M7 descrivono l’ambito previsto; non sono comportamento
+- **Nessun vault su server, nessuna licenza imposta dal server.** Nessun server detiene dati del
+  vault, una chiave in escrow o una copia del vostro vault. Lo store di piattaforma — o, per la
+  build single-machine, l’endpoint di entitlement del vendor — viene consultato per confermare un
+  acquisto; nessuno dei due riceve dati del vault.
+- **Le milestone Planned sono design.** M5–M6 descrivono l’ambito previsto; non sono comportamento
   Shipped e non portano garanzia fino al rilascio.
 
 ---

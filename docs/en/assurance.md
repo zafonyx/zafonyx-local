@@ -7,7 +7,7 @@ the gaps are on the record rather than discovered in a questionnaire.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.5 (shipped); planned items marked |
+| **Applies to** | 2.0 through 2.4.1 (shipped); planned items marked |
 | **Claim identifiers** | `ASR-nn` |
 | **Read this with** | [open questions](open-questions.md) for the limits of each claim |
 
@@ -32,6 +32,9 @@ properties themselves are listed per milestone; this table says how they are che
 | An old protocol version is refused before connecting | Version downgrade attempt | M4 |
 | A receiver cannot write into the sender's vault | Write attempt during a share session | M4 |
 | Imported one-time codes match their source app | Cross-check against reference generators | M1 |
+| A passkey private key is ciphertext at rest and released only for signing after user presence | At-rest inspection and a negative test cancelling the presence prompt | M7 |
+| An assertion requires a user-presence gesture; there is no silent signing path | Assertion attempt without a gesture and with the vault locked | M7 |
+| Passkeys round-trip through backup and transfer, re-encrypted; an older peer receives passwords and codes only | Round-trip and cross-version peer checks | M7 |
 
 **`ASR-01`** A security property is treated as shipped only when a test can fail on it. Properties
 with no runnable check are described as designed, not as guaranteed.
@@ -55,8 +58,8 @@ implementation:
   no-chip path.
 - **Behavioural comparison** where the guarantee is about indistinguishability — a wrong token
   must look exactly like a wrong PIN to the peer.
-- **Real-service testing** for passkey integration once that work starts, rather than a mock
-  relying party alone.
+- **Platform and browser checks** for passkey creation and assertion through the supported
+  operating-system providers, rather than a mock relying party alone.
 
 **`ASR-03`** Tests cover the failure path, not only the success path. A guarantee that only holds
 when nothing goes wrong is not a guarantee.
@@ -76,7 +79,7 @@ than a gap.
 | **No formal verification** | The design is reviewed and tested, not proven |
 | **No bug bounty** | Reports are wanted and credited; none are paid |
 | **No published SBOM** | Not produced yet; available on request and planned for publication with a future release |
-| **No reproducible-build claim** | Distribution is through platform stores; we do not claim a verifiable build |
+| **No reproducible-build claim** | Store builds are distributed through the platform stores; we do not claim a verifiable build |
 | **No runtime sandbox claim** | A live injected process is out of scope; see the [threat model](threat-model.md#5-residual-risk) |
 
 **`ASR-04`** The absence of an audit is disclosed, not implied away. Where a guarantee rests on
@@ -86,8 +89,11 @@ first-party testing only, this document says so.
 
 ## 4. Distribution and updates
 
-**`ASR-05`** Builds are distributed through the platform stores, which sign and deliver updates.
-There is no side-loaded update channel and no auto-updater fetching from a vendor endpoint.
+**`ASR-05`** Store builds are distributed through the platform stores, which sign and deliver
+updates. There is no side-loaded update channel for a store build. The single-machine build is
+distributed directly and additionally reads an update definition from `app.passwordsafevault.com`;
+that definition describes the update screen and carries no vault data — its server name is listed
+in [data-monitor §8](data-monitor.md#8-the-expected-server-names-allow-list).
 
 **`ASR-06`** An update preserves the vault: the package identity is stable across releases, and a
 custody change rewrites the wrap record rather than vault contents, so upgrading neither
@@ -162,7 +168,8 @@ vacuously, or a commit that credits an automated tool as a co-author.
 
 Built from the property lists and risk sections of
 [M0](milestones/m0-foundation.md#7-security-properties) through
-[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), the compatibility rules in
+[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), the passkey properties in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), the compatibility rules in
 [open questions §3](open-questions.md#3-compatibility-and-upgrade-rules), and
 [SECURITY.md](SECURITY.md). No internal test plan, defect tracker, or engagement record is
 reproduced.
