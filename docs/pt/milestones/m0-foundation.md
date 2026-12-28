@@ -73,7 +73,7 @@ dentro de sua categoria, e seu comprimento é limitado.
 
 ### 3.5 Desbloqueio pago
 
-- Compra única não consumível pelas lojas das plataformas.
+- Compra única não consumível: pelas lojas das plataformas, ou diretamente para a build de máquina única.
 - A restauração é suportada, incluindo o uso offline de um direito já verificado.
 
 ### 3.6 Empacotamento
@@ -146,8 +146,9 @@ As propriedades do M0 são históricas: descrevem o que foi distribuído, não u
 - O manuseio de segredos depende de texto imutável (o M1 resolve isso).
 - As reescritas do documento inteiro arriscam gravações parciais e perda de dados (o M3 resolve isso).
 - O caminho de backup é uma lacuna de confidencialidade (o M4 resolve isso).
-- O direito é verificado com a loja da plataforma. Aceito: não há servidor, portanto não há
-  aplicação de licença no lado do servidor; o produto vende conveniência em vez de uma assinatura.
+- O direito é verificado com a loja da plataforma, ou para a build de máquina única contra o
+  endpoint de direito do fornecedor. Aceito: não há serviço de licença na frente do cofre, então
+  o produto vende conveniência em vez de uma assinatura.
 
 ---
 

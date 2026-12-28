@@ -6,7 +6,7 @@ permet à un relecteur de séparer une garantie testée d'une intention de conce
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.4.1 (Shipped) ; éléments Planned indiqués |
 | **Identifiants de revendication** | `ASR-nn` |
 | **À lire avec** | [questions ouvertes](open-questions.md) pour les limites de chaque revendication |
 
@@ -31,6 +31,9 @@ Les propriétés sont listées par jalon ; ce tableau indique comment elles sont
 | Ancienne version de protocole refusée avant connexion | Tentative de rétrogradation | M4 |
 | Récepteur ne peut pas écrire dans le coffre émetteur | Tentative d'écriture pendant partage | M4 |
 | Codes importés correspondent à l'app source | Vérification croisée avec générateurs de référence | M1 |
+| Une clé privée passkey est en ciphertext au repos et libérée pour la signature seulement après présence utilisateur | Inspection au repos et test négatif annulant l'invite de présence | M7 |
+| Une assertion exige un geste de présence utilisateur ; pas de chemin de signature silencieuse | Tentative d'assertion sans geste et coffre verrouillé | M7 |
+| Les passkeys font l'aller-retour via sauvegarde et transfert, rechiffrées ; un pair plus ancien reçoit seulement mots de passe et codes | Contrôles d'aller-retour et de pair entre versions | M7 |
 
 **`ASR-01`** Une propriété de sécurité n'est Shipped que si un test peut échouer dessus. Sans test exécutable, elle est **conçue**, pas garantie.
 
@@ -47,7 +50,7 @@ Au niveau utile à un relecteur, sans publier un plan de test cartographiant l'i
 - **Injection de fautes** aux deux points pouvant perdre des données : mise à niveau enveloppe et migration magasin.
 - **Matrice d'appareils** pour les niveaux de garde, matériel et émulateurs, y compris sans puce.
 - **Comparaison comportementale** pour l'indistinguabilité — un mauvais jeton doit ressembler à un mauvais PIN pour le pair.
-- **Tests sur service réel** pour l'intégration passkey une fois démarrée, pas seulement un RP simulé.
+- **Contrôles plateforme et navigateur** pour la création et l'assertion de passkeys via les fournisseurs du système d'exploitation supportés, pas seulement une RP simulée.
 
 **`ASR-03`** Les tests couvrent l'échec, pas seulement le succès.
 
@@ -65,7 +68,7 @@ Au niveau utile à un relecteur, sans publier un plan de test cartographiant l'i
 | **Pas de vérification formelle** | Conception revue et testée, pas prouvée |
 | **Pas de bug bounty** | Signalements bienvenus et crédités ; non payés |
 | **Pas de SBOM publié** | Non produit ; sur demande ; publication Planned |
-| **Pas de revendication de build reproductible** | Distribution via boutiques plateforme |
+| **Pas de revendication de build reproductible** | Les builds boutique sont distribuées via les boutiques plateforme ; nous ne revendiquons pas de build vérifiable |
 | **Pas de bac à sable d'exécution** | Processus injecté en direct hors périmètre — [modèle de menace](threat-model.md#5-risque-résiduel) |
 
 **`ASR-04`** L'absence d'audit est divulguée. Lorsqu'une garantie repose sur des tests first-party seulement, ce document le dit.
@@ -74,7 +77,7 @@ Au niveau utile à un relecteur, sans publier un plan de test cartographiant l'i
 
 ## 4. Distribution et mises à jour
 
-**`ASR-05`** Les builds passent par les boutiques plateforme, qui signent et livrent les mises à jour. Pas de canal side-load ni d'auto-update depuis un endpoint vendeur.
+**`ASR-05`** Les builds boutique sont distribuées via les boutiques de plateforme, qui signent et livrent les mises à jour. Il n'y a pas de canal de mise à jour side-load pour une build boutique. La build monoposte est distribuée directement et lit en plus une définition de mise à jour depuis `app.passwordsafevault.com` ; cette définition décrit l'écran de mise à jour et ne porte aucune donnée de coffre — son nom de serveur est listé dans [data-monitor §8](data-monitor.md#8-les-noms-de-serveur-attendus-liste-autorisée).
 
 **`ASR-06`** Une mise à jour préserve le coffre : identité de package stable, changement de garde réécrivant l'enveloppe pas le contenu ; ni rechiffrement ni invalidation d'achat.
 
@@ -137,6 +140,7 @@ Les revendications portent des identifiants pour citation et vérification autom
 
 Construit à partir des listes de propriétés et sections risque de
 [M0](milestones/m0-foundation.md#7-security-properties) à
-[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), règles de compatibilité dans
+[M4](milestones/m4-zero-trust-transfer.md#6-security-properties), les propriétés passkey dans
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), les règles de compatibilité dans
 [questions ouvertes §3](open-questions.md#3-compatibilité-et-règles-de-mise-à-niveau), et
 [SECURITY.md](SECURITY.md). Aucun plan de test interne, suivi de défauts ni dossier d'engagement n'est reproduit.

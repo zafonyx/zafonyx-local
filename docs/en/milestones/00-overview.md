@@ -1,7 +1,7 @@
 # 00 — Milestone overview
 
 **Product:** Zafonyx Local
-**Current release line:** 2.3.5
+**Current release line:** 2.4.1
 **Platforms:** Windows, macOS, iOS/iPadOS, visionOS, Android (Linux planned; web not supported)
 **Model:** Local-first. The vault and its key stay on the device; no server holds either.
 
@@ -23,7 +23,7 @@ Related: [cryptography](../cryptography.md) for the key hierarchy in full,
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Application services                                          │
-│  account records · authenticator records                     │
+│  authenticator records · passkey records                      │
 │  card / crypto records (planned) · encrypted store            │
 │  backup container · transfer session · clipboard              │
 │  security scoring · purchase entitlement                      │
@@ -70,13 +70,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Wallet: bank cards]
   M5 --> M6[M6 Crypto wallet]
-  M5 --> M7[M7 Passkeys]
-  M2 --> M7
+  M2 --> M7[M7 Passkeys]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 and M3 are independent of each other but both feed M4.
 - M4 needs the wrapped-key layer for the database key and the encrypted database as a transactional merge target.
-- M5 / M6 / M7 are additive: they must not reopen the storage or crypto decisions made in M1–M4.
+- M7 shipped in 2.4.0 and builds on the encrypted store and sealed container, not on M5.
+- M5 / M6 remain additive: they must not reopen the storage or crypto decisions made in M1–M4.
 
 ---
 
@@ -90,7 +92,7 @@ graph LR
 | 4 | No secret in logs, crash reports, or diagnostic output | Tokens, PINs, passwords, authenticator seeds, and raw pairing codes are excluded |
 | 5 | Confidentiality covers content and metadata | Category names, titles, notes, and counts must not leak in a backup or transfer body |
 | 6 | No silent downgrade | Old peers are refused rather than served a weaker protocol |
-| 7 | One schema per record type | Accounts, authenticator items, cards, and crypto backups each have their own store and backup key |
+| 7 | One schema per record type | Accounts, authenticator items, passkeys, cards, and crypto backups each have their own store and backup key |
 | 8 | Local-first | No cloud relay, no server-side key, no account required for vault function |
 | 9 | The device lock PIN is a device credential | Never transmitted, never used as a transfer key, never stored in plaintext where hardware can seal it |
 | 10 | User presence is required to release the key | A background process cannot unwrap the vault by reading a file |
@@ -110,7 +112,7 @@ The protection column describes the current release. Where a threat was only par
 | Stolen backup file | Whole document sealed under a passphrase-derived key; no metadata in the clear (M4) |
 | Old peer forcing a weaker exchange | Explicit protocol version; old peers refused; no fallback (M4) |
 | Offline brute force of the app PIN | Hardware counter or memory-hard wrap (M2); residual risk only on devices with no security hardware |
-| An optional record type leaking into account data | One store per record type; the account store never holds a card, seed, or passkey (M5–M7) |
+| An optional record type leaking into account data | One store per record type; the account store never holds a card, seed, or passkey (M7 shipped; M5–M6 planned) |
 | Silent use of a passkey | A platform gesture is required for every assertion (M7) |
 
 **Accepted residual risk:** a process that is already the same user and can observe the app during a cryptographic operation. Hardware wrapping hardens offline copies and resting memory; it does not defeat code injection. See [open-questions.md](../open-questions.md) §4 for how far each claim reaches.
@@ -145,9 +147,8 @@ The protection column describes the current release. Where a threat was only par
 | 2.2.7 | M2 | Shipped | Presence-gated key custody from a device security chip |
 | 2.2.8 | M3 | Shipped | Encrypted relational database |
 | 2.3.0 | M4 | Shipped | Passphrase backup container, one-way sharing, post-quantum pairing |
-| 2.4.0 | M5 | Planned | Account / Wallet / Securities, bank cards |
-| 2.5.0 | M6 | Planned | Cryptocurrency backup records |
-| 2.6.0 | M7 | Planned | Passkeys |
+| 2.4.0 | M7 | Shipped | Passkey storage, platform authenticator, import, sync |
+| 2.5.0 | M5, M6 | Planned | Account / Wallet / Securities, bank cards and cryptocurrency backup records |
 
 ---
 

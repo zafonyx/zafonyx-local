@@ -5,7 +5,7 @@ Wie Sie eine Schwachstelle in Zafonyx Local melden, was im Umfang liegt und was 
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | Versionen 2.0 bis 2.3.5 |
+| **Gilt für** | Versionen 2.0 bis 2.4.1 |
 | **Alternative** | Wenn der private Kanal nicht verfügbar ist, öffnen Sie ein minimales Issue mit der Bitte um einen privaten Kontakt — ohne technische Details |
 
 ---
@@ -46,7 +46,8 @@ Reproduzieren Sie gegen einen Tresor, den Sie zu Testzwecken angelegt haben. Wen
   Zurücksetzen oder Deinstallation auf der Festplatte bleibt.
 - Backup, Wiederherstellung, Einweg-Freigabe und LAN-Transfer, einschließlich Protokoll-Downgrade und Replay.
 - Geheimnishandhabung in der laufenden App: Puffer, Zwischenablage, Logs, Absturzberichte, Bildschirmaufnahme.
-- Der Plattform-Authenticator-Pfad, sobald Passkey-Unterstützung veröffentlicht ist.
+- Der Passkey-Plattform-Authenticator-Pfad: Credential-Speicherung, Erstellung, Assertion und das
+  User-Presence-Gate.
 - Alles, was einem Prozess unter demselben Benutzer Tresorinhalte ohne Nutzerpräsenz ermöglicht, auf einer Plattform, auf der die hardware-gestützte Stufe beansprucht wird.
 
 **Außerhalb des Umfangs**
@@ -109,9 +110,9 @@ sind dennoch erwünscht, werden von den Maintainern gelesen und gewürdigt.
 
 | Release-Zweig | Status | Sicherheitsfixes |
 |---------------|--------|------------------|
-| 2.3.x | Aktuell | Ja |
-|  2.2.x | Abgelöst | Nur kritische Fixes nach unserem Ermessen |
-| 2.0 – 2.1 | Ende des Supports | Nein |
+| 2.4.x | Aktuell | Ja |
+| 2.3.x | Abgelöst | Nur kritische Fixes nach unserem Ermessen |
+| 2.2.x und früher | Ende des Supports | Nein |
 
 Aktualisieren Sie über den Plattform-Store. Eine Schlüssel-Verwahrungsänderung schreibt den Wrap-Datensatz neu, niemals die
 Tresorinhalte — ein Upgrade verschlüsselt bestehende Einträge nicht neu und gefährdet sie nicht — siehe

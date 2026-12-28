@@ -5,7 +5,7 @@ Gegen wen sich Zafonyx Local verteidigt, welche Assets es schützt, wo Vertrauen
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.4.1 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Claim-Kennungen** | `THR-nn` |
 | **Methode** | Asset-basiertes Modell mit STRIDE-Kategorien pro Vertrauensgrenze |
 
@@ -23,8 +23,8 @@ Zusammenfassung für Reviews, kein Ersatz für Ihre eigene Bewertung. Bei Widers
 | Geräte-Credential | Entsperrt App; kann PIN-Kopie versiegeln | Nie übertragen, nie Transfer-Credential |
 | Backup-Passphrase | Einziger Schlüssel zu Off-Device-Container | Nur Nutzer; kein Escrow |
 | Pairing-Token | Transfer-Session-Entropie | Lokal angezeigt, nie übertragen |
-| Passkey-Private-Keys (Planned) | Auth gegen vertrauenswürdige Parteien | Im Ruhezustand als Chiffretext; Klartext nur beim Signieren |
-| Berechtigungsstatus | Entsperrte kostenpflichtige Flächen | Plattform-Store; kein Lizenzserver |
+| Passkey-Private-Keys | Auth gegen vertrauenswürdige Parteien | Im Ruhezustand als Chiffretext; Klartext nur beim Signieren |
+| Berechtigungsstatus | Entsperrte kostenpflichtige Flächen | Plattform-Store oder für den Single-Machine-Build der Zahlungsdienst des Anbieters; niemals Tresordaten |
 
 **`THR-01`** Vertraulichkeit eines Geheimnisses umfasst seine Metadaten. Ein Kategoriename oder Titel ist so vertraulich wie das Nachbarpasswort.
 
@@ -46,7 +46,7 @@ Zusammenfassung für Reviews, kein Ersatz für Ihre eigene Bewertung. Bei Widers
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
             │                                   │
-            │ nicht vertrauenswürdiges Netz      │ Plattform-Store
+            │ nicht vertrauenswürdiges Netz      │ Store / Zahlungsdienst
             ▼                                   ▼
    gekoppelter Peer / LAN-Beobachter     Kauf-Berechtigung
 ```
@@ -56,8 +56,8 @@ Zusammenfassung für Reviews, kein Ersatz für Ihre eigene Bewertung. Bei Widers
 | Nutzer → App | Biometrie, Geräte-Credential oder Anwendungs-PIN | Tresor für Session entsperrt |
 | App → Sicherheitsgrenze | Schlüssel-Operation, nie Export | Nichts: Wrap-Schlüssel nicht lesbar |
 | App → lokaler Speicher | Nichts; jeder Nutzer-Prozess kann Dateien lesen | Nur Chiffretext und Wrap |
-| App → Netzwerk | Vom Nutzer gestarteter Transfer | Versiegelte Payload, Einmalnutzung |
-| App → Store | Kauf oder Wiederherstellung | Berechtigung; keine Tresordaten |
+| App → Netzwerk | Vom Nutzer gestarteter Transfer oder Update-, Bestell- oder Berechtigungsaufruf des Single-Machine-Builds | Versiegelte Einmal-Payload; Versions- oder Berechtigungsabfrage oder Bestellmetadaten |
+| App → Plattform-Store oder Zahlungsdienst | Kauf oder Wiederherstellung | Berechtigung; keine Tresordaten |
 
 ---
 
@@ -85,7 +85,7 @@ Zusammenfassung für Reviews, kein Ersatz für Ihre eigene Bewertung. Bei Widers
 |----------|---------|---------|
 | Vortäuschung | Gefälschter Peer beim Pairing | Token + Session-PIN; identische Ablehnungen |
 | Manipulation | Backup-Header oder Transfer-Body | Authentifizierter Header; Bodies pro Richtung; Änderung abgelehnt |
-| Abstreitbarkeit | — | N/A: keine Server-Aktion |
+| Abstreitbarkeit | — | N/A: keine Server-Aktion, die den Tresor berührt |
 | Informationspreisgabe | Backup-Metadaten; Geheimnisse in Logs | Metadaten versiegelt; Byte-Puffer; keine Inhalte in Logs |
 | Denial of Service | Böswilliger KDF-Header; Pairing-Fenster-Flooding | Begrenzte Parameter; Squatting als Verfügbarkeits-Belästigung akzeptiert |
 | Rechteausweitung | Wrap lesen; stilles Passkey-Signieren | Nicht exportierbarer Schlüssel; Präsenz; kein stiller Pfad |
@@ -102,7 +102,7 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 | Stufe E (nur PIN) hält offline nur durch KDF-Kosten | Ohne Hardware | Setup-Bildschirm sagt das |
 | Keine Chip-Stufe auf Linux (Planned) | Linux | Bekannte Lücke; Hardware-Behauptung begrenzt |
 | Backup-Passphrase-Entropie = Nutzerverantwortung | Dateien | Nur Mindestlänge |
-| Verlorene Passphrase nicht wiederherstellbar | Backups | By design |
+| Verlorene Passphrase nicht wiederherstellbar | Backups | By design: kein Escrow, kein Wiederherstellungsdienst, keine Hintertür |
 | LAN-Host blockiert Pairing-Fenster | LAN | Verfügbarkeits-Belästigung; keine Vertraulichkeit |
 | Klartext-Metadaten auf Gerät | Lokaler Speicher | Wie Titel-Modell; Geheimnisse verschlüsselt |
 | Kompromittiertes OS schlägt alles oben | Alle | Keine App-Kontrolle überlebt |
@@ -120,7 +120,8 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 | M2 | Schlüsseldatei-Diebstahl und Malware ohne Präsenz (`THR-02`, `THR-03`) |
 | M3 | Ganzdokument-Korruption und Teilwrites; transaktionale Integrität |
 | M4 | Backup- und Transfer-Vertraulichkeit, Downgrade, Replay (`THR-05`–`THR-08`) |
-| M5–M7 (Planned) | Isolation pro Typ; Wallet- und Passkey-Geheimnisse; stilles Signieren |
+| M5–M6 (Planned) | Wallet-Datensatz-Isolation; Bankkarten- und Krypto-Recovery-Geheimnisse |
+| M7 | Passkey-Speicherung, verschlüsselte private Schlüssel, präsenzgesteuerte Assertion |
 
 ---
 
@@ -136,6 +137,7 @@ Akzeptiert, dokumentiert, nicht als Defekt behandelt.
 ## Provenance
 
 Konsolidiert veröffentlichtes Bedrohungsmaterial aus Meilensteinen — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problem),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-ziel), [offene Fragen §4](open-questions.md#4-wie-man-hier-eine-sicherheitsbehauptung-liest)
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-ziel), [M7](milestones/m7-passkeys.md),
+[offene Fragen §4](open-questions.md#4-wie-man-hier-eine-sicherheitsbehauptung-liest)
 — und Invarianten in [00-Übersicht §3](milestones/00-overview.md#3-übergreifende-invarianten).
 Keine internen Bedrohungsmodell-Artefakte zitiert oder reproduziert.

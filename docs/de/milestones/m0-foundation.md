@@ -70,7 +70,7 @@ Ein Eintrag: Titel, Passwort, optionale Notiz, letztes Update. Nur das Passwort 
 
 ### 3.5 Kostenpflichtige Entsperrung
 
-- Einmaliger nicht verbrauchbarer Kauf über Stores.
+- Einmaliger nicht verbrauchbarer Kauf: über die Plattform-Stores oder direkt für den Single-Machine-Build.
 - Wiederherstellung unterstützt; Offline-Nutzung nach geprüfter Berechtigung.
 
 ### 3.6 Paketierung
@@ -143,7 +143,7 @@ Historische M0-Eigenschaften: ausgeliefertes Verhalten, kein neuer Testplan.
 - Geheimnisse als unveränderliche Strings (M1).
 - Ganzdokument-Rewrites → Teilwrites (M3).
 - Backup-Pfad = Vertraulichkeitsloch (M4).
-- Berechtigung store-verifiziert; kein Lizenzserver, akzeptiert.
+- Berechtigung wird beim Plattform-Store oder für den Single-Machine-Build gegen den Berechtigungs-Endpunkt des Anbieters geprüft. Akzeptiert: Es gibt keinen Lizenzdienst vor dem Tresor, deshalb verkauft das Produkt Komfort statt eines Abonnements.
 
 ---
 

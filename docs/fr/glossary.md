@@ -56,8 +56,10 @@ l'appareil et n'est jamais stockée non enveloppée. [Cryptographie §1](cryptog
 
 ## Enregistrements et stockage
 
-**Record type** — Classe d'élément stocké avec son magasin et sa clé de sauvegarde : comptes, authentificateur, cartes, crypto, passkeys. Les types ne partagent jamais une liste.
+**Record type** — Classe d'élément stocké avec son magasin et sa clé de sauvegarde : comptes, authentificateur, passkeys, cartes (Planned), records crypto (Planned). Les types ne partagent jamais une liste.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-et-architecture-de-linformation)
+
+**Passkey** — Credential WebAuthn stocké dans son propre ensemble d'enregistrements à l'intérieur du coffre chiffré. La clé privée est en ciphertext, libérée pour signature seulement après un geste de présence utilisateur ; un lien optionnel non secret le rattache à une entrée de compte. [M7](milestones/m7-passkeys.md)
 
 **Account store** — Modèle catégorie → entrées pour les identifiants. Rien d'autre.
 

@@ -5,8 +5,8 @@ que você a relata.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Aplica-se a** | Versões 2.0 até 2.3.5 |
+| **Document status** | Public |
+| **Aplica-se a** | Versões 2.0 até 2.4.1 |
 | **Alternativa** | Se o canal privado estiver indisponível, abra uma issue mínima solicitando um contato privado, sem conter nenhum detalhe técnico |
 
 ---
@@ -51,7 +51,8 @@ segredo, use um valor descartável.
   de protocolo e replay.
 - Tratamento de segredos no app em execução: buffers, área de transferência, logs, relatórios de
   falha, captura de tela.
-- O caminho do autenticador da plataforma, assim que o suporte a passkeys for lançado.
+- O caminho do autenticador de plataforma de passkeys: armazenamento de credenciais, criação, asserção e o
+  portão de presença do usuário.
 - Qualquer coisa que permita a um processo em execução com o mesmo usuário obter o conteúdo do
   cofre sem presença do usuário, em uma plataforma onde o nível com suporte de hardware é
   declarado.
@@ -116,9 +117,9 @@ continuam sendo bem-vindos, são lidos pelos mantenedores e recebem crédito.
 
 | Linha de versão | Status | Correções de segurança |
 |--------------|--------|----------------|
-| 2.3.x | Current | Sim |
-| 2.2.x | Superseded | Apenas correções críticas, a nosso critério |
-| 2.0 – 2.1 | End of life | Não |
+| 2.4.x | Current | Sim |
+| 2.3.x | Superseded | Apenas correções críticas, a nosso critério |
+| 2.2.x e anteriores | End of life | Não |
 
 Atualize pela loja da plataforma. Uma mudança na custódia de chaves reescreve o registro de wrap e
 nunca o conteúdo do cofre, portanto a atualização não recriptografa nem arrisca entradas

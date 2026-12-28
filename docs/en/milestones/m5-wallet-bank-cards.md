@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Release** | 2.4.0 |
-| **Status** | Planned — design complete, implementation not started |
+| **Release** | 2.5.0 |
+| **Status** | Planned — design complete, not yet released |
 | **Depends on** | M3 (per-record storage), M4 (backup key pattern) |
 | **Unlocks** | M6 (crypto records on the same page) |
 | **Theme** | Split the vault by record type instead of adding "kinds" to accounts |
@@ -39,7 +39,7 @@ C follows the pattern the authenticator store already established, so it is the 
 Destinations in order:
 
 1. **Account** — the current vault page, accounts only. Label changes from Vault to Account. Categories, inline edit, authenticator link, and search behave as today.
-2. **Wallet** — new page. 2.4.0 shows bank cards.
+2. **Wallet** — new page. 2.5.0 shows bank cards.
 3. **Securities** — password generator and account security health on one page. Generator and Security are removed as destinations.
 4. **Authenticator** — desktop keeps the sidebar item; mobile opens it from Securities.
 5. **Transfer**, **Settings** — unchanged.
@@ -190,4 +190,4 @@ Rejected: a kind field on accounts, a shared wallet list, storing a card number 
 
 ## 8. Provenance
 
-Summarizes the 2.4.0 scope as planned. Storage keys, source locations, and internal identifiers are withheld under the disclosure model in the [index](../documentation-set.md).
+Summarizes the 2.5.0 scope as planned. Storage keys, source locations, and internal identifiers are withheld under the disclosure model in the [index](../documentation-set.md).

@@ -5,8 +5,8 @@ en waartegen het bewust niet verdedigt.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.5 (uitgebracht); geplande items gemarkeerd |
+| **Document status** | Public |
+| **Van toepassing op** | 2.0 tot en met 2.4.1 (uitgebracht); geplande items gemarkeerd |
 | **Claim-identificaties** | `THR-nn` |
 | **Methode** | Op activa gebaseerd model met STRIDE-categorieën per vertrouwensgrens |
 
@@ -25,8 +25,8 @@ document en [openstaande vragen](open-questions.md) van elkaar afwijken, wint de
 | Apparaatreferentie | Ontgrendelt de app; kan een PIN-kopie verzegelen | Nooit verzonden, nooit gebruikt als overdrachtsreferentie |
 | Back-upwachtwoordzin | De enige sleutel tot een container die het apparaat heeft verlaten | Alleen bekend bij de gebruiker; geen escrow, geen herstel |
 | Koppelingstoken | Draagt de entropie voor een overdrachtssessie | Lokaal weergegeven, nooit verzonden |
-| Privésleutels van passkeys (gepland) | Authenticatie bij relying parties | Cijfertekst in rust; platte tekst alleen tijdens ondertekenen |
-| Entitlement-status | Of de betaalde oppervlakken zijn ontgrendeld | Platformwinkel; geen licenties aan serverzijde |
+| Privésleutels van passkeys | Authenticatie bij relying parties | Cijfertekst in rust; platte tekst alleen tijdens ondertekenen |
+| Entitlement-status | Of de betaalde oppervlakken zijn ontgrendeld | Platformwinkel, of voor de single-machine-build de betalingsdienst van de leverancier; nooit kluisgegevens |
 
 **`THR-01`** De vertrouwelijkheid van een geheim omvat de metadata ervan. Een categorienaam of een itemtitel
 wordt even vertrouwelijk behandeld als het wachtwoord ernaast.
@@ -49,7 +49,7 @@ wordt even vertrouwelijk behandeld als het wachtwoord ernaast.
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
             │                                   │
-            │ niet-vertrouwd netwerk            │ platformwinkel
+            │ niet-vertrouwd netwerk            │ winkel / betalingsdienst
             ▼                                   ▼
    koppelingspeer / LAN-waarnemer       aankoop-entitlement
 ```
@@ -59,8 +59,8 @@ wordt even vertrouwelijk behandeld als het wachtwoord ernaast.
 | Gebruiker → app | OS-biometrie, apparaatreferentie of applicatie-PIN | Ontgrendelde kluis voor die sessie |
 | App → beveiligingsgrens | Een sleutelbewerking die de grens uitvoert, nooit sleutelexport | Niets: de wikkelsleutel kan niet worden uitgelezen |
 | App → lokale opslag | Niets; alles wat als de gebruiker draait kan bestanden lezen | Alleen cijfertekst en het wikkelrecord |
-| App → netwerk | Een expliciete overdracht die de gebruiker is gestart | Een verzegelde, eenmalige payload |
-| App → platformwinkel | Een aankoop of herstel | Entitlement-status; geen kluisgegevens |
+| App → netwerk | Een expliciete overdracht die de gebruiker is gestart, of de update-, bestel- of aankooprechtaanroep van de single-machine-build | Een verzegelde, eenmalige payload; een versie- of aankooprechtquery, of bestelmetadata |
+| App → platformwinkel of betalingsdienst | Een aankoop of herstel | Entitlement-status; geen kluisgegevens |
 
 ---
 
@@ -88,7 +88,7 @@ wordt even vertrouwelijk behandeld als het wachtwoord ernaast.
 |----------|------------------------------|---------|
 | Spoofing | Een nep-peer die een koppelingsverzoek beantwoordt | Koppelingstoken plus sessie-PIN; elke afwijzing ziet er voor de peer identiek uit |
 | Tampering | Een back-upheader of een overdrachtslichaam wijzigen | Header volledig geauthenticeerd; elke richting voorzien van sleutel; elke wijziging geweigerd |
-| Repudiation | — | Niet van toepassing: geen actie aan serverzijde om te verwerpen |
+| Repudiation | — | Niet van toepassing: geen actie aan serverzijde die de kluis raakt om te verwerpen |
 | Information disclosure | Metadata in een back-up; geheimen in logs of crashdumps | Metadata verzegeld met inhoud; alleen-byte-buffers; logging sluit inhoud uit |
 | Denial of service | Geheugen uitputten met een vervaardigde KDF-header; een koppelingsvenster bezetten | Parameters vóór gebruik aan grenzen getoetst; bezetting geaccepteerd als beschikbaarheidsoverlast |
 | Elevation of privilege | Het wikkelrecord lezen om de sleutel te verkrijgen; stilzwijgend passkey-ondertekenen | Niet-exporteerbare wikkelsleutel; aanwezigheidspoort; geen stilzwijgend assertiepad |
@@ -106,7 +106,7 @@ anders zou aannemen.
 | Niveau E (alleen PIN) weerstaat offline aanvallen alleen door KDF-kosten | Apparaten zonder beveiligingshardware | Het instelscherm zegt dit en raadt een OS-gebaar aan |
 | Geen chip-ondersteund niveau op Linux (gepland) | Linux | Bekende kloof voor het geplande platform; de hardware-verzegelde claim is dienovereenkomstig afgebakend |
 | Entropie van de back-upwachtwoordzin is de verantwoordelijkheid van de gebruiker | Bestandsback-ups | Alleen een minimale lengte wordt afgedwongen; er is geen sterkte meter |
-| Verloren back-upwachtwoordzin is onherstelbaar | Bestandsback-ups | Naar ontwerp: geen escrow, geen server, geen achterdeur |
+| Verloren back-upwachtwoordzin is onherstelbaar | Bestandsback-ups | Naar ontwerp: geen escrow, geen hersteldienst, geen achterdeur |
 | Een host op hetzelfde netwerk kan een koppelingsvenster bezetten | LAN-overdracht | Beschikbaarheidsoverlast; geen impact op vertrouwelijkheid |
 | Metadata is platte tekst in rust op het apparaat | Lokale opslag | Zelfde model als itemtitels; geheimen zijn wat versleuteld is, en de apparaatgrens is de grens |
 | Een gecompromitteerd besturingssysteem verslaat alles hierboven | Elk platform | Geen enkele beheersmaatregel op applicatieniveau overleeft het |
@@ -125,7 +125,8 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 | M2 | Diefstal van sleutels op bestandsniveau en malware van dezelfde gebruiker zonder aanwezigheid (`THR-02`, `THR-03`) |
 | M3 | Corruptie van het hele document en gedeeltelijke schrijfacties; transactionele integriteit |
 | M4 | Back-upvertrouwelijkheid, overdrachtsvertrouwelijkheid, downgrade en herhaling (`THR-05`–`THR-08`) |
-| M5–M7 (gepland) | Isolatie per recordtype; wallet- en passkey-geheimen; stilzwijgende assertie |
+| M5–M6 (gepland) | Wallet-recordisolatie; geheimen voor bankkaarten en crypto-herstel |
+| M7 | Passkey-opslag, versleutelde privésleutels, aanwezigheidsgestuurde assertie |
 
 ---
 
@@ -144,6 +145,7 @@ hier overleeft een gecompromitteerd besturingssysteem of een live geïnjecteerd 
 ## 8. Provenance
 
 Consolideert het dreigingsmateriaal dat per mijlpaal is gepubliceerd — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-probleem),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-doel), [openstaande vragen §4](open-questions.md#4-hoe-je-een-beveiligingsclaim-hier-leest)
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-doel), [M7](milestones/m7-passkeys.md),
+[openstaande vragen §4](open-questions.md#4-hoe-je-een-beveiligingsclaim-hier-leest)
 — en de overkoepelende invarianten in [00-overzicht §3](milestones/00-overview.md#3-overkoepelende-invarianten).
 Er wordt geen intern dreigingsmodel-artefact geciteerd of gereproduceerd.

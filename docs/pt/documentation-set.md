@@ -6,8 +6,8 @@ pretende oferecer e os marcos que ainda restam.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Abrange** | Versões 2.0 a 2.3.5 (lançadas) e 2.4.0 a 2.6.0 (planejadas) |
+| **Document status** | Public |
+| **Abrange** | Versões 2.0 a 2.4.1 (lançadas) e 2.5.0 (planejadas) |
 | **Público** | Usuários, revisores de segurança, integradores, clientes em potencial |
 | **Não é** | Um guia de implementação, um relatório de auditoria ou um substituto para sua própria avaliação de ameaças |
 
@@ -24,6 +24,7 @@ de 30 minutos, ou por [00-overview](milestones/00-overview.md) para toda a arqui
 | [threat-model](threat-model.md) | Ativos, adversários, fronteiras de confiança, resumo STRIDE, risco residual |
 | [data-protection](data-protection.md) | Inventário de dados, caminhos de saída, terceiros, retenção, exclusão |
 | [assurance](assurance.md) | O que é verificado, como, o que não é certificado, evidências sob NDA |
+| [data-monitor](data-monitor.md) | Receita prática para macOS e Windows de como observar o tráfego de rede do próprio aplicativo e compará-lo com a afirmação |
 | [enterprise-faq](enterprise-faq.md) | Respostas no formato de aquisição, a lista de não aplicável, a fronteira do NDA |
 | [glossary](glossary.md) | Todo termo usado aqui, definido uma vez |
 | [open-questions](open-questions.md) | Decisões de escopo em aberto, limitações conhecidas, como ler uma alegação |
@@ -100,9 +101,9 @@ versão afetadas, e nunca inclua conteúdos reais do cofre.
 | M2 | [Raiz de confiança em hardware](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped em cinco plataformas | Chave do cofre embrulhada em hardware, condicionada à presença |
 | M3 | [Armazenamento de dados criptografado](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Armazenamento relacional criptografado com migração verificada |
 | M4 | [Transferência zero-trust](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Contêiner de backup selado, compartilhamento unidirecional, pareamento pós-quântico |
-| M5 | [Carteira: cartões bancários](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Divisão Conta / Carteira / Títulos, registros de cartões |
+| M5 | [Carteira: cartões bancários](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Divisão Conta / Carteira / Títulos, registros de cartões |
 | M6 | [Carteira: criptomoedas](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | Registros de backup de cripto somente para armazenamento |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | Armazenamento de passkeys e autenticador da plataforma |
+| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.4.0 | Shipped | Armazenamento de passkeys e autenticador da plataforma |
 
 Leia [open-questions.md](open-questions.md) para decisões de escopo em aberto e os limites de cada alegação.
 

@@ -73,7 +73,8 @@ inside its category, and its length is bounded.
 
 ### 3.5 Paid unlock
 
-- One-time non-consumable purchase through the platform stores.
+- One-time non-consumable purchase: through the platform stores, or directly for the
+  single-machine build.
 - Restore is supported, including offline use of an already-verified entitlement.
 
 ### 3.6 Packaging
@@ -146,8 +147,9 @@ M0 properties are historical: they describe what shipped, not a new test plan.
 - Secret handling relies on immutable text (M1 closes this).
 - Whole-document rewrites risk partial writes and data loss (M3 closes this).
 - The backup path is a confidentiality gap (M4 closes this).
-- Entitlement is verified with the platform store. Accepted: there is no server, so there is no
-  server-side licence enforcement; the product sells convenience rather than a subscription.
+- Entitlement is verified with the platform store, or for the single-machine build against the
+  vendor's entitlement endpoint. Accepted: there is no licence service in front of the vault, so
+  the product sells convenience rather than a subscription.
 
 ---
 

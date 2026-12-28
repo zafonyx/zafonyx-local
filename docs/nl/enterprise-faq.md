@@ -6,8 +6,8 @@ zonder NDA.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.5 (uitgebracht); geplande items gemarkeerd |
+| **Document status** | Public |
+| **Van toepassing op** | 2.0 tot en met 2.4.1 (uitgebracht); geplande items gemarkeerd |
 | **Gebruik samen met** | [cryptografie](cryptography.md), [dreigingsmodel](threat-model.md), [gegevensbescherming](data-protection.md), [borging](assurance.md) |
 
 ---
@@ -20,13 +20,13 @@ beantwoord.
 
 | Vraag | Antwoord |
 |----------|--------|
-| Waar worden klantgegevens gehost? | Op het apparaat van de klant zelf. Wij exploiteren geen dienst die ze opslaat — `DAT-01` |
-| Welke regio's verwerken klantgegevens? | Geen. Er is geen server-side verwerking om te lokaliseren |
-| Wie zijn de subverwerkers? | Geen voor kluisinhoud. Platformstores verwerken aankopen; een optionele crashreporter ontvangt alleen crashgegevens — `DAT-08` |
-| Wat is de bewaartermijn van gegevens? | Wat de klant lokaal bewaart. Er bestaat geen server-side kopie — `DAT-09` |
+| Waar worden klantgegevens gehost? | Op het apparaat van de klant zelf. Geen enkele dienst slaat kluisgegevens op — `DAT-01` |
+| Welke regio's verwerken klantgegevens? | Geen enkele regio verwerkt kluisgegevens; ze verlaten het apparaat niet. De single-machine-build legt een bestelling en een aankooprecht vast bij de betalingsdienst van de leverancier |
+| Wie zijn de subverwerkers? | Geen voor kluisinhoud. Platformstores verwerken aankopen, of voor de single-machine-build de betalingsdienst van de leverancier; een optionele crashreporter ontvangt alleen crashgegevens — `DAT-08`, `DAT-11` |
+| Wat is de bewaartermijn van gegevens? | Wat de klant lokaal bewaart. Er bestaat geen server-side kopie van kluisgegevens — `DAT-09` |
 | Kunnen jullie onze kluis inzien? | Nee. De kluissleutel verlaat het apparaat nooit — `CRY-01` |
 | Kunnen jullie gegevens verstrekken op grond van een juridisch verzoek? | Wij bezitten geen kluisgegevens om te verstrekken. Dit is een structureel feit, geen beleidsbelofte — `DAT-01` |
-| Wat is de RTO/RPO voor een dienststoring? | Niet van toepassing: geen dienst. Beschikbaarheid wordt begrensd door het apparaat en de platformstore |
+| Wat is de RTO/RPO voor een dienststoring? | Niet van toepassing: er is geen dienst wier uitval de kluis beïnvloedt. Beschikbaarheid wordt begrensd door het apparaat |
 
 **Als een rij in een vragenlijst niet met "niet van toepassing" kan worden beantwoord, zeg dat dan
 schriftelijk in plaats van te gokken.** Een fout antwoord op een leveranciersformulier is erger dan
@@ -39,12 +39,12 @@ een leemte.
 | Vraag | Antwoord |
 |----------|--------|
 | Welke platforms? | Windows, macOS, iOS, visionOS en Android, vanuit één gedeelde interface. Linux is gepland; web wordt niet ondersteund |
-| Is er een agent, een browserextensie of een achtergronddienst? | Nee. De app is de client; er is geen servercomponent en geen vereiste extensie |
+| Is er een agent, een browserextensie of een achtergronddienst? | Nee. De app is de client; er is geen servercomponent die u exploiteert, en geen vereiste extensie |
 | Hoe wordt het in een onderneming geïmplementeerd? | Installatie per apparaat via de normale app-distributie van het platform. Er is geen MDM-specifieke build; standaard platformbeheer is van toepassing |
 | Is er een account nodig? | Nee. Gastgebruik is een volwaardig pad — `DAT-07` |
-| Werkt het offline? | Volledig, inclusief de betaalde ontgrendeling zodra de store het recht heeft geverifieerd |
+| Werkt het offline? | Volledig, inclusief de betaalde ontgrendeling zodra het recht is geverifieerd — door de platformstore, of voor de single-machine-build door een eerdere controle tegen het entitlement-endpoint van de leverancier |
 | Is er een beheerconsole? | Nee, en die is ook niet gepland. Er is geen centrale plek waar kluisgegevens of gebruikerslijsten bestaan |
-| Hoe worden updates geleverd? | Via de platformstores, die ze ondertekenen — `ASR-05` |
+| Hoe worden updates geleverd? | Via de platformstores, die ze ondertekenen — `ASR-05`. De single-machine-build leest daarnaast een updatedefinitie van het update-endpoint van de leverancier |
 | Kunnen we een versie vastzetten? | Afhankelijk van de app-beheermogelijkheden van uw platform; een vervangen versielijn krijgt alleen kritieke fixes |
 
 ---
@@ -69,7 +69,7 @@ een leemte.
 | Vraag | Antwoord |
 |----------|--------|
 | Hoe authenticeren gebruikers zich bij de kluis? | OS-biometrie, apparaatreferentie of een applicatie-PIN, afhankelijk van het niveau dat het apparaat ondersteunt |
-| Is SSO of SAML beschikbaar? | Nee. Er is geen server om mee te federeren en geen centrale identiteit om te bevestigen |
+| Is SSO of SAML beschikbaar? | Nee. Wij exploiteren geen identiteitsdienst en er is geen centrale identiteit om te bevestigen |
 | Is MFA beschikbaar? | De kluis heeft geen op wachtwoorden gebaseerde externe login om te beschermen. De aanwezigheidspoort is de controle; op tijd gebaseerde codes bestaan voor de eigen accounts van de gebruiker, niet voor ons product |
 | Hoe wordt privilegescheiding geregeld? | De app draait als de gebruiker; de scheiding ligt tussen de gebruiker en de grens van de beveiligingschip, niet tussen app-rollen — [dreigingsmodel §2](threat-model.md#2-vertrouwensgrenzen) |
 | Wat gebeurt er na herhaalde mislukte PIN-pogingen? | Een begrensd aantal mislukkingen activeert een afkoelperiode, en een chip-ondersteund niveau raakt ook de hardwarematige herhaalpogingslimiet. Exacte drempels worden niet vrijgegeven — zie het [openbaarmakingsmodel](documentation-set.md#openbaarmakingsmodel) |
@@ -84,7 +84,7 @@ een leemte.
 | Is er telemetrie die we moeten uitschakelen? | Er is geen productanalytics. Crashrapportage staat standaard aan en kan worden uitgeschakeld in Instellingen; het sluit kluisgegevens uit — `DAT-04` |
 | Hoe worden gegevens versleuteld tijdens transport? | Overdrachtspayloads worden verzegeld onder een geauthenticeerde post-quantum sessie — `CRY-07` |
 | Hoe worden gegevens versleuteld in rust? | Geauthenticeerde versleuteling per geheim, plus een versleutelde relationele opslag — `CRY-04`, `CRY-11` |
-| Ondersteunen jullie vereisten voor gegevensresidentie? | Er zijn geen server-side gegevens om in een regio te plaatsen |
+| Ondersteunen jullie vereisten voor gegevensresidentie? | Er zijn geen kluisgegevens op een server om in een regio te plaatsen. Bestel- en aankooprechtrecords van de single-machine-build staan bij de betalingsdienst |
 | Hoe verwijderen we onze gegevens? | Lokaal: verwijder records, voer de expliciete reset uit of verwijder app-gegevens. Een de-installatie kan op sommige platforms app-gegevens achterlaten, dus reset eerst — `DAT-09` |
 | Zijn jullie GDPR-compliant? | Wij doen in het openbaar geen compliance-claims. De architectuur minimaliseert persoonsgegevens tot bijna nul; beoordeel dat tegen uw eigen regime — [gegevensbescherming §7](data-protection.md#7-nalevingspositie-ronduit-gesteld) |
 
@@ -124,11 +124,11 @@ te targeten, en elke compliance-verklaring waartegen wij niet zijn beoordeeld.
 
 | Vraag | Antwoord |
 |----------|--------|
-| Licentiemodel | Eenmalige aankoop per platformstore, hersteld bij herinstallatie. Geen abonnement, geen licentieserver |
-| Wordt de licentie server-side afgedwongen? | Er bestaat geen server. Het recht wordt geverifieerd met de platformstore |
+| Licentiemodel | Eenmalige aankoop: via de platformstores, of rechtstreeks voor de single-machine-build. Hersteld bij herinstallatie. Geen abonnement |
+| Wordt de licentie server-side afgedwongen? | Nee. Het recht wordt geverifieerd met de platformstore, of voor de single-machine-build tegen het entitlement-endpoint van de leverancier; de kluis zelf is nooit afhankelijk van het slagen van die controle |
 | Wat is het supportkanaal? | De publieke issuetracker van deze repository voor documentatievragen; het privékanaal in [SECURITY.md](SECURITY.md) voor kwetsbaarheden |
-| Wat is de roadmap? | 2.4.0 bankkaarten in portemonnee, 2.5.0 back-uprecords voor cryptocurrency, 2.6.0 passkeys. Allemaal ontwerp, niet uitgebracht — zie [mijlpalen](milestones/00-overview.md) |
-| Wat gebeurt er als de leverancier verdwijnt? | De kluis is lokaal en het formaat is op ontwerpniveau gedocumenteerd; back-upcontainers zijn zelfstandig. Leesbaarheid op lange termijn hangt af van de beschikbaarheid van de platformstore en van het stabiel blijven van het ciphertext-formaat — `CRY-02` |
+| Wat is de roadmap? | 2.4.0 passkeys (uitgebracht); 2.5.0 bankkaarten in Wallet en back-uprecords voor cryptovaluta (gepland) — zie [mijlpalen](milestones/00-overview.md) |
+| Wat gebeurt er als de leverancier verdwijnt? | De kluis is lokaal en het formaat is op ontwerpniveau gedocumenteerd; back-upcontainers zijn zelfstandig. Leesbaarheid op lange termijn hangt af van het stabiel blijven van het ciphertext-formaat, en voor een betaalde ontgrendeling van de beschikbaarheid van de store of van een al geverifieerd recht — `CRY-02` |
 
 ---
 

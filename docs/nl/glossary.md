@@ -4,7 +4,7 @@ Elke term die in deze documenten wordt gebruikt, één keer gedefinieerd, met de
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
+| **Document status** | Public |
 | **Van toepassing op** | Alle documenten in deze repository |
 
 ---
@@ -75,8 +75,12 @@ de applicatie-PIN.
 ## Records en opslag
 
 **Recordtype** — Een klasse van opgeslagen items met een eigen opslag en een eigen back-upsleutel: accounts,
-authenticator-items, bankkaarten, crypto-records, passkeys. Typen delen nooit een lijst.
+authenticator-items, passkeys, bankkaarten (gepland), crypto-records (gepland). Typen delen nooit een lijst.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#37-securities-pagina)
+
+**Passkey** — Een WebAuthn-referentie die is opgeslagen in een eigen recordset binnen de versleutelde kluis. De
+privésleutel is ciphertext en komt alleen vrij om te ondertekenen na een gebaar van gebruikersaanwezigheid; een
+optionele niet-geheime koppeling verbindt deze met een accountitem. [M7](milestones/m7-passkeys.md)
 
 **Accountopslag** — Het oorspronkelijke model van categorie naar items met inloggegevens. Het bevat niets anders.
 

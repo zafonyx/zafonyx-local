@@ -1,7 +1,7 @@
 # 00 — Mijlpalenoverzicht
 
 **Product:** Zafonyx Local
-**Huidige release-lijn:** 2.3.5
+**Huidige release-lijn:** 2.4.1
 **Platforms:** Windows, macOS, iOS, visionOS, Android (Linux gepland; web niet ondersteund)
 **Model:** Local-first. De kluis en de sleutel blijven op het apparaat; geen server bewaart een van beide.
 
@@ -23,7 +23,7 @@ Gerelateerd: [cryptografie](../cryptography.md) voor de volledige sleutelhiërar
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Applicatiediensten                                            │
-│  accountgegevens · authenticatorgegevens                      │
+│  authenticatorgegevens · passkeygegevens                      │
 │  kaart- / cryptogegevens (gepland) · versleutelde opslag      │
 │  back-upcontainer · overschrijvingssessie · klembord          │
 │  beveiligingsscore · aankooprecht                             │
@@ -70,13 +70,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Wallet: bankkaarten]
   M5 --> M6[M6 Cryptowallet]
-  M5 --> M7[M7 Passkeys]
-  M2 --> M7
+  M2 --> M7[M7 Passkeys]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 en M3 zijn onafhankelijk van elkaar, maar beide voeden M4.
 - M4 heeft de ingepakte-sleutellaag nodig voor de databasesleutel en de versleutelde database als transactioneel samenvoegdoel.
-- M5 / M6 / M7 zijn additief: ze mogen de opslag- of crypto-beslissingen uit M1–M4 niet heropenen.
+- M7 is uitgebracht in 2.4.0 en bouwt op de versleutelde opslag en de verzegelde container, niet op M5.
+- M5 / M6 blijven additief: ze mogen de opslag- of crypto-beslissingen uit M1–M4 niet heropenen.
 
 ---
 
@@ -90,7 +92,7 @@ graph LR
 | 4 | Geen geheim in logs, crashrapporten of diagnostische uitvoer | Tokens, PIN's, wachtwoorden, authenticator-seeds en ruwe koppelcodes zijn uitgesloten |
 | 5 | Vertrouwelijkheid dekt inhoud en metadata | Categorienamen, titels, notities en aantallen mogen niet lekken in een back-up of overdrachtslichaam |
 | 6 | Geen stille downgrade | Oude peers worden geweigerd in plaats van een zwakker protocol te krijgen |
-| 7 | Eén schema per recordtype | Accounts, authenticatoritems, kaarten en crypto-back-ups hebben elk hun eigen opslag en back-upsleutel |
+| 7 | Eén schema per recordtype | Accounts, authenticatoritems, passkeys, kaarten en crypto-back-ups hebben elk hun eigen opslag en back-upsleutel |
 | 8 | Local-first | Geen cloudrelay, geen sleutel aan serverzijde, geen account nodig voor kluisfunctionaliteit |
 | 9 | De apparaatvergrendelings-PIN is een apparaatreferentie | Nooit verzonden, nooit gebruikt als overdrachtssleutel, nooit in platte tekst opgeslagen waar hardware kan verzegelen |
 | 10 | Gebruikersaanwezigheid is vereist om de sleutel vrij te geven | Een achtergrondproces kan de kluis niet ontsluiten door een bestand te lezen |
@@ -110,7 +112,7 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 | Gestolen back-upbestand | Heel document verzegeld onder een van een wachtwoordzin afgeleide sleutel; geen metadata in het helder (M4) |
 | Oude peer die een zwakkere uitwisseling afdwingt | Expliciete protocolversie; oude peers geweigerd; geen fallback (M4) |
 | Offline brute force van de app-PIN | Hardwareteller of geheugenharde wrap (M2); restrisico alleen op apparaten zonder beveiligingshardware |
-| Een optioneel recordtype dat lekt naar accountgegevens | Eén opslag per recordtype; de accountopslag bevat nooit een kaart, seed of passkey (M5–M7) |
+| Een optioneel recordtype dat lekt naar accountgegevens | Eén opslag per recordtype; de accountopslag bevat nooit een kaart, seed of passkey (M7 uitgebracht; M5–M6 gepland) |
 | Stil gebruik van een passkey | Een platformgebaar is vereist voor elke assertion (M7) |
 
 **Geaccepteerd restrisico:** een proces dat al dezelfde gebruiker is en de app kan observeren tijdens een cryptografische bewerking. Hardware-wrapping hardt offline kopieën en rustend geheugen; het verslaat geen code-injectie. Zie [open-questions.md](../open-questions.md) §4 voor hoe ver elke claim reikt.
@@ -145,9 +147,8 @@ De kolom bescherming beschrijft de huidige release. Waar een dreiging in eerdere
 | 2.2.7 | M2 | Shipped | Sleutelbewaring na aanwezigheid vanuit een beveiligingschip van het apparaat |
 | 2.2.8 | M3 | Shipped | Versleutelde relationele database |
 | 2.3.0 | M4 | Shipped | Wachtwoordzin-back-upcontainer, eenrichtingsdeling, post-quantum koppeling |
-| 2.4.0 | M5 | Planned | Account / Wallet / Securities, bankkaarten |
-| 2.5.0 | M6 | Planned | Cryptocurrency back-uprecords |
-| 2.6.0 | M7 | Planned | Passkeys |
+| 2.4.0 | M7 | Shipped | Passkey-opslag, platform-authenticator, import, synchronisatie |
+| 2.5.0 | M5, M6 | Planned | Account / Wallet / Securities, bankkaarten en back-uprecords voor cryptovaluta |
 
 ---
 

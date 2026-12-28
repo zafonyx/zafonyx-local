@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Release** | 2.4.0 |
-| **Status** | Planned — design completo, implementazione non iniziata |
+| **Release** | 2.5.0 |
+| **Status** | Planned — design completo, non ancora rilasciato |
 | **Dipende da** | M3 (storage per record), M4 (pattern della backup key) |
 | **Sblocca** | M6 (record crypto sulla stessa pagina) |
 | **Tema** | Dividere il vault per tipo di record invece di aggiungere «kind» agli account |
@@ -39,7 +39,7 @@ C segue il pattern che lo store authenticator ha già stabilito, quindi è l’e
 Destinazioni in ordine:
 
 1. **Account** — la pagina vault attuale, solo account. L’etichetta passa da Vault a Account. Categorie, edit inline, link authenticator e search come oggi.
-2. **Wallet** — pagina nuova. 2.4.0 mostra carte bancarie.
+2. **Wallet** — pagina nuova. 2.5.0 mostra carte bancarie.
 3. **Securities** — generatore di password e stato di sicurezza degli account su una pagina. Generator e Security sono rimossi come destinazioni.
 4. **Authenticator** — desktop mantiene la voce sidebar; mobile lo apre da Securities.
 5. **Transfer**, **Settings** — invariati.
@@ -184,4 +184,4 @@ Rifiutato: campo kind su account, lista wallet condivisa, numero carta in plaint
 
 ## 8. Provenance
 
-Riassume l’ambito 2.4.0 come Planned. Storage key, ubicazioni sorgente e identificatori interni sono trattenuti sotto il disclosure model nell’[index](../documentation-set.md).
+Riassume l’ambito 2.5.0 come Planned. Storage key, ubicazioni sorgente e identificatori interni sono trattenuti sotto il disclosure model nell’[index](../documentation-set.md).

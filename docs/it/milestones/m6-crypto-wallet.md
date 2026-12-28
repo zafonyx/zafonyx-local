@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — forma del record fissata nel design 2.4.0, quindi non viene riaperta |
+| **Status** | Planned — forma del record fissata nel design Wallet, quindi non viene riaperta |
 | **Dipende da** | M5 (pagina Wallet, modello store per record) |
 | **Sblocca** | — |
 | **Tema** | Memorizzare backup crypto senza diventare un crypto wallet |
@@ -45,7 +45,7 @@ M5 ha rifiutato una lista wallet condivisa con campo tipo per lo stesso motivo d
 | Archiviazione | Lista record piatta propria, stesso stile di authenticator e carte |
 | Backup key | Lista opzionale propria nel payload backup |
 | Merge | Re-encrypt per identificatore, dopo le carte |
-| Compatibilità | Build 2.4.0 ignora la lista crypto; build 2.5.0 la merge; lista vuota omessa |
+| Compatibilità | Una build precedente alla 2.5.0 ignora la lista crypto; una build 2.5.0 la merge; lista vuota omessa |
 
 ### 3.2 Campi
 
@@ -165,4 +165,4 @@ Rifiutato: kind account, lista wallet condivisa, generazione seed, display balan
 
 ## 8. Provenance
 
-Riassume l’ambito 2.5.0 come Planned. Storage key e ubicazioni sorgente sono trattenuti sotto il disclosure model nell’[index](../documentation-set.md).
+Riassume l’ambito 2.5.0 come Planned, insieme alle carte bancarie nella stessa release Wallet. Storage key e ubicazioni sorgente sono trattenuti sotto il disclosure model nell’[index](../documentation-set.md).

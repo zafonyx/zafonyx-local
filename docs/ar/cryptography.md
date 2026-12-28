@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.5 (shipped); بدائيات passkey planned لـ 2.6.0 |
+| **Applies to** | 2.0 through 2.4.1 (shipped); سجلات Wallet تعيد استخدام نفس البدائيات |
 | **Claim identifiers** | `CRY-nn`، مُشار إليها من [enterprise FAQ](enterprise-faq.md) و[assurance](assurance.md) |
 | **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -61,7 +61,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | إغلاق نقل الجلسة | تشفير مصدق بمفاتيح لكل اتجاه | مفتاح لكل اتجاه لكل جلسة | — | `CRY-07` |
 | رموز لمرة واحدة | TOTP | SHA-1, SHA-256, SHA-512؛ أعداد أرقام وفترات قياسية | RFC 6238 | `CRY-08` |
 | تجزئة السلامة | عائلة SHA-2 | 256-bit فما فوق | FIPS 180-4 | `CRY-09` |
-| توقيعات منحنى إهليلجي (planned) | ES256 وEdDSA على مفاتيح COSE | مفاتيح اعتماد WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
+| توقيعات passkey | ES256 على مفاتيح P-256 COSE | مفاتيح اعتماد WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
 | مخزن علائقي مشفر | SQLCipher على SQLite بمفتاح database key | البناء يرفض فتح مخزن غير مشفر | — | `CRY-11` |
 | العشوائية | CSPRNG للنظام | كل مفتاح وnonce ورمز وPIN جلسة | — | `CRY-12` |
 
@@ -77,7 +77,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 **`CRY-09`** تجزئة السلامة SHA-2 بـ 256-bit فما فوق. لا MD5 ولا SHA-1 لقرار سلامة.
 
-**`CRY-10`** توقيعات passkey ستستخدم ES256 وEdDSA على مفاتيح COSE بمكتبات مُصانة لا بدائيات مكتوبة يدوياً. Planned لـ M7؛ لا جزء Shipped.
+**`CRY-10`** توقيعات passkey تستخدم ES256 على مفاتيح P-256 COSE بمكتبات مُصانة لا بدائيات مكتوبة يدوياً. التسجيل يستخدم none attestation. relying party يتطلب attestation غير مدعوم. Shipped في 2.4.0.
 
 **`CRY-11`** المخزن العلائقي مشفّر تحت database key المشتق. بناء لا يؤكد طبقة التشفير يرفض فتح المخزن بدل الكتابة غير المشفرة.
 
@@ -157,7 +157,7 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 | تجزئة كلمة المرور / KDF | RFC 9106 (Argon2) | Argon2id، memory-hard |
 | كلمات مرور لمرة واحدة | RFC 6238 (TOTP) | معاملات كل سجل محفوظة عند الاستيراد |
 | مصادقة النقل | مفردات RFC 8446 | ليس TLS؛ نمط الإغلاق يتبع نموذج السجل المصدق |
-| اعتماد WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned، M7 |
+| اعتماد WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped، M7 |
 | معالجة الثغرات | ISO/IEC 29147, ISO/IEC 30111 | مُشار إليها في [SECURITY.md](SECURITY.md) |
 
 تسمية معيار تصف البناء الذي ننفّذه. **لا** تعني أن المنتج مُتحقق منه أو معتمد أو مصرّح به تحت ذلك المعيار. راجع [assurance](assurance.md).
@@ -177,10 +177,11 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-مشتق من السلوك التشفيري Shipped لـ 2.0 حتى 2.3.5 كما في
+مشتق من السلوك التشفيري Shipped لـ 2.0 حتى 2.4.1 كما في
 [M0](milestones/m0-foundation.md#33-التشفير-وتخزين-المفتاح),
 [M1](milestones/m1-secret-safe-vault.md#32-التعامل-مع-السر-بايتات-فقط),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), و
-[M4](milestones/m4-zero-trust-transfer.md)، مع M7 لمجموعات التوقيع Planned. اختيارات API لكل منصة وأسماء keystore وتخطيطات سلك وتكاليف دقيقة مُحجوبة تحت
+[M4](milestones/m4-zero-trust-transfer.md)، مع
+[M7](milestones/m7-passkeys.md) لمجموعة توقيع passkey. اختيارات API لكل منصة وأسماء keystore وتخطيطات سلك وتكاليف دقيقة مُحجوبة تحت
 [نموذج الإفصاح](documentation-set.md#نموذج-الإفصاح).

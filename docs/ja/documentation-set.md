@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Document status** | Public |
-| **Covers** | リリース 2.0 から 2.3.5（Shipped）および 2.4.0 から 2.6.0（Planned） |
+| **Covers** | リリース 2.0 から 2.4.1（Shipped）および 2.5.0（Planned） |
 | **Audience** | ユーザー、セキュリティレビュアー、インテグレーター、見込み顧客 |
 | **Not** | 実装ガイド、監査報告書、自前の脅威評価の代替ではない |
 
@@ -21,6 +21,7 @@
 | [threat-model](threat-model.md) | 資産、敵対者、信頼境界、STRIDE 要約、残余リスク |
 | [data-protection](data-protection.md) | データ一覧、流出経路、第三者、保持、削除 |
 | [assurance](assurance.md) | 検証内容、方法、未認証、NDA 下のエビデンス |
+| [data-monitor](data-monitor.md) | アプリ自身のネットワークトラフィックを観察し主張と比較するための macOS・Windows 向け実践手順 |
 | [enterprise-faq](enterprise-faq.md) | 調達向け回答、該当なし一覧、NDA 境界 |
 | [glossary](glossary.md) | 用語の一括定義 |
 | [open-questions](open-questions.md) | 未決スコープ、既知の制限、クレームの読み方 |
@@ -82,9 +83,9 @@
 | M2 | [ハードウェア信頼の根](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 存在確認ゲート付きハードウェアラップボールト鍵 |
 | M3 | [暗号化データストア](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 検証付き移行の暗号化リレーショナルストア |
 | M4 | [ゼロトラスト転送](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 封印バックアップコンテナ、一方向共有、ポスト量子ペアリング |
-| M5 | [Wallet: 銀行カード](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | Account / Wallet / Securities 分割、カードレコード |
+| M5 | [Wallet: 銀行カード](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Account / Wallet / Securities 分割、カードレコード |
 | M6 | [Wallet: 暗号資産](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | ストレージ専用の暗号バックアップレコード |
-| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.6.0 | Planned | パスキー保存とプラットフォーム認証器 |
+| M7 | [Passkeys](milestones/m7-passkeys.md) | 2.4.0 | Shipped | パスキー保存とプラットフォーム認証器 |
 
 未決のスコープと各クレームの限界は [open-questions.md](open-questions.md) を参照。
 

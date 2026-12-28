@@ -4,8 +4,8 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Aplica-se a** | 2.0 até 2.3.5 (entregue); decisões em aberto dizem respeito a 2.4.0 até 2.6.0 |
+| **Document status** | Public |
+| **Aplica-se a** | 2.0 até 2.4.1 (entregue); decisões em aberto dizem respeito a 2.5.0 |
 | **Usar com** | [garantia](assurance.md) e o [modelo de ameaças](threat-model.md) |
 
 ---
@@ -14,12 +14,14 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 
 | # | Questão | Por que importa | Tendência atual |
 |---|----------|----------------|-----------------|
-| Q1 | Uma passkey fica em seu próprio armazenamento ou vinculada a uma entrada de conta? | Uma decisão de esquema é cara de reverter e afeta backup e mesclagem. | Um armazenamento separado de passkeys, uma lista de passkeys no payload de backup e um vínculo opcional não secreto a uma entrada de conta. Vincular passkeys a entradas de conta conflita com a invariante de um tipo de registro por armazenamento. |
-| Q2 | Quais plataformas estão no escopo da primeira versão com passkeys? | O trabalho de integração com o sistema operacional difere muito por plataforma. | Windows e macOS primeiro; mobile em seguida; Linux apenas por meio de uma ponte local opcional, e somente quando a plataforma a fornecer. |
 | Q3 | Um backend de chaves com respaldo de hardware está no escopo para Linux? | Sem ele, a alegação de "chave selada por hardware" cobre apenas Windows, macOS, iOS, visionOS e Android. | Indefinido. Até então, uma build para Linux dependeria do armazenamento seguro do SO e diria isso. |
 | Q4 | Como um usuário recupera um PIN esquecido em uma máquina sem gesto do SO e sem cópia do PIN selada por hardware? | Esses usuários atualmente não têm caminho de redefinição. | Um caminho de recuperação assistida por par é uma opção; a alternativa é declarar claramente que a recuperação não está disponível. |
 | Q5 | Registros de conta precisam de um identificador estável? | Cartões, itens de autenticador, registros de cripto e passkeys já têm seus próprios identificadores. Contas ainda são endereçadas por categoria e título. | Adiado até que um recurso precise de vínculos entre registros ou de tratamento de conflitos mais refinado. |
-| Q6 | A ponte local e a extensão de navegador algum dia serão construídas para passkeys? | Isso adiciona um serviço de loopback e manutenção por navegador. | Apenas como alternativa caso o autenticador da plataforma não consiga cobrir um navegador ou SO suportado. |
+
+As questões anteriores sobre passkeys foram resolvidas pela versão 2.4.0: uma passkey fica em seu próprio armazenamento
+com um vínculo opcional não secreto a uma entrada de conta; a integração com autenticador de plataforma cobre
+Windows 11 22H2+, macOS 14+, iOS/iPadOS 17+ e Android 14+; e um daemon WebAuthn local e uma extensão de
+navegador não foram construídos — o provedor de credenciais do sistema operacional é o único caminho.
 
 ---
 
@@ -34,6 +36,8 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 | Sem recuperação para uma frase-senha de backup perdida | Por design. Não há custódia, nem servidor, nem back door. |
 | Um host na mesma rede pode esgotar uma janela de pareamento com requisições falsas | Incômodo de disponibilidade enquanto um código de pareamento é exibido; sem efeito sobre a confidencialidade. |
 | Assinatura silenciosa é impossível por design | Asserções de passkey exigem um gesto de presença do usuário, então um processo em segundo plano não pode atestar em nome do usuário. |
+| O provedor de passkeys tem um piso de SO | A integração com autenticador de plataforma exige Windows 11 22H2, macOS 14, iOS/iPadOS 17 ou Android 14. Builds mais antigas de Android e Windows 10 ainda armazenam e sincronizam passkeys sem atuar como provedor; a build planejada para Linux apenas armazena e sincroniza. |
+| A attestation de passkey é `none` | O registro não prova qual autenticador criou a credencial; um relying party que exige attestation não é suportado. |
 | O PIN de bloqueio do dispositivo não é uma credencial de transferência | O compartilhamento usa um PIN por sessão exibido no dispositivo remetente. Um receptor nunca precisa do PIN do dispositivo do remetente. |
 
 ---
@@ -41,6 +45,7 @@ Decisões que ainda estão em aberto no design publicado, e os limites do produt
 ## 3. Regras de compatibilidade e atualização
 
 - **Clientes mais antigos ignoram listas de registros mais novas.** Uma build anterior a um tipo de registro mescla o que entende e deixa o restante intacto. Os usuários devem atualizar todos os dispositivos pareados antes de depender de um novo tipo de registro.
+- **Passkeys chegam apenas a um par na 2.4.0 ou posterior.** Um remetente omite passkeys para um par mais antigo, que ainda recebe senhas e itens de autenticador e continua a sincronizá-los.
 - **Contêineres de backup legados são recusados, não lidos.** Formatos anteriores não atendiam ao padrão atual de confidencialidade; manter um leitor manteria essa fraqueza alcançável.
 - **Versões de protocolo são controladas.** Um par que não anuncia o protocolo de transferência atual é recusado antes de conectar. Não há caminho de downgrade.
 - **Um cofre corrompido ou que não abre nunca gera uma nova chave.** O aplicativo permanece bloqueado e oferece uma redefinição explícita e confirmada.

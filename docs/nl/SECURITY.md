@@ -5,8 +5,8 @@ deze hebt gemeld.
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Van toepassing op** | Releases 2.0 tot en met 2.3.5 |
+| **Document status** | Public |
+| **Van toepassing op** | Releases 2.0 tot en met 2.4.1 |
 | **Alternatief** | Als het privékanaal niet beschikbaar is, open dan een minimale issue met de vraag om een privécontact, zonder technische details |
 
 ---
@@ -48,7 +48,8 @@ nodig heeft, gebruik dan een wegwerpwaarde.
   vergrendelen, resetten of verwijderen.
 - Back-up, herstel, eenmalig delen en LAN-overdracht, inclusief protocol-downgrade en replay.
 - Omgaan met geheimen in de draaiende app: buffers, klembord, logs, crashrapporten, schermopname.
-- Het pad via de platform-authenticator, zodra passkey-ondersteuning is uitgebracht.
+- Het pad via de platform-authenticator voor passkeys: opslag van referenties, aanmaken, assertion en de
+  gebruikersaanwezigheidspoort.
 - Alles waardoor een proces dat als dezelfde gebruiker draait kluisinhoud kan verkrijgen zonder
   aanwezigheid van de gebruiker, op een platform waar de hardware-backed tier wordt geclaimd.
 
@@ -114,9 +115,9 @@ gecrediteerd.
 
 | Release-lijn | Status | Beveiligingsfixes |
 |--------------|--------|----------------|
-| 2.3.x | Current | Ja |
-| 2.2.x | Superseded | Alleen kritieke fixes, naar ons goeddunken |
-| 2.0 – 2.1 | End of life | Nee |
+| 2.4.x | Current | Ja |
+| 2.3.x | Superseded | Alleen kritieke fixes, naar ons goeddunken |
+| 2.2.x en eerder | End of life | Nee |
 
 Werk bij via de platformwinkel. Een wijziging in sleutelbewaring herschrijft het wrap-record en
 nooit de kluisinhoud, dus een upgrade versleutelt bestaande items niet opnieuw en brengt ze niet in

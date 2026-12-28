@@ -4,8 +4,8 @@ Het cryptografische ontwerp van Zafonyx Local: welke primitieven wat beschermen,
 
 | | |
 |---|---|
-| | | | **Document status** | Public |
-| **Van toepassing op** | 2.0 tot en met 2.3.5 (Shipped); passkey-primitieven zijn gepland voor 2.6.0 |
+| **Document status** | Public |
+| **Van toepassing op** | 2.0 tot en met 2.4.1 (uitgebracht); walletrecords hergebruiken dezelfde primitieven |
 | **Claim-identificaties** | `CRY-nn`, waarnaar verwezen wordt vanuit de [enterprise FAQ](enterprise-faq.md) en [assurance](assurance.md) |
 | **Getoetst aan** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -60,7 +60,7 @@ verpakte kluissleutel  ──►  kluissleutel (32 bytes, alleen in geheugen, al
 | Verzegeling van sessietransport | Authenticated encryption met sleutels per richting | Eén sleutel per richting per sessie | — | `CRY-07` |
 | Eenmalige codes | TOTP | SHA-1, SHA-256, SHA-512; standaard aantallen cijfers en periodes | RFC 6238 | `CRY-08` |
 | Integriteitshashing | SHA-2-familie | 256-bit en hoger | FIPS 180-4 | `CRY-09` |
-| Elliptic-curve-signaturen (gepland) | ES256 en EdDSA over COSE-sleutels | WebAuthn-referentiesleutels | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Passkey-signaturen | ES256 over P-256 COSE-sleutels | WebAuthn-referentiesleutels | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Versleutelde relationele store | SQLCipher bovenop SQLite, met de databasesleutel als sleutel | Build weigert een onversleutelde store te openen | — | `CRY-11` |
 | Willekeurigheid | OS-CSPRNG | Elke sleutel, nonce, token en sessie-PIN | — | `CRY-12` |
 
@@ -76,7 +76,7 @@ verpakte kluissleutel  ──►  kluissleutel (32 bytes, alleen in geheugen, al
 
 **`CRY-09`** Integriteitshashing gebruikt SHA-2 op 256 bits en hoger. Noch MD5 noch SHA-1 wordt gebruikt voor een integriteitsbeslissing.
 
-**`CRY-10`** Passkey-signaturen zullen ES256 en EdDSA over COSE-sleutels gebruiken met onderhouden libraries, geen handgeschreven primitieven. Gepland voor M7; niets ervan is Shipped.
+**`CRY-10`** Passkey-signaturen gebruiken ES256 over P-256 COSE-sleutels met onderhouden bibliotheken, geen handgeschreven primitieven. Registratie gebruikt none-attestation. Een relying party die attestation vereist, wordt niet ondersteund. Uitgebracht in 2.4.0.
 
 **`CRY-11`** De relationele store is versleuteld onder de voor dat doel afgeleide databasesleutel. Een build die niet kan bevestigen dat de versleutelingslaag actief is, weigert de store te openen in plaats van een onversleutelde kluis weg te schrijven.
 
@@ -156,7 +156,7 @@ Bedoeld zodat een reviewer onze terminologie kan toetsen aan erkende bronnen.
 | Wachtwoordhashing / KDF | RFC 9106 (Argon2) | Argon2id, memory-hard |
 | Eenmalige wachtwoorden | RFC 6238 (TOTP) | Parameters per record behouden bij import |
 | Transportauthenticatie | RFC 8446-vocabulaire | Geen TLS; het verzegelingspatroon volgt hetzelfde authenticated-record-model |
-| WebAuthn-referenties | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Gepland, M7 |
+| WebAuthn-referenties | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Uitgebracht, M7 |
 | Afhandeling van kwetsbaarheden | ISO/IEC 29147, ISO/IEC 30111 | Vermeld in [SECURITY.md](SECURITY.md) |
 
 Het noemen van een standaard beschrijft de constructie die wij implementeren. Het betekent **niet** dat het product gevalideerd, gecertificeerd of goedgekeurd is onder die standaard. Zie [assurance](assurance.md).
@@ -176,9 +176,10 @@ Het noemen van een standaard beschrijft de constructie die wij implementeren. He
 
 ## 8. Provenance
 
-Afgeleid van het uitgebrachte cryptografische gedrag van 2.0 tot en met 2.3.5 zoals beschreven in
+Afgeleid van het uitgebrachte cryptografische gedrag van 2.0 tot en met 2.4.1 zoals beschreven in
 [M0](milestones/m0-foundation.md#36-verpakking),
 [M1](milestones/m1-secret-safe-vault.md#35-releasekwaliteit-werk),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), en
-[M4](milestones/m4-zero-trust-transfer.md), met M7 voor de geplande signatuursuites. API-keuzes per platform, namen van keystore-items, wire-layouts en exacte kostenparameters worden achtergehouden onder het [disclosuremodel](documentation-set.md#openbaarmakingsmodel).
+[M4](milestones/m4-zero-trust-transfer.md), met
+[M7](milestones/m7-passkeys.md) voor de passkey-signatuursuite. API-keuzes per platform, namen van keystore-items, wire-layouts en exacte kostenparameters worden achtergehouden onder het [disclosuremodel](documentation-set.md#openbaarmakingsmodel).

@@ -6,7 +6,7 @@ it takes to release them, and which parts of the design are unproven.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 through 2.3.5 (shipped); passkey primitives are planned for 2.6.0 |
+| **Applies to** | 2.0 through 2.4.1 (shipped); wallet records reuse the same primitives |
 | **Claim identifiers** | `CRY-nn`, referenced from the [enterprise FAQ](enterprise-faq.md) and [assurance](assurance.md) |
 | **Reviewed against** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -68,7 +68,7 @@ purpose alone, so exposure of one derived key does not expose the vault key. See
 | Session transport sealing | Authenticated encryption with per-direction keys | One key per direction per session | — | `CRY-07` |
 | One-time codes | TOTP | SHA-1, SHA-256, SHA-512; standard digit counts and periods | RFC 6238 | `CRY-08` |
 | Integrity hashing | SHA-2 family | 256-bit and above | FIPS 180-4 | `CRY-09` |
-| Elliptic-curve signatures (planned) | ES256 and EdDSA over COSE keys | WebAuthn credential keys | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Passkey signatures | ES256 over P-256 COSE keys | WebAuthn credential keys | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Encrypted relational store | SQLCipher over SQLite, keyed by the database key | Build refuses to open an unencrypted store | — | `CRY-11` |
 | Randomness | OS CSPRNG | Every key, nonce, token, and session PIN | — | `CRY-12` |
 
@@ -91,8 +91,9 @@ generated code matches the app it came from.
 **`CRY-09`** Integrity hashing uses SHA-2 at 256 bits and above. Neither MD5 nor SHA-1 is used for
 an integrity decision.
 
-**`CRY-10`** Passkey signatures will use ES256 and EdDSA over COSE keys with maintained libraries,
-not hand-written primitives. Planned for M7; no part is shipped.
+**`CRY-10`** Passkey signatures use ES256 over P-256 COSE keys with maintained libraries, not
+hand-written primitives. Registration uses none attestation. A relying party that requires
+attestation is not supported. Shipped in 2.4.0.
 
 **`CRY-11`** The relational store is encrypted under the purpose-derived database key. A build that
 cannot confirm the encryption layer is active refuses to open the store rather than writing an
@@ -195,7 +196,7 @@ Provided so a reviewer can check our vocabulary against recognised sources.
 | Password hashing / KDF | RFC 9106 (Argon2) | Argon2id, memory-hard |
 | One-time passwords | RFC 6238 (TOTP) | Per-record parameters preserved on import |
 | Transport authentication | RFC 8446 vocabulary | Not TLS; the sealing pattern follows the same authenticated-record model |
-| WebAuthn credentials | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| WebAuthn credentials | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | Vulnerability handling | ISO/IEC 29147, ISO/IEC 30111 | Referenced in [SECURITY.md](SECURITY.md) |
 
 Naming a standard describes the construction we implement. It does **not** mean the product is
@@ -220,11 +221,12 @@ validated, certified, or approved under that standard. See [assurance](assurance
 
 ## 8. Provenance
 
-Derived from the shipped cryptographic behaviour of 2.0 through 2.3.5 as described in
+Derived from the shipped cryptographic behaviour of 2.0 through 2.4.1 as described in
 [M0](milestones/m0-foundation.md#33-cryptography-and-key-storage),
 [M1](milestones/m1-secret-safe-vault.md#32-byte-only-secret-handling),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), and
-[M4](milestones/m4-zero-trust-transfer.md), with M7 for the planned signature suites. Per-platform
+[M4](milestones/m4-zero-trust-transfer.md), with
+[M7](milestones/m7-passkeys.md) for the passkey signature suite. Per-platform
 API choices, key-store item names, wire layouts, and exact cost parameters are withheld under the
 [disclosure model](documentation-set.md#disclosure-model).

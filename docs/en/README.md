@@ -7,7 +7,7 @@ is designed to protect it, and what it does not claim.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.5 (shipped) and 2.4.0 through 2.6.0 (planned) |
+| **Applies to** | Releases 2.0 through 2.4.1 (shipped) and 2.5.0 (planned) |
 | **Audience** | Security reviewers, procurement teams, integrators, users |
 | **Licence** | [CC BY-ND 4.0](../../LICENSE) |
 
@@ -37,14 +37,13 @@ questionnaire, and [SECURITY.md](SECURITY.md) if you are reporting a vulnerabili
   either, no cloud sync, and no account required to use the vault.
 - **Five platforms** from one shared user interface: Windows, macOS, iOS/iPadOS, visionOS, and
   Android. Linux is planned; web is not supported and is not planned for the near term.
-- **One-time purchase** through the platform stores. There is no subscription and no licence
-  server.
-- **Shipped** through 2.3.5: hardware-wrapped vault key released only after user presence,
+- **One-time purchase.** Through the platform stores, or directly for the single-machine build.
+  There is no subscription.
+- **Shipped** through 2.4.1: hardware-wrapped vault key released only after user presence,
   encrypted relational store with verified migration, sealed backup container, authenticated
-  post-quantum transfer, built-in authenticator.
-- **Planned**: bank cards in a Wallet section (2.4.0), cryptocurrency backup records (2.5.0),
-  passkeys as a platform authenticator (2.6.0). Planned material is design, not shipped
-  behaviour, and is labelled as such everywhere it appears.
+  post-quantum transfer, built-in authenticator, passkeys as a platform authenticator.
+- **Planned**: a Wallet section for bank cards and cryptocurrency backup records (2.5.0). Planned
+  material is design, not shipped behaviour, and is labelled as such everywhere it appears.
 
 ---
 
@@ -101,9 +100,10 @@ Reviewers should discount any reading stronger than this list:
   and resting memory; it is not a runtime sandbox.
 - **No cloud, no sync, no recovery.** There is no server-side vault, no key escrow, and no way
   to recover a forgotten backup passphrase. This is a design property, not a missing feature.
-- **No server-enforced licence.** There is no server, so entitlement is verified with the
-  platform store rather than against a licensing service.
-- **Planned milestones are designs.** M5–M7 describe intended scope; they are not shipped
+- **No server-held vault, no server-enforced licence.** No server holds vault data, an escrow
+  key, or a copy of your vault. The platform store — or, for the single-machine build, the
+  vendor's entitlement endpoint — is consulted to confirm a purchase; neither receives vault data.
+- **Planned milestones are designs.** M5–M6 describe intended scope; they are not shipped
   behaviour and carry no guarantee until released.
 
 ---

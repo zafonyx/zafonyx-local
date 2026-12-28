@@ -6,7 +6,7 @@ ausführliche Dokument — Fragebogen ohne Sales-Call und ohne NDA.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Gilt für** | 2.0 bis 2.3.5 (ausgeliefert); geplante Punkte gekennzeichnet |
+| **Gilt für** | 2.0 bis 2.4.1 (ausgeliefert); geplante Punkte gekennzeichnet |
 | **Verwenden mit** | [Kryptographie](cryptography.md), [Bedrohungsmodell](threat-model.md), [Datenschutz](data-protection.md), [Zusicherung](assurance.md) |
 
 ---
@@ -17,13 +17,13 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 
 | Frage | Antwort |
 |----------|--------|
-| Wo werden Kundendaten gehostet? | Auf dem Gerät des Kunden. Wir betreiben keinen Service, der sie speichert — `DAT-01` |
-| Welche Regionen verarbeiten Daten? | Keine. Kein serverseitiges Processing zu lokalisieren |
-| Welche Subprozessoren? | Keine für Tresorinhalt. Plattform-Stores für Käufe; optional Crash-Reporting — `DAT-08` |
-| Aufbewahrungsdauer? | Was der Kunde lokal behält. Keine Serverkopie — `DAT-09` |
+| Wo werden Kundendaten gehostet? | Auf dem Gerät des Kunden. Kein Service speichert Tresordaten — `DAT-01` |
+| Welche Regionen verarbeiten Daten? | Keine Region verarbeitet Tresordaten; sie verlassen das Gerät nicht. Der Single-Machine-Build erfasst eine Bestellung und eine Berechtigung beim Zahlungsdienst des Anbieters |
+| Welche Subprozessoren? | Keine für Tresorinhalt. Plattform-Stores für Käufe, bzw. für den Single-Machine-Build der Zahlungsdienst des Anbieters; optionales Crash-Reporting erhält nur Crash-Daten — `DAT-08`, `DAT-11` |
+| Aufbewahrungsdauer? | Was der Kunde lokal behält. Keine Serverkopie von Tresordaten — `DAT-09` |
 | Können Sie auf unseren Tresor zugreifen? | Nein. Der Schlüssel verlässt nie das Gerät — `CRY-01` |
 | Daten auf rechtliche Anfrage? | Wir halten keinen Tresor bereitzustellen. Strukturelle Tatsache — `DAT-01` |
-| RTO/RPO bei Serviceausfall? | N/A: kein Service. Verfügbarkeit = Gerät und Store |
+| RTO/RPO bei Serviceausfall? | N/A: kein Service, dessen Ausfall den Tresor beeinflusst. Verfügbarkeit = Gerät |
 
 **Wenn eine Zeile nicht „nicht anwendbar“ sein kann — schriftlich sagen statt raten.**
 
@@ -34,12 +34,12 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 | Frage | Antwort |
 |----------|--------|
 | Welche Plattformen? | Windows, macOS, iOS, visionOS, Android, gemeinsame UI. Linux Planned; Web nicht unterstützt |
-| Agent, Erweiterung, Hintergrunddienst? | Nein. Die App ist der Client; keine Server-Komponente, keine Pflicht-Erweiterung |
+| Agent, Erweiterung, Hintergrunddienst? | Nein. Die App ist der Client; keine von Ihnen betriebene Server-Komponente, keine Pflicht-Erweiterung |
 | Enterprise-Rollout? | Pro Gerät über Plattform-App-Distribution. Kein dedizierter MDM-Build |
 | Konto erforderlich? | Nein. Gastnutzung vollwertig — `DAT-07` |
-| Offline? | Vollständig, inkl. kostenpflichtige Entsperrung nach Store-Prüfung |
+| Offline? | Vollständig, inkl. kostenpflichtige Entsperrung nach geprüfter Berechtigung — durch den Plattform-Store oder für den Single-Machine-Build durch eine vorherige Prüfung gegen den Berechtigungs-Endpunkt des Anbieters |
 | Admin-Konsole? | Nein, nicht vorgesehen. Kein zentraler Ort mit Tresordaten oder Benutzerlisten |
-| Updates? | Über Stores, signiert — `ASR-05` |
+| Updates? | Über Stores, signiert — `ASR-05`. Der Single-Machine-Build liest zusätzlich eine Update-Definition vom Update-Endpunkt des Anbieters |
 | Version pinnen? | Plattform-App-Management; abgelöste Linie: nur kritische Fixes |
 
 ---
@@ -64,7 +64,7 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 | Frage | Antwort |
 |----------|--------|
 | Auth zum Tresor? | OS-Biometrie, Geräte-Credential oder Anwendungs-PIN je nach Stufe |
-| SSO / SAML? | Nein. Kein Server zum Föderieren |
+| SSO / SAML? | Nein. Wir betreiben keinen Identitätsdienst, und es gibt keine zentrale Identität zu asserten |
 | MFA? | Kein Remote-Passwort-Login zu schützen. Präsenz-Gate; TOTP-Codes für Nutzerkonten, nicht für unser Produkt |
 | Privilegentrennung? | App unter Nutzer; Nutzer vs. Chip — [Bedrohungsmodell §2](threat-model.md#2-vertrauensgrenzen) |
 | Wiederholte PIN-Fehler? | Begrenzte Anzahl dann Pause; Hardware-Limit wenn Chip. Schwellen zurückgehalten — [Offenlegungsmodell](documentation-set.md#offenlegungsmodell) |
@@ -79,7 +79,7 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 | Telemetrie abschalten? | Keine Produkt-Analytics. Crashes Opt-out in Einstellungen; kein Tresor — `DAT-04` |
 | Transit verschlüsselt? | Transfer-Payloads unter post-quanten-authentifizierter Session versiegelt — `CRY-07` |
 | Im Ruhezustand verschlüsselt? | Authentifizierte Verschlüsselung pro Geheimnis + relationaler Store — `CRY-04`, `CRY-11` |
-| Datenresidenz? | Keine Serverdaten zu platzieren |
+| Datenresidenz? | Keine Tresordaten auf einem Server, die in einer Region platziert würden. Bestell- und Berechtigungsdatensätze des Single-Machine-Builds liegen beim Zahlungsdienst |
 | Löschung? | Lokal: löschen, Reset, App-Daten entfernen. Deinstall kann Daten lassen — zuerst Reset — `DAT-09` |
 | GDPR-konform? | Keine öffentliche Compliance-Behauptung. Architektur minimiert Daten; bewerten Sie Ihr Regime — [Datenschutz §7](data-protection.md#7-compliance-haltung-klar-benannt) |
 
@@ -113,11 +113,11 @@ Die meisten Fragebögen setzen einen Service voraus. Hier ist es eine lokale App
 
 | Frage | Antwort |
 |----------|--------|
-| Lizenz | Einmalkauf pro Store, wiederherstellbar. Kein Abo, kein Lizenzserver |
-| Serverseitige Lizenz? | Kein Server; Berechtigung über Store |
+| Lizenz | Einmalkauf: über die Plattform-Stores oder direkt für den Single-Machine-Build. Über Neuinstallationen wiederherstellbar. Kein Abo |
+| Serverseitige Lizenz? | Nein. Berechtigung wird über den Plattform-Store geprüft oder für den Single-Machine-Build gegen den Berechtigungs-Endpunkt des Anbieters; der Tresor selbst hängt nie davon ab, dass diese Prüfung erfolgreich ist |
 | Support | Öffentlicher Tracker für Docs; privater Kanal [SECURITY.md](SECURITY.md) für Schwachstellen |
-| Roadmap | 2.4.0 Karten, 2.5.0 Krypto, 2.6.0 Passkeys. Design, nicht Shipped — [Meilensteine](milestones/00-overview.md) |
-| Wenn der Anbieter weg ist? | Lokaler Tresor, dokumentiertes Format; eigenständige Backups. Langzeit-Lesbarkeit = Store + Formatstabilität — `CRY-02` |
+| Roadmap | 2.4.0 Passkeys (Shipped); 2.5.0 Wallet-Bankkarten und Krypto-Backup-Datensätze (Planned) — [Meilensteine](milestones/00-overview.md) |
+| Wenn der Anbieter weg ist? | Lokaler Tresor, dokumentiertes Format; eigenständige Backups. Langzeit-Lesbarkeit hängt von der Stabilität des Chiffretext-Formats ab und bei kostenpflichtiger Entsperrung von der Store-Verfügbarkeit oder einer bereits geprüften Berechtigung — `CRY-02` |
 
 ---
 

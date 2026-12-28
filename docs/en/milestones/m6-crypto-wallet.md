@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — record shape fixed in the 2.4.0 design so it is not reopened |
+| **Status** | Planned — record shape fixed in the Wallet design so it is not reopened |
 | **Depends on** | M5 (Wallet page, per-record store pattern) |
 | **Unlocks** | — |
 | **Theme** | Store crypto backups without becoming a crypto wallet |
@@ -45,7 +45,7 @@ M5 rejected a shared wallet list with a type field for the same reason cards wer
 | Storage | Its own flat record list, the same style as authenticator items and cards |
 | Backup key | Its own optional list in the backup payload |
 | Merge | Re-encrypt by identifier, after cards |
-| Compatibility | A 2.4.0 build ignores the crypto list; a 2.5.0 build merges it; an empty list is omitted |
+| Compatibility | A build before 2.5.0 ignores the crypto list; a 2.5.0 build merges it; an empty list is omitted |
 
 ### 3.2 Fields
 
@@ -170,4 +170,4 @@ Rejected: account kinds, a shared wallet list, seed generation, balance display,
 
 ## 8. Provenance
 
-Summarizes the 2.5.0 scope as planned. Storage keys and source locations are withheld under the disclosure model in the [index](../documentation-set.md).
+Summarizes the 2.5.0 scope as planned, alongside bank cards in the same Wallet release. Storage keys and source locations are withheld under the disclosure model in the [index](../documentation-set.md).

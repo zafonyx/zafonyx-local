@@ -1,7 +1,7 @@
 # 00 — Meilenstein-Übersicht
 
 **Produkt:** Zafonyx Local
-**Aktuelle Release-Linie:** 2.3.5
+**Aktuelle Release-Linie:** 2.4.1
 **Plattformen:** Windows, macOS, iOS, visionOS, Android (Linux Planned; Web nicht unterstützt)
 **Modell:** Local-first. Tresor und Schlüssel auf dem Gerät; kein Server hält beides.
 
@@ -23,7 +23,7 @@ Siehe: [Kryptographie](../cryptography.md) für Schlüsselhierarchie,
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Anwendungsdienste                                            │
-│  Konten · Authenticator · Karten / Krypto (Planned)          │
+│  Authenticator · Passkeys · Karten / Krypto (Planned)        │
 │  verschlüsselter Store · Backup-Container · Transfer-Session │
 │  Clipboard · Sicherheits-Score · Kauf-Berechtigung           │
 └───────────────┬───────────────────────────────────────────────┘
@@ -69,13 +69,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Wallet: Bankkarten]
   M5 --> M6[M6 Wallet: Kryptowährung]
-  M5 --> M7[M7 Passkeys]
-  M2 --> M7
+  M2 --> M7[M7 Passkeys]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 und M3 sind unabhängig, speisen aber M4.
 - M4 braucht Wrap für den Datenbankschlüssel und einen transaktionalen Store für Merge.
-- M5 / M6 / M7 sind additiv: öffnen M1–M4-Entscheidungen nicht neu.
+- M7 wurde in 2.4.0 ausgeliefert und baut auf dem verschlüsselten Store und dem versiegelten Container auf, nicht auf M5.
+- M5 / M6 bleiben additiv: öffnen M1–M4-Entscheidungen nicht neu.
 
 ---
 
@@ -89,7 +91,7 @@ graph LR
 | 4 | Kein Geheimnis in Logs, Crashes, Diagnostik | Tokens, PINs, Passwörter, Seeds, Pairing-Codes ausgeschlossen |
 | 5 | Inhalts- und Metadaten-Vertraulichkeit | Kategorien, Titel, Notizen, Konten in Backup/Transfer versiegelt |
 | 6 | Kein stilles Downgrade | Alte Peers abgelehnt |
-| 7 | Ein Schema pro Datensatztyp | Konten, Auth, Karten, Krypto: getrennte Stores und Backup-Schlüssel |
+| 7 | Ein Schema pro Datensatztyp | Konten, Auth, Passkeys, Karten und Krypto: getrennte Stores und Backup-Schlüssel |
 | 8 | Local-first | Kein Cloud-Relay, kein Serverschlüssel, kein Konto nötig |
 | 9 | Gerätesperr-PIN = Geräte-Credential | Nie übertragen, nie Transfer-Schlüssel, nie Klartext wenn HW versiegelt |
 | 10 | Präsenz für Schlüsselfreigabe | Hintergrundprozess kann nicht durch Dateilesen unwrappen |
@@ -109,7 +111,7 @@ Die Spalte Schutz beschreibt den aktuellen Stand. War eine Bedrohung nur teilwei
 | Gestohlene Backup-Datei | Ganzdokument passphrasen-versiegelt; keine Klartext-Metadaten (M4) |
 | Peer erzwingt schwachen Austausch | Protokollversion; alte Peers abgelehnt (M4) |
 | Offline-Brute-Force App-PIN | HW-Zähler oder teurer Wrap (M2) |
-| Optionaler Typ in Kontodaten | Ein Store pro Typ (M5–M7) |
+| Optionaler Typ in Kontodaten | Ein Store pro Typ; der Konten-Store hält nie eine Karte, einen Seed oder einen Passkey (M7 Shipped; M5–M6 Planned) |
 | Stilles Passkey-Signieren | Plattform-Geste pro Assertion (M7) |
 
 **Akzeptiertes Restrisiko:** gleicher Nutzer beobachtet App während einer Krypto-Operation. Siehe [open-questions.md](../open-questions.md) §4.
@@ -144,9 +146,8 @@ Die Spalte Schutz beschreibt den aktuellen Stand. War eine Bedrohung nur teilwei
 | 2.2.7 | M2 | Shipped | Chip-Schlüsselverwahrung, Präsenz |
 | 2.2.8 | M3 | Shipped | Verschlüsselter relationaler Store |
 | 2.3.0 | M4 | Shipped | Versiegeltes Backup, Einweg-Freigabe, PQ-Pairing |
-| 2.4.0 | M5 | Planned | Account / Wallet / Securities, Karten |
-| 2.5.0 | M6 | Planned | Krypto-Backups |
-| 2.6.0 | M7 | Planned | Passkeys |
+| 2.4.0 | M7 | Shipped | Passkey-Speicher, Plattform-Authenticator, Import, Sync |
+| 2.5.0 | M5, M6 | Planned | Account / Wallet / Securities, Bankkarten und Krypto-Backup-Datensätze |
 
 ---
 

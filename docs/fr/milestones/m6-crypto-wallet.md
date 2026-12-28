@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Version** | 2.5.0 |
-| **Status** | Planned — forme enregistrement fixée en conception 2.4.0 |
+| **Status** | Planned — forme d'enregistrement fixée en conception Wallet pour ne pas être rouverte |
 | **Dépend de** | M5 (page Wallet, magasin par type) |
 | **Débloque** | — |
 | **Thème** | Stocker sauvegardes crypto sans devenir un wallet crypto |
@@ -32,7 +32,7 @@ Ni compte ni carte : phrase seed, réseaux multiples, champs publics vs secrets.
 
 ### 3.1 Type d'enregistrement
 
-Liste plate propre, clé sauvegarde propre, fusion après cartes, builds 2.4.0 ignorent liste crypto.
+Liste plate propre, clé sauvegarde propre, fusion après cartes ; une build antérieure à 2.5.0 ignore la liste crypto, une build 2.5.0 la fusionne, une liste vide est omise.
 
 ### 3.2 Champs
 
@@ -79,4 +79,4 @@ Utilisateur confond stockage et wallet actif — libellés UI.
 
 ## 8. Provenance
 
-Conception Planned 2.5.0. Détails schéma retenus.
+Résume le périmètre Planned 2.5.0, aux côtés des cartes bancaires dans la même version Wallet. Clés de stockage et emplacements source retenus sous [modèle de divulgation](../documentation-set.md).

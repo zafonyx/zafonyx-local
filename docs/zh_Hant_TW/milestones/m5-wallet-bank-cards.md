@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **釋出** | 2.4.0 |
-| **Status** | Planned — design complete, implementation not started |
+| **釋出** | 2.5.0 |
+| **Status** | Planned — 設計完成，尚未發佈 |
 | **依賴** | M3（逐記錄儲存）、M4（備份金鑰模式） |
 | **解鎖** | M6（同頁加密記錄） |
 | **主題** | 按記錄型別拆分密保庫，非向帳戶新增「種類」 |
@@ -39,7 +39,7 @@ C 延續驗證器儲存已立模式，為最低風險擴充套件。
 目的地順序：
 
 1. **Account** — 當前密保庫頁，僅帳戶。標籤 Vault 改為 Account。類別、內聯編輯、驗證器連結、搜尋同今。
-2. **Wallet** — 新頁。2.4.0 顯示銀行卡。
+2. **Wallet** — 新頁。2.5.0 顯示銀行卡。
 3. **Securities** — 一頁上密碼生成器與帳戶安全健康。Generator 與 Security 移出目的地。
 4. **Authenticator** — 桌面保留側欄項；行動從 Securities 開啟。
 5. **Transfer**、**Settings** — 不變。
@@ -184,4 +184,4 @@ Generator 與 Security 不再為目的地；僅出現在 Securities 內。驗證
 
 ## 8. Provenance
 
-總結 2.4.0 範圍如 Planned。儲存鍵、原始碼位置、內部識別符號按[索引](../documentation-set.md)披露模型保留。
+總結 2.5.0 範圍如 Planned。儲存鍵、原始碼位置、內部識別符號按[索引](../documentation-set.md)披露模型保留。

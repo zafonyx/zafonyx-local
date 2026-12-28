@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **대상 범위** | 릴리스 2.0 ~ 2.3.5(Shipped) 및 2.4.0 ~ 2.6.0(Planned) |
+| **대상 범위** | 릴리스 2.0 ~ 2.4.1(Shipped) 및 2.5.0(Planned) |
 | **대상 독자** | 사용자, 보안 검토자, 통합 개발자, 잠재 고객 |
 | **아님** | 구현 가이드, 감사 보고서, 또는 자체 위협 평가를 대체하는 자료 |
 
@@ -21,6 +21,7 @@
 | [threat-model](threat-model.md) | 자산, 적대자, 신뢰 경계, STRIDE 요약, 잔여 위험 |
 | [data-protection](data-protection.md) | 데이터 인벤토리, 송출 경로, 제3자, 보존, 삭제 |
 | [assurance](assurance.md) | 무엇이 검증되었는지, 어떻게, 무엇이 인증되지 않았는지, NDA 하의 증거 |
+| [data-monitor](data-monitor.md) | 앱 자체의 네트워크 트래픽을 관찰하고 주장과 비교하는 macOS 및 Windows 실습 절차 |
 | [enterprise-faq](enterprise-faq.md) | 조달 관점의 답변, 해당 없음 목록, NDA 경계 |
 | [glossary](glossary.md) | 여기서 사용되는 모든 용어를 한 번씩 정의 |
 | [open-questions](open-questions.md) | 미결 범위 결정, 알려진 한계, 주장을 읽는 방법 |
@@ -95,9 +96,9 @@
 | M2 | [하드웨어 신뢰 루트](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | 존재 게이트, 하드웨어 래핑된 보관소 키 |
 | M3 | [암호화된 데이터 저장소](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | 검증된 마이그레이션이 있는 암호화된 관계형 저장소 |
 | M4 | [제로 트러스트 전송](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | 봉인된 백업 컨테이너, 단방향 공유, 포스트 양자 페어링 |
-| M5 | [지갑: 은행 카드](milestones/m5-wallet-bank-cards.md) | 2.4.0 | Planned | 계좌 / 지갑 / 증권 분리, 카드 기록 |
+| M5 | [지갑: 은행 카드](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | 계좌 / 지갑 / 증권 분리, 카드 기록 |
 | M6 | [지갑: 암호화폐](milestones/m6-crypto-wallet.md) | 2.5.0 | Planned | 저장 전용 암호화폐 백업 기록 |
-| M7 | [패스키](milestones/m7-passkeys.md) | 2.6.0 | Planned | 패스키 저장 및 플랫폼 인증자 |
+| M7 | [패스키](milestones/m7-passkeys.md) | 2.4.0 | Shipped | 패스키 저장 및 플랫폼 인증자 |
 
 미결 범위 결정과 각 주장의 한계는 [open-questions.md](open-questions.md)를 참조하세요.
 

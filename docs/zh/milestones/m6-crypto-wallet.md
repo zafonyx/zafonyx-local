@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **发布** | 2.5.0 |
-| **Status** | Planned — record shape fixed in the 2.4.0 design so it is not reopened |
+| **Status** | Planned — record shape fixed in the Wallet design so it is not reopened |
 | **依赖** | M5（Wallet 页、逐记录存储模式） |
 | **解锁** | — |
 | **主题** | 存储加密备份而不成为加密钱包 |
@@ -45,7 +45,7 @@ M5 因与卡相同理由拒绝共享 wallet 列表加类型字段：两模式一
 | 存储 | 自有扁平记录列表，同验证器与卡 |
 | 备份键 | 备份载荷中自有可选列表 |
 | 合并 | 按标识符重新加密，在卡之后 |
-| 兼容 | 2.4.0 构建忽略加密列表；2.5.0 合并；空列表省略 |
+| 兼容 | 早于 2.5.0 的构建忽略加密列表；2.5.0 构建合并；空列表省略 |
 
 ### 3.2 字段
 
@@ -165,4 +165,4 @@ Wallet 页增 **Bank cards | Crypto** 切换。切换不改变另一存储。
 
 ## 8. Provenance
 
-总结 2.5.0 范围如 Planned。存储键与源码位置按[索引](../documentation-set.md)披露模型保留。
+总结 2.5.0 范围如 Planned，与银行卡同在同一个 Wallet 发布中。存储键与源码位置按[索引](../documentation-set.md)披露模型保留。

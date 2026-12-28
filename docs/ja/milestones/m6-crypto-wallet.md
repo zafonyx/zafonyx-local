@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — record shape fixed in the 2.4.0 design so it is not reopened |
+| **Status** | Planned — record shape fixed in the Wallet design so it is not reopened |
 | **Depends on** | M5（Wallet ページ、レコードごとストアパターン） |
 | **Unlocks** | — |
 | **Theme** | 暗号ウォレットにならず暗号バックアップを保管 |
@@ -45,7 +45,7 @@ M5 がカードと同理由でタイプ付き共有 Wallet リストを却下し
 | ストレージ | オーセンティケーター・カードと同様の独自フラットリスト |
 | バックアップ鍵 | バックアップペイロード内の任意リスト |
 | マージ | カードの後に識別子で再暗号化 |
-| 互換 | 2.4.0 ビルドは暗号リスト無視；2.5.0 はマージ；空リストは省略 |
+| 互換 | 2.5.0 より前のビルドは暗号リストを無視；2.5.0 ビルドはマージ；空リストは省略 |
 
 ### 3.2 フィールド
 
@@ -165,4 +165,4 @@ Wallet ページに **Bank cards | Crypto** 切替。切替は他ストアを変
 
 ## 8. Provenance
 
-2.5.0 スコープを Planned として要約。ストレージキーとソース位置は [索引](../documentation-set.md) の開示モデル下で非公開。
+同じ Wallet リリースの銀行カードと並び、2.5.0 スコープを Planned として要約。ストレージキーとソース位置は [索引](../documentation-set.md) の開示モデル下で非公開。

@@ -6,7 +6,7 @@ cosa serve per rilasciarle e quali parti del design non sono dimostrate.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.5 (Shipped); primitive passkey Planned per 2.6.0 |
+| **Si applica a** | 2.0–2.4.1 (Shipped); i record wallet riusano le stesse primitive |
 | **Claim identifiers** | `CRY-nn`, citati da [enterprise FAQ](enterprise-faq.md) e [assurance](assurance.md) |
 | **Verificato contro** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -67,7 +67,7 @@ l’esposizione di una chiave derivata non espone la vault key. Vedere
 | Sigillatura del trasporto di sessione | Cifratura autenticata con chiavi per direzione | Una chiave per direzione per sessione | — | `CRY-07` |
 | Codici monouso | TOTP | SHA-1, SHA-256, SHA-512; conteggi cifre e periodi standard | RFC 6238 | `CRY-08` |
 | Hashing di integrità | Famiglia SHA-2 | 256 bit e oltre | FIPS 180-4 | `CRY-09` |
-| Firme a curva ellittica (planned) | ES256 ed EdDSA su chiavi COSE | Chiavi credenziali WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Firme passkey | ES256 su chiavi COSE P-256 | Chiavi credenziali WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Store relazionale cifrato | SQLCipher su SQLite, con chiave database | La build rifiuta di aprire uno store non cifrato | — | `CRY-11` |
 | Casualità | CSPRNG del SO | Ogni chiave, nonce, token e PIN di sessione | — | `CRY-12` |
 
@@ -91,8 +91,9 @@ codice generato corrisponde all’app di origine.
 **`CRY-09`** L’hashing di integrità usa SHA-2 a 256 bit e oltre. Né MD5 né SHA-1 sono usati per una
 decisione di integrità.
 
-**`CRY-10`** Le firme passkey useranno ES256 e EdDSA su chiavi COSE con librerie mantenute, non primitive
-scritte a mano. Planned per M7; nessuna parte è Shipped.
+**`CRY-10`** Le firme passkey usano ES256 su chiavi COSE P-256 con librerie mantenute, non primitive
+scritte a mano. La registrazione usa attestation `none`. Una relying party che richiede attestation
+non è supportata. Shipped nella 2.4.0.
 
 **`CRY-11`** Lo store relazionale è cifrato sotto la database key derivata per scopo. Una build che non
 può confermare il layer di cifratura attivo rifiuta di aprire lo store anziché scrivere un vault non cifrato.
@@ -191,7 +192,7 @@ Fornita così un revisore può confrontare il nostro vocabolario con fonti ricon
 | Hashing password / KDF | RFC 9106 (Argon2) | Argon2id, memory-hard |
 | Password monouso | RFC 6238 (TOTP) | Parametri per record preservati all’import |
 | Autenticazione del trasporto | Vocabolario RFC 8446 | Non TLS; il pattern di sealing segue lo stesso modello a record autenticati |
-| Credenziali WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| Credenziali WebAuthn | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | Gestione delle vulnerabilità | ISO/IEC 29147, ISO/IEC 30111 | Riferito in [SECURITY.md](SECURITY.md) |
 
 Citare uno standard descrive la costruzione che implementiamo. **Non** significa che il prodotto sia
@@ -215,11 +216,12 @@ validato, certificato o approvato sotto quello standard. Vedere [assurance](assu
 
 ## 8. Provenance
 
-Derivato dal comportamento crittografico Shipped da 2.0 a 2.3.5 come descritto in
+Derivato dal comportamento crittografico Shipped da 2.0 alla 2.4.1 come descritto in
 [M0](milestones/m0-foundation.md#33-crittografia-e-custodia-delle-chiavi),
 [M1](milestones/m1-secret-safe-vault.md#32-gestione-dei-segreti-solo-a-byte),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), e
-[M4](milestones/m4-zero-trust-transfer.md), con M7 per le suite di firma Planned. Scelte API per
+[M4](milestones/m4-zero-trust-transfer.md), con
+[M7](milestones/m7-passkeys.md) per la suite di firma passkey. Scelte API per
 piattaforma, nomi keystore, layout wire e parametri di costo esatti sono trattenuti sotto il
 [disclosure model](documentation-set.md#modello-di-disclosure).

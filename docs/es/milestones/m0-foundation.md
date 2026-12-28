@@ -73,7 +73,8 @@ dentro de su categoría, y su longitud está acotada.
 
 ### 3.5 Desbloqueo de pago
 
-- Compra única de no consumibles a través de las tiendas de la plataforma.
+- Compra única de no consumibles: a través de las tiendas de plataforma, o directamente para la
+  compilación de máquina única.
 - Se admite la restauración, incluido el uso sin conexión de una titularidad ya verificada.
 
 ### 3.6 Empaquetado
@@ -146,8 +147,9 @@ Las propiedades de M0 son históricas: describen lo que se envió, no un nuevo p
 - El manejo de secretos se basa en texto inmutable (M1 cierra esto).
 - Las reescrituras de documentos completos corren el riesgo de escrituras parciales y pérdida de datos (M3 cierra esto).
 - La ruta de respaldo es una brecha de confidencialidad (M4 cierra esto).
-- La titularidad se verifica con la tienda de la plataforma. Aceptado: no hay servidor, por lo que no hay
-  aplicación de licencias del lado del servidor; el producto vende conveniencia en lugar de una suscripción.
+- La titularidad se verifica con la tienda de la plataforma o, para la compilación de máquina única,
+  contra el endpoint de titularidad del vendedor. Aceptado: no hay ningún servicio de licencias delante de la
+  bóveda, así que el producto vende conveniencia en lugar de una suscripción.
 
 ---
 

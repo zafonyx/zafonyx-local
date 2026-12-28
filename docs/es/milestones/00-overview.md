@@ -1,7 +1,7 @@
 # 00 — Descripción general de los hitos
 
 **Producto:** Zafonyx Local
-**Línea de versión actual:** 2.3.5
+**Línea de versión actual:** 2.4.1
 **Plataformas:** Windows, macOS, iOS, visionOS, Android (Linux planned; web no compatible)
 **Modelo:** Local-first. La bóveda y su clave permanecen en el dispositivo; ningún servidor retiene ninguna de las dos.
 
@@ -23,7 +23,7 @@ Relacionado: [criptografía](../cryptography.md) para la jerarquía de claves co
                 │
 ┌───────────────▼───────────────────────────────────────────────┐
 │ Servicios de aplicación                                      │
-│  registros de cuenta · registros de autenticador             │
+│  registros de autenticador · registros de clave de acceso    │
 │  registros de tarjeta / cripto (planned) · almacén cifrado   │
 │  contenedor de respaldo · sesión de transferencia · portapapeles│
 │  puntuación de seguridad · titularidad de compra             │
@@ -70,13 +70,15 @@ graph LR
   M3 --> M4
   M4 --> M5[M5 Cartera: tarjetas bancarias]
   M5 --> M6[M6 Cartera: criptomonedas]
-  M5 --> M7[M7 Claves de acceso]
-  M2 --> M7
+  M2 --> M7[M7 Claves de acceso]
+  M3 --> M7
+  M4 --> M7
 ```
 
 - M2 y M3 son independientes entre sí pero ambos alimentan a M4.
 - M4 necesita la capa de clave envuelta para la clave de base de datos y la base de datos cifrada como objetivo de fusión transaccional.
-- M5 / M6 / M7 son aditivos: no deben reabrir el almacenamiento ni las decisiones criptográficas tomadas en M1–M4.
+- M7 se envió en 2.4.0 y se apoya en el almacén cifrado y el contenedor sellado, no en M5.
+- M5 / M6 siguen siendo aditivos: no deben reabrir el almacenamiento ni las decisiones criptográficas tomadas en M1–M4.
 
 ---
 
@@ -90,7 +92,7 @@ graph LR
 | 4 | Ningún secreto en registros, informes de fallos ni resultados de diagnóstico | Se excluyen tokens, PIN, contraseñas, semillas de autenticación y códigos de emparejamiento sin procesar |
 | 5 | La confidencialidad cubre el contenido y los metadatos | Los nombres de categoría, títulos, notas y recuentos no deben filtrarse en un cuerpo de copia de seguridad o transferencia |
 | 6 | Sin degradación silenciosa | A los pares antiguos se les rechaza en lugar de aplicarles un protocolo más débil |
-| 7 | Un esquema por tipo de registro | Las cuentas, los elementos de autenticador, las tarjetas y las copias de seguridad cripto tienen cada uno su propio almacén y clave de respaldo |
+| 7 | Un esquema por tipo de registro | Las cuentas, los elementos de autenticador, las claves de acceso, las tarjetas y las copias de seguridad cripto tienen cada uno su propio almacén y clave de respaldo |
 | 8 | Primero local | Sin retransmisión en la nube, sin clave del lado del servidor, sin cuenta requerida para la función de bóveda |
 | 9 | El PIN de bloqueo del dispositivo es una credencial del dispositivo | Nunca transmitido, nunca usado como clave de transferencia, nunca almacenado en texto plano donde el hardware pueda sellarlo |
 | 10 | Se requiere la presencia del usuario para liberar la clave | Un proceso en segundo plano no puede desencapsular la bóveda leyendo un archivo |
@@ -110,7 +112,7 @@ La columna de protección describe la versión actual. Cuando una amenaza se cub
 | Archivo de copia de seguridad robado | Documento completo sellado bajo una clave derivada de una frase de contraseña; sin metadatos claros (M4) |
 | Par antiguo que fuerza un intercambio más débil | Versión de protocolo explícita; los pares antiguos se rechazan; sin respaldo (M4) |
 | Fuerza bruta sin conexión del PIN de aplicación | Contador de hardware o envoltura con memoria dura (M2); riesgo residual solo en dispositivos sin hardware de seguridad |
-| Un tipo de registro opcional que se filtra a los datos de cuenta | Un almacén por tipo de registro; el almacén de cuentas nunca contiene una tarjeta, semilla o clave de acceso (M5–M7) |
+| Un tipo de registro opcional que se filtra a los datos de cuenta | Un almacén por tipo de registro; el almacén de cuentas nunca contiene una tarjeta, semilla o clave de acceso (M7 shipped; M5–M6 planned) |
 | Uso silencioso de una clave de acceso | Se requiere un gesto de plataforma para cada aserción (M7) |
 
 **Riesgo residual aceptado:** un proceso que ya es el mismo usuario y puede observar la app durante una operación criptográfica. La envoltura por hardware refuerza las copias sin conexión y la memoria en reposo; no anula la inyección de código. Consulte [open-questions.md](../open-questions.md) §4 para conocer hasta dónde llega cada afirmación.
@@ -145,9 +147,8 @@ La columna de protección describe la versión actual. Cuando una amenaza se cub
 | 2.2.7 | M2 | Shipped | Custodia de claves controlada por presencia desde un chip de seguridad del dispositivo |
 | 2.2.8 | M3 | Shipped | Base de datos relacional cifrada |
 | 2.3.0 | M4 | Shipped | Contenedor de respaldo con frase de contraseña, compartición unidireccional, emparejamiento post-cuántico |
-| 2.4.0 | M5 | Planned | Cuenta / Cartera / Valores, tarjetas bancarias |
-| 2.5.0 | M6 | Planned | Registros de respaldo de criptomonedas |
-| 2.6.0 | M7 | Planned | Claves de acceso |
+| 2.4.0 | M7 | Shipped | Almacenamiento de claves de acceso, autenticador de plataforma, importación, sincronización |
+| 2.5.0 | M5, M6 | Planned | Cuenta / Cartera / Valores, tarjetas bancarias y registros de respaldo de criptomonedas |
 
 ---
 

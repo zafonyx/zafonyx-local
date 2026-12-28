@@ -5,7 +5,7 @@ Zafonyx Local の暗号設計: 何をどのプリミティブで守るか、鍵�
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | 2.0 から 2.3.5（Shipped）；パスキープリミティブは 2.6.0 で Planned |
+| **Applies to** | 2.0 から 2.4.1（Shipped）；Wallet レコードは同じプリミティブを再利用 |
 | **Claim identifiers** | `CRY-nn`。[エンタープライズ FAQ](enterprise-faq.md) と [assurance](assurance.md) から参照 |
 | **Reviewed against** | FIPS 197、FIPS 203、FIPS 180-4、RFC 9106、RFC 6238、RFC 8446、WebAuthn Level 2 |
 
@@ -60,7 +60,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | セッション転送封印 | 方向ごとの鍵による認証付き暗号 | セッション・方向ごとに 1 鍵 | — | `CRY-07` |
 | ワンタイムコード | TOTP | SHA-1、SHA-256、SHA-512；標準桁数・周期 | RFC 6238 | `CRY-08` |
 | 完全性ハッシュ | SHA-2 ファミリ | 256-bit 以上 | FIPS 180-4 | `CRY-09` |
-| 楕円曲線署名（Planned） | COSE 鍵上の ES256 と EdDSA | WebAuthn 資格鍵 | WebAuthn L2、RFC 9052 | `CRY-10` |
+| パスキー署名 | P-256 COSE 鍵上の ES256 | WebAuthn 資格鍵 | WebAuthn L2、RFC 9052 | `CRY-10` |
 | 暗号化リレーショナルストア | データベース鍵で鍵付け SQLCipher over SQLite | 非暗号ストアを開くビルドは拒否 | — | `CRY-11` |
 | 乱数 | OS CSPRNG | 全鍵、nonce、トークン、セッション PIN | — | `CRY-12` |
 
@@ -76,7 +76,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 **`CRY-09`** 完全性ハッシュは 256 ビット以上の SHA-2。完全性判断に MD5 も SHA-1 も使わない。
 
-**`CRY-10`** パスキー署名は ES256 と COSE 鍵上の EdDSA をメンテナンスされたライブラリで使用（手書きプリミティブ不可）。M7 で Planned；一部も Shipped ではない。
+**`CRY-10`** パスキー署名は P-256 COSE 鍵上の ES256 をメンテナンスされたライブラリで使用する（手書きプリミティブではない）。登録は none attestation を使用する。attestation を要求する relying party は非対応。2.4.0 で Shipped。
 
 **`CRY-11`** リレーショナルストアは目的導出データベース鍵下で暗号化。暗号化層が有効と確認できないビルドは、非暗号化ボールトを書くよりストアを開かない。
 
@@ -156,7 +156,7 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 | パスワードハッシュ／KDF | RFC 9106（Argon2） | Argon2id、メモリハード |
 | ワンタイムパスワード | RFC 6238（TOTP） | レコードごとのパラメータをインポート時に保持 |
 | 転送認証 | RFC 8446 語彙 | TLS ではない；封印パターンは同様の認証レコードモデル |
-| WebAuthn 資格 | WebAuthn Level 2、RFC 9052（COSE）、RFC 8949（CBOR） | Planned、M7 |
+| WebAuthn 資格 | WebAuthn Level 2、RFC 9052（COSE）、RFC 8949（CBOR） | Shipped、M7 |
 | 脆弱性対応 | ISO/IEC 29147、ISO/IEC 30111 | [SECURITY.md](SECURITY.md) で参照 |
 
 標準名は実装する構成を述べる。**製品がその標準で検証・認証・承認された意味ではない**。[assurance](assurance.md) を参照。
@@ -176,4 +176,4 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-2.0 から 2.3.5 の出荷暗号挙動に基づく（[M0](milestones/m0-foundation.md#33-暗号化と鍵の保存)、[M1](milestones/m1-secret-safe-vault.md#32-バイトのみのシークレット取り扱い)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)）、署名スイートは M7 で Planned。プラットフォーム別 API、キーストア項目名、ワイアレイアウト、正確なコストパラメータは [開示モデル](documentation-set.md#開示モデル) の下で非公開。
+2.0 から 2.4.1 の出荷暗号挙動に基づく（[M0](milestones/m0-foundation.md#33-暗号化と鍵の保存)、[M1](milestones/m1-secret-safe-vault.md#32-バイトのみのシークレット取り扱い)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)）、パスキー署名スイートは [M7](milestones/m7-passkeys.md)。プラットフォーム別 API 選択、キーストア項目名、ワイアレイアウト、正確なコストパラメータは [開示モデル](documentation-set.md#開示モデル) の下で非公開。

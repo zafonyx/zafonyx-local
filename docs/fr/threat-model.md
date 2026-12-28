@@ -6,7 +6,7 @@ et ce qu'il ne défend volontairement pas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **S'applique à** | 2.0 à 2.3.5 (Shipped) ; éléments Planned indiqués |
+| **S'applique à** | 2.0 à 2.4.1 (Shipped) ; éléments Planned indiqués |
 | **Identifiants de revendication** | `THR-nn` |
 | **Méthode** | Modèle par actifs avec catégories STRIDE par limite de confiance |
 
@@ -24,8 +24,8 @@ Résumé pour revue, pas substitut à votre propre évaluation. Si ce document e
 | Identifiant appareil | Déverrouille l'app ; peut sceller une copie PIN | Jamais transmis, jamais identifiant de transfert |
 | Phrase secrète sauvegarde | Seule clé d'un conteneur hors appareil | Connue seulement par l'utilisateur ; pas d'escrow |
 | Jeton d'appariement | Entropie de session de transfert | Affiché localement, jamais transmis |
-| Clés privées passkey (Planned) | Auth auprès des parties de confiance | Ciphertext au repos ; clair seulement à la signature |
-| État d'habilitation | Surfaces payantes déverrouillées | Boutique plateforme ; pas de licence serveur |
+| Clés privées passkey | Authentification auprès des parties de confiance | Ciphertext au repos ; clair seulement à la signature |
+| État d'habilitation | Surfaces payantes déverrouillées | Boutique plateforme, ou pour la build monoposte le service de paiement du vendeur ; jamais de données de coffre |
 
 **`THR-01`** La confidentialité d'un secret couvre ses métadonnées. Un nom de catégorie ou un titre est aussi confidentiel que le mot de passe voisin.
 
@@ -47,7 +47,7 @@ Résumé pour revue, pas substitut à votre propre évaluation. Si ce document e
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
             │                                   │
-            │ réseau non fiable                 │ boutique plateforme
+            │ réseau non fiable                 │ boutique / service de paiement
             ▼                                   ▼
    pair d'appariement / observateur LAN    habilitation achat
 ```
@@ -57,8 +57,8 @@ Résumé pour revue, pas substitut à votre propre évaluation. Si ce document e
 | Utilisateur → app | Biométrie, identifiant appareil ou PIN application | Coffre déverrouillé pour la session |
 | App → frontière sécurité | Opération de clé, jamais export | Rien : clé d'enveloppe illisible |
 | App → stockage local | Rien ; tout processus utilisateur peut lire fichiers | Ciphertext et enveloppe seulement |
-| App → réseau | Transfert explicite démarré par l'utilisateur | Charge utile scellée, usage unique |
-| App → boutique | Achat ou restauration | Habilitation ; pas de données coffre |
+| App → réseau | Transfert explicite démarré par l'utilisateur, ou appel de mise à jour, de commande ou d'habilitation de la build monoposte | Charge utile scellée, usage unique ; requête de version ou d'habilitation, ou métadonnées de commande |
+| App → boutique ou service de paiement | Achat ou restauration | Habilitation ; pas de données coffre |
 
 ---
 
@@ -86,7 +86,7 @@ Résumé pour revue, pas substitut à votre propre évaluation. Si ce document e
 |----------|------------------------------|---------|
 | Usurpation | Faux pair à l'appariement | Jeton + PIN session ; rejets identiques côté pair |
 | Altération | En-tête sauvegarde ou corps transfert | En-tête authentifié ; corps par direction ; changement rejeté |
-| Déni | — | Non applicable : pas d'action serveur |
+| Déni | — | Non applicable : pas d'action serveur touchant le coffre à répudier |
 | Divulgation | Métadonnées sauvegarde ; secrets dans journaux | Métadonnées scellées ; tampons octets ; journaux sans contenu |
 | Déni de service | En-tête KDF malicieux ; saturation fenêtre appariement | Paramètres bornés ; squat accepté comme gêne disponibilité |
 | Élévation | Lire enveloppe ; signature passkey silencieuse | Clé non exportable ; présence ; pas de chemin silencieux |
@@ -103,7 +103,7 @@ Accepté, documenté, non traité comme défaut.
 | Niveau E (PIN seul) résiste hors ligne seulement par coût KDF | Sans matériel | Écran de configuration le dit |
 | Pas de niveau puce sur Linux (Planned) | Linux | Lacune connue ; revendication matérielle bornée |
 | Entropie phrase sauvegarde = responsabilité utilisateur | Fichiers | Longueur minimale seulement |
-| Phrase perdue irrécupérable | Sauvegardes | Par conception |
+| Phrase perdue irrécupérable | Sauvegardes | Par conception : pas d'escrow, pas de service de récupération, pas de porte dérobée |
 | Hôte réseau local occupe fenêtre d'appariement | LAN | Gêne disponibilité ; pas de confidentialité |
 | Métadonnées en clair sur appareil | Stockage local | Même modèle que titres ; secrets chiffrés |
 | SE compromis vainc tout ci-dessus | Toutes | Aucun contrôle applicatif ne survit |
@@ -121,7 +121,8 @@ Accepté, documenté, non traité comme défaut.
 | M2 | Vol fichier clé et malware sans présence (`THR-02`, `THR-03`) |
 | M3 | Corruption document entier et écritures partielles ; intégrité transactionnelle |
 | M4 | Confidentialité sauvegarde et transfert, rétrogradation, rejeu (`THR-05`–`THR-08`) |
-| M5–M7 (Planned) | Isolement par type ; secrets wallet et passkeys ; assertion silencieuse |
+| M5–M6 (Planned) | Isolement des enregistrements Wallet ; secrets cartes bancaires et récupération crypto |
+| M7 | Stockage passkeys, clés privées chiffrées, assertion avec présence requise |
 
 ---
 
@@ -137,6 +138,7 @@ Accepté, documenté, non traité comme défaut.
 ## 8. Provenance
 
 Consolide le matériel menace publié par jalon — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problème),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-objectif), [questions ouvertes §4](open-questions.md#4-comment-lire-une-revendication-de-sécurité-ici)
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-objectif), [M7](milestones/m7-passkeys.md),
+[questions ouvertes §4](open-questions.md#4-comment-lire-une-revendication-de-sécurité-ici)
 — et invariants dans [00-overview §3](milestones/00-overview.md#3-invariants-transversaux).
 Aucun artefact interne de modèle de menace n'est cité ou reproduit.

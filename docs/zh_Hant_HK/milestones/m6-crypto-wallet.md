@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Release** | 2.5.0 |
-| **Status** | Planned — record shape fixed in the 2.4.0 design so it is not reopened |
+| **Status** | Planned — record shape fixed in the Wallet design so it is not reopened |
 | **Depends on** | M5（Wallet page, per-record store pattern） |
 | **Unlocks** | — |
 | **Theme** | 儲存加密備份而不成為加密錢包 |
@@ -45,7 +45,7 @@ M5 基於與拒絕卡相同理由拒絕共用錢包清單加類型欄：兩種�
 | 儲存 | 自有扁平記錄清單，與驗證器項目、卡相同風格 |
 | 備份密鑰 | 備份負載中自有可選清單 |
 | 合併 | 按識別碼重新加密，在卡之後 |
-| 相容性 | 2.4.0 建置忽略加密清單；2.5.0 建置合併；空清單省略 |
+| 相容性 | 2.5.0 之前的建置忽略加密清單；2.5.0 建置合併；空清單省略 |
 
 ### 3.2 欄位
 
@@ -165,4 +165,4 @@ BNB 項目指 BNB chain 錢包，非交易所登入、API 金鑰或 API 秘密�
 
 ## 8. Provenance
 
-摘要 2.5.0 Planned 範圍。儲存密鑰與原始位置依 [index](../documentation-set.md) 披露模型保留。
+摘要 2.5.0 Planned 範圍，與銀行卡同於同一錢包版本。儲存密鑰與原始位置依 [index](../documentation-set.md) 披露模型保留。

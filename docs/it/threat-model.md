@@ -6,7 +6,7 @@ deliberatamente non difende.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.5 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.4.1 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `THR-nn` |
 | **Metodo** | Modello basato sugli asset con categorie STRIDE per confine di fiducia |
 
@@ -25,8 +25,8 @@ documento e [open questions](open-questions.md) divergono, prevale la limitazion
 | Device credential | Sblocca l’app; può sigillare una copia del PIN | Mai trasmessa, mai usata come credenziale di trasferimento |
 | Passphrase di backup | L’unica chiave di un contenitore uscito dal dispositivo | Nota solo all’utente; nessun escrow, nessun recupero |
 | Pairing token | Porta l’entropia per una sessione di trasferimento | Mostrato localmente, mai trasmesso |
-| Chiavi private passkey (Planned) | Autenticazione verso relying party | Ciphertext a riposo; plaintext solo durante la firma |
-| Stato entitlement | Se le superfici a pagamento sono sbloccate | Store di piattaforma; nessuna licenza lato server |
+| Chiavi private passkey | Autenticazione verso relying party | Ciphertext a riposo; plaintext solo durante la firma |
+| Stato entitlement | Se le superfici a pagamento sono sbloccate | Store di piattaforma, oppure per la build single-machine il servizio di pagamento del vendor; mai dati del vault |
 
 **`THR-01`** La riservatezza di un segreto include i suoi metadata. Un nome di categoria o un titolo
 di voce è trattato come riservato quanto la password accanto.
@@ -49,7 +49,7 @@ di voce è trattato come riservato quanto la password accanto.
 │  └──────────────────────────┘                            │
 └──────────────────────────────────────────────────────────┘
         │                                   │
-        │ rete non fidata                   │ store di piattaforma
+        │ rete non fidata                   │ store / servizio di pagamento
         ▼                                   ▼
    peer di pairing / osservatore LAN    entitlement di acquisto
 ```
@@ -59,8 +59,8 @@ di voce è trattato come riservato quanto la password accanto.
 | Utente → app | Biometrica OS, credenziale dispositivo o PIN applicazione | Vault sbloccato per quella sessione |
 | App → confine di sicurezza | Un’operazione su chiave che il confine esegue, mai export della chiave | Nulla: la wrapping key non può essere letta |
 | App → storage locale | Nulla; chiunque giri come l’utente può leggere i file | Solo ciphertext e wrap record |
-| App → rete | Un trasferimento esplicito avviato dall’utente | Un payload sigillato monouso |
-| App → store di piattaforma | Un acquisto o restore | Stato entitlement; nessun dato del vault |
+| App → rete | Un trasferimento esplicito avviato dall’utente, oppure la chiamata di aggiornamento, ordine o entitlement della build single-machine | Un payload sigillato monouso; una query di versione o di entitlement, o metadata d’ordine |
+| App → store di piattaforma o servizio di pagamento | Un acquisto o restore | Stato entitlement; nessun dato del vault |
 
 ---
 
@@ -88,7 +88,7 @@ di voce è trattato come riservato quanto la password accanto.
 |----------|------------------------------|---------|
 | Falsificazione | Un peer falso che risponde a una richiesta di pairing | Pairing token più PIN di sessione; ogni rifiuto appare identico al peer |
 | Manomissione | Alterare header di backup o corpo di trasferimento | Header interamente autenticato; ogni direzione con chiave propria; ogni modifica rifiutata |
-| Ripudio | — | Non applicabile: nessuna azione lato server da ripudiare |
+| Ripudio | — | Non applicabile: nessuna azione lato server che tocchi il vault da ripudiare |
 | Divulgazione di informazioni | Metadata in un backup; segreti in log o crash dump | Metadata sigillati con il contenuto; buffer solo byte; logging esclude i contenuti |
 | Negazione del servizio | Esaurire memoria con header KDF craftato; occupare finestra pairing | Parametri verificati prima dell’uso; squatting accettato come disturbo di disponibilità |
 | Elevazione dei privilegi | Leggere il wrap record per la chiave; firma passkey silenziosa | Wrapping key non esportabile; gate di presenza; nessun percorso di assertion silenziosa |
@@ -106,7 +106,7 @@ altrimenti assumerebbe il contrario.
 | Tier E (solo PIN) resiste all’attacco offline solo per costo KDF | Dispositivi senza hardware di sicurezza | La schermata di setup lo dice e raccomanda un gesto OS |
 | Nessun tier con chip su Linux (Planned) | Linux | Lacuna nota per la piattaforma prevista; l’affermazione hardware-sealed è scoping di conseguenza |
 | L’entropia della passphrase di backup è responsabilità dell’utente | Backup file | Solo lunghezza minima imposta; nessun indicatore di forza |
-| Passphrase di backup persa è irrecuperabile | Backup file | Per design: nessun escrow, nessun server, nessuna back door |
+| Passphrase di backup persa è irrecuperabile | Backup file | Per design: nessun escrow, nessun servizio di recupero, nessuna back door |
 | Un host sulla stessa rete può occupare una finestra di pairing | Trasferimento LAN | Disturbo di disponibilità; nessun impatto sulla riservatezza |
 | I metadata sono plaintext a riposo sul dispositivo | Storage locale | Stesso modello dei titoli voce; i segreti sono ciò che è cifrato e il confine è il dispositivo |
 | Un OS compromesso vanifica tutto quanto sopra | Ogni piattaforma | Nessun controllo a livello applicazione sopravvive |
@@ -125,7 +125,8 @@ sopravvive a un sistema operativo compromesso o a un processo live iniettato.
 | M2 | Furto chiave a livello file e malware stesso utente senza presenza (`THR-02`, `THR-03`) |
 | M3 | Corruzione documento intero e scritture parziali; integrità transazionale |
 | M4 | Riservatezza backup, riservatezza trasferimento, downgrade e replay (`THR-05`–`THR-08`) |
-| M5–M7 (Planned) | Isolamento per tipo di record; segreti wallet e passkey; assertion silenziosa |
+| M5–M6 (Planned) | Isolamento dei record wallet; segreti di carte bancarie e recupero crypto |
+| M7 | Storage passkey, chiavi private cifrate, assertion condizionata dalla presenza |
 
 ---
 
@@ -144,6 +145,7 @@ sopravvive a un sistema operativo compromesso o a un processo live iniettato.
 ## 8. Provenance
 
 Consolida il materiale sulle minacce pubblicato per milestone — [M2 §2](milestones/m2-hardware-root-of-trust.md#2-problema),
-[M4 §1](milestones/m4-zero-trust-transfer.md#1-obiettivo), [open questions §4](open-questions.md#4-come-leggere-unaffermazione-di-sicurezza-qui)
+[M4 §1](milestones/m4-zero-trust-transfer.md#1-obiettivo), [M7](milestones/m7-passkeys.md),
+[open questions §4](open-questions.md#4-come-leggere-unaffermazione-di-sicurezza-qui)
 — e gli invarianti trasversali in [00-overview §3](milestones/00-overview.md#3-invarianti-trasversali).
 Nessun artefatto interno di threat model è citato o riprodotto.

@@ -5,7 +5,7 @@ Zafonyx Local 的密码设计：哪些原语保护什么、密钥存放何处、
 | | |
 |---|---|
 | **Document status** | Public |
-| **适用版本** | 2.0 至 2.3.5（Shipped）；通行密钥原语 Planned 于 2.6.0 |
+| **适用版本** | 2.0 至 2.4.1（Shipped）；钱包记录复用相同原语 |
 | **声明标识符** | `CRY-nn`，见 [企业常见问题](enterprise-faq.md) 与 [保障](assurance.md) |
 | **对照标准** | FIPS 197、FIPS 203、FIPS 180-4、RFC 9106、RFC 6238、RFC 8446、WebAuthn Level 2 |
 
@@ -60,7 +60,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 | 会话传输密封 | 每方向密钥的认证加密 | 每会话每方向一密钥 | — | `CRY-07` |
 | 一次性代码 | TOTP | SHA-1、SHA-256、SHA-512；标准位数与周期 | RFC 6238 | `CRY-08` |
 | 完整性哈希 | SHA-2 族 | 256 位及以上 | FIPS 180-4 | `CRY-09` |
-| 椭圆曲线签名（Planned） | ES256 与 EdDSA over COSE keys | WebAuthn 凭证密钥 | WebAuthn L2、RFC 9052 | `CRY-10` |
+| 通行密钥签名 | ES256 over P-256 COSE keys | WebAuthn 凭证密钥 | WebAuthn L2、RFC 9052 | `CRY-10` |
 | 加密关系型存储 | SQLCipher over SQLite，由数据库密钥加密 | 构建无法确认加密层则拒绝打开未加密存储 | — | `CRY-11` |
 | 随机性 | 操作系统 CSPRNG | 每个密钥、nonce、令牌、会话 PIN | — | `CRY-12` |
 
@@ -76,7 +76,7 @@ wrapped vault key  ──►  vault key (32 bytes, only in memory, only after pr
 
 **`CRY-09`** 完整性哈希使用 256 位及以上 SHA-2。完整性决策不使用 MD5 或 SHA-1。
 
-**`CRY-10`** 通行密钥签名将使用 ES256 与 EdDSA over COSE keys 及维护中的库，非手写原语。Planned 于 M7；尚无部分 Shipped。
+**`CRY-10`** 通行密钥签名使用 ES256 over P-256 COSE keys 及维护中的库，非手写原语。注册使用 none 证明。要求证明的 relying party 不受支持。Shipped 于 2.4.0。
 
 **`CRY-11`** 关系型存储在用途派生的数据库密钥下加密。无法确认加密层激活的构建拒绝打开存储，而非写入未加密密保库。
 
@@ -156,7 +156,7 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 | 密码哈希 / KDF | RFC 9106 (Argon2) | Argon2id，内存困难 |
 | 一次性密码 | RFC 6238 (TOTP) | 导入时保留每记录参数 |
 | 传输认证 | RFC 8446 词汇 | 非 TLS；密封模式遵循相同认证记录模型 |
-| WebAuthn 凭证 | WebAuthn Level 2、RFC 9052 (COSE)、RFC 8949 (CBOR) | Planned，M7 |
+| WebAuthn 凭证 | WebAuthn Level 2、RFC 9052 (COSE)、RFC 8949 (CBOR) | Shipped，M7 |
 | 漏洞处理 | ISO/IEC 29147、ISO/IEC 30111 | [SECURITY.md](SECURITY.md) 中引用 |
 
 命名标准描述所实现的构造。**并不**表示产品在该标准下经验证、认证或批准。见 [保障](assurance.md)。
@@ -176,4 +176,4 @@ passphrase ──memory-hard KDF──► wrapping key ──► unwrap content 
 
 ## 8. Provenance
 
-摘自 2.0 至 2.3.5 Shipped 密码行为，见 [M0](milestones/m0-foundation.md#33-密码学与密钥存储)、[M1](milestones/m1-secret-safe-vault.md#32-仅字节级机密处理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，M7 为 Planned 签名套件。各平台 API 选择、密钥库项名、线缆布局、精确成本参数按 [披露模型](documentation-set.md#披露模型) 保留。
+摘自 2.0 至 2.4.1 Shipped 密码行为，见 [M0](milestones/m0-foundation.md#33-密码学与密钥存储)、[M1](milestones/m1-secret-safe-vault.md#32-仅字节级机密处理)、[M2](milestones/m2-hardware-root-of-trust.md)、[M3](milestones/m3-encrypted-data-store.md)、[M4](milestones/m4-zero-trust-transfer.md)，[M7](milestones/m7-passkeys.md) 为通行密钥签名套件。各平台 API 选择、密钥库项名、线缆布局、精确成本参数按 [披露模型](documentation-set.md#披露模型) 保留。

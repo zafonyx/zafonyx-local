@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Release** | 2.4.0 |
-| **Status** | Planned — ontwerp voltooid, implementatie niet gestart |
+| **Release** | 2.5.0 |
+| **Status** | Planned — ontwerp voltooid, nog niet uitgebracht |
 | **Afhankelijk van** | M3 (opslag per record), M4 (patroon voor back-upsleutels) |
 | **Ontsluit** | M6 (crypto-records op dezelfde pagina) |
 | **Thema** | De kluis opsplitsen per recordtype in plaats van "soorten" aan accounts toe te voegen |
@@ -39,7 +39,7 @@ C volgt het patroon dat de authenticatoropslag al heeft vastgelegd, dus het is d
 Bestemmingen in volgorde:
 
 1. **Account** — de huidige kluispagina, alleen accounts. Het label verandert van Vault naar Account. Categorieën, inline bewerken, authenticatorkoppeling en zoeken werken zoals nu.
-2. **Wallet** — nieuwe pagina. 2.4.0 toont bankkaarten.
+2. **Wallet** — nieuwe pagina. 2.5.0 toont bankkaarten.
 3. **Securities** — wachtwoordgenerator en beveiligingsstatus van accounts op één pagina. Generator en Security worden verwijderd als bestemmingen.
 4. **Authenticator** — desktop behoudt het zijbalkitem; mobiel opent het vanuit Securities.
 5. **Transfer**, **Settings** — ongewijzigd.
@@ -191,4 +191,4 @@ Afgewezen: een soortveld op accounts, een gedeelde walletlijst, een kaartnummer 
 
 ## 8. Provenance
 
-Vat de scope van 2.4.0 samen zoals gepland. Opslagsleutels, bronlocaties en interne identificaties worden achtergehouden volgens het openbaarmakingsmodel in de [index](../documentation-set.md).
+Vat de scope van 2.5.0 samen zoals gepland. Opslagsleutels, bronlocaties en interne identificaties worden achtergehouden volgens het openbaarmakingsmodel in de [index](../documentation-set.md).

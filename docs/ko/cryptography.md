@@ -5,7 +5,7 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 | | |
 |---|---|
 | | | | **Document status** | Public |
-| **적용 대상** | 2.0 ~ 2.3.5 (Shipped), 패스키 원시 요소는 2.6.0에 Planned |
+| **적용 대상** | 2.0 ~ 2.4.1 (Shipped); 지갑 레코드는 동일한 원시 요소를 재사용 |
 | **클레임 식별자** | `CRY-nn`, [엔터프라이즈 FAQ](enterprise-faq.md) 및 [보증](assurance.md)에서 참조됨 |
 | **검토 기준** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Level 2 |
 
@@ -60,7 +60,7 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 | 세션 전송 봉인 | 방향별 키를 사용한 인증 암호화 | 세션당 방향마다 키 하나 | — | `CRY-07` |
 | 일회용 코드 | TOTP | SHA-1, SHA-256, SHA-512; 표준 자릿수 및 주기 | RFC 6238 | `CRY-08` |
 | 무결성 해싱 | SHA-2 계열 | 256비트 이상 | FIPS 180-4 | `CRY-09` |
-| 타원 곡선 서명 (Planned) | COSE 키에 대한 ES256 및 EdDSA | WebAuthn 자격 증명 키 | WebAuthn L2, RFC 9052 | `CRY-10` |
+| 패스키 서명 | P-256 COSE 키에 대한 ES256 | WebAuthn 자격 증명 키 | WebAuthn L2, RFC 9052 | `CRY-10` |
 | 암호화된 관계형 저장소 | 데이터베이스 키로 키가 지정된 SQLite 위의 SQLCipher | 빌드는 암호화되지 않은 저장소 열기를 거부함 | — | `CRY-11` |
 | 난수성 | OS CSPRNG | 모든 키, 논스, 토큰, 세션 PIN | — | `CRY-12` |
 
@@ -76,7 +76,7 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 
 **`CRY-09`** 무결성 해싱은 256비트 이상의 SHA-2를 사용합니다. MD5나 SHA-1은 무결성 결정에 사용되지 않습니다.
 
-**`CRY-10`** 패스키 서명은 유지 관리되는 라이브러리를 사용하여 COSE 키에 대한 ES256 및 EdDSA를 사용할 것이며, 직접 작성한 원시 요소는 사용하지 않습니다. M7에 Planned; 아직 출시된 부분은 없습니다.
+**`CRY-10`** 패스키 서명은 유지 관리되는 라이브러리를 사용하여 P-256 COSE 키에 대한 ES256을 사용하며, 직접 작성한 원시 요소는 사용하지 않습니다. 등록은 none 어테스테이션을 사용합니다. 어테스테이션을 요구하는 신뢰 당사자는 지원되지 않습니다. 2.4.0에 출시되었습니다.
 
 **`CRY-11`** 관계형 저장소는 목적별 파생 데이터베이스 키로 암호화됩니다. 암호화 계층이 활성 상태임을 확인할 수 없는 빌드는 암호화되지 않은 볼트를 쓰는 대신 저장소 열기를 거부합니다.
 
@@ -156,7 +156,7 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 | 비밀번호 해싱 / KDF | RFC 9106 (Argon2) | Argon2id, 메모리 하드 |
 | 일회용 비밀번호 | RFC 6238 (TOTP) | 레코드별 매개변수는 가져오기 시 보존됨 |
 | 전송 인증 | RFC 8446 용어 | TLS가 아님; 봉인 패턴은 동일한 인증 레코드 모델을 따름 |
-| WebAuthn 자격 증명 | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| WebAuthn 자격 증명 | WebAuthn Level 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | 취약점 처리 | ISO/IEC 29147, ISO/IEC 30111 | [SECURITY.md](SECURITY.md)에서 참조됨 |
 
 표준을 명명하는 것은 우리가 구현하는 구성을 설명합니다. 그것은 제품이 그 표준에 따라 검증, 인증 또는 승인되었음을 의미하지 **않습니다**. [보증](assurance.md)을 참조하세요.
@@ -180,4 +180,4 @@ Zafonyx Local의 암호학적 설계: 어떤 원시 요소가 무엇을 보호�
 [M1](milestones/m1-secret-safe-vault.md#35-릴리스-품질-작업),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), 및
-[M4](milestones/m4-zero-trust-transfer.md)에 설명된 2.0 ~ 2.3.5의 출시된 암호학적 동작에서 파생되었으며, Planned 서명 제품군은 M7을 따릅니다. 플랫폼별 API 선택, 키스토어 항목 이름, 와이어 레이아웃, 정확한 비용 매개변수는 [공개 모델](documentation-set.md#공개-모델)에 따라 공개되지 않습니다.
+[M4](milestones/m4-zero-trust-transfer.md)에 설명된 2.0 ~ 2.4.1의 출시된 암호학적 동작에서 파생되었으며, 패스키 서명 제품군은 [M7](milestones/m7-passkeys.md)을 따릅니다. 플랫폼별 API 선택, 키스토어 항목 이름, 와이어 레이아웃, 정확한 비용 매개변수는 [공개 모델](documentation-set.md#공개-모델)에 따라 공개되지 않습니다.

@@ -6,7 +6,7 @@ su informe.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | Versiones 2.0 a 2.3.5 |
+| **Se aplica a** | Versiones 2.0 a 2.4.1 |
 | **Alternativa** | Si el canal privado no está disponible, abra un issue mínimo pidiendo contacto privado, sin detalle técnico |
 
 ---
@@ -49,7 +49,8 @@ valor desechable.
 - Copia de seguridad, restauración, intercambio unidireccional y transferencia LAN, incluida degradación de
   protocolo y rejugado.
 - Manejo de secretos en la app en ejecución: búferes, portapapeles, registros, informes de fallo, captura de pantalla.
-- La ruta de autenticador de plataforma, una vez publicado el soporte de claves de acceso.
+- La ruta del autenticador de plataforma de claves de acceso: almacenamiento de credenciales, creación,
+  aserción y la puerta de presencia del usuario.
 - Cualquier cosa que permita a un proceso del mismo usuario obtener contenido de bóveda sin
   presencia del usuario, en una plataforma donde se afirma el nivel respaldado por hardware.
 
@@ -114,9 +115,9 @@ bienvenidos, los leen los mantenedores y se acreditan.
 
 | Línea de versión | Status | Parches de seguridad |
 |------------------|--------|---------------------|
-| 2.3.x | Current | Sí |
-| 2.2.x | Superseded | Solo críticos, a nuestra discreción |
-| 2.0 – 2.1 | End of life | No |
+| 2.4.x | Current | Sí |
+| 2.3.x | Superseded | Solo críticos, a nuestra discreción |
+| 2.2.x y anteriores | End of life | No |
 
 Actualice mediante la tienda de la plataforma. Un cambio de custodia de clave reescribe
 el registro de envoltura y nunca el contenido de la bóveda: actualizar no recifra ni

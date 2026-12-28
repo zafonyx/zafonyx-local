@@ -75,7 +75,8 @@ ciphertext; titolo e nota sono metadata riservati. Un titolo è univoco nella ca
 
 ### 3.5 Sblocco a pagamento
 
-- Acquisto non consumabile una tantum tramite gli store di piattaforma.
+- Acquisto non consumabile una tantum: tramite gli store di piattaforma, oppure direttamente per la
+  build single-machine.
 - Il restore è supportato, incluso uso offline di un entitlement già verificato.
 
 ### 3.6 Packaging
@@ -148,8 +149,9 @@ Le proprietà M0 sono storiche: descrivono cosa è Shipped, non un nuovo piano d
 - La gestione segreti si appoggia a testo immutabile (M1 chiude questo).
 - Riscritture documento intero rischiano scritture parziali e perdita dati (M3 chiude questo).
 - Il percorso backup è un gap di riservatezza (M4 chiude questo).
-- L’entitlement si verifica con lo store di piattaforma. Accettato: nessun server, quindi nessun
-  enforcement licenza lato server; il prodotto vende comodità anziché abbonamento.
+- L’entitlement si verifica con lo store di piattaforma, oppure per la build single-machine con
+  l’endpoint di entitlement del vendor. Accettato: non c’è un servizio di licenza davanti al vault,
+  quindi il prodotto vende comodità anziché abbonamento.
 
 ---
 

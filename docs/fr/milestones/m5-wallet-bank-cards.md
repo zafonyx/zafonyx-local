@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 2.4.0 |
-| **Status** | Planned — conception complète, implémentation non démarrée |
+| **Version** | 2.5.0 |
+| **Status** | Planned — conception complète, pas encore publiée |
 | **Dépend de** | M3 (stockage par enregistrement), M4 (modèle clé sauvegarde) |
 | **Débloque** | M6 (records crypto sur la même page) |
 | **Thème** | Séparer le coffre par type d'enregistrement au lieu d'ajouter des « kinds » aux comptes |
@@ -36,11 +36,11 @@ C prolonge le magasin auth. existant.
 
 ### 3.1 Navigation et architecture de l'information
 
-Account (ex-Vault), Wallet (cartes 2.4.0), Securities (générateur + santé), Auth. (bureau barre latérale), Transfer, Settings, Profile. Barre mobile : Account, Wallet, Securities, Transfer, Settings.
+Account (ex-Vault), Wallet (cartes 2.5.0), Securities (générateur + santé), Auth. (bureau barre latérale), Transfer, Settings, Profile. Barre mobile : Account, Wallet, Securities, Transfer, Settings.
 
 ### 3.2 Magasin de comptes inchangé
 
-Carte catégories connexions inchangée : pas de kind, pas de champs carte/crypto sur compte. Score sécurité et compteur mots de passe = magasin comptes seulement. Identifiant stable compte hors périmètre 2.4.0.
+Carte catégories connexions inchangée : pas de kind, pas de champs carte/crypto sur compte. Score sécurité et compteur mots de passe = magasin comptes seulement. Identifiant stable compte hors périmètre de cette version.
 
 ### 3.3 Enregistrements de cartes bancaires
 
@@ -85,4 +85,4 @@ UX Wallet nouvelle ; pas d'identifiant stable compte pour liens cartes (Q5 open 
 
 ## 8. Provenance
 
-Conception Planned 2.4.0 ; dépend M3/M4. Schémas retenus sous [modèle de divulgation](../documentation-set.md).
+Résume le périmètre 2.5.0 tel que prévu. Clés de stockage, emplacements source et identifiants internes retenus sous [modèle de divulgation](../documentation-set.md).

@@ -6,7 +6,7 @@ report it.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Applies to** | Releases 2.0 through 2.3.5 |
+| **Applies to** | Releases 2.0 through 2.4.1 |
 | **Alternative** | If the private channel is unavailable, open a minimal issue asking for a private contact, containing no technical detail |
 
 ---
@@ -48,7 +48,8 @@ throwaway value.
   reset, or uninstall.
 - Backup, restore, one-way sharing, and LAN transfer, including protocol downgrade and replay.
 - Secret handling in the running app: buffers, clipboard, logs, crash reports, screen capture.
-- The platform authenticator path, once passkey support is released.
+- The passkey platform authenticator path: credential storage, creation, assertion, and the
+  user-presence gate.
 - Anything that lets a process running as the same user obtain vault contents without user
   presence, on a platform where the hardware-backed tier is claimed.
 
@@ -112,9 +113,9 @@ still wanted, are read by the maintainers, and are credited.
 
 | Release line | Status | Security fixes |
 |--------------|--------|----------------|
-| 2.3.x | Current | Yes |
-| 2.2.x | Superseded | Critical fixes only, at our discretion |
-| 2.0 – 2.1 | End of life | No |
+| 2.4.x | Current | Yes |
+| 2.3.x | Superseded | Critical fixes only, at our discretion |
+| 2.2.x and earlier | End of life | No |
 
 Update through the platform store. A key-custody change rewrites the wrap record and never the
 vault contents, so upgrading does not re-encrypt or risk existing entries — see

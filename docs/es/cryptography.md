@@ -6,7 +6,7 @@ se necesita para publicarlas y qué partes del diseño no están probadas.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Se aplica a** | 2.0 a 2.3.5 (shipped); las primitivas de claves de acceso están planned para 2.6.0 |
+| **Se aplica a** | 2.0 a 2.4.1 (shipped); los registros de cartera reutilizan las mismas primitivas |
 | **Identificadores de afirmación** | `CRY-nn`, referenciados en la [FAQ empresarial](enterprise-faq.md) y [assurance](assurance.md) |
 | **Revisado contra** | FIPS 197, FIPS 203, FIPS 180-4, RFC 9106, RFC 6238, RFC 8446, WebAuthn Nivel 2 |
 
@@ -68,7 +68,7 @@ propósito únicamente, de modo que la exposición de una clave derivada no expo
 | Sellado de transporte de sesiones | Cifrado autenticado con claves por dirección | Una clave por dirección por sesión | — | `CRY-07` |
 | Códigos de un solo uso | TOTP | SHA-1, SHA-256, SHA-512; recuentos de dígitos y periodos estándar | RFC 6238 | `CRY-08` |
 | Hash de integridad | Familia SHA-2 | 256 bits y superiores | FIPS 180-4 | `CRY-09` |
-| Firmas de curvas elípticas (planned) | ES256 y EdDSA sobre claves COSE | Claves de credenciales WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
+| Firmas de claves de acceso | ES256 sobre claves COSE P-256 | Claves de credenciales WebAuthn | WebAuthn L2, RFC 9052 | `CRY-10` |
 | Almacén relacional cifrado | SQLCipher sobre SQLite, cifrado con la clave de base de datos | La build se niega a abrir un almacén no cifrado | — | `CRY-11` |
 | Aleatoriedad | CSPRNG del SO | Cada clave, nonce, token y PIN de sesión | — | `CRY-12` |
 
@@ -91,8 +91,9 @@ el código generado coincide con la aplicación de la que procede.
 **`CRY-09`** El hashing de integridad usa SHA-2 a 256 bits y superiores. Ni MD5 ni SHA-1 se usan para
 ninguna decisión de integridad.
 
-**`CRY-10`** Las firmas de claves de acceso usarán ES256 y EdDSA sobre claves COSE con bibliotecas mantenidas,
-no primitivas escritas a mano. Planned para M7; no se envía ninguna pieza.
+**`CRY-10`** Las firmas de claves de acceso usan ES256 sobre claves COSE P-256 con bibliotecas mantenidas,
+no primitivas escritas a mano. El registro no usa atestación. Una parte confiada que exige atestación no está
+soportada. Shipped en 2.4.0.
 
 **`CRY-11`** El almacén relacional está cifrado con la clave de base de datos derivada por propósito. Una build que
 no puede confirmar que la capa de cifrado esté activa se niega a abrir el almacén en lugar de escribir una
@@ -193,7 +194,7 @@ Se proporciona para que un revisor pueda comparar nuestro vocabulario con fuente
 | Hashing de contraseñas / KDF | RFC 9106 (Argon2) | Argon2id, con memoria dura |
 | Contraseñas de un solo uso | RFC 6238 (TOTP) | Parámetros por registro conservados al importar |
 | Autenticación de transporte | Vocabulario RFC 8446 | No TLS; el patrón de sellado sigue el mismo modelo de registro autenticado |
-| Credenciales WebAuthn | WebAuthn Nivel 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Planned, M7 |
+| Credenciales WebAuthn | WebAuthn Nivel 2, RFC 9052 (COSE), RFC 8949 (CBOR) | Shipped, M7 |
 | Manejo de vulnerabilidades | ISO/IEC 29147, ISO/IEC 30111 | Referenciado en [SECURITY.md](SECURITY.md) |
 
 Nombrar un estándar describe la construcción que implementamos. **No** significa que el producto esté
@@ -218,11 +219,12 @@ validado, certificado ni aprobado bajo esa norma. Consulte [assurance](assurance
 
 ## 8. Provenance
 
-Derivado del comportamiento criptográfico shipped de 2.0 a 2.3.5 tal como se describe en
+Derivado del comportamiento criptográfico shipped de 2.0 a 2.4.1 tal como se describe en
 [M0](milestones/m0-foundation.md#33-criptografía-y-almacenamiento-de-claves),
 [M1](milestones/m1-secret-safe-vault.md#32-manejo-de-secretos-de-solo-bytes),
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), y
-[M4](milestones/m4-zero-trust-transfer.md), con M7 para las suites exclusivas planned. Las opciones
+[M4](milestones/m4-zero-trust-transfer.md), con
+[M7](milestones/m7-passkeys.md) para la suite de firmas de claves de acceso. Las opciones
 de API por plataforma, los nombres de los elementos del llavero, las disposiciones de cable y los parámetros de coste exactos se retienen según el
 [modelo de divulgación](documentation-set.md#modelo-de-divulgación).

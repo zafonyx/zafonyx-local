@@ -5,7 +5,7 @@ Come segnalare una vulnerabilità in Zafonyx Local, cosa è in ambito e cosa suc
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | Release dalla 2.0 alla 2.3.5 |
+| **Si applica a** | Release dalla 2.0 alla 2.4.1 |
 | **Alternativa** | Se il canale privato non è disponibile, apri un ticket minimo in cui richiedi un contatto privato, senza includere dettagli tecnici |
 
 ---
@@ -47,7 +47,7 @@ valore usa e getta.
   ripristino o disinstallazione.
 - Backup, ripristino, condivisione unidirezionale e trasferimento LAN, inclusi downgrade del protocollo e replay.
 - Gestione dei segreti nell’app in esecuzione: buffer, clipboard, log, crash report, acquisizione dello schermo.
-- Il percorso dell’authenticator di piattaforma, una volta rilasciato il supporto per le passkey.
+- Il percorso platform authenticator delle passkey: archiviazione delle credenziali, creazione, assertion e gate di presenza utente.
 - Qualsiasi elemento che consenta a un processo in esecuzione come lo stesso utente di ottenere i contenuti del vault senza presenza utente,
   su una piattaforma in cui è rivendicato il livello supportato dall’hardware.
 
@@ -111,9 +111,9 @@ comunque gradite, vengono lette dai manutentori e vengono riconosciute.
 
 | Linea di release | Stato | Correzioni di sicurezza |
 |------------------|-------|-------------------------|
-| 2.3.x | Corrente | Sì |
-| 2.2.x | Superata | Solo correzioni critiche, a nostra discrezione |
-| 2.0 – 2.1 | Fine vita | No |
+| 2.4.x | Corrente | Sì |
+| 2.3.x | Superata | Solo correzioni critiche, a nostra discrezione |
+| 2.2.x e precedenti | Fine vita | No |
 
 Aggiorna tramite lo store della piattaforma. Una modifica della custodia delle chiavi riscrive il wrap record e mai
 il contenuto del vault, quindi l’aggiornamento non comporta la nuova crittografia né rischi per le voci esistenti — vedi

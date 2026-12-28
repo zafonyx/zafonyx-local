@@ -7,9 +7,9 @@ non un servizio cloud.
 | | |
 |---|---|
 | **Document status** | Public |
-| **Si applica a** | 2.0–2.3.5 (Shipped); le voci Planned sono indicate |
+| **Si applica a** | 2.0–2.4.1 (Shipped); le voci Planned sono indicate |
 | **Claim identifiers** | `DAT-nn` |
-| **Punto chiave** | Non esiste un servizio che memorizza dati cliente, quindi gran parte delle domande privacy vendor si risolvono con «non applicabile» |
+| **Punto chiave** | Nessun servizio memorizza dati del vault, quindi gran parte delle domande privacy vendor si risolvono con «non applicabile»; la build single-machine ha endpoint di ordine ed entitlement che conservano record, mai contenuti del vault — `DAT-11` |
 
 Questo documento descrive come il prodotto è progettato per gestire i dati. Non è un parere legale,
 e l’assenza di certificazione è dichiarata anziché attenuata — vedere [assurance](assurance.md).
@@ -23,12 +23,19 @@ Non c’è sync cloud, chiave lato server, escrow né backup remoto. L’organiz
 Zafonyx Local quindi non detiene, non elabora e non ha accesso al vault di un cliente, e non può
 produrlo su richiesta — inclusa una richiesta da noi a un cliente, o da un cliente a noi.
 
+Per la build single-machine esiste un piccolo insieme di endpoint di servizio — una definizione di
+aggiornamento, un’API di ordine e pagamento e un controllo di entitlement del dispositivo.
+Conservano record di ordine ed entitlement, mai contenuti del vault. Sono elencati per host in
+[data-monitor §8](data-monitor.md#8-i-nomi-server-attesi-allow-list) e nel §3 seguente.
+
 Ne seguono tre conseguenze, risposta a una grande quota di un questionario vendor standard:
 
 1. Non esiste un responsabile del trattamento sul contenuto del vault, perché nessun contenuto del vault è trasmesso.
 2. Non esiste trasferimento transfrontaliero dei dati del vault, perché non esiste trasferimento.
-3. Non esiste periodo di conservazione lato server, perché non esiste copia lato server. La conservazione
-   è ciò che l’utente mantiene sul proprio dispositivo.
+3. Non esiste periodo di conservazione lato server per i dati del vault, perché non esiste copia
+   lato server. La conservazione di un vault è ciò che l’utente mantiene sul proprio dispositivo. I
+   record di ordine ed entitlement conservati dall’endpoint di pagamento hanno una propria
+   conservazione — vedere §5.
 
 **`DAT-02`** L’organizzazione non è titolare né responsabile del trattamento dei contenuti del vault. L’utente detiene
 i propri dati; la chiave del vault non lascia mai il suo dispositivo.
@@ -39,14 +46,14 @@ i propri dati; la chiave del vault non lascia mai il suo dispositivo.
 
 | Dato | Memorizzato sul dispositivo | Cifrato | Può uscire dal dispositivo |
 |------|------------------|-----------|----------------------|
-| Password, seed TOTP, segreti carte, materiale recupero crypto | Sì | Sì, per record | Solo dentro un contenitore sigillato creato o inviato dall’utente |
+| Password, seed TOTP, chiavi private passkey, segreti carte (Planned), materiale recupero crypto (Planned) | Sì | Sì, per record | Solo dentro un contenitore sigillato creato o inviato dall’utente |
 | Nomi categoria, titoli voci, note | Sì | Metadata riservati, non cifrati singolarmente a riposo | Solo dentro un contenitore sigillato |
 | Vault key | No — solo in memoria dopo presenza | n/a | Mai |
 | Wrap record | Sì | Contiene solo la chiave wrappata | Mai |
 | Application PIN | Nessuna copia leggibile | Sigillato da hardware dove disponibile | Mai |
 | Backup passphrase | No | Mai memorizzata | Mai |
 | Pairing token | Mostrato, non memorizzato | n/a | Mai trasmesso |
-| Purchase entitlement | Detenuto dallo store di piattaforma | n/a | Solo allo store che l’ha emesso |
+| Purchase entitlement | Build store: detenuto dallo store di piattaforma. Build single-machine: detenuto dal dispositivo, confermato con l’endpoint di entitlement del vendor | n/a | Build store: solo allo store che l’ha emesso. Build single-machine: una query di entitlement a `app.circlecoin.me` |
 | Crash e dati diagnostici | Attivi di default; opt-out in Impostazioni | Nessun dato del vault | Sì, al provider crash se abilitato |
 | Usage analytics | **Nessuna raccolta** | n/a | n/a |
 
@@ -61,8 +68,11 @@ serve a riprodurre un crash.
 
 ## 3. Percorsi di uscita
 
-Esistono quattro percorsi: azioni avviate dall’utente, crash reporting attivo di default (opt-out in
-Impostazioni), o flussi acquisto store imposti dalla piattaforma. Nulla altro esce dal dispositivo.
+Esistono sette percorsi: azioni avviate dall’utente (esportazione backup, trasferimento LAN o
+condivisione unidirezionale), crash reporting attivo di default (opt-out in Impostazioni), flussi
+acquisto store imposti dalla piattaforma e chiamate ai servizi propri della build single-machine —
+una definizione di aggiornamento, un’API di ordine e pagamento e un controllo di entitlement del
+dispositivo. Nulla altro esce dal dispositivo.
 
 | Percorso | Attivatore | Contenuto | Protezione |
 |------|---------|---------|------------|
@@ -70,6 +80,9 @@ Impostazioni), o flussi acquisto store imposti dalla piattaforma. Nulla altro es
 | Trasferimento LAN o condivisione unidirezionale | Azione utente, per sessione | Categorie selezionate e i loro segreti | Sessione post-quantum autenticata; consegna monouso; unidirezionale imposto dal mittente |
 | Acquisto piattaforma | Azione utente | Transazione store, come per ogni app a pagamento | Interamente dallo store sotto i suoi termini |
 | Crash report | Attivo di default; opt-out utente | Stack e dati ambiente, nessun dato vault | Unico terzo che riceve qualcosa |
+| Definizione di aggiornamento (build single-machine) | Al controllo di un aggiornamento o al caricamento della schermata di aggiornamento | Una query di versione; nessun dato del vault | Richiesta HTTPS a `app.passwordsafevault.com`; la risposta descrive solo la schermata di aggiornamento |
+| Ordine e pagamento (build single-machine) | Azione utente, all’acquisto dell’app | Metadata di ordine e pagamento; nessun dato del vault | Richiesta HTTPS a `api.circlecoin.me`; il flusso di pagamento è quello proprio di quel servizio |
+| Controllo di entitlement (build single-machine) | Al controllo da parte dell’app se questo dispositivo ha pagato | Una query di entitlement del dispositivo; nessun dato del vault | Richiesta HTTPS a `app.circlecoin.me` |
 
 **`DAT-05`** Il PIN di blocco dispositivo non è trasmesso, non è credenziale di trasferimento e non è
 memorizzato in forma leggibile. La condivisione usa un PIN di sessione per share mostrato sul
@@ -88,13 +101,22 @@ indebolisce il contenitore indipendentemente dal KDF.
 | Apple App Store, Google Play, Microsoft Store | Elaborano l’acquisto una tantum e il restore | Dati transazione e entitlement, come per ogni app a pagamento |
 | Provider crash reporting opzionale | Riceve payload crash mentre il reporting è attivo (attivo di default; opt-out Impostazioni) | Dati tecnici crash, mai dati vault |
 | Provider social sign-in opzionali (Google, Apple) | Solo se l’utente sceglie quel sign-in per la superficie profilo | Il fatto del sign-in e il profilo base che il provider condivide |
+| Servizio di ordine e pagamento (build single-machine) | Elabora l’ordine, riscuote il pagamento e registra l’entitlement | Metadata di ordine ed entitlement, come per qualsiasi acquisto diretto; mai dati del vault |
+| Endpoint della definizione di aggiornamento (build single-machine) | Serve la definizione della schermata di aggiornamento | La query di versione; mai dati del vault |
 
 **`DAT-07`** Il social sign-in è opzionale e riguarda solo account e superficie profilo. Il vault
 funziona pienamente in modalità ospite e nessuna funzione vault dipende da un account connesso. Un utente
 che non si connette non invia nulla a un identity provider.
 
-**`DAT-08`** Nessun’altra terza parte è coinvolta. Nessun fornitore di analytics, rete pubblicitaria,
-intermediario di dati o sub-responsabile del trattamento sul contenuto del vault.
+**`DAT-08`** Nessun’altra terza parte è coinvolta oltre alle righe precedenti. Nessun fornitore di
+analytics, rete pubblicitaria, intermediario di dati o sub-responsabile del trattamento sul
+contenuto del vault.
+
+**`DAT-11`** L’insieme completo dei nomi server contattati dall’app è pubblicato in
+[data-monitor §8](data-monitor.md#8-i-nomi-server-attesi-allow-list). Nessuno di essi riceve
+contenuti del vault, metadata delle voci o la chiave del vault. Una connessione attribuita al
+processo dell’app che nomini qualsiasi altro server è inattesa e va segnalata tramite
+[SECURITY.md](SECURITY.md).
 
 ---
 
@@ -107,7 +129,7 @@ intermediario di dati o sub-responsabile del trattamento sul contenuto del vault
 | Reset esplicito | L’utente conferma, poi vault e wrap record sono rimossi |
 | Disinstallazione app | Se i dati app vengono rimossi dipende dalla piattaforma; trattatelo come non garantito e resettate prima di disinstallare |
 | Crash report | Conservati dal provider secondo la sua policy; noi non riceviamo dati vault da conservare |
-| Dati lato server | Non esistono |
+| Dati lato server | Non esistono dati del vault. I record di ordine ed entitlement per la build single-machine sono detenuti dal servizio che ha elaborato l’ordine |
 
 **`DAT-09`** Non c’è wipe silenzioso né cancellazione automatica del vault. Un vault corrotto o non
 apribile produce una spiegazione e un reset esplicito confermato — mai automatico. Vedere
@@ -127,9 +149,11 @@ si applica ai contenuti del vault:
 - **Rettifica** — l’utente modifica i propri record.
 - **Opposizione al trattamento** — non c’è elaborazione del contenuto vault a cui opporsi.
 
-**`DAT-10`** Una richiesta che non possiamo soddisfare riguarda dati che non deteniamo. Per i dati
-limitati che gestiamo — un record acquisto nello store, o un crash inviato con reporting attivo —
-la via più rapida è lo store di piattaforma o il processo del provider crash.
+**`DAT-10`** Una richiesta che non possiamo soddisfare riguarda dati che non deteniamo. Quando una
+richiesta concerne i dati limitati che gestiamo — un record acquisto presso uno store di
+piattaforma, un record d’ordine presso il servizio di pagamento o un crash inviato con reporting
+attivo — la via più rapida è lo store di piattaforma, il servizio di pagamento o il processo del
+provider crash.
 
 ---
 
@@ -137,8 +161,9 @@ la via più rapida è lo store di piattaforma o il processo del provider crash.
 
 - **Nessuna certificazione è rivendicata.** Nessun report SOC 2, certificato ISO/IEC 27001, validazione
   FIPS 140-3. Vedere [assurance](assurance.md).
-- **Il design è data-minimising per architettura**, non per policy: nessun server da misconfigurare,
-  nessun database da violare, nessuna chiave da citare in subpoena.
+- **Il design è data-minimising per architettura**, non per policy: nessun server detiene dati del
+  vault o una chiave, quindi non ci sono database del vault da violare né chiavi da citare in
+  subpoena. Gli endpoint di ordine ed entitlement conservano record, mai contenuti del vault.
 - **Gli obblighi propri del cliente** — registri di trattamento, DPIA, registri vendor — di solito
   si soddisfano con «nessun dato esce dal dispositivo salvo azione esplicita utente», ma va verificato
   sul proprio regime anziché affidarsi a questa pagina.
@@ -152,7 +177,8 @@ la via più rapida è lo store di piattaforma o il processo del provider crash.
 Consolida i fatti sul flusso dati pubblicati per milestone — in particolare
 [M0 §3.4](milestones/m0-foundation.md#34-insieme-di-funzionalità) per la superficie account opzionale,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-igiene-della-clipboard) per la clipboard,
-[M2](milestones/m2-hardware-root-of-trust.md) per il PIN, e
-[M4](milestones/m4-zero-trust-transfer.md) per i due percorsi di uscita — più l’invariante local-first
+[M2](milestones/m2-hardware-root-of-trust.md) per il PIN,
+[M4](milestones/m4-zero-trust-transfer.md) per i due percorsi di uscita, e
+[M7](milestones/m7-passkeys.md) per le chiavi private passkey — più l’invariante local-first
 in [00-overview §3](milestones/00-overview.md#3-invarianti-trasversali). Nessun diagramma interno
 né contratto vendor è riprodotto.

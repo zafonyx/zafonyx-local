@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **发布** | 2.4.0 |
-| **Status** | Planned — design complete, implementation not started |
+| **发布** | 2.5.0 |
+| **Status** | Planned — design complete, not yet released |
 | **依赖** | M3（逐记录存储）、M4（备份密钥模式） |
 | **解锁** | M6（同页加密记录） |
 | **主题** | 按记录类型拆分密保库，非向账户添加「种类」 |
@@ -39,7 +39,7 @@ C 延续验证器存储已立模式，为最低风险扩展。
 目的地顺序：
 
 1. **Account** — 当前密保库页，仅账户。标签 Vault 改为 Account。类别、内联编辑、验证器链接、搜索同今。
-2. **Wallet** — 新页。2.4.0 显示银行卡。
+2. **Wallet** — 新页。2.5.0 显示银行卡。
 3. **Securities** — 一页上密码生成器与账户安全健康。Generator 与 Security 移出目的地。
 4. **Authenticator** — 桌面保留侧栏项；移动从 Securities 打开。
 5. **Transfer**、**Settings** — 不变。
@@ -184,4 +184,4 @@ Generator 与 Security 不再为目的地；仅出现在 Securities 内。验证
 
 ## 8. Provenance
 
-总结 2.4.0 范围如 Planned。存储键、源码位置、内部标识符按[索引](../documentation-set.md)披露模型保留。
+总结 2.5.0 范围如 Planned。存储键、源码位置、内部标识符按[索引](../documentation-set.md)披露模型保留。
