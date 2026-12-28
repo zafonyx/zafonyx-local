@@ -44,6 +44,7 @@
 | [cryptography.md](cryptography.md) | 原語、參數、密鑰層級、托管層級、聲明識別碼 | 密碼學家或安全架構師 |
 | [threat-model.md](threat-model.md) | 資產、敵手、信任邊界、殘餘風險 | 風險評估或設計審閱 |
 | [data-protection.md](data-protection.md) | 資料清單、外流路徑、第三方、保留 | 私隱專員、DPO 或法律審閱 |
+| [data-monitor.md](data-monitor.md) | 動手網絡擷取指南，將觀察到的流量與聲稱比對 | 想親自驗證外流路徑的人 |
 | [assurance.md](assurance.md) | 何者已驗證、如何驗證、何者未認證 | 審核我們的聲明而非僅閱讀 |
 | [enterprise-faq.md](enterprise-faq.md) | 採購形態的答案、不適用清單、NDA 邊界 | 填寫供應商問卷 |
 | [glossary.md](glossary.md) | 各文件所用術語 | 初次接觸產品或領域 |

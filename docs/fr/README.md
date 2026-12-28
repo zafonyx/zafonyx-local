@@ -53,6 +53,7 @@ d'achat, et [SECURITY.md](SECURITY.md) si vous signalez une vulnérabilité.
 | [cryptography.md](cryptography.md) | Primitives, paramètres, hiérarchie de clés, niveaux de garde, identifiants de revendication | Cryptographe ou architecte sécurité |
 | [threat-model.md](threat-model.md) | Actifs, adversaires, limites de confiance, risque résiduel | Évaluation des risques ou revue de conception |
 | [data-protection.md](data-protection.md) | Inventaire des données, chemins de sortie, tiers, rétention | DPO, responsable vie privée, revue juridique |
+| [data-monitor.md](data-monitor.md) | Recette pratique de capture réseau pour comparer le trafic observé à la revendication | Qui veut vérifier les sorties lui-même |
 | [assurance.md](assurance.md) | Ce qui est vérifié, comment, ce qui n'est pas certifié | Audit de nos revendications plutôt que simple lecture |
 | [enterprise-faq.md](enterprise-faq.md) | Réponses format achat, liste N/A, limite NDA | Remplir un questionnaire fournisseur |
 | [glossary.md](glossary.md) | Chaque terme utilisé dans ces documents | Nouveau sur le produit ou le domaine |

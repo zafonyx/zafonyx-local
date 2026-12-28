@@ -54,6 +54,7 @@ en [SECURITY.md](SECURITY.md) als je een kwetsbaarheid meldt.
 | [cryptography.md](cryptography.md) | Primitieven, parameters, sleutelhiërarchie, bewakingsniveaus, claim-identificaties | Cryptograaf of beveiligingsarchitect bent |
 | [threat-model.md](threat-model.md) | Assets, tegenstanders, vertrouwensgrenzen, restrisico | Een risicobeoordeling of ontwerpreview doet |
 | [data-protection.md](data-protection.md) | Gegevensinventaris, uitgaande paden, derde partijen, bewaring | Privacyofficier, DPO of juridisch reviewer bent |
+| [data-monitor.md](data-monitor.md) | Praktisch recept voor netwerkopvang om waargenomen verkeer met de claim te vergelijken | Zelf het uitgaande verkeer wilt verifiëren |
 | [assurance.md](assurance.md) | Wat is geverifieerd, hoe, en wat niet is gecertificeerd | Onze claims wilt auditen in plaats van lezen |
 | [enterprise-faq.md](enterprise-faq.md) | Antwoorden in inkoopvorm, N/A-lijst, NDA-grens | Een leveranciersvragenlijst invult |
 | [glossary.md](glossary.md) | Elke term die in deze documenten wordt gebruikt | Nieuw bent met het product of het domein |

@@ -52,6 +52,7 @@ abzubilden, und [SECURITY.md](SECURITY.md), wenn Sie eine Schwachstelle melden.
 | [cryptography.md](cryptography.md) | Primitive, Parameter, Schlüsselhierarchie, Verwahrungsstufen, Claim-IDs | Kryptograph oder Sicherheitsarchitekt sind |
 | [threat-model.md](threat-model.md) | Vermögenswerte, Angreifer, Vertrauensgrenzen, verbleibendes Risiko | Risikobewertung oder Design-Review durchführen |
 | [data-protection.md](data-protection.md) | Datenbestand, Ausgangspfade, Dritte, Aufbewahrung | Datenschutzbeauftragter, DPO oder Rechtsprüfer sind |
+| [data-monitor.md](data-monitor.md) | Praktische Anleitung zur Paketaufzeichnung, um beobachteten Verkehr mit der Behauptung zu vergleichen | Wer den Ausgangsverkehr selbst prüfen will |
 | [assurance.md](assurance.md) | Was verifiziert ist, wie, und was nicht zertifiziert ist | Unsere Behauptungen prüfen statt nur lesen |
 | [enterprise-faq.md](enterprise-faq.md) | Beschaffungsantworten, N/A-Liste, NDA-Grenze | Einen Lieferantenfragebogen ausfüllen |
 | [glossary.md](glossary.md) | Jeder Begriff in diesen Dokumenten | Neu im Produkt oder in der Domäne |

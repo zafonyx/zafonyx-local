@@ -44,6 +44,7 @@
 | [cryptography.md](cryptography.md) | 프리미티브, 파라미터, 키 계층, 보관 등급, 주장 식별자 | 암호학자 또는 보안 아키텍트 |
 | [threat-model.md](threat-model.md) | 자산, 공격자, 신뢰 경계, 잔여 위험 | 위험 평가 또는 설계 검토를 수행하는 사람 |
 | [data-protection.md](data-protection.md) | 데이터 인벤토리, 유출 경로, 제3자, 보존 | 개인정보 책임자, DPO, 법률 검토자 |
+| [data-monitor.md](data-monitor.md) | 관찰한 트래픽을 주장과 비교하기 위한 실습용 네트워크 캡처 절차 | 유출 트래픽을 직접 검증하려는 사람 |
 | [assurance.md](assurance.md) | 무엇이 검증되었고, 어떻게, 무엇이 인증되지 않았는지 | 주장을 읽는 대신 감사하는 사람 |
 | [enterprise-faq.md](enterprise-faq.md) | 조달 형태의 답변, N/A 목록, NDA 경계 | 공급업체 설문지를 작성하는 사람 |
 | [glossary.md](glossary.md) | 이 문서들에서 사용되는 모든 용어 | 제품이나 도메인이 처음인 사람 |

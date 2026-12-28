@@ -54,6 +54,7 @@ questionnaire, and [SECURITY.md](SECURITY.md) if you are reporting a vulnerabili
 | [cryptography.md](cryptography.md) | Primitives, parameters, key hierarchy, custody tiers, claim identifiers | A cryptographer or a security architect |
 | [threat-model.md](threat-model.md) | Assets, adversaries, trust boundaries, residual risk | Doing a risk assessment or a design review |
 | [data-protection.md](data-protection.md) | Data inventory, egress paths, third parties, retention | A privacy officer, DPO, or legal reviewer |
+| [data-monitor.md](data-monitor.md) | A hands-on network-capture recipe for comparing observed traffic with the claim | Wanting to verify egress yourself |
 | [assurance.md](assurance.md) | What is verified, how, and what is not certified | Auditing our claims rather than reading them |
 | [enterprise-faq.md](enterprise-faq.md) | Procurement-shaped answers, N/A list, NDA boundary | Filling in a vendor questionnaire |
 | [glossary.md](glossary.md) | Every term used across these documents | New to the product or to the domain |

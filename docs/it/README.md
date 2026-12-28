@@ -54,6 +54,7 @@ di procurement, e [SECURITY.md](SECURITY.md) se segnalate una vulnerabilità.
 | [cryptography.md](cryptography.md) | Primitive, parametri, gerarchia delle chiavi, livelli di custodia, identificatori di claim | Un crittografo o un architetto della sicurezza |
 | [threat-model.md](threat-model.md) | Asset, avversari, confini di fiducia, rischio residuo | Una valutazione del rischio o una revisione del design |
 | [data-protection.md](data-protection.md) | Inventario dati, percorsi di egress, terze parti, conservazione | Un responsabile privacy, DPO o revisore legale |
+| [data-monitor.md](data-monitor.md) | Ricetta pratica di cattura di rete per confrontare il traffico osservato con l'affermazione | Chi vuole verificare da sé il traffico in uscita |
 | [assurance.md](assurance.md) | Cosa è verificato, come e cosa non è certificato | Chi controlla le nostre affermazioni anziché leggerle |
 | [enterprise-faq.md](enterprise-faq.md) | Risposte in forma di procurement, elenco N/A, limite NDA | Compilare un questionario fornitore |
 | [glossary.md](glossary.md) | Ogni termine usato in questi documenti | Nuovi al prodotto o al dominio |

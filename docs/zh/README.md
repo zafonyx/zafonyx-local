@@ -44,6 +44,7 @@
 | [cryptography.md](cryptography.md) | 原语、参数、密钥层级、托管层级、声明标识符 | 密码学家或安全架构师 |
 | [threat-model.md](threat-model.md) | 资产、对手方、信任边界、残余风险 | 进行风险评估或设计评审 |
 | [data-protection.md](data-protection.md) | 数据清单、外泄路径、第三方、保留 | 隐私官、DPO 或法务评审 |
+| [data-monitor.md](data-monitor.md) | 动手网络抓包指南，将观测到的流量与声明对照 | 想亲自验证外泄路径的人 |
 | [assurance.md](assurance.md) | 什么已验证、如何验证、什么未经认证 | 审计声明而非仅阅读 |
 | [enterprise-faq.md](enterprise-faq.md) | 采购形态的答案、不适用列表、保密协议边界 | 填写供应商问卷 |
 | [glossary.md](glossary.md) | 各文档所用术语 | 初次接触产品或领域 |

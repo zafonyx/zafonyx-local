@@ -54,6 +54,7 @@ compras, y [SECURITY.md](SECURITY.md) si está informando de una vulnerabilidad.
 | [cryptography.md](cryptography.md) | Primitivas, parámetros, jerarquía de claves, niveles de custodia, identificadores de afirmación | Criptógrafo o arquitecto de seguridad |
 | [threat-model.md](threat-model.md) | Activos, adversarios, límites de confianza, riesgo residual | Evaluación de riesgos o revisión de diseño |
 | [data-protection.md](data-protection.md) | Inventario de datos, rutas de salida, terceros, retención | DPO, responsable de privacidad, revisor legal |
+| [data-monitor.md](data-monitor.md) | Receta práctica de captura de red para comparar el tráfico observado con la afirmación | Quien quiere verificar las salidas por sí mismo |
 | [assurance.md](assurance.md) | Qué está verificado, cómo, y qué no está certificado | Auditando nuestras afirmaciones, no solo leyéndolas |
 | [enterprise-faq.md](enterprise-faq.md) | Respuestas en formato compras, lista N/A, límite NDA | Completando un cuestionario de proveedor |
 | [glossary.md](glossary.md) | Cada término usado en estos documentos | Nuevo en el producto o en el dominio |

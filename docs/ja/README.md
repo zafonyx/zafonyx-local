@@ -44,6 +44,7 @@ NDA、営業電話、質問票がなくても一次評価に至れます。次�
 | [cryptography.md](cryptography.md) | プリミティブ、パラメータ、鍵階層、保管ティア、クレーム識別子 | 暗号専門家、セキュリティアーキテクト |
 | [threat-model.md](threat-model.md) | 資産、敵対者、信頼境界、残余リスク | リスク評価・設計レビュー担当 |
 | [data-protection.md](data-protection.md) | データ一覧、流出経路、第三者、保持 | プライバシー担当、DPO、法務レビュアー |
+| [data-monitor.md](data-monitor.md) | 観測した通信と主張を比較するための実践的なパケットキャプチャ手順 | 自ら外向き通信を検証したい人 |
 | [assurance.md](assurance.md) | 何が検証済みか、方法、未認証のもの | 主張を監査する側 |
 | [enterprise-faq.md](enterprise-faq.md) | 調達向け回答、N/A 一覧、NDA の境界 | ベンダー質問票記入担当 |
 | [glossary.md](glossary.md) | 本セットで使う用語の定義 | 製品・領域に不慣れな読者 |

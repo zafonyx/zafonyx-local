@@ -54,6 +54,7 @@ de compras, e o [SECURITY.md](SECURITY.md) se estiver relatando uma vulnerabilid
 | [cryptography.md](cryptography.md) | Primitivas, parâmetros, hierarquia de chaves, níveis de custódia, identificadores de afirmações | Um criptógrafo ou um arquiteto de segurança |
 | [threat-model.md](threat-model.md) | Ativos, adversários, fronteiras de confiança, risco residual | Fazendo uma avaliação de risco ou uma revisão de design |
 | [data-protection.md](data-protection.md) | Inventário de dados, caminhos de saída, terceiros, retenção | Um responsável por privacidade, DPO ou revisor jurídico |
+| [data-monitor.md](data-monitor.md) | Receita prática de captura de rede para comparar o tráfego observado com a afirmação | Quem quer verificar as saídas por conta própria |
 | [assurance.md](assurance.md) | O que é verificado, como, e o que não é certificado | Auditando nossas afirmações em vez de lê-las |
 | [enterprise-faq.md](enterprise-faq.md) | Respostas no formato de compras, lista de N/A, limite de NDA | Preenchendo um questionário de fornecedor |
 | [glossary.md](glossary.md) | Todos os termos usados nestes documentos | Novo no produto ou no domínio |

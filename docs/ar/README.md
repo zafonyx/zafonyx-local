@@ -46,6 +46,7 @@ Windows وmacOS وiOS وvisionOS وAndroid. هذا المستودع هو وثا�
 | [cryptography.md](cryptography.md) | بدائيات، معاملات، تسلسل مفاتيح، مستويات حضانة، معرفات ادعاء | عالم تشفير أو مهندس أمان |
 | [threat-model.md](threat-model.md) | أصول، خصوم، حدود ثقة، خطر متبقٍ | تجري تقييم مخاطر أو مراجعة تصميم |
 | [data-protection.md](data-protection.md) | جرد بيانات، مسارات خروج، أطراف ثالثة، احتفاظ | مسؤول خصوصية أو DPO أو قانوني |
+| [data-monitor.md](data-monitor.md) | وصفة عملية لالتقاط الشبكة لمقارنة الحركة المرصودة بالادعاء | من يريد التحقق من الخروج بنفسه |
 | [assurance.md](assurance.md) | ما مُتحقق منه وكيف وما غير معتمد | تدقيق ادعاءاتنا لا تقرأها فقط |
 | [enterprise-faq.md](enterprise-faq.md) | إجابات بصيغة مشتريات، قائمة N/A، حد NDA | تملأ استبيان مورّد |
 | [glossary.md](glossary.md) | كل مصطلح عبر الوثائق | جديد على المنتج أو المجال |

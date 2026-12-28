@@ -53,6 +53,7 @@ Windows、macOS、iOS、visionOS 與 Android。本程式庫是其公開安全文
 | [cryptography.md](cryptography.md) | 原語、參數、金鑰層級、托管層級、聲明識別碼 | 密碼學家或安全架構師 |
 | [threat-model.md](threat-model.md) | 資產、對手、信任邊界、殘餘風險 | 進行風險評估或設計審查 |
 | [data-protection.md](data-protection.md) | 資料清冊、外泄路徑、第三方、保留 | 隱私官、DPO 或法務審查 |
+| [data-monitor.md](data-monitor.md) | 動手網路擷取指南，將觀察到的流量與聲明比對 | 想親自驗證外泄路徑的人 |
 | [assurance.md](assurance.md) | 什麼已驗證、如何驗證、什麼未認證 | 稽核我們的聲明而非僅閱讀 |
 | [enterprise-faq.md](enterprise-faq.md) | 採購形態的答案、不適用清單、NDA 邊界 | 填寫廠商問卷 |
 | [glossary.md](glossary.md) | 本文件集中使用的每個術語 | 初次接觸產品或領域 |
