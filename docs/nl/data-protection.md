@@ -104,13 +104,11 @@ ongeacht de KDF.
 |--------|-----|--------------------|
 | Apple App Store, Google Play, Microsoft Store | Verwerken de eenmalige aankoop en herstel | Transactie- en rechtgegevens, zoals bij elke betaalde app |
 | Optionele crashrapportageprovider | Ontvangt crash-payloads terwijl rapportage is ingeschakeld (standaard aan; afmelden via Instellingen) | Technische crashgegevens, nooit kluisgegevens |
-| Optionele sociale inlogproviders (Google, Apple) | Alleen als de gebruiker die inlogmethode kiest voor het profieloppervlak | Het feit van een inlog en het basisprofiel dat de provider deelt |
 | Bestel- en betalingsdienst (single-machine-build) | Verwerkt de bestelling, int de betaling en legt het aankooprecht vast | Bestel- en aankooprechtmetadata, zoals bij elke directe aankoop; nooit kluisgegevens |
 | Updatedefinitie-endpoint (single-machine-build) | Levert de definitie van het updatescherm | De versiequery; nooit kluisgegevens |
 
-**`DAT-07`** Sociaal inloggen is optioneel en beïnvloedt alleen het account- en profieloppervlak.
-De kluis werkt volledig in gastmodus en geen enkele kluisfunctie is afhankelijk van een ingelogd
-account. Een gebruiker die nooit inlogt, stuurt niets naar een identiteitsprovider.
+**`DAT-07`** De kluis werkt volledig in gastmodus en geen enkele kluisfunctie is afhankelijk van een
+ingelogd account.
 
 **`DAT-08`** Er is geen andere derde partij betrokken dan de rijen hierboven. Er is geen
 analyticsleverancier, geen advertentienetwerk, geen databroker en geen subverwerker die kluisinhoud

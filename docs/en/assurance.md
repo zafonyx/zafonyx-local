@@ -35,6 +35,9 @@ properties themselves are listed per milestone; this table says how they are che
 | A passkey private key is ciphertext at rest and released only for signing after user presence | At-rest inspection and a negative test cancelling the presence prompt | M7 |
 | An assertion requires a user-presence gesture; there is no silent signing path | Assertion attempt without a gesture and with the vault locked | M7 |
 | Passkeys round-trip through backup and transfer, re-encrypted; an older peer receives passwords and codes only | Round-trip and cross-version peer checks | M7 |
+| Vault entry types keep their fields and secrets separate; only login entries are offered by Autofill and Quick Search | Per-type round-trip and negative visibility checks | 2.3.8 |
+| SSH private keys are ciphertext at rest and released only to sign after per-request approval; a declined, cancelled, or locked request signs nothing | At-rest inspection, negative approval and lock tests, and host-scope tests | 2.3.8 |
+| Password Autofill offers only matching login entries, requires an unlocked vault, and clears the Apple Autofill copy on lock | Matching fixtures, lock-gate negative tests, and at-rest copy inspection | 2.3.4 |
 
 **`ASR-01`** A security property is treated as shipped only when a test can fail on it. Properties
 with no runnable check are described as designed, not as guaranteed.
@@ -51,7 +54,7 @@ implementation:
 
 - **Round-trip and at-rest inspection** for every encrypted record type.
 - **Negative tests** for every gate: wrong credential, cancelled prompt, tampered input,
-  downgraded peer, replayed message.
+  downgraded peer, replayed message, declined SSH signing request, and locked Autofill request.
 - **Fault injection** at the two points where a failure could lose data: the wrap upgrade and the
   store migration.
 - **Device matrix testing** for custody tiers, on hardware and on emulators, including the
@@ -169,7 +172,8 @@ vacuously, or a commit that credits an automated tool as a co-author.
 Built from the property lists and risk sections of
 [M0](milestones/m0-foundation.md#7-security-properties) through
 [M4](milestones/m4-zero-trust-transfer.md#6-security-properties), the passkey properties in
-[M7 §6](milestones/m7-passkeys.md#6-security-properties), the compatibility rules in
+[M7 §6](milestones/m7-passkeys.md#6-security-properties), the shipped 2.3.4–2.3.8 checks for
+Password Autofill, vault entry types, and the SSH agent, the compatibility rules in
 [open questions §3](open-questions.md#3-compatibility-and-upgrade-rules), and
 [SECURITY.md](SECURITY.md). No internal test plan, defect tracker, or engagement record is
 reproduced.

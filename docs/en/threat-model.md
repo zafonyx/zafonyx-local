@@ -19,13 +19,15 @@ document and [open questions](open-questions.md) disagree, the limitation wins.
 
 | Asset | Why it matters | Where it lives |
 |-------|----------------|----------------|
-| Vault secrets | Passwords, one-time-code seeds, card secrets, crypto recovery material | Ciphertext on disk; plaintext only in a wipeable buffer while revealed |
-| Vault metadata | Category names, entry titles, notes, counts | Confidential, stored as metadata; sealed inside a backup container |
+| Vault secrets | Login passwords, authenticator seeds, SSH private keys, API key secrets, private keys of key pairs, passkey private keys, card secrets (planned), crypto recovery material (planned) | Ciphertext on disk; plaintext only in a wipeable buffer while revealed |
+| Vault metadata | Category names, entry titles, notes, usernames, host targets, API endpoints, public keys, counts | Confidential, stored as metadata; sealed inside a backup container |
 | Vault key | One 32-byte key opens everything | Never at rest unwrapped; released only after user presence |
 | Device credential | Unlocks the app; may seal a PIN copy | Never transmitted, never used as a transfer credential |
 | Backup passphrase | The only key to a container that has left the device | Known only to the user; no escrow, no recovery |
 | Pairing token | Carries the entropy for a transfer session | Displayed locally, never transmitted |
 | Passkey private keys | Authentication to relying parties | Ciphertext at rest; plaintext only while signing |
+| SSH agent grants | Remembered approvals for one process lifetime | Memory only; dropped when the vault locks or the agent is turned off |
+| Local Autofill copy (Apple) | Login fields the system Autofill extension may offer | Sealed under a purpose-derived key on device; cleared when the vault locks or Autofill is turned off |
 | Entitlement state | Whether the paid surfaces are unlocked | Platform store, or for the single-machine build the vendor's payment service; never vault data |
 
 **`THR-01`** The confidentiality of a secret covers its metadata. A category name or an entry
@@ -77,8 +79,10 @@ title is treated as confidential as the password beside it.
 | **`THR-08`** | Peer forcing a weaker exchange | Old protocol version, replayed messages | Yes | Explicit version gate, no fallback; replay refused |
 | **`THR-09`** | Same-user process during a crypto operation | Injects or hooks while the vault is open | **No** | Stated residual risk; see §5 |
 | **`THR-10`** | Shoulder surfer | Photographs the screen | Partly | Masked display, reveal on demand, screen capture blocked where the OS allows |
-| **`THR-11`** | Clipboard and history observer | Reads clipboard managers and OS history | Partly | Single copy path, auto-clear, platform history purged where allowed |
+| **`THR-11`** | Clipboard and history observer | Reads clipboard managers and OS history | Partly | Single copy path, bounded per-kind erase, erase on app return, clipboard-off switch; platform history purged where allowed, and Windows armed delivery types the secret without writing the clipboard |
 | **`THR-12`** | Compromised OS or hypervisor | Full control of memory and I/O | **No** | Out of scope for any application-level design |
+| **`THR-14`** | Local process requesting an SSH signature | Runs as the logged-in user; asks the SSH agent to sign | Yes, subject to vault state | Vault must be unlocked; each request asks for approval in the app and confirms identity with OS/device authentication where available; remembered approval is memory-only until lock; optional hosts on the entry limit which servers receive the key; key is used only to sign and cleared afterwards |
+| **`THR-15`** | Malicious app or website requesting Password Autofill | Presents a site or app identity to the system Autofill provider | Partly | Only login entries with a matching site or bound app are offered; the system provider delivers the fill; user presence is required; no clipboard; locking the vault stops fills; spoofed web domains are not trusted over the browser allowlist, and multi-label public suffixes match exact-only |
 
 ---
 
@@ -107,6 +111,7 @@ would otherwise assume otherwise.
 | No chip-backed tier on Linux (planned) | Linux | Known gap for the planned platform; the hardware-sealed claim is scoped accordingly |
 | Backup passphrase entropy is the user's responsibility | File backups | Only a minimum length is enforced; there is no strength meter |
 | Lost backup passphrase is unrecoverable | File backups | By design: no escrow, no recovery service, no back door |
+| Losing a hardware-bound key (Windows Hello removed, TPM cleared, or profile moved) can make the vault unopenable on that PC | Hardware-bound platforms | Restore from an exported backup or sync from another device; no vendor recovery |
 | A same-network host can occupy a pairing window | LAN transfer | Availability nuisance; no confidentiality impact |
 | Metadata is plaintext at rest on the device | Local storage | Same model as entry titles; secrets are what is encrypted, and the device boundary is the boundary |
 | A compromised operating system defeats everything above | Every platform | No application-level control survives it |
@@ -125,8 +130,10 @@ here survives a compromised operating system or a live injected process.
 | M2 | File-level key theft and same-user malware without presence (`THR-02`, `THR-03`) |
 | M3 | Whole-document corruption and partial writes; transactional integrity |
 | M4 | Backup confidentiality, transfer confidentiality, downgrade and replay (`THR-05`–`THR-08`) |
+| 2.3.4 (shipped) | Password Autofill: local copy lifecycle, lock gate, site and app matching |
+| 2.3.8 (shipped) | Vault entry types field isolation; SSH private-key storage and per-request signing approval (`THR-14`) |
+| M7 (2.4.0) | Passkey storage, encrypted private keys, presence-gated assertion |
 | M5–M6 (planned) | Wallet record isolation; bank-card and crypto recovery secrets |
-| M7 | Passkey storage, encrypted private keys, presence-gated assertion |
 
 ---
 
@@ -135,7 +142,7 @@ here survives a compromised operating system or a live injected process.
 - A claim names the property, not the mechanism. If you need the mechanism to reach a decision,
   that is a question for a written agreement — see [assurance](assurance.md#6-evidence-under-nda).
 - If a platform is not named in a claim, the claim does not cover it.
-- "Hardware-sealed" always means the five-platform scope in
+- "Hardware-sealed" always means the four-platform scope in
   [cryptography §3](cryptography.md#3-key-custody-tiers).
 - Documentation that appears to claim more than this section permits should be reported, not
   assumed to be the stronger reading.

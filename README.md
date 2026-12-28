@@ -1,9 +1,10 @@
 # Zafonyx Local — Public Security Documentation
 
-[Zafonyx Local](https://www.zafonyx.com) is a local-first password manager and secret store for
-Windows, macOS, iOS/iPadOS, visionOS, and Android. This repository is its public security
-documentation: what the product protects, how it is designed to protect it, and what it does not
-claim.
+[Zafonyx Local](https://www.zafonyx.com) is a local vault for security data on Windows, macOS,
+iOS/iPadOS, and Android. Logins, passkeys, SSH keys, API keys, and key pairs stay on your devices.
+Share them across devices, export a sealed backup, and import it back. There is no cloud vault and
+no cloud sync. This repository is its public security documentation: what the product protects,
+how it is designed to protect it, and what it does not claim.
 
 | | |
 |---|---|

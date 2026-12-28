@@ -19,10 +19,11 @@ and the absence of a certification is stated rather than glossed — see [assura
 ## 1. The structural position
 
 **`DAT-01`** The product operates no server that stores vault data, secrets, or account data.
-There is no cloud sync, no server-side key, no escrow, and no remote backup. The organisation
-that makes Zafonyx Local therefore does not hold, process, or have access to a customer's vault,
-and cannot produce it on request — including a request from us to a customer, or from a
-customer to us.
+There is no account system, no cloud vault, no cloud sync, no server-side key, no escrow, no
+vendor recovery, and no remote backup. Local-network sync and one-way sharing move data only
+between the user's own devices. The organisation that makes Zafonyx Local therefore does not
+hold, process, or have access to a customer's vault, and cannot produce it on request —
+including a request from us to a customer, or from a customer to us.
 
 A small set of service endpoints does exist for the single-machine build — an update definition,
 an order and payment API, and a device entitlement check. They hold order and entitlement
@@ -47,8 +48,9 @@ holds their own data; the vault key never leaves their device.
 
 | Data | Stored on device | Encrypted | Can leave the device |
 |------|------------------|-----------|----------------------|
-| Passwords, one-time-code seeds, passkey private keys, card secrets (planned), crypto recovery material (planned) | Yes | Yes, per record | Only inside a sealed container the user creates or sends |
-| Category names, entry titles, notes | Yes | Confidential metadata, not individually encrypted at rest | Only inside a sealed container |
+| Passwords, one-time-code seeds, passkey private keys, SSH private keys, API key secrets, private keys of key pairs, card secrets (planned), crypto recovery material (planned) | Yes | Yes, per record | Only inside a sealed container the user creates or sends |
+| Category names, entry titles, notes, usernames, SSH host targets, API endpoints, public keys | Yes | Confidential metadata, not individually encrypted at rest | Only inside a sealed container |
+| Local Autofill copy (Apple platforms, used by the system Autofill extension) | Yes | Sealed under a purpose-derived key; limited to the login fields needed to offer and fill | Never; cleared when the vault locks or Autofill is turned off |
 | Vault key | No — memory only after presence | n/a | Never |
 | Wrap record | Yes | Contains only the wrapped key | Never |
 | Application PIN | No readable copy | Sealed by hardware where available | Never |
@@ -62,8 +64,8 @@ holds their own data; the vault key never leaves their device.
 behaviour tracking, and no advertising identifier use.
 
 **`DAT-04`** Crash reporting is optional, on by default, and can be turned off in Settings.
-It excludes vault contents, passwords, clipboard contents, PINs, seeds, and metadata. Its
-payload is limited to what is needed to reproduce a crash.
+It excludes vault contents, passwords, private keys, API secrets, clipboard contents, PINs,
+seeds, and metadata. Its payload is limited to what is needed to reproduce a crash.
 
 ---
 
@@ -77,7 +79,7 @@ a device entitlement check. Nothing else leaves the device.
 | Path | Trigger | Content | Protection |
 |------|---------|---------|------------|
 | Backup file export | User action | Whole sealed container | Sealed under a passphrase-derived key; no metadata in the clear; the user chooses where it goes |
-| LAN transfer or one-way share | User action, per session | Selected categories and their secrets | Authenticated post-quantum session; one-shot delivery; one-way enforced by the sender |
+| LAN transfer or one-way share | User action, per session | Selected categories and their records, including their secrets | Authenticated post-quantum session; one-shot delivery; one-way enforced by the sender |
 | Platform purchase | User action | Store transaction, as for any paid app | Handled entirely by the platform store under its own terms |
 | Crash report | Default on; user may opt out | Stack and environment data, no vault data | Provider is the only third party that receives anything |
 | Update definition (single-machine build) | When an update is checked, or the update screen is loaded | A version query; no vault data | HTTPS request to `app.passwordsafevault.com`; the response only describes the update screen |
@@ -99,13 +101,14 @@ passphrase weakens the container regardless of the KDF.
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Process the one-time purchase and restore | Transaction and entitlement data, as for any paid app |
 | Optional crash-reporting provider | Receives crash payloads while reporting is enabled (default on; Settings opt-out) | Technical crash data, never vault data |
-| Optional social sign-in providers (Google, Apple) | Only if the user chooses that sign-in for the profile surface | The fact of a sign-in and the basic profile the provider shares |
 | Order and payment service (single-machine build) | Processes the order, takes payment, and records entitlement | Order and entitlement metadata, as for any direct purchase; never vault data |
 | Update-definition endpoint (single-machine build) | Serves the update-screen definition | The version query; never vault data |
 
-**`DAT-07`** Social sign-in is optional and only affects the account and profile surface. The
-vault works fully in guest mode, and no vault function depends on a signed-in account. A user who
-never signs in sends nothing to an identity provider.
+**`DAT-07`** There is no account system and no social sign-in. The vault opens directly, and
+Profile is used for local usage information and Restore Purchases, not as a Zafonyx Local login.
+Where a purchase uses a platform store account, that account is between the user and the platform
+store and is used only for payment and restore; no identity provider receives data from the
+product.
 
 **`DAT-08`** No other third party is involved beyond the rows above. There is no analytics vendor,
 no advertising network, no data broker, and no sub-processor handling vault content.
@@ -124,6 +127,7 @@ that names any other server is unexpected and should be reported through
 |-----------|--------------|
 | Normal use | Data stays on the device until the user deletes it |
 | Deleting an entry or record | That record is removed from the store |
+| Password Autofill copy | On Apple platforms, cleared when the vault locks or Autofill is turned off; on Android, Autofill requires unlock while the vault is locked; removed with app data |
 | Explicit reset | The user is asked to confirm, then the vault and its wrap record are removed |
 | Uninstalling the app | Whether app data is also removed depends on the platform; treat it as not guaranteed and reset before uninstalling |
 | Crash reports | Retained by the provider under its own policy; we do not receive vault data to retain |
@@ -172,9 +176,10 @@ the platform store, the payment service, or the crash-reporting provider's own r
 ## 8. Provenance
 
 Consolidates the data-flow facts published per milestone — notably
-[M0 §3.4](milestones/m0-foundation.md#34-feature-set) for the optional account surface,
+[M0 §3.4](milestones/m0-foundation.md#34-feature-set) for the no-account stance,
 [M1 §3.3](milestones/m1-secret-safe-vault.md#33-clipboard-hygiene) for clipboard handling,
-[M2](milestones/m2-hardware-root-of-trust.md) for the PIN,
-[M4](milestones/m4-zero-trust-transfer.md) for the two egress paths, and
-[M7](milestones/m7-passkeys.md) for passkey private keys — plus the local-first invariant in [00-overview §3](milestones/00-overview.md#3-cross-cutting-invariants). No internal
+[M2](milestones/m2-hardware-root-of-trust.md) for the PIN and hardware key custody,
+[M4](milestones/m4-zero-trust-transfer.md) for the two egress paths,
+[M7](milestones/m7-passkeys.md) for passkey private keys, and the shipped 2.3.4–2.3.8 features
+(Password Autofill, vault entry types, SSH agent) — plus the local-first invariant in [00-overview §3](milestones/00-overview.md#3-cross-cutting-invariants). No internal
 data-flow diagram or vendor contract is reproduced.

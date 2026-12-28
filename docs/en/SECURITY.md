@@ -48,6 +48,10 @@ throwaway value.
   reset, or uninstall.
 - Backup, restore, one-way sharing, and LAN transfer, including protocol downgrade and replay.
 - Secret handling in the running app: buffers, clipboard, logs, crash reports, screen capture.
+- Vault entry types and the SSH agent: field isolation, private-key storage, host scoping,
+  per-request approval, and working-memory clearing.
+- Password Autofill: site and app matching, the sealed Apple Autofill copy, and lock-gate
+  behaviour.
 - The passkey platform authenticator path: credential storage, creation, assertion, and the
   user-presence gate.
 - Anything that lets a process running as the same user obtain vault contents without user
@@ -63,8 +67,9 @@ throwaway value.
   impact. This is an accepted risk — see [open questions](open-questions.md).
 - Vulnerabilities in third-party libraries or platform SDKs. Report those upstream; tell us only
   if the way we use the library creates a separate impact.
-- Missing features, including the absence of cloud sync, account recovery, or server-side
-  licence enforcement. These are deliberate.
+- Missing features, including the absence of cloud sync, vendor account recovery, web-form
+  Autofill on Windows, or server-side licence enforcement. These are deliberate or documented
+  gaps, not defects.
 - Findings that require modifying the app bundle, re-signing it, or disabling OS protections.
 
 ---

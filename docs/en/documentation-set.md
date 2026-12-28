@@ -1,8 +1,10 @@
 # Zafonyx Local — documentation set
 
-Public technical documentation for **Zafonyx Local**, a local-first password manager and secret
-store. It describes the security architecture the product has reached, the guarantees it aims to
-provide, and the milestones that remain.
+Public technical documentation for **Zafonyx Local**, a local vault for security data. Logins,
+passkeys, SSH keys, API keys, and key pairs stay on the user's devices; sync and one-way sharing
+run over the local network, and backup export and import move a sealed container. This set
+describes the security architecture the product has reached, the guarantees it aims to provide,
+and the milestones that remain.
 
 | | |
 |---|---|
@@ -98,7 +100,7 @@ version, and never include real vault contents.
 |---|-----------|---------|--------|-------|
 | M0 | [Foundation and product shell](milestones/m0-foundation.md) | 2.0 – 2.1 | Shipped | Cross-platform app, local vault, one-time store unlock |
 | M1 | [Secret-safe vault](milestones/m1-secret-safe-vault.md) | 2.2.0 – 2.2.7 | Shipped | Authenticator codes, wipeable secrets, clipboard hygiene |
-| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on five platforms | Presence-gated, hardware-wrapped vault key |
+| M2 | [Hardware root of trust](milestones/m2-hardware-root-of-trust.md) | 2.2.7 | Shipped on four platforms | Presence-gated, hardware-wrapped vault key |
 | M3 | [Encrypted data store](milestones/m3-encrypted-data-store.md) | 2.2.8 | Shipped | Encrypted relational store with verified migration |
 | M4 | [Zero-trust transfer](milestones/m4-zero-trust-transfer.md) | 2.3.0 | Shipped | Sealed backup container, one-way sharing, post-quantum pairing |
 | M5 | [Wallet: bank cards](milestones/m5-wallet-bank-cards.md) | 2.5.0 | Planned | Account / Wallet / Securities split, card records |
@@ -126,8 +128,9 @@ Read [open-questions.md](open-questions.md) for open scope decisions and the lim
    to a weaker path.
 4. **Metadata is data.** Category names, entry titles, and notes are as confidential as the
    secrets beside them.
-5. **One record type per store.** Accounts, authenticator items, cards, crypto backups, and
-   passkeys do not share a list or a schema.
+5. **Record types are isolated.** Vault entry types (login, SSH key, API key, public/private key
+   pair) share the vault entry store but keep their own field sets; authenticator items, passkeys,
+   cards, and crypto backups do not share a list or a schema with them.
 6. **Claims are scoped.** A guarantee here covers resting data and network transport. It does not
    claim to survive a compromised operating system or a live injected process.
 
@@ -137,6 +140,8 @@ Read [open-questions.md](open-questions.md) for open scope decisions and the lim
 - "Sealed" means authenticated encryption under a key that only the intended party can derive.
 - "Hardware-sealed" means the vault key is wrapped by a key that cannot be exported from a
   security chip or OS keystore, and releasing it requires user presence.
+- "Vault entry type" means login, SSH key, API key, or public/private key pair. Each type shows
+  only the fields it needs; only login entries are offered by Password Autofill and Quick Search.
 - Release numbers refer to the public app versions.
 - Claim identifiers (`CRY-nn`, `THR-nn`, `DAT-nn`, `ASR-nn`) are defined once and are citable.
   CI verifies that none dangles.

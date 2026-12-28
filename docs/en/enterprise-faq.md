@@ -36,10 +36,10 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 
 | Question | Answer |
 |----------|--------|
-| What platforms? | Windows, macOS, iOS/iPadOS, visionOS, and Android, from one shared interface. Linux is planned; web is not supported |
-| Is there an agent, a browser extension, or a background service? | No. The app is the client; there is no server component you operate, and no required extension |
+| What platforms? | Windows, macOS, iOS/iPadOS, and Android, from one shared interface. Linux is planned; there is no web vault, and none is planned for the near term |
+| Is there an agent, a browser extension, or a background service? | No server component you operate and no required browser extension. On macOS and Windows the app includes an SSH agent that signs through the vault after per-request approval. Password Autofill uses the OS provider on Apple and Android; on Windows, entry fields are prepared for a browser extension that is not shipped yet, and in-app auto-type is available today |
 | How is it deployed in an enterprise? | Per-device installation through the platform's normal app distribution. There is no MDM-specific build; standard platform management applies |
-| Does it require an account? | No. Guest use is a first-class path — `DAT-07` |
+| Does it require an account? | No. There is no account system; the vault opens directly, and Profile is local usage information plus Restore Purchases — `DAT-07` |
 | Does it work offline? | Fully, including the paid unlock once entitlement has been verified — by the platform store, or for the single-machine build by a prior check against the vendor's entitlement endpoint |
 | Is there an admin console? | No, and none is planned. There is no central place where vault data or user lists exist |
 | How are updates delivered? | Through the platform stores, which sign them — `ASR-05`. The single-machine build additionally reads an update definition from the vendor's update endpoint |
@@ -51,7 +51,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 
 | Question | Answer |
 |----------|--------|
-| What protects secrets at rest? | AES-256-GCM, per secret, fresh nonce each time — `CRY-04` |
+| What protects secrets at rest? | AES-256-GCM, per secret, fresh nonce each time — including SSH private keys, API key secrets, and key-pair private keys — `CRY-04` |
 | Where does the vault key live? | Never at rest unwrapped; wrapped by a non-exportable key in the device security chip or OS keystore — `CRY-01`, `CRY-13` |
 | Is the key released without user action? | No, on chip-backed tiers. Presence is required once per app start — `CRY-13` |
 | Is it post-quantum? | The transfer handshake uses ML-KEM-768, ephemeral per session — `CRY-06`. The symmetric vault cipher is unaffected by that class of attack |
@@ -70,6 +70,7 @@ guessing.** A wrong answer on a vendor form is worse than a gap.
 | Is SSO or SAML available? | No. We operate no identity service, and there is no central identity to assert |
 | Is MFA available? | The vault has no password-based remote login to protect. The presence gate is the control; time-based codes exist for the user's own accounts, not for our product |
 | How is privilege separation handled? | The app runs as the user; separation is between the user and the security chip boundary, not between app roles — [threat model §2](threat-model.md#2-trust-boundaries) |
+| How are SSH keys used? | Stored as SSH key vault entries. On macOS and Windows, the optional SSH agent signs with them after per-request approval and clears the key from working memory; hosts on an entry limit which servers receive that key. iOS and Android store SSH key entries but do not run the agent |
 | What happens after repeated failed PIN attempts? | A bounded number of failures triggers a cooldown, and a chip-backed tier also hits the hardware retry limit. Exact thresholds are withheld — see the [disclosure model](documentation-set.md#disclosure-model) |
 
 ---
@@ -120,10 +121,10 @@ statement of compliance we have not been assessed against.
 
 | Question | Answer |
 |----------|--------|
-| Licensing model | One-time purchase: through the platform stores, or directly for the single-machine build. Restored across reinstalls. No subscription |
+| Licensing model | Free plan with item and transfer caps; a one-time purchase through the platform stores, or directly for the single-machine build, unlocks unlimited counts and transfers and is restored across reinstalls. No subscription |
 | Is the licence enforced server-side? | No. Entitlement is verified with the platform store, or for the single-machine build against the vendor's entitlement endpoint; the vault itself never depends on that check succeeding |
 | What is the support channel? | The public issue tracker of this repository for documentation questions; the private channel in [SECURITY.md](SECURITY.md) for vulnerabilities |
-| What is the roadmap? | 2.4.0 passkeys (shipped); 2.5.0 wallet bank cards and cryptocurrency backup records (planned) — see [milestones](milestones/00-overview.md) |
+| What is the roadmap? | 2.3.4 Password Autofill, 2.3.8 vault entry types and SSH agent, and 2.4.0 passkeys (all shipped); 2.5.0 wallet bank cards and cryptocurrency backup records (planned) — see [milestones](milestones/00-overview.md) |
 | What happens if the vendor disappears? | The vault is local and the format is documented at design level; backup containers are self-contained. Long-term readability depends on the ciphertext format remaining stable, and for a paid unlock on store availability or an already-verified entitlement — `CRY-02` |
 
 ---

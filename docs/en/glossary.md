@@ -22,7 +22,7 @@ exported. It encrypts (wraps) the vault key so the vault key need not rest in re
 produced it. Useless without the wrapping key.
 
 **Hardware-sealed** — Wrapped by a key that cannot leave a security chip, released only after user
-presence. Applies to Windows, macOS, iOS, visionOS, and Android only. Linux is planned; web is not
+presence. Applies to Windows, macOS, iOS, and Android only. Linux is planned; web is not
 supported.
 [Cryptography §3](cryptography.md#3-key-custody-tiers)
 
@@ -75,16 +75,38 @@ from the application PIN.
 
 ## Records and storage
 
-**Record type** — A class of stored item with its own store and its own backup key: accounts,
-authenticator items, passkeys, bank cards (planned), crypto records (planned). Types never share
-a list.
+**Record type** — A class of stored item with its own store and its own backup key: login entries,
+authenticator items, passkeys, bank cards (planned), crypto records (planned). Record types never
+share a list.
 [M5 §3.1](milestones/m5-wallet-bank-cards.md#31-navigation-and-information-architecture)
+
+**Vault entry type** — One of the kinds of entry stored in the vault: login, SSH key, API key, or
+public/private key pair. Each type has its own field set and secret size limit; only login entries
+are offered by Password Autofill and Quick Search. An unknown type from a newer build is preserved
+and never treated as a login.
+
+**SSH agent** — The optional macOS and Windows feature that signs SSH challenges with SSH private
+keys stored in the vault. Each request asks for approval; optional host targets limit which servers
+receive a key; the key is used only to sign and cleared from working memory afterwards. iOS and
+Android store SSH key entries but do not run the agent.
+
+**Password Autofill** — The platform feature that offers saved login usernames and passwords to
+apps and browsers through the system Autofill provider, without the clipboard. Available on Apple
+(Safari and apps that use system Autofill) and Android (Chrome tested and bound apps). Only login
+entries with a matching site, or a bound Android app, are offered; verification-code Autofill is
+not included. On Windows, entries store the username and bare hosts for a browser extension that
+is not shipped yet; in-app auto-type is available instead.
+
+**Autofill copy** — On Apple platforms, the sealed on-device copy of login fields that the system
+Autofill extension reads after user presence. Cleared when the vault locks or Autofill is turned
+off.
 
 **Passkey** — A WebAuthn credential stored in its own record set inside the encrypted vault. The
 private key is ciphertext, released only for signing after a user-presence gesture; an optional
-non-secret link attaches it to an account entry. [M7](milestones/m7-passkeys.md)
+non-secret link attaches it to a login entry. [M7](milestones/m7-passkeys.md)
 
-**Account store** — The original category-to-entries model holding logins. It holds nothing else.
+**Account store** — The original category-to-entries model holding login entries. It holds nothing
+else and is not an account system; the product has no sign-in or remote account.
 
 **Encrypted relational store** — The single encrypted database that replaced whole-document
 storage, enabling per-record writes and store-enforced constraints.

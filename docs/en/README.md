@@ -1,8 +1,10 @@
 # Zafonyx Local — Public Security Documentation
 
-[Zafonyx Local](https://www.zafonyx.com) is a local-first password manager and secret store for
-Windows, macOS, iOS, and Android. This repository is its public security documentation: what the product protects, how it
-is designed to protect it, and what it does not claim.
+[Zafonyx Local](https://www.zafonyx.com) is a local vault for security data on Windows, macOS,
+iOS/iPadOS, and Android. Logins, passkeys, SSH keys, API keys, and key pairs stay on your devices.
+Share them across devices, export a sealed backup, and import it back. There is no cloud vault and
+no cloud sync. This repository is its public security documentation: what the product protects,
+how it is designed to protect it, and what it does not claim.
 
 | | |
 |---|---|
@@ -33,15 +35,22 @@ questionnaire, and [SECURITY.md](SECURITY.md) if you are reporting a vulnerabili
 
 ## What the product is
 
-- **Local-first.** The vault and its key stay on the device. There is no server that holds
-  either, no cloud sync, and no account required to use the vault.
-- **Five platforms** from one shared user interface: Windows, macOS, iOS/iPadOS, visionOS, and
-  Android. Linux is planned; web is not supported and is not planned for the near term.
-- **One-time purchase.** Through the platform stores, or directly for the single-machine build.
-  There is no subscription.
+- **Local-first.** The vault, its key, and its data stay on your devices. There is no server that
+  holds either the vault or its key, no account system, and no cloud sync. Local-network sync and
+  one-way sharing move data only between your own devices; a sealed backup can be exported and
+  imported by the user.
+- **Four platforms** from one shared user interface: Windows, macOS, iOS/iPadOS, and Android.
+  Linux is planned; there is no web vault, and none is planned for the near term.
+- **Free with caps, unlocked once.** The free plan includes every feature with item and transfer
+  caps; a one-time purchase through the platform stores — or directly for the single-machine
+  build — lifts the caps. There is no subscription.
 - **Shipped** through 2.4.1: hardware-wrapped vault key released only after user presence,
   encrypted relational store with verified migration, sealed backup container, authenticated
-  post-quantum transfer, built-in authenticator, passkeys as a platform authenticator.
+  post-quantum local sync and one-way share, built-in authenticator, vault entry types (logins,
+  SSH keys, API keys, and public/private key pairs), SSH agent on macOS and Windows, Password
+  Autofill on Apple (Safari and system apps) and Android (Chrome tested), and passkeys as a
+  platform authenticator. Windows uses in-app auto-type today; web-form Autofill awaits a
+  browser extension that is not shipped yet.
 - **Planned**: a Wallet section for bank cards and cryptocurrency backup records (2.5.0). Planned
   material is design, not shipped behaviour, and is labelled as such everywhere it appears.
 
@@ -99,8 +108,10 @@ Reviewers should discount any reading stronger than this list:
 - **No protection against a compromised operating system**, nor against code injected into the
   running process during a cryptographic operation. Hardware wrapping hardens offline copies
   and resting memory; it is not a runtime sandbox.
-- **No cloud, no sync, no recovery.** There is no server-side vault, no key escrow, and no way
-  to recover a forgotten backup passphrase. This is a design property, not a missing feature.
+- **No cloud vault, no cloud sync, no recovery.** There is no server-side vault, no key escrow,
+  no vendor recovery, and no way to recover a forgotten backup passphrase. Local-network sync and
+  sharing are device-to-device and require user action. This is a design property, not a missing
+  feature.
 - **No server-held vault, no server-enforced licence.** No server holds vault data, an escrow
   key, or a copy of your vault. The platform store — or, for the single-machine build, the
   vendor's entitlement endpoint — is consulted to confirm a purchase; neither receives vault data.

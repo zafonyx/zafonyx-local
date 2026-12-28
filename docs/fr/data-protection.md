@@ -91,11 +91,10 @@ et de paiement, et une vérification d'habilitation d'appareil. Rien d'autre ne 
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Achat unique et restauration | Transaction et habilitation, comme toute app payante |
 | Fournisseur plantages optionnel | Plantages tant que reporting activé | Données techniques, jamais coffre |
-| Connexion sociale optionnelle (Google, Apple) | Si choisie pour la surface profil | Fait de connexion et profil de base partagé |
 | Service de commande et de paiement (build monoposte) | Traite la commande, encaisse le paiement et enregistre l'habilitation | Métadonnées de commande et d'habilitation, comme pour tout achat direct ; jamais de données de coffre |
 | Point de terminaison de définition de mise à jour (build monoposte) | Sert la définition de l'écran de mise à jour | La requête de version ; jamais de données de coffre |
 
-**`DAT-07`** Connexion sociale optionnelle, surface compte/profil seulement. Coffre pleinement utilisable en invité ; aucune fonction coffre ne dépend d'un compte connecté.
+**`DAT-07`** Coffre pleinement utilisable en invité ; aucune fonction coffre ne dépend d'un compte connecté.
 
 **`DAT-08`** Aucun autre tiers au-delà des lignes ci-dessus. Pas de fournisseur d'analytique, de réseau publicitaire, de courtier de données, ni de sous-traitant traitant le contenu du coffre.
 

@@ -100,13 +100,11 @@ indebolisce il contenitore indipendentemente dal KDF.
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Elaborano l’acquisto una tantum e il restore | Dati transazione e entitlement, come per ogni app a pagamento |
 | Provider crash reporting opzionale | Riceve payload crash mentre il reporting è attivo (attivo di default; opt-out Impostazioni) | Dati tecnici crash, mai dati vault |
-| Provider social sign-in opzionali (Google, Apple) | Solo se l’utente sceglie quel sign-in per la superficie profilo | Il fatto del sign-in e il profilo base che il provider condivide |
 | Servizio di ordine e pagamento (build single-machine) | Elabora l’ordine, riscuote il pagamento e registra l’entitlement | Metadata di ordine ed entitlement, come per qualsiasi acquisto diretto; mai dati del vault |
 | Endpoint della definizione di aggiornamento (build single-machine) | Serve la definizione della schermata di aggiornamento | La query di versione; mai dati del vault |
 
-**`DAT-07`** Il social sign-in è opzionale e riguarda solo account e superficie profilo. Il vault
-funziona pienamente in modalità ospite e nessuna funzione vault dipende da un account connesso. Un utente
-che non si connette non invia nulla a un identity provider.
+**`DAT-07`** Il vault funziona pienamente in modalità ospite e nessuna funzione vault dipende da un
+account connesso.
 
 **`DAT-08`** Nessun’altra terza parte è coinvolta oltre alle righe precedenti. Nessun fornitore di
 analytics, rete pubblicitaria, intermediario di dati o sub-responsabile del trattamento sul

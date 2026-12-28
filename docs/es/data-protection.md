@@ -100,13 +100,11 @@ frase de contraseña débil debilita el contenedor con independencia del KDF.
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Procesar la compra única y la restauración | Datos de transacción y titularidad, como para cualquier app de pago |
 | Proveedor opcional de informes de fallos | Recibe cargas útiles de fallos mientras los informes están habilitados (activado por defecto; exclusión voluntaria en Ajustes) | Datos técnicos de fallos, nunca datos de bóveda |
-| Proveedores opcionales de inicio de sesión social (Google, Apple) | Solo si el usuario elige ese inicio de sesión para la superficie del perfil | El hecho de iniciar sesión y el perfil básico que comparte el proveedor |
 | Servicio de pedidos y pagos (compilación de máquina única) | Procesa el pedido, cobra el pago y registra la titularidad | Metadatos de pedido y titularidad, como para cualquier compra directa; nunca datos de la bóveda |
 | Endpoint de definición de actualizaciones (compilación de máquina única) | Sirve la definición de la pantalla de actualización | La consulta de versión; nunca datos de la bóveda |
 
-**`DAT-07`** El inicio de sesión social es opcional y solo afecta a la superficie de cuenta y perfil. La
-bóveda funciona completamente en modo invitado y ninguna función de la bóveda depende de una cuenta iniciada. Un usuario que
-nunca inicia sesión no envía nada a un proveedor de identidad.
+**`DAT-07`** La bóveda funciona completamente en modo invitado y ninguna función de la bóveda depende
+de una cuenta iniciada.
 
 **`DAT-08`** Ningún otro tercero está involucrado más allá de las filas anteriores. No hay proveedor de analítica,
 red publicitaria, intermediario de datos ni subencargado que maneje el contenido de la bóveda.

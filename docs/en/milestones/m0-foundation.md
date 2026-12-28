@@ -6,13 +6,13 @@
 | **Status** | Shipped |
 | **Depends on** | — |
 | **Unlocks** | M1, M2, M3 |
-| **Theme** | A local-first, cross-platform password manager with a one-time store unlock |
+| **Theme** | A local-first, cross-platform vault with a one-time store unlock |
 
 ---
 
 ## 1. Goal
 
-Ship a usable password manager on Windows, macOS, iOS, and Android where the vault is local, secrets are encrypted at rest, and the paid unlock is a one-time store purchase rather than a subscription or an account.
+Ship a usable local vault on Windows, macOS, iOS, and Android where the vault is local, secrets are encrypted at rest, and the paid unlock is a one-time store purchase rather than a subscription or an account.
 
 M0 is the baseline that later security milestones harden. Several of its shortcuts are the reason M1–M4 exist.
 
@@ -22,8 +22,8 @@ M0 is the baseline that later security milestones harden. Several of its shortcu
 
 The product needed a working shell before it could justify a security architecture:
 
-- Five platforms with different input, packaging, and store rules.
-- A vault usable without an account, with optional social sign-in.
+- Four platforms with different input, packaging, and store rules.
+- A vault with no account system: install and use directly, with no sign-in or remote profile.
 - A paid unlock that works offline and survives reinstall without a licence server.
 - A data model simple enough to ship: categories of login entries.
 
@@ -61,15 +61,15 @@ inside its category, and its length is bounded.
 
 | Area | Behaviour |
 |------|-----------|
-| Vault | Categories, add / edit / delete, move between categories, unique titles |
+| Vault | Categories, login entries, add / edit / delete, move between categories, unique titles |
 | Generator | Adjustable length and character sets, strength indicator, copy |
 | Security | Score plus weak / reused / old password list, drill into the entry |
 | Search | Multi-term matching with quoted phrases |
 | Backup | JSON export and merge by updated time |
 | Lock | PIN lock screen, optional biometrics, auto-lock, manual lock |
-| Accounts | Email, Google, Apple, guest mode |
-| Settings | Language, theme, clipboard behaviour, data management |
-| Profile | Account and usage information |
+| Account system | None: the vault opens directly, with no sign-in or remote profile |
+| Settings | Language, theme, clipboard settings, data management |
+| Profile | Local usage information and purchase restoration; no account login |
 
 ### 3.5 Paid unlock
 
@@ -88,10 +88,10 @@ inside its category, and its length is bounded.
 ## 4. Decisions that survived M0
 
 1. **Local-only vault.** No server stores the vault or the key.
-2. **Category → entry model.** Still the account store in M5; other record types get their own stores.
+2. **Category → entry model.** Still the login-entry (account) store; vault entry types added in 2.3.8 share the store with their own fields, and other record types get their own stores.
 3. **Per-secret authenticated encryption.** Still the primitive in every later milestone.
 4. **One-time store unlock.** Unchanged; only the entitlement state machine was hardened.
-5. **Account-free use.** Guest mode remains a first-class path.
+5. **No account system.** The vault opens directly, with no sign-in, social login, or remote profile.
 6. **Unique title per category.** Still enforced by the encrypted database in M3.
 7. **13 languages.** Every later feature adds strings to all of them.
 

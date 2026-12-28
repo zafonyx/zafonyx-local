@@ -115,6 +115,9 @@ and generator pages rather than taking a bottom-bar slot of its own.
 - An in-app support channel.
 - **2.2.6 — product rename.** The user-facing name changed. Package identity was preserved so
   updates keep vault data and purchases.
+- **2.3.3 — clipboard controls.** Armed delivery protects automatic copy on Windows without
+  writing the clipboard; clipboard lifetimes are bounded per copy kind, and a clipboard-off switch
+  stops copying; quick search learns which entry types and identifiers to hide.
 
 ---
 

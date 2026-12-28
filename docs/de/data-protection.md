@@ -87,11 +87,10 @@ Zahlungs-API und eine Geräte-Berechtigungsprüfung. Nichts anderes verlässt da
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Einmalkauf und Wiederherstellung | Transaktion und Berechtigung wie jede kostenpflichtige App |
 | Optionaler Crash-Anbieter | Crashes solange Reporting an | Technische Daten, nie Tresor |
-| Optionaler Social Login (Google, Apple) | Wenn für Profil-Oberfläche gewählt | Login-Fakt und Basisprofil |
 | Bestell- und Zahlungsdienst (Single-Machine-Build) | Verarbeitet die Bestellung, nimmt Zahlung an und erfasst die Berechtigung | Bestell- und Berechtigungsmetadaten wie bei jedem Direktkauf; niemals Tresordaten |
 | Update-Definitions-Endpunkt (Single-Machine-Build) | Liefert die Definition des Update-Bildschirms | Die Versionsabfrage; niemals Tresordaten |
 
-**`DAT-07`** Social Login optional, nur Konto-/Profil-Oberfläche. Tresor voll nutzbar als Gast; keine Tresorfunktion hängt von angemeldetem Konto ab.
+**`DAT-07`** Tresor voll nutzbar als Gast; keine Tresorfunktion hängt von angemeldetem Konto ab.
 
 **`DAT-08`** Keine weiteren Dritten über die Zeilen oben hinaus. Keine Analytics, Werbung, Datenbroker oder Subprozessoren für Tresorinhalt.
 

@@ -76,11 +76,10 @@ Existem sete caminhos: ações iniciadas pelo usuário (exportação de backup, 
 |-------|------|---------------|
 | Apple App Store, Google Play, Microsoft Store | Processam a compra única e a restauração | Dados de transação e direito de compra, como para qualquer aplicativo pago |
 | Provedor opcional de relatórios de falhas | Recebe cargas de falhas enquanto o relatório está ativado (ativado por padrão; desativação nas Configurações) | Dados técnicos de falha, nunca dados do cofre |
-| Provedores opcionais de login social (Google, Apple) | Apenas se o usuário escolher esse login para a superfície de perfil | O fato de um login e o perfil básico que o provedor compartilha |
 | Serviço de pedido e pagamento (build de máquina única) | Processa o pedido, recebe o pagamento e registra o direito | Metadados de pedido e direito, como em qualquer compra direta; nunca dados do cofre |
 | Endpoint de definição de atualização (build de máquina única) | Serve a definição da tela de atualização | A consulta de versão; nunca dados do cofre |
 
-**`DAT-07`** O login social é opcional e afeta apenas a superfície de conta e perfil. O cofre funciona plenamente em modo convidado, e nenhuma função do cofre depende de uma conta conectada. Um usuário que nunca faz login não envia nada a um provedor de identidade.
+**`DAT-07`** O cofre funciona plenamente em modo convidado, e nenhuma função do cofre depende de uma conta conectada.
 
 **`DAT-08`** Nenhum outro terceiro está envolvido além das linhas acima. Não há fornecedor de análise, nenhuma rede de publicidade, nenhum corretor de dados e nenhum suboperador tratando conteúdo do cofre.
 

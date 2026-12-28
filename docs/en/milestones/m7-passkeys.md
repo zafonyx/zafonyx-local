@@ -25,7 +25,7 @@ syncs passkeys; it does not create or sign in for a site.
 ## 2. Problem
 
 Before 2.4.0 the vault stored passwords, authenticator codes, and entry types but not WebAuthn
-credentials. As services move to passkeys, a password manager that cannot hold one becomes a
+credentials. As services move to passkeys, a vault that cannot hold one becomes a
 partial record of a user's accounts.
 
 A passkey is not a password or an authenticator seed:
@@ -82,7 +82,7 @@ Key rules:
 | iOS / iPadOS | System credential provider on iOS/iPadOS 17 or later, enabled in Settings → General → AutoFill & Passwords. Browsers use the system sheet, so Zafonyx Local can be picked there. Face ID, Touch ID, or the device passcode unlocks a request |
 | Android | Credential provider on Android 14 or later; Zafonyx Local can be chosen as a credential provider for apps and Chrome. Older Android versions store and sync passkeys without acting as a provider |
 
-No platform-authenticator integration is claimed for Linux (planned) or visionOS. On Linux,
+No platform-authenticator integration is claimed for Linux (planned). On Linux,
 passkeys are stored and synced only.
 
 **Standards work:** WebAuthn Level 2 or later, COSE key encoding, CBOR, and ES256 over P-256 keys,
@@ -187,7 +187,7 @@ separate cloud passkey sync service, and a local WebAuthn daemon.
 | Risk | Status |
 |------|--------|
 | OS authenticator APIs differ per platform and require provider registration | Shipped per platform; the app-facing interface stays narrow |
-| No platform-authenticator integration on Linux (planned) or visionOS | Known gap; platform-authenticator integration is not claimed on either, and Linux stores and syncs passkeys only |
+| No platform-authenticator integration on Linux (planned) | Known gap; platform-authenticator integration is not claimed there, and Linux stores and syncs passkeys only |
 | Attestation is `none` | Accepted; a relying party that requires attestation is not supported |
 | Passkeys are high-value and hard to back up | Included in the sealed backup and transfer from day one |
 | Signing requires an unlocked vault | Presence gate before signing; the vault key is never kept in a long-lived plaintext buffer |

@@ -29,9 +29,13 @@ wrapping key inside the platform security boundary (non-exportable)
         ▼
 wrapped vault key  ──►  vault key (32 bytes, only in memory, only after presence)
                               ├── per-secret authenticated encryption
-                              │     passwords · authenticator secrets · card secrets
-                              │     crypto recovery material · passkey private keys
-                              └── purpose-derived keys ──► database key
+                              │     passwords · authenticator secrets
+                              │     passkey private keys · SSH private keys
+                              │     API key secrets · key-pair private keys
+                              │     card secrets · crypto recovery material
+                              └── purpose-derived keys
+                                      ├── database key
+                                      └── local Autofill copy key (Apple)
 ```
 
 | Key | Size | Where it rests | Lifetime | Protects |
@@ -72,8 +76,10 @@ purpose alone, so exposure of one derived key does not expose the vault key. See
 | Encrypted relational store | SQLCipher over SQLite, keyed by the database key | Build refuses to open an unencrypted store | — | `CRY-11` |
 | Randomness | OS CSPRNG | Every key, nonce, token, and session PIN | — | `CRY-12` |
 
-**`CRY-04`** Every secret record is individually authenticated-encrypted under the vault key with a
-fresh random nonce. A nonce is never reused under the same key.
+**`CRY-04`** Every secret record — including login passwords, authenticator secrets, passkey
+private keys, SSH private keys, API key secrets, and the private keys of key pairs — is
+individually authenticated-encrypted under the vault key with a fresh random nonce. A nonce is
+never reused under the same key.
 
 **`CRY-05`** A backup passphrase is stretched with a memory-hard KDF whose declared parameters are
 read from the container and bounds-checked *before* the KDF runs, so a crafted file cannot
@@ -127,17 +133,17 @@ a security chip but cannot complete the operation is treated as not having one.
 
 | Platform | Best available tier |
 |----------|---------------------|
-| Windows | Chip-backed where present (A/B/C), OS keystore otherwise (D), PIN wrap as the floor (E) |
-| macOS, iOS, visionOS | Chip-backed, released after a device-credential prompt (A/B) |
-| Android | Hardware-backed storage where present (A/B/C), PIN wrap on emulators and devices without it (E) |
+| Windows | TPM 2.0 with Windows Hello where present (A/B/C), OS keystore otherwise (D), PIN wrap as the floor (E) |
+| macOS, iOS | Secure Enclave, released after a device-credential prompt (A/B) |
+| Android | Android Keystore / StrongBox where present (A/B/C), PIN wrap on emulators and devices without it (E) |
 | Linux (planned) | OS keystore (D) with PIN wrap as the floor (E); a chip-backed tier is planned |
 
 **`CRY-13`** On every platform where tier A, B, or C is in use, a process running as the logged-in
 user cannot obtain the vault key from disk without the user approving a release.
 
-**`CRY-14`** The "hardware-sealed" claim applies to Windows, macOS, iOS, visionOS, and Android
-only. On Linux, once it ships, the vault key is protected by OS secure storage, and a copied
-app-data folder is not useless to the same user there. This limit is repeated wherever the claim
+**`CRY-14`** The "hardware-sealed" claim applies to Windows, macOS, iOS, and Android only. On
+Linux, once it ships, the vault key is protected by OS secure storage, and a copied app-data
+folder is not useless to the same user there. This limit is repeated wherever the claim
 appears.
 
 Full tier behaviour, session lifetime, and PIN handling: [M2](milestones/m2-hardware-root-of-trust.md).
@@ -152,6 +158,15 @@ inside the vault flow, so it cannot survive until garbage collection or into a c
 
 **`CRY-16`** Decrypted secret material is never written to a log, a crash report, a diagnostic
 file, or a network body. Only lifecycle and error metadata is logged.
+
+**`CRY-18`** SSH agent signing releases an SSH private key only for the signing operation, after
+per-request approval. The key is used only to sign and is cleared from working memory
+immediately after; it never leaves the vault as plaintext. Optional host targets on the SSH entry
+limit which hosts may receive that key.
+
+**`CRY-19`** Where the Apple Autofill extension keeps a local copy of login records, that copy is
+sealed under a purpose-derived key, holds only the fields needed to offer and fill a login, and
+is cleared when the vault locks or Autofill is turned off.
 
 Residual gaps in this area — input-method text, paste paths, clipboard managers, and the absence
 of off-heap isolation — are listed in [open questions](open-questions.md#2-known-limitations)
@@ -216,6 +231,10 @@ validated, certified, or approved under that standard. See [assurance](assurance
 - **No forward secrecy for vault contents.** The vault key is long-lived by design; per-session
   ephemerality applies to transfer sessions only.
 - **No deniable encryption, and no hidden volume.** There is one vault and it is what it says.
+- **No verification-code Autofill.** Password Autofill fills login usernames and passwords only;
+  one-time codes stay in the built-in authenticator.
+- **No SSH agent on iOS or Android.** Those platforms store SSH key entries but do not run the
+  agent; the SSH agent ships on macOS and Windows only.
 
 ---
 
@@ -227,6 +246,7 @@ Derived from the shipped cryptographic behaviour of 2.0 through 2.4.1 as describ
 [M2](milestones/m2-hardware-root-of-trust.md),
 [M3](milestones/m3-encrypted-data-store.md), and
 [M4](milestones/m4-zero-trust-transfer.md), with
-[M7](milestones/m7-passkeys.md) for the passkey signature suite. Per-platform
+[M7](milestones/m7-passkeys.md) for the passkey signature suite, and the shipped 2.3.4 and
+2.3.8 features (Password Autofill, vault entry types, and SSH agent signing). Per-platform
 API choices, key-store item names, wire layouts, and exact cost parameters are withheld under the
 [disclosure model](documentation-set.md#disclosure-model).

@@ -16,7 +16,8 @@ the product's internals.
 ## 1. What this manual shows, and what it does not
 
 The product's claim is narrow and testable: there is no server that stores vault data, no product
-analytics, and no sync. Crash reporting is optional and can be turned off in Settings.
+analytics, and no cloud sync. Local-network sync and one-way share are device-to-device only.
+Crash reporting is optional and can be turned off in Settings.
 
 This manual lets you watch the network traffic attributed to the app process and compare what you
 see with that claim, on macOS or on Windows.
@@ -252,7 +253,7 @@ channel in [SECURITY.md](SECURITY.md).
 
 Which set applies depends on which build you run.
 
-### 8.1 Store (account) build
+### 8.1 Store build
 
 | Server name (`sni`) | Purpose | What it receives |
 |---------------------|---------|------------------|
@@ -279,8 +280,8 @@ values. A capture shows you the host either way.
 
 ### 8.3 Local network transfer (not a public server)
 
-Local network sync is peer-to-peer between two devices on the same local network
-(Ethernet or Wi-Fi). It does not contact any public server, so no server name appears in a
+Local network sync and one-way share are peer-to-peer between two devices on the same local
+network (Ethernet or Wi-Fi). They do not contact any public server, so no server name appears in a
 capture for this traffic — the peer is an address on the local subnet, not a public `sni`.
 
 The receiving device listens only while a sync or share pairing window is open, and only on the
