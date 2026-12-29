@@ -251,31 +251,33 @@ Um registro cujo `sni` é um dos nomes abaixo é tráfego esperado. Um registro 
 nome de servidor, atribuído ao processo do aplicativo, não é esperado e vale a pena ser relatado pelo
 canal em [SECURITY.md](SECURITY.md).
 
-Qual conjunto se aplica depende da build que você executa.
+A lista depende da versão que instalou. A versão de loja (conta) contacta apenas o servidor sentry.io, e apenas
+enquanto os relatórios de falhas estão ativos em Definições. A versão de máquina única contacta os quatro abaixo.
 
-### 8.1 Build da loja
-
-| Nome do servidor (`sni`) | Finalidade | O que recebe |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Relatório de falhas, apenas enquanto o relatório está ativado (Configurações, ativado por padrão) | Carga técnica de falha; nunca dados do cofre |
-
-Esse é o único nome de servidor que a build da loja contata.
-
-### 8.2 Build de máquina única
+### 8.1 Versão de loja (conta)
 
 | Nome do servidor (`sni`) | Finalidade | O que recebe |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Relatório de falhas, apenas enquanto o relatório está ativado | Carga técnica de falha; nunca dados do cofre |
-| `app.passwordsafevault.com` | Verificação de atualização e definição da tela de atualização | Uma consulta de versão; nenhum dado do cofre |
-| `api.circlecoin.me` | API de pedidos e pagamentos | Metadados de pedido e pagamento; nenhum dado do cofre |
-| `app.circlecoin.me` | Verificação de direito do dispositivo — se este dispositivo pagou | Uma consulta de direito do dispositivo; nenhum dado do cofre |
+| `o4512069812748288.ingest.us.sentry.io` | Relatórios de falhas, ativados por padrão, enviados apenas enquanto os mantiver ativos | Detalhes técnicos da falha; nunca o seu cofre |
 
-Nenhum deles recebe conteúdos do cofre, metadados de entradas ou a chave do cofre. Eles são o conjunto completo
-de nomes de servidor que a build de máquina única contata; qualquer outro é inesperado.
+Esse é o único nome de servidor que a versão de loja (conta) contata.
 
-O host de relatórios de falhas acima é publicado apenas por nome. Nada sobre a configuração cliente do aplicativo
-para esse serviço é publicado aqui — o modelo de divulgação em
-[documentation-set.md](documentation-set.md) retém detalhes de configuração e valores por dispositivo. Uma captura mostra o host de qualquer forma.
+### 8.2 Versão de máquina única
+
+| Nome do servidor (`sni`) | Finalidade | O que recebe |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Relatórios de falhas, ativados por padrão, enviados apenas enquanto os mantiver ativos | Detalhes técnicos da falha; nunca o seu cofre |
+| `app.passwordsafevault.com` | Verificação de atualizações, para saber se existe uma versão mais recente | Sem dados do cofre |
+| `api.circlecoin.me` | Encomendas e pagamentos, com os detalhes da sua compra | Sem dados do cofre |
+| `app.circlecoin.me` | Verificação de licença, para confirmar que este dispositivo já pagou | Sem dados do cofre |
+
+A versão de loja contacta apenas o servidor sentry.io; a de máquina única contacta os quatro. Nenhum deles
+recebe o seu cofre, os títulos das entradas ou a chave do cofre. Se aparecer algo diferente em nome da aplicação,
+diga-nos através do canal em [SECURITY.md](SECURITY.md).
+
+O servidor de relatórios de falhas é publicado apenas pelo nome. Nada sobre a configuração da aplicação para
+esse serviço é publicado — o modelo de divulgação em [documentation-set.md](documentation-set.md) retém
+detalhes de configuração e valores por dispositivo. Uma captura mostra-lhe o servidor de qualquer forma.
 
 ### 8.3 Transferência em rede local (não é um servidor público)
 
@@ -331,7 +333,7 @@ evidência sobre o aplicativo de nenhuma forma.
   agendamento que você não acionou fica fora dela.
 - **Uma conexão a uma loja de plataforma é esperada onde a plataforma exige uma.** O direito
   é verificado contra a loja que o emitiu, como descrito em
-  [proteção de dados](data-protection.md). A build de máquina única verifica adicionalmente
+  [proteção de dados](data-protection.md). A versão de máquina única verifica adicionalmente
   direito e atualizações contra seus próprios endpoints, listados em §8.2.
 - **O relatório de falhas é controlado pelo usuário.** Se você o ativou, uma falha pode produzir uma conexão
   que uma sessão limpa não produziria.

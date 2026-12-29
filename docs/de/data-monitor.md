@@ -251,32 +251,34 @@ Ein Datensatz, dessen `sni` einer der untenstehenden Namen ist, ist erwarteter V
 anderen Servernamen, der dem App-Prozess zugeordnet ist, ist unerwartet und sollte über den Kanal in
 [SECURITY.md](SECURITY.md) gemeldet werden.
 
-Welche Menge gilt, hängt davon ab, welchen Build Sie ausführen.
+Die Liste hängt davon ab, welche Version Sie installiert haben. Die Store-Version (Konto) kontaktiert nur den
+sentry.io-Server, und nur solange Crash-Reporting in den Einstellungen aktiv ist. Die Single-Machine-Version
+kontaktiert alle vier unten.
 
-### 8.1 Store-Build
-
-| Servername (`sni`) | Zweck | Was er erhält |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crash-Reporting, nur solange Reporting aktiviert ist (Einstellungen, standardmäßig an) | Technischer Crash-Payload; niemals Tresordaten |
-
-Das ist der einzige Servername, den der Store-Build kontaktiert.
-
-### 8.2 Single-Machine-Build
+### 8.1 Store-Version (Konto)
 
 | Servername (`sni`) | Zweck | Was er erhält |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crash-Reporting, nur solange Reporting aktiviert ist | Technischer Crash-Payload; niemals Tresordaten |
-| `app.passwordsafevault.com` | Update-Prüfung und Definition des Update-Bildschirms | Eine Versionsabfrage; keine Tresordaten |
-| `api.circlecoin.me` | Bestell- und Zahlungs-API | Bestell- und Zahlungsmetadaten; keine Tresordaten |
-| `app.circlecoin.me` | Geräte-Berechtigungsprüfung — ob dieses Gerät bezahlt hat | Eine Geräte-Berechtigungsabfrage; keine Tresordaten |
+| `o4512069812748288.ingest.us.sentry.io` | Absturzberichte — standardmäßig aktiviert, nur gesendet, solange Sie sie eingeschaltet lassen | Technische Angaben zum Absturz; nie Ihr Tresor |
 
-Keiner davon erhält Tresorinhalte, Eintragsmetadaten oder den Tresorschlüssel. Sie sind die vollständige Menge der
-Servernamen, die der Single-Machine-Build kontaktiert; alles andere ist unerwartet.
+Das ist der einzige Servername, den die Store-Version (Konto) kontaktiert.
 
-Der oben genannte Crash-Reporting-Host wird nur namentlich veröffentlicht. Nichts über die Client-Konfiguration der
-App für diesen Dienst wird hier veröffentlicht — das Offenlegungsmodell in
-[documentation-set.md](documentation-set.md) hält Konfigurationsdetails und gerätespezifische Werte zurück. Eine
-Aufnahme zeigt Ihnen den Host so oder so.
+### 8.2 Single-Machine-Version
+
+| Servername (`sni`) | Zweck | Was er erhält |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Absturzberichte — standardmäßig aktiviert, nur gesendet, solange Sie sie eingeschaltet lassen | Technische Angaben zum Absturz; nie Ihr Tresor |
+| `app.passwordsafevault.com` | Update-Prüfung — fragt, ob es eine neuere Version gibt | Keine Tresordaten |
+| `api.circlecoin.me` | Bestellungen und Zahlungen — Ihre Kaufdaten | Keine Tresordaten |
+| `app.circlecoin.me` | Lizenzprüfung — bestätigt, dass dieses Gerät bezahlt hat | Keine Tresordaten |
+
+Die Store-Version kontaktiert nur den sentry.io-Server, die Single-Machine-Version alle vier. Keiner davon erhält
+Ihren Tresor, Ihre Eintragstitel oder Ihren Tresorschlüssel. Wenn etwas anderes unter dem Namen der App auftaucht,
+sagen Sie uns Bescheid über den Kanal in [SECURITY.md](SECURITY.md).
+
+Der Host für Absturzberichte wird nur namentlich veröffentlicht. Nichts über die Einrichtung der App für diesen
+Dienst wird veröffentlicht — das Offenlegungsmodell in [documentation-set.md](documentation-set.md) hält
+Konfigurationsdetails und gerätespezifische Werte zurück. Eine Aufnahme zeigt Ihnen den Host trotzdem.
 
 ### 8.3 Lokaler Netzwerktransfer (kein öffentlicher Server)
 
@@ -332,8 +334,8 @@ Richtungen kein Beleg über die App.
   ein Zeitplan, den Sie nicht ausgelöst haben, liegt außerhalb davon.
 - **Eine Verbindung zu einem Plattform-Store ist erwartet, wo die Plattform eine verlangt.** Die Berechtigung
   wird gegen den Store geprüft, der sie ausgestellt hat, wie in
-  [Datenschutz](data-protection.md) beschrieben. Der Single-Machine-Build prüft
-  Berechtigung und Updates zusätzlich gegen seine eigenen Endpunkte, aufgeführt in §8.2.
+  [Datenschutz](data-protection.md) beschrieben. Die Single-Machine-Version prüft
+  Berechtigung und Updates zusätzlich gegen ihre eigenen Endpunkte, aufgeführt in §8.2.
 - **Crash-Reporting wird vom Nutzer kontrolliert.** Wenn Sie es aktiviert haben, kann ein Crash eine Verbindung
   erzeugen, die eine saubere Session nicht erzeugen würde.
 - **Der Monitor ist nicht die App.** Die Zuordnung hängt davon ab, dass das Aufnahme-Werkzeug die Prozess-Tabelle

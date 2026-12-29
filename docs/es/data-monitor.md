@@ -252,33 +252,34 @@ Un registro cuyo `sni` es uno de los nombres de abajo es tráfico esperado. Un r
 nombre de servidor, atribuido al proceso de la app, no es esperado y conviene reportarlo a través del
 canal de [SECURITY.md](SECURITY.md).
 
-Qué conjunto aplica depende de la compilación que ejecute.
+La lista depende de la versión que instalaste. La versión de tienda (cuenta) se conecta solo al servidor de
+sentry.io, y solo mientras los informes de fallos están activados en Ajustes. La versión de máquina única se
+conecta a los cuatro de abajo.
 
-### 8.1 Compilación de tienda
-
-| Nombre de servidor (`sni`) | Propósito | Qué recibe |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Informes de fallos, solo mientras los informes están habilitados (Ajustes, activado por defecto) | Carga útil técnica de fallos; nunca datos de la bóveda |
-
-Ese es el único nombre de servidor que contacta la compilación de tienda.
-
-### 8.2 Compilación de máquina única
+### 8.1 Versión de tienda (cuenta)
 
 | Nombre de servidor (`sni`) | Propósito | Qué recibe |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Informes de fallos, solo mientras los informes están habilitados | Carga útil técnica de fallos; nunca datos de la bóveda |
-| `app.passwordsafevault.com` | Comprobación de actualizaciones y definición de la pantalla de actualización | Una consulta de versión; sin datos de la bóveda |
-| `api.circlecoin.me` | API de pedidos y pagos | Metadatos de pedido y pago; sin datos de la bóveda |
-| `app.circlecoin.me` | Comprobación de titularidad del dispositivo — si este dispositivo ha pagado | Una consulta de titularidad del dispositivo; sin datos de la bóveda |
+| `o4512069812748288.ingest.us.sentry.io` | Informes de fallos: activados de forma predeterminada, solo mientras los dejas activados | Detalles técnicos del fallo; nunca tu bóveda |
 
-Ninguno de ellos recibe contenido de la bóveda, metadatos de entradas ni la clave de bóveda. Son el
-conjunto completo de nombres de servidor que contacta la compilación de máquina única; cualquier otro es
-inesperado.
+Ese es el único nombre de servidor que contacta la versión de tienda (cuenta).
 
-El host de informes de fallos de arriba se publica solo por nombre. Nada sobre la configuración
-cliente de la app para ese servicio se publica aquí: el modelo de divulgación de
-[documentation-set.md](documentation-set.md) retiene el detalle de configuración y los valores por
-dispositivo. Una captura le muestra el host en cualquier caso.
+### 8.2 Versión de máquina única
+
+| Nombre de servidor (`sni`) | Propósito | Qué recibe |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Informes de fallos: activados de forma predeterminada, solo mientras los dejas activados | Detalles técnicos del fallo; nunca tu bóveda |
+| `app.passwordsafevault.com` | Comprobación de actualizaciones: pregunta si hay una versión más nueva | Sin datos de la bóveda |
+| `api.circlecoin.me` | Pedidos y pagos: los datos de tu compra | Sin datos de la bóveda |
+| `app.circlecoin.me` | Comprobación de licencia: confirma que este dispositivo ha pagado | Sin datos de la bóveda |
+
+La versión de tienda solo se conecta al servidor de sentry.io; la de máquina única, a los cuatro. Ninguno
+recibe tu bóveda, los títulos de tus entradas ni tu clave de bóveda. Si aparece algo más con el nombre de la
+app, dínoslo a través del canal de [SECURITY.md](SECURITY.md).
+
+El servidor de informes de fallos se publica solo por su nombre. No se publica nada sobre la configuración de
+la app para ese servicio — el modelo de divulgación de [documentation-set.md](documentation-set.md) retiene el
+detalle de configuración y los valores por dispositivo. Una captura te muestra el servidor de todos modos.
 
 ### 8.3 Transferencia en red local (no es un servidor público)
 
@@ -334,7 +335,7 @@ prueba sobre la app en ningún sentido.
   calendario que usted no activó queda fuera de ella.
 - **Una conexión a una tienda de plataforma es esperada donde la plataforma la exige.** La titularidad
   se comprueba contra la tienda que la emitió, como se describe en
-  [protección de datos](data-protection.md). La compilación de máquina única comprueba además la
+  [protección de datos](data-protection.md). La versión de máquina única comprueba además la
   titularidad y las actualizaciones contra sus propios endpoints, listados en §8.2.
 - **Los informes de fallos los controla el usuario.** Si los habilitó, un fallo puede producir una conexión
   que una sesión limpia no produciría.

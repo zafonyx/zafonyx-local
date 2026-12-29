@@ -251,32 +251,34 @@ Un enregistrement dont le `sni` est l'un des noms ci-dessous correspond à un tr
 tout autre nom de serveur, attribué au processus de l'application, n'est pas attendu et mérite d'être signalé via le
 canal de [SECURITY.md](SECURITY.md).
 
-L'ensemble applicable dépend de la build que vous exécutez.
+La liste dépend de la version que vous avez installée. La version boutique (compte) contacte uniquement le serveur
+sentry.io, et uniquement tant que les rapports de plantage sont activés dans Réglages. La version monoposte
+contacte les quatre ci-dessous.
 
-### 8.1 Build boutique
-
-| Nom de serveur (`sni`) | Rôle | Reçoit |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Rapports de plantage, uniquement tant que les rapports sont activés (Réglages, activés par défaut) | Charge utile technique de plantage ; jamais de données de coffre |
-
-C'est le seul nom de serveur que la build boutique contacte.
-
-### 8.2 Build monoposte
+### 8.1 Version boutique (compte)
 
 | Nom de serveur (`sni`) | Rôle | Reçoit |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Rapports de plantage, uniquement tant que les rapports sont activés | Charge utile technique de plantage ; jamais de données de coffre |
-| `app.passwordsafevault.com` | Vérification de mise à jour et définition de l'écran de mise à jour | Une requête de version ; aucune donnée de coffre |
-| `api.circlecoin.me` | API de commande et de paiement | Métadonnées de commande et de paiement ; aucune donnée de coffre |
-| `app.circlecoin.me` | Vérification d'habilitation de l'appareil — si cet appareil a payé | Une requête d'habilitation d'appareil ; aucune donnée de coffre |
+| `o4512069812748288.ingest.us.sentry.io` | Rapports de plantage : activés par défaut, envoyés uniquement tant que vous les laissez activés | Détails techniques du plantage ; jamais votre coffre |
 
-Aucun d'eux ne reçoit le contenu du coffre, les métadonnées des entrées ni la clé du coffre. Ils constituent l'ensemble
-complet des noms de serveur que la build monoposte contacte ; tout autre est inattendu.
+C'est le seul nom de serveur que la version boutique (compte) contacte.
 
-L'hôte de rapports de plantage ci-dessus est publié par son nom seulement. Rien de la configuration client de
-l'application pour ce service n'est publié ici — le modèle de divulgation dans
-[documentation-set.md](documentation-set.md) retient le détail de configuration et les valeurs par appareil.
-Une capture vous montre l'hôte dans tous les cas.
+### 8.2 Version monoposte
+
+| Nom de serveur (`sni`) | Rôle | Reçoit |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Rapports de plantage : activés par défaut, envoyés uniquement tant que vous les laissez activés | Détails techniques du plantage ; jamais votre coffre |
+| `app.passwordsafevault.com` | Vérification des mises à jour : demande s’il existe une version plus récente | Aucune donnée du coffre |
+| `api.circlecoin.me` | Commandes et paiements : les détails de votre achat | Aucune donnée du coffre |
+| `app.circlecoin.me` | Vérification de licence : confirme que cet appareil a payé | Aucune donnée du coffre |
+
+La version boutique ne contacte que le serveur sentry.io ; la version monoposte contacte les quatre. Aucun ne
+reçoit votre coffre, les titres de vos entrées ni la clé du coffre. Si autre chose apparaît au nom de
+l’application, dites-le-nous via le canal de [SECURITY.md](SECURITY.md).
+
+L’hôte des rapports de plantage est publié par son nom seulement. Rien sur la configuration de l’application pour
+ce service n’est publié — le modèle de divulgation dans [documentation-set.md](documentation-set.md) retient le
+détail de configuration et les valeurs par appareil. Une capture vous montre l’hôte quoi qu’il en soit.
 
 ### 8.3 Transfert sur réseau local (pas un serveur public)
 
@@ -332,7 +334,7 @@ concernant l'application dans un sens ou dans l'autre.
   calendrier que vous n'avez pas déclenché tombe en dehors.
 - **Une connexion à une boutique de plateforme est attendue là où la plateforme en exige une.** L'habilitation
   est vérifiée auprès de la boutique qui l'a émise, comme décrit dans
-  [protection des données](data-protection.md). La build monoposte vérifie en plus l'habilitation et les mises à jour
+  [protection des données](data-protection.md). La version monoposte vérifie en plus l'habilitation et les mises à jour
   auprès de ses propres points de terminaison, listés au §8.2.
 - **Les rapports de plantage sont contrôlés par l'utilisateur.** Si vous les avez activés, un plantage peut produire une connexion
   qu'une session propre ne produirait pas.

@@ -254,33 +254,34 @@ Un record il cui `sni` è uno dei nomi seguenti è traffico atteso. Un record co
 nome server, attribuito al processo dell’app, non è atteso e merita di essere segnalato tramite il
 canale in [SECURITY.md](SECURITY.md).
 
-Quale insieme si applica dipende dalla build che eseguite.
+La lista dipende dalla versione che hai installato. La versione Store (account) contatta solo il server
+sentry.io, e solo mentre il crash reporting è attivo in Impostazioni. La versione single-machine contatta
+tutti e quattro qui sotto.
 
-### 8.1 Build Store
-
-| Nome server (`sni`) | Scopo | Cosa riceve |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crash reporting, solo mentre il reporting è abilitato (Impostazioni, attivo di default) | Payload tecnico di crash; mai dati del vault |
-
-Questo è l’unico nome server contattato dalla build store.
-
-### 8.2 Build single-machine
+### 8.1 Versione Store (account)
 
 | Nome server (`sni`) | Scopo | Cosa riceve |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crash reporting, solo mentre il reporting è abilitato | Payload tecnico di crash; mai dati del vault |
-| `app.passwordsafevault.com` | Controllo aggiornamenti e definizione della schermata di aggiornamento | Una query di versione; nessun dato del vault |
-| `api.circlecoin.me` | API di ordine e pagamento | Metadata di ordine e pagamento; nessun dato del vault |
-| `app.circlecoin.me` | Controllo di entitlement del dispositivo — se questo dispositivo ha pagato | Una query di entitlement del dispositivo; nessun dato del vault |
+| `o4512069812748288.ingest.us.sentry.io` | Segnalazioni di crash, attive per impostazione predefinita, inviate solo se le lasci attive | Dettagli tecnici del crash; mai il tuo vault |
 
-Nessuno di questi riceve contenuti del vault, metadata delle voci o la chiave del vault. Sono
-l’insieme completo dei nomi server contattati dalla build single-machine; qualsiasi altro è
-inatteso.
+Questo è l’unico nome server contattato dalla versione Store (account).
 
-L’host di crash reporting sopra è pubblicato solo per nome. Nulla della configurazione client
-dell’app per quel servizio è pubblicato qui — il modello di disclosure in
-[documentation-set.md](documentation-set.md) trattiene dettagli di configurazione e valori per
-dispositivo. Una cattura vi mostra comunque l’host.
+### 8.2 Versione single-machine
+
+| Nome server (`sni`) | Scopo | Cosa riceve |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Segnalazioni di crash, attive per impostazione predefinita, inviate solo se le lasci attive | Dettagli tecnici del crash; mai il tuo vault |
+| `app.passwordsafevault.com` | Controllo aggiornamenti, per sapere se esiste una versione più recente | Nessun dato del vault |
+| `api.circlecoin.me` | Ordini e pagamenti, con i dettagli del tuo acquisto | Nessun dato del vault |
+| `app.circlecoin.me` | Controllo della licenza, per confermare che questo dispositivo ha pagato | Nessun dato del vault |
+
+La versione Store contatta solo il server sentry.io; la versione single-machine li contatta tutti e quattro.
+Nessuno di loro riceve il tuo vault, i titoli delle voci o la chiave del vault. Se compare qualcos’altro a nome
+dell’app, segnalacelo tramite il canale in [SECURITY.md](SECURITY.md).
+
+L’host delle segnalazioni di crash è pubblicato solo per nome. Nulla sulla configurazione dell’app per quel
+servizio viene pubblicato — il modello di disclosure in [documentation-set.md](documentation-set.md) trattiene
+dettagli di configurazione e valori per dispositivo. Una cattura ti mostra comunque l’host.
 
 ### 8.3 Trasferimento sulla rete locale (non un server pubblico)
 
@@ -338,7 +339,7 @@ prova né a favore né contro l’app.
   finestra; una pianificazione che non avete avviato cade fuori.
 - **Una connessione a uno store di piattaforma è attesa dove la piattaforma la richiede.**
   L’entitlement è verificato con lo store che l’ha emesso, come descritto in
-  [protezione dei dati](data-protection.md). La build single-machine verifica inoltre entitlement e
+  [protezione dei dati](data-protection.md). La versione single-machine verifica inoltre entitlement e
   aggiornamenti con i propri endpoint, elencati nel §8.2.
 - **Il crash reporting è controllato dall’utente.** Se l’avete abilitato, un crash può produrre una
   connessione che una sessione pulita non produrrebbe.

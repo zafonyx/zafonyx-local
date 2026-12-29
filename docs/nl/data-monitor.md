@@ -254,32 +254,34 @@ Een record waarvan de `sni` een van de onderstaande namen is, is verwacht verkee
 een andere servernaam, toegeschreven aan het app-proces, is onverwacht en is het melden waard via
 het kanaal in [SECURITY.md](SECURITY.md).
 
-Welke set van toepassing is, hangt af van de build die je draait.
+De lijst hangt af van de versie die u hebt geïnstalleerd. De store-versie (account) benadert alleen de
+sentry.io-server, en alleen terwijl crashrapportage aanstaat in Instellingen. De single-machine-versie benadert
+alle vier hieronder.
 
-### 8.1 Store-build
-
-| Servernaam (`sni`) | Doel | Wat het ontvangt |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crashrapportage, alleen terwijl rapportage is ingeschakeld (Instellingen, standaard aan) | Technische crashpayload; nooit kluisgegevens |
-
-Dat is de enige servernaam die de store-build benadert.
-
-### 8.2 Single-machine-build
+### 8.1 Store-versie (account)
 
 | Servernaam (`sni`) | Doel | Wat het ontvangt |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crashrapportage, alleen terwijl rapportage is ingeschakeld | Technische crashpayload; nooit kluisgegevens |
-| `app.passwordsafevault.com` | Updatecontrole en definitie van het updatescherm | Een versiequery; geen kluisgegevens |
-| `api.circlecoin.me` | Bestel- en betalings-API | Bestel- en betalingsmetadata; geen kluisgegevens |
-| `app.circlecoin.me` | Controle van het aankooprecht van het apparaat — of dit apparaat heeft betaald | Een query over het aankooprecht van het apparaat; geen kluisgegevens |
+| `o4512069812748288.ingest.us.sentry.io` | Crashrapportage, standaard aan, alleen verstuurd zolang u die aan laat staan | Technische details van de crash; nooit uw kluis |
 
-Geen van deze ontvangt kluisinhoud, itemmetadata of de kluissleutel. Ze vormen de volledige set
-servernamen die de single-machine-build benadert; al het andere is onverwacht.
+Dat is de enige servernaam die de store-versie (account) benadert.
 
-De crashrapportagehost hierboven wordt alleen bij naam gepubliceerd. Niets over de
-clientconfiguratie van de app voor die dienst wordt hier gepubliceerd — het openbaarmakingsmodel in
-[documentation-set.md](documentation-set.md) houdt configuratiedetails en waarden per apparaat
-achter. Een capture toont je de host hoe dan ook.
+### 8.2 Single-machine-versie
+
+| Servernaam (`sni`) | Doel | Wat het ontvangt |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Crashrapportage, standaard aan, alleen verstuurd zolang u die aan laat staan | Technische details van de crash; nooit uw kluis |
+| `app.passwordsafevault.com` | Updatecontrole, om te zien of er een nieuwere versie is | Geen kluisgegevens |
+| `api.circlecoin.me` | Bestellingen en betalingen, met uw aankoopgegevens | Geen kluisgegevens |
+| `app.circlecoin.me` | Licentiecontrole, om te bevestigen dat dit apparaat heeft betaald | Geen kluisgegevens |
+
+De store-versie benadert alleen de sentry.io-server; de single-machine-versie benadert alle vier. Geen van
+hen ontvangt ooit uw kluis, uw itemtitels of uw kluissleutel. Als er iets anders onder de naam van de app
+opduikt, laat het ons weten via het kanaal in [SECURITY.md](SECURITY.md).
+
+De host voor crashrapportage wordt alleen bij naam bekendgemaakt. Niets over de instelling van de app voor die
+dienst wordt bekendgemaakt — het openbaarmakingsmodel in [documentation-set.md](documentation-set.md) houdt
+configuratiedetails en waarden per apparaat achter. Een opname toont u de host hoe dan ook.
 
 ### 8.3 Lokaal netwerktransport (geen openbare server)
 
@@ -336,8 +338,8 @@ een naam — en vormen in geen van beide richtingen bewijs over de app.
   venster; een schema dat je niet hebt geactiveerd valt erbuiten.
 - **Een verbinding met een platformstore is verwacht waar het platform er een vereist.** Het
   aankooprecht wordt gecontroleerd tegen de store die het heeft uitgegeven, zoals beschreven in
-  [gegevensbescherming](data-protection.md). De single-machine-build controleert daarnaast
-  aankooprecht en updates tegen zijn eigen endpoints, vermeld in §8.2.
+  [gegevensbescherming](data-protection.md). De single-machine-versie controleert daarnaast
+  aankooprecht en updates tegen haar eigen endpoints, vermeld in §8.2.
 - **Crashrapportage wordt door de gebruiker beheerd.** Als je deze hebt ingeschakeld, kan een crash
   een verbinding opleveren die een schone sessie niet zou hebben.
 - **De monitor is niet de app.** De toeschrijving hangt af van de capture-tool die de procestabel
