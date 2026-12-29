@@ -251,32 +251,35 @@ A record whose `sni` is one of the names below is expected traffic. A record wit
 server name, attributed to the app process, is not expected and is worth reporting through the
 channel in [SECURITY.md](SECURITY.md).
 
-Which set applies depends on which build you run.
+The list depends on which version you installed. The store (account) version contacts only the
+sentry.io server, and only while crash reports are on in Settings. The single-machine version
+contacts all four below.
 
-### 8.1 Store build
-
-| Server name (`sni`) | Purpose | What it receives |
-|---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crash reporting, only while reporting is enabled (Settings, default on) | Technical crash payload; never vault data |
-
-That is the only server name the store build contacts.
-
-### 8.2 Single-machine build
+### 8.1 Store (account) version
 
 | Server name (`sni`) | Purpose | What it receives |
 |---------------------|---------|------------------|
-| `o4512069812748288.ingest.us.sentry.io` | Crash reporting, only while reporting is enabled | Technical crash payload; never vault data |
-| `app.passwordsafevault.com` | Update check and update-screen definition | A version query; no vault data |
-| `api.circlecoin.me` | Order and payment API | Order and payment metadata; no vault data |
-| `app.circlecoin.me` | Device entitlement check — whether this device has paid | A device-entitlement query; no vault data |
+| `o4512069812748288.ingest.us.sentry.io` | Crash reports, on by default, sent only while you leave them on | Technical details of the crash; never your vault |
 
-None of these receives vault contents, entry metadata, or the vault key. They are the complete
-set of server names the single-machine build contacts; anything else is unexpected.
+That is the only server name the store (account) version contacts.
 
-The crash-reporting host above is published by name only. Nothing about the app's client
-configuration for that service is published here — the disclosure model in
-[documentation-set.md](documentation-set.md) withholds configuration detail and per-device
-values. A capture shows you the host either way.
+### 8.2 Single-machine version
+
+| Server name (`sni`) | Purpose | What it receives |
+|---------------------|---------|------------------|
+| `o4512069812748288.ingest.us.sentry.io` | Crash reports, on by default, sent only while you leave them on | Technical details of the crash; never your vault |
+| `app.passwordsafevault.com` | Update check, to see whether a newer version is out | No vault data |
+| `api.circlecoin.me` | Orders and payments, carrying your purchase details | No vault data |
+| `app.circlecoin.me` | License check, confirming this device has paid | No vault data |
+
+The store version contacts only the sentry.io server; the single-machine version contacts all
+four. None of them ever receives your vault, your entry titles or your vault key. If something
+else shows up under the app's name, tell us through the channel in
+[SECURITY.md](SECURITY.md).
+
+The crash-reporting host is published by name only. Nothing about the app's setup for that
+service is published — the disclosure model in [documentation-set.md](documentation-set.md)
+withholds configuration detail and per-device values. A capture shows you the host either way.
 
 ### 8.3 Local network transfer (not a public server)
 
@@ -332,7 +335,7 @@ evidence about the app either way.
   schedule you did not trigger falls outside it.
 - **A connection to a platform store is expected where the platform requires one.** Entitlement
   is checked against the store that issued it, as described in
-  [data protection](data-protection.md). The single-machine build additionally checks
+  [data protection](data-protection.md). The single-machine version additionally checks
   entitlement and updates against its own endpoints, listed in §8.2.
 - **Crash reporting is user-controlled.** If you enabled it, a crash may produce a connection
   that a clean session would not.
